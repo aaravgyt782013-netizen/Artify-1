@@ -57,6 +57,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -145,7 +146,6 @@ import androidx.compose.material.icons.rounded.HighQuality
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Usb
 import androidx.compose.material.icons.rounded.SpeakerPhone
-import androidx.compose.material.icons.rounded.FormatBold
 import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Language
@@ -511,6 +511,7 @@ fun SettingsScreen(
     var showDownloadQualityDialog by remember { mutableStateOf(false) }
     var showHiResStartDialog by remember { mutableStateOf(false) }
     var showSeekbarStyleDialog by remember { mutableStateOf(false) }
+    var showNowPlayingDesignDialog by remember { mutableStateOf(false) }
     var showNowPlayingBackgroundDialog by remember { mutableStateOf(false) }
     var showNowPlayingMonetDialog by remember { mutableStateOf(false) }
     var showLyricsStyleDialog by remember { mutableStateOf(false) }
@@ -699,15 +700,15 @@ fun SettingsScreen(
                     (initialTab == SettingsTab.SCROBBLERS && targetTab == SettingsTab.SCROBBLERS && initialScrobbler != null && targetScrobbler == null) ||
                     ((initialTab == SettingsTab.LYRICS || initialTab == SettingsTab.NOW_PLAYING) && targetTab == SettingsTab.APPEARANCE)
                 if (isForward) {
-                    (slideInHorizontally { width -> width / 4 } + fadeIn()).togetherWith(
-                        slideOutHorizontally { width -> -width / 4 } + fadeOut(),
+                    (slideInHorizontally(tween(180)) { width -> width / 5 } + fadeIn(tween(180))).togetherWith(
+                        slideOutHorizontally(tween(180)) { width -> -width / 5 } + fadeOut(tween(150)),
                     )
                 } else if (isBack) {
-                    (slideInHorizontally { width -> -width / 4 } + fadeIn()).togetherWith(
-                        slideOutHorizontally { width -> width / 4 } + fadeOut(),
+                    (slideInHorizontally(tween(180)) { width -> -width / 5 } + fadeIn(tween(180))).togetherWith(
+                        slideOutHorizontally(tween(180)) { width -> width / 5 } + fadeOut(tween(150)),
                     )
                 } else {
-                    fadeIn().togetherWith(fadeOut())
+                    fadeIn(tween(150)).togetherWith(fadeOut(tween(120)))
                 }
             },
             label = "SettingsTabTransition",
@@ -1323,7 +1324,7 @@ fun SettingsScreen(
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     SectionLabel(stringResource(R.string.settings_section_appearance))
-                    SettingsGroup(rowCount = 11) { index, position ->
+                    SettingsGroup(rowCount = 10) { index, position ->
                         when (index) {
                             0 -> ThemeModeSelectorCard(
                                 currentThemeMode = theme?.themeMode ?: ThemeMode.SYSTEM,
@@ -1421,16 +1422,6 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.app_font"),
                             )
                             9 -> SettingsToggleCard(
-                                icon = Icons.Rounded.FormatBold,
-                                iconContainer = MaterialTheme.colorScheme.primaryContainer,
-                                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = stringResource(R.string.settings_bold_font),
-                                subtitle = stringResource(R.string.settings_bold_font_sub),
-                                checked = misc.useBoldFont,
-                                onCheckedChange = viewModel::setUseBoldFont,
-                                position = position,
-                            )
-                            10 -> SettingsToggleCard(
                                 icon = Icons.Rounded.Vibration,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -1675,18 +1666,13 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.lyrics_autohide"),
                             )
-                            2 -> SettingsToggleCard(
-                                icon = Icons.Rounded.Animation,
+                            2 -> SettingsActionCard(
+                                icon = Icons.Rounded.Palette,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = stringResource(R.string.settings_lyrics_rotating_background),
-                                subtitle = if (misc.lyricsRotatingBackgroundEnabled) {
-                                    stringResource(R.string.settings_lyrics_rotating_background_on)
-                                } else {
-                                    stringResource(R.string.settings_lyrics_rotating_background_off)
-                                },
-                                checked = misc.lyricsRotatingBackgroundEnabled,
-                                onCheckedChange = viewModel::setLyricsRotatingBackgroundEnabled,
+                                title = "Lyrics Background",
+                                subtitle = "Follows Now Playing • ${misc.nowPlayingBackgroundStyle.title}",
+                                onClick = { showNowPlayingBackgroundDialog = true },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.lyrics_rotating_background"),
                             )
@@ -1784,9 +1770,18 @@ fun SettingsScreen(
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     SectionLabel("Controls & Layout")
-                    SettingsGroup(rowCount = 2) { index, position ->
+                    SettingsGroup(rowCount = 4) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
+                                icon = Icons.Rounded.AutoAwesome,
+                                iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                title = "Now Playing Design (Experimental)",
+                                subtitle = "${misc.nowPlayingDesign.title} • ${misc.nowPlayingDesign.subtitle}",
+                                onClick = { showNowPlayingDesignDialog = true },
+                                position = position,
+                            )
+                            1 -> SettingsActionCard(
                                 icon = Icons.Rounded.Waves,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -1800,7 +1795,7 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.wavy_seekbar"),
                             )
-                            else -> SettingsToggleCard(
+                            2 -> SettingsToggleCard(
                                 icon = Icons.Rounded.PlayCircle,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -1814,6 +1809,16 @@ fun SettingsScreen(
                                 onCheckedChange = viewModel::setButtonNowPlayingEnabled,
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.button_now_playing"),
+                            )
+                            else -> SettingsToggleCard(
+                                icon = Icons.Rounded.SmartDisplay,
+                                iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                title = "Full Screen Music Video",
+                                subtitle = "Crop music videos to fill the player, with a soft blur below the artwork",
+                                checked = misc.musicVideoFullBleed,
+                                onCheckedChange = viewModel::setMusicVideoFullBleed,
+                                position = position,
                             )
                         }
                     }
@@ -3036,6 +3041,17 @@ fun SettingsScreen(
                 showLyricsStyleDialog = false
             },
             onDismiss = { showLyricsStyleDialog = false },
+        )
+    }
+
+    if (showNowPlayingDesignDialog) {
+        NowPlayingDesignDialog(
+            current = misc.nowPlayingDesign,
+            onSelect = {
+                viewModel.setNowPlayingDesign(it)
+                showNowPlayingDesignDialog = false
+            },
+            onDismiss = { showNowPlayingDesignDialog = false },
         )
     }
 
