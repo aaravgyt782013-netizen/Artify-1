@@ -140,6 +140,7 @@ import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Logout
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.BlurOn
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.HighQuality
@@ -312,6 +313,13 @@ enum class SettingsTab(
         subtitle = "",
         icon = Icons.Rounded.Tune,
     ),
+    ACCOUNT(
+        titleRes = R.string.set_cat_account,
+        subtitleRes = R.string.set_cat_account_sub,
+        title = "Account",
+        subtitle = "Your profile, sign-in and password",
+        icon = Icons.Rounded.Person,
+    ),
     AUDIO(
         titleRes = R.string.set_cat_audio,
         subtitleRes = R.string.set_cat_audio_sub,
@@ -442,9 +450,11 @@ fun SettingsScreen(
     onOpenJam: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
     jamViewModel: ArtifyJamViewModel = hiltViewModel(),
+    accountViewModel: com.artifyws.app.ui.auth.ArtifyAccountViewModel = hiltViewModel(),
 ) {
     val session by viewModel.session.collectAsStateWithLifecycle()
     val jamUiState by jamViewModel.uiState.collectAsStateWithLifecycle()
+    val artifyAccountProfile by accountViewModel.profile.collectAsStateWithLifecycle()
     val avatarUrl by viewModel.avatarUrl.collectAsStateWithLifecycle()
     val theme by viewModel.theme.collectAsStateWithLifecycle()
     val misc by viewModel.misc.collectAsStateWithLifecycle()
@@ -744,6 +754,24 @@ fun SettingsScreen(
                     null, SettingsTab.ROOT -> {
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                SectionLabel("Account")
+                                SettingsGroup(rowCount = 1) { _, position ->
+                                    SettingsActionCard(
+                                        icon = Icons.Rounded.Person,
+                                        iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                        iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        title = stringResource(R.string.set_cat_account),
+                                        subtitle = artifyAccountProfile?.email?.takeIf { it.isNotBlank() }
+                                            ?: "Sign in to sync your profile across devices",
+                                        onClick = { activeTab = SettingsTab.ACCOUNT },
+                                        position = position,
+                                    )
+                                }
+                            }
+                        }
+
+                        item {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 SectionLabel("Collaboration & Social")
                                 SettingsGroup(rowCount = 1) { _, position ->
                                     SettingsActionCard(
@@ -881,6 +909,12 @@ fun SettingsScreen(
                                     }
                                 }
                             }
+                        }
+                    }
+
+                    SettingsTab.ACCOUNT -> {
+                        item {
+                            ArtifyAccountSection(accountViewModel = accountViewModel)
                         }
                     }
 
