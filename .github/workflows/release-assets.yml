@@ -21,25 +21,25 @@ jobs:
             task: :app:assembleRelease
             arguments: ''
             output: app/build/outputs/apk/release/app-release.apk
-            package: com.lastwave.app
+            package: com.artifyws.app
             min_sdk: '29'
           - variant: universal-uncompressed
             task: :app:assembleRawRelease
             arguments: ''
             output: app/build/outputs/apk/rawRelease/app-rawRelease.apk
-            package: com.lastwave.app
+            package: com.artifyws.app
             min_sdk: '29'
           - variant: android7
             task: :app:assembleRelease
             arguments: '-PminSdk=24'
             output: app/build/outputs/apk/release/app-release.apk
-            package: com.lastwave.app
+            package: com.artifyws.app
             min_sdk: '24'
           - variant: tv
             task: :app:assembleRelease
             arguments: '-PandroidTv=true'
             output: app/build/outputs/apk/release/app-release.apk
-            package: com.lastwave.app
+            package: com.artifyws.app
             min_sdk: '29'
           - variant: vivo-origin
             task: :app:assembleRelease
@@ -51,7 +51,7 @@ jobs:
             task: :wear:assembleRelease
             arguments: ''
             output: wear/build/outputs/apk/release/wear-release.apk
-            package: com.lastwave.app
+            package: com.artifyws.app
             min_sdk: '30'
           - variant: wear-vivo-origin
             task: :wear:assembleRelease
@@ -87,24 +87,24 @@ jobs:
         if: matrix.variant == 'universal' && !startsWith(github.ref_name, 'feature/wear-os') && !startsWith(github.head_ref, 'feature/wear-os')
         run: >-
           ./gradlew :app:testDebugUnitTest
-          --tests 'com.lastwave.app.data.download.YouTubeDownloadResolverTest'
-          --tests 'com.lastwave.app.data.download.TrackDownloadTransferTest'
-          --tests 'com.lastwave.app.data.download.DownloadPayloadValidationTest'
-          --tests 'com.lastwave.app.data.music.AwaitSharedStreamTest'
-          --tests 'com.lastwave.app.data.download.ClearAllDownloadsTest'
-          --tests 'com.lastwave.app.data.download.AudioRestoreScanTest'
-          --tests 'com.lastwave.app.data.download.Mp4FlacRemuxerTest'
-          --tests 'com.lastwave.app.data.download.Fmp4IndexBuilderTest'
-          --tests 'com.lastwave.app.playback.ChunkedRangeDataSourceTest'
-          --tests 'com.lastwave.app.data.music.PlaybackCandidateRaceTest'
-          --tests 'com.lastwave.app.data.lyrics.LyricsSanitizerTest'
-          --tests 'com.lastwave.app.data.localmusic.LocalMusicLibraryScanTest'
-          --tests 'com.lastwave.app.data.playlist.LikedSongsManagerTest'
-          --tests 'com.lastwave.app.data.ytmusic.YtLikedSongsSyncTest'
-          --tests 'com.lastwave.app.playback.SwapAlignmentTest'
-          --tests 'com.lastwave.app.ui.player.ScrollCollapseTrackerTest'
-          --tests 'com.lastwave.app.ui.playlist.PlaylistTrackRowsTest'
-          --tests 'com.lastwave.app.data.music.YouTubeProbeSelectionTest'
+          --tests 'com.artifyws.app.data.download.YouTubeDownloadResolverTest'
+          --tests 'com.artifyws.app.data.download.TrackDownloadTransferTest'
+          --tests 'com.artifyws.app.data.download.DownloadPayloadValidationTest'
+          --tests 'com.artifyws.app.data.music.AwaitSharedStreamTest'
+          --tests 'com.artifyws.app.data.download.ClearAllDownloadsTest'
+          --tests 'com.artifyws.app.data.download.AudioRestoreScanTest'
+          --tests 'com.artifyws.app.data.download.Mp4FlacRemuxerTest'
+          --tests 'com.artifyws.app.data.download.Fmp4IndexBuilderTest'
+          --tests 'com.artifyws.app.playback.ChunkedRangeDataSourceTest'
+          --tests 'com.artifyws.app.data.music.PlaybackCandidateRaceTest'
+          --tests 'com.artifyws.app.data.lyrics.LyricsSanitizerTest'
+          --tests 'com.artifyws.app.data.localmusic.LocalMusicLibraryScanTest'
+          --tests 'com.artifyws.app.data.playlist.LikedSongsManagerTest'
+          --tests 'com.artifyws.app.data.ytmusic.YtLikedSongsSyncTest'
+          --tests 'com.artifyws.app.playback.SwapAlignmentTest'
+          --tests 'com.artifyws.app.ui.player.ScrollCollapseTrackerTest'
+          --tests 'com.artifyws.app.ui.playlist.PlaylistTrackRowsTest'
+          --tests 'com.artifyws.app.data.music.YouTubeProbeSelectionTest'
           --stacktrace
 
       - name: Upload regression test results

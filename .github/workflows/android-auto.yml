@@ -6,11 +6,11 @@ on:
   #   pull_request:
   #     branches: [main]
   #     paths:
-  #       - 'app/src/main/java/com/lastwave/app/playback/**'
+  #       - 'app/src/main/java/com/artifyws/app/playback/**'
   #       - 'app/src/main/AndroidManifest.xml'
   #       - 'app/src/main/res/xml/automotive_app_desc.xml'
-  #       - 'app/src/test/java/com/lastwave/app/playback/auto/**'
-  #       - 'app/src/androidTest/java/com/lastwave/app/playback/auto/**'
+  #       - 'app/src/test/java/com/artifyws/app/playback/auto/**'
+  #       - 'app/src/androidTest/java/com/artifyws/app/playback/auto/**'
   push:
     branches: ['feature/android-auto']
   workflow_dispatch:
@@ -37,7 +37,7 @@ jobs:
           cache: gradle
       - run: chmod +x gradlew
       - name: Run only Android Auto unit tests
-        run: ./gradlew :app:testDebugUnitTest --tests 'com.lastwave.app.playback.auto.*' -PtargetAbis=x86_64 --stacktrace
+        run: ./gradlew :app:testDebugUnitTest --tests 'com.artifyws.app.playback.auto.*' -PtargetAbis=x86_64 --stacktrace
       - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -93,7 +93,7 @@ jobs:
             adb shell settings put global stay_on_while_plugged_in 3
             adb shell input keyevent 82
             adb logcat -c
-            ./gradlew :app:connectedDebugAndroidTest -PtargetAbis=x86_64 -Pandroid.testInstrumentationRunnerArguments.class=com.lastwave.app.playback.auto.AndroidAutoServiceTest --stacktrace
+            ./gradlew :app:connectedDebugAndroidTest -PtargetAbis=x86_64 -Pandroid.testInstrumentationRunnerArguments.class=com.artifyws.app.playback.auto.AndroidAutoServiceTest --stacktrace
       - name: Capture emulator logs
         if: always()
         run: adb logcat -d -v threadtime > android-auto-logcat.txt || true
