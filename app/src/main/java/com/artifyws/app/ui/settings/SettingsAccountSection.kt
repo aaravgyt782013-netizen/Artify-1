@@ -339,6 +339,53 @@ private fun ProviderChip(label: String) {
     )
 }
 
+@Composable
+private fun AccountEditDialog(
+    profile: ArtifyProfile,
+    busy: Boolean,
+    onDismiss: () -> Unit,
+    onSave: (String, String) -> Unit,
+) {
+    var name by remember { mutableStateOf(profile.displayName) }
+    var bio by remember { mutableStateOf(profile.bio) }
+    var localError by remember { mutableStateOf<String?>(null) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Edit profile") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text("Name") },
+                    singleLine = true,
+                    enabled = !busy,
+                )
+                OutlinedTextField(
+                    value = bio,
+                    onValueChange = { bio = it },
+                    label = { Text("Bio") },
+                    minLines = 2,
+                    maxLines = 5,
+                    enabled = !busy,
+                )
+                localError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                enabled = !busy,
+                onClick = {
+                    if (name.isBlank()) localError = "Name cannot be empty."
+                    else onSave(name, bio)
+                },
+            ) { Text("Save") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
+}
+
 /** Down-scales and JPEG-compresses the picked photo into a base64 data URI (~<=300KB). */
 private suspend fun compressProfileImage(context: android.content.Context, uri: android.net.Uri): String? =
     withContext(Dispatchers.IO) {
