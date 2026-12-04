@@ -1,16 +1,18 @@
 name: Android Auto media service
 
 on:
+  # TEMPORARY (until Artify build approval): PR trigger disabled so no GitHub
+  # Action runs before release acceptance. Re-add before launch:
+  #   pull_request:
+  #     branches: [main]
+  #     paths:
+  #       - 'app/src/main/java/com/lastwave/app/playback/**'
+  #       - 'app/src/main/AndroidManifest.xml'
+  #       - 'app/src/main/res/xml/automotive_app_desc.xml'
+  #       - 'app/src/test/java/com/lastwave/app/playback/auto/**'
+  #       - 'app/src/androidTest/java/com/lastwave/app/playback/auto/**'
   push:
     branches: ['feature/android-auto']
-  pull_request:
-    branches: [main]
-    paths:
-      - 'app/src/main/java/com/lastwave/app/playback/**'
-      - 'app/src/main/AndroidManifest.xml'
-      - 'app/src/main/res/xml/automotive_app_desc.xml'
-      - 'app/src/test/java/com/lastwave/app/playback/auto/**'
-      - 'app/src/androidTest/java/com/lastwave/app/playback/auto/**'
   workflow_dispatch:
 
 permissions:

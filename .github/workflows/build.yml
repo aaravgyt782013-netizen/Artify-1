@@ -1,16 +1,19 @@
 name: Build Artify APK
 
 on:
-  push:
-    branches: [ main, master, 'feat/**', 'feature/**', 'artify/**' ]
-    paths-ignore:
-      - '**.md'
-      - 'Screenshot/**'
-  pull_request:
-    branches: [ main, master ]
-    paths-ignore:
-      - '**.md'
-      - 'Screenshot/**'
+  # TEMPORARY (until Artify build approval): automatic push/PR triggers disabled
+  # so no GitHub Action runs before the release is accepted.
+  # Re-add before launch:
+  #   push:
+  #     branches: [ main, master, 'feat/**', 'feature/**', 'artify/**' ]
+  #     paths-ignore:
+  #       - '**.md'
+  #       - 'Screenshot/**'
+  #   pull_request:
+  #     branches: [ main, master ]
+  #     paths-ignore:
+  #       - '**.md'
+  #       - 'Screenshot/**'
   workflow_dispatch:
     inputs:
       build_only:
