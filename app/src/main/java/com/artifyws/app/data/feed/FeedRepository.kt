@@ -154,16 +154,11 @@ class FeedRepository @Inject constructor(
     private val okHttpClient: okhttp3.OkHttpClient,
     @ApplicationContext context: Context,
 ) {
-    private companion object {
-        const val NEW_ON_ARTIFY_CATALOG_URL = "https://artifyws.vercel.app/catalog/new-songs.json"
-        const val NEW_ON_ARTIFY_TTL_MILLIS = 3 * 60 * 60 * 1000L
-    }
-
     @Volatile private var cached: Pair<String, FeedData>? = null
     private val artistEntityCache = ConcurrentHashMap<String, FeedArtist>()
 
     // ---- "New on Artify" daily catalog (yt-dlp workflow output) ----
-    private fun fetchNewOnArtify(): List<YouTubeMusicTrack> {
+    private suspend fun fetchNewOnArtify(): List<YouTubeMusicTrack> {
         cachedNewOnArtify?.let { (at, items) ->
             if (System.currentTimeMillis() - at < NEW_ON_ARTIFY_TTL_MILLIS) return items
         }
@@ -1005,6 +1000,8 @@ class FeedRepository @Inject constructor(
 
     private companion object {
         val diskJson = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+        const val NEW_ON_ARTIFY_CATALOG_URL = "https://artifyws.vercel.app/catalog/new-songs.json"
+        const val NEW_ON_ARTIFY_TTL_MILLIS = 3 * 60 * 60 * 1000L
     }
 
 }
