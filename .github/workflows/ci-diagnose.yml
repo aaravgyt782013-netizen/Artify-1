@@ -90,9 +90,14 @@ jobs:
             --tests 'com.artifyws.app.playback.automix.*' \
             --tests 'com.artifyws.app.data.scrobbler.*' \
             --tests 'com.artifyws.app.data.repository.ScrobbleRepositoryTest' \
-            --tests 'com.artifyws.app.data.backup.BackupScrobblerCredentialsTest' || true
-          echo "=== regression test subset done ===" >> .github/ci-diagnosis/last-run.txt
-          python3 .github/scripts/extract_test_failures.py .github/ci-diagnosis/last-run.txt || true
+            --tests 'com.artifyws.app.data.backup.BackupScrobblerCredentialsTest' > /tmp/testrun.log 2>&1 || true
+          {
+            echo ""
+            echo "=== regression test subset done ==="
+            grep -E "^e: |error: " /tmp/testrun.log | head -60
+            python3 .github/scripts/extract_test_failures.py /tmp/extract.txt || true
+            head -c 4000 /tmp/extract.txt 2>/dev/null || true
+          } >> .github/ci-diagnosis/last-run.txt
 
       - name: Release signing probe
         if: ${{ inputs.signing_probe }}
@@ -104,7 +109,8 @@ jobs:
           {
             echo ""
             echo "=== assembleRelease probe — exit $rc ==="
-            tail -n 50 /tmp/relbuild.log
+            grep -E "^e: |error: |No release signing key" /tmp/relbuild.log | head -40
+            tail -n 25 /tmp/relbuild.log
           } >> .github/ci-diagnosis/last-run.txt
 
       - name: Build debug test APK
@@ -120,7 +126,8 @@ jobs:
             {
               echo ""
               echo "=== assembleDebug FAILED — exit $rc ==="
-              tail -n 80 /tmp/dbgbuild.log
+              grep -E "^e: |error: " /tmp/dbgbuild.log | head -60
+              tail -n 25 /tmp/dbgbuild.log
             } >> .github/ci-diagnosis/last-run.txt
             exit 1
           fi

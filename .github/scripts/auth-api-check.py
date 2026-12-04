@@ -14,10 +14,9 @@ Run manually: gh workflow run artify-api-check.yml
 
 import json
 import os
+import subprocess
 import sys
 import time
-import urllib.error
-import urllib.request
 from datetime import datetime, timezone
 
 CANDIDATE_BASES = [
@@ -30,31 +29,44 @@ RUN_TAG = os.environ.get("GITHUB_RUN_ID", str(int(time.time())))
 TEST_EMAIL = f"artify-check-{RUN_TAG}@example.com"
 TEST_PASSWORD = "check-password-123456"
 
+# The app talks to the API over okhttp. Vercel's bot protection fingerprints
+# the TLS/HTTP stack, not just the User-Agent string: python-urllib requests
+# get a 404 platform page even when they carry a browser/app UA, while curl
+# passes. Drive every request through curl to match a "normal client" TLS
+# fingerprint as closely as a runner can.
+APP_UA = "Artify/5.3.2 (Android; okhttp)"
+
 results = []
 
 
 def request(method: str, path: str, body: dict | None = None, token: str | None = None, base: str | None = None):
     url = (base or BASE_URL) + path
-    data = json.dumps(body).encode() if body is not None else None
-    headers = {
-        "Accept": "application/json",
-        # Mirror the User-Agent the Android app sends (okhttp). Vercel's
-        # platform rejected the default Python-urllib UA with a 404 page in
-        # earlier probes, so never send it to the auth API.
-        "User-Agent": "Artify/5.3.2 (Android; okhttp)",
-    }
-    if data:
-        headers["Content-Type"] = "application/json"
+    cmd = [
+        "curl", "-sS", "-m", "20", "-X", method,
+        "-A", APP_UA,
+        "-H", "Accept: application/json",
+        "-w", "\n__HTTP__%{http_code}",
+    ]
+    if body is not None:
+        cmd += ["-H", "Content-Type: application/json", "--data", json.dumps(body)]
     if token:
-        headers["Authorization"] = f"Bearer {token}"
+        cmd += ["-H", "Authorization: Bearer " + token]
+    cmd.append(url)
     try:
-        req = urllib.request.Request(url, data=data, headers=headers, method=method)
-        with urllib.request.urlopen(req, timeout=20) as response:
-            return response.status, response.read().decode("utf-8", "replace")
-    except urllib.error.HTTPError as error:
-        return error.code, error.read().decode("utf-8", "replace")
-    except Exception as failure:  # network-level or URL-construction failure
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+    except Exception as failure:  # curl missing or killed
         return None, str(failure)
+    out = proc.stdout
+    marker = "__HTTP__"
+    idx = out.rfind(marker)
+    if idx == -1:
+        return None, (out or proc.stderr).strip()[:400]
+    status_text = out[idx + len(marker):].strip()
+    body_text = out[:idx].rstrip("\n")
+    try:
+        return int(status_text), body_text
+    except ValueError:
+        return None, (out or proc.stderr).strip()[:400]
 
 
 def check(name: str, expected: str, ok: bool, detail: str) -> bool:
