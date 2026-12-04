@@ -1,0 +1,74 @@
+name: CI diagnosis
+
+# Manual-only diagnostic: runs the exact unit-test subset the APK build runs,
+# and pushes the failing test names/messages to the ci-diagnosis branch so
+# environments without Actions log access can read them via git.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-diagnosis
+  cancel-in-progress: true
+
+jobs:
+  diagnose:
+    name: Unit test diagnosis
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Run regression test subset
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest --tests 'com.artifyws.app.ui.feed.*' --tests 'com.artifyws.app.data.local.*' --tests 'com.artifyws.app.ui.home.*' --tests 'com.artifyws.app.data.scrobbler.*' || true
+
+      - name: Extract failures
+        run: |
+          mkdir -p .github/ci-diagnosis
+          {
+            echo "diagnosis for run ${GITHUB_RUN_ID} at $(date -u +%FT%TZ)"
+            echo
+            for f in app/build/test-results/testDebugUnitTest/*.xml; do
+              python3 - "$f" <<'PY'
+import sys, xml.etree.ElementTree as ET
+path = sys.argv[1]
+try:
+    root = ET.parse(path).getroot()
+except Exception as error:
+    print(f"unparsable {path}: {error}")
+    raise SystemExit(0)
+suite = root.get("name", path)
+for case in root.iter("testcase"):
+    failure = case.find("failure") or case.find("error")
+    if failure is None:
+        continue
+    print(f"FAILED {suite} > {case.get('name')}")
+    text = (failure.get("message") or "")[:400]
+    if text:
+        print(f"  message: {text}")
+PY
+            done
+          } > .github/ci-diagnosis/last-run.txt
+          wc -l .github/ci-diagnosis/last-run.txt
+
+      - name: Publish diagnosis (readable via git)
+        run: |
+          git config user.name "artify-check-bot"
+          git config user.email "actions@noreply.github.com"
+          git checkout --orphan ci-diagnosis
+          git reset --quiet
+          git add -f .github/ci-diagnosis/last-run.txt
+          git commit -m "CI diagnosis for run ${GITHUB_RUN_ID}"
+          git push origin ci-diagnosis --force
