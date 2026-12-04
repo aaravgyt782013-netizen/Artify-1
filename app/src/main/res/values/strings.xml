@@ -846,6 +846,8 @@
     <string name="feed_discover_sub">Handpicked tracks matched to your taste</string>
     <string name="feed_discover_empty">No recommendations available</string>
     <string name="feed_fresh">Fresh finds</string>
+    <string name="feed_new_on_artify">New on Artify</string>
+    <string name="feed_new_on_artify_sub">Fresh YouTube uploads, added daily</string>
     <string name="feed_fresh_sub">New tracks beyond your usual rotation</string>
     <string name="feed_jump">Jump back in</string>
     <string name="feed_jump_sub">From your listening history</string>

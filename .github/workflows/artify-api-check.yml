@@ -1,0 +1,31 @@
+name: Artify API login check
+
+# Manual-only live check of the authentication endpoints (email register →
+# Resend code, Discord start, guards). Runs on GitHub runners, which have
+# open egress to the Vercel API. Never runs automatically.
+
+on:
+  workflow_dispatch:
+  # Label-gated live check: adding the `run-login-check` label to a PR runs
+  # this against the PR's code (works before the workflow reaches main).
+  pull_request:
+    types: [labeled]
+
+permissions: {}
+
+concurrency:
+  group: artify-api-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Live login check
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'run-login-check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Run login check
+        run: python3 .github/scripts/auth-api-check.py

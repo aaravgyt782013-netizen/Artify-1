@@ -1,0 +1,14 @@
+# Artify daily YouTube sources — one URL per line, # starts a comment.
+#
+# Supported: channel URLs (uploads feed), playlist URLs, and yt-dlp search
+# queries. "ytsearchdate:N:..." returns the N freshest YouTube uploads matching
+# the query, sorted by upload date — that is what surfaces brand-new songs.
+#
+# Add the channels/playlists you want Artify to follow, for example:
+#   https://www.youtube.com/@CHANNELNAME
+#   https://www.youtube.com/playlist?list=PLxxxxxxxx
+
+# --- Generic "new uploads" discovery (works out of the box) ---
+ytsearchdate:40:official music video
+ytsearchdate:40:official audio
+ytsearchdate:40:new song

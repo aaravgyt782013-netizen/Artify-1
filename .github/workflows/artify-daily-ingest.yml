@@ -1,0 +1,48 @@
+name: Daily yt-dlp catalog
+
+# Tracks new songs on YouTube daily via yt-dlp (metadata only — never
+# downloads media) and refreshes the "New on Artify" catalog the app fetches.
+# Starts running automatically once this workflow is merged; can also be
+# triggered manually from the Actions tab.
+
+on:
+  schedule:
+    - cron: "30 2 * * *" # daily 02:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: artify-daily-ingest
+  cancel-in-progress: true
+
+jobs:
+  ingest:
+    name: Ingest new YouTube songs
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install yt-dlp
+        run: pip install --disable-pip-version-check yt-dlp
+
+      - name: Run daily ingest
+        env:
+          # Keep GitHub from rate-limiting YouTube: no special config needed.
+          YT_DLP_COOKIES: ""
+        run: python3 .github/ingest/ingest.py
+
+      - name: Commit refreshed catalog
+        run: |
+          git config user.name "artify-ingest-bot"
+          git config user.email "actions@noreply.github.com"
+          if git diff --quiet -- website/public/catalog/new-songs.json .github/ingest/state.json; then
+            echo "No new songs today — nothing to commit."
+          else
+            git add website/public/catalog/new-songs.json .github/ingest/state.json
+            git commit -m "Daily yt-dlp catalog refresh [skip ci]"
+            git push origin HEAD
+          fi
