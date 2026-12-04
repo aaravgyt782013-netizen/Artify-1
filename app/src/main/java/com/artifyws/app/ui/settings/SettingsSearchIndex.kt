@@ -499,10 +499,10 @@ object SettingsSearchIndex {
                 SettingsEntry(
                     id = "appearance.lastwave_theme",
                     title = "Artify Signature Theme",
-                    subtitle = "Bespoke logo palette with Electric Lime and Obsidian Teal",
+                    subtitle = "Signature black, red and green brand palette",
                     keywords = listOf(
-                        "lastwave theme", "brand theme", "special theme", "logo theme", "lime",
-                        "teal", "obsidian", "electric lime", "iconic theme", "brand colors"
+                        "lastwave theme", "brand theme", "special theme", "logo theme", "red",
+                        "green", "black", "signature", "iconic theme", "brand colors"
                     ),
                     icon = Icons.Rounded.AutoAwesome,
                     iconContainer = { MaterialTheme.colorScheme.primaryContainer },

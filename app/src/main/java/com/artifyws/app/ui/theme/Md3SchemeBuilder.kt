@@ -287,37 +287,41 @@ object Md3SchemeBuilder {
         buildLightScheme("#777777", liquidGlass)
 
     /**
-     * Artify Signature Dark Scheme built specifically around the official app logo colors.
+     * Artify Signature Dark Scheme — the default Artify brand palette:
+     * pure black surfaces, red primary accents, green secondary accents.
      */
     fun buildArtifyDarkScheme(
         amoled: Boolean,
         @Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false,
         useLegacyColors: Boolean = false,
     ): ColorScheme {
-        val brandLime = Color(0xFFC9FB00)
-        val darkTeal = Color(0xFF012226)
-        val deepTeal = Color(0xFF01181B)
+        val brandRed = Color(0xFFFF5449)
+        val deepRed = Color(0xFF3B0000)
+        val brandGreen = Color(0xFF4ADE80)
+        val deepGreen = Color(0xFF00390D)
 
-        val backgroundCol = if (amoled) Color.Black else deepTeal
-        val surfaceCol = if (amoled) Color.Black else darkTeal
-        val surfaceLowCol = if (amoled) Color.Black else Color(0xFF011E22)
-        val surfaceLowestCol = if (amoled) Color.Black else Color(0xFF001214)
+        // Signature theme is always black; the AMOLED switch only shifts the
+        // elevation containers from near-black to pure black.
+        val backgroundCol = if (amoled) Color.Black else Color(0xFF050505)
+        val surfaceCol = if (amoled) Color.Black else Color(0xFF050505)
+        val surfaceLowCol = if (amoled) Color.Black else Color(0xFF0B0B0B)
+        val surfaceLowestCol = if (amoled) Color.Black else Color(0xFF030303)
 
         return darkColorScheme(
-            primary = brandLime,
-            onPrimary = darkTeal,
-            primaryContainer = Color(0xFF063E45),
-            onPrimaryContainer = Color(0xFFD6FF38),
+            primary = brandRed,
+            onPrimary = deepRed,
+            primaryContainer = Color(0xFF7A1710),
+            onPrimaryContainer = Color(0xFFFFD9D2),
 
-            secondary = Color(0xFF38E5B7),
-            onSecondary = darkTeal,
-            secondaryContainer = Color(0xFF06474F),
-            onSecondaryContainer = Color(0xFF67F8D8),
+            secondary = brandGreen,
+            onSecondary = deepGreen,
+            secondaryContainer = Color(0xFF0B5227),
+            onSecondaryContainer = Color(0xFF9CF6B7),
 
-            tertiary = Color(0xFFA6FF38),
-            onTertiary = Color(0xFF1B3800),
-            tertiaryContainer = Color(0xFF0C464C),
-            onTertiaryContainer = brandLime,
+            tertiary = Color(0xFF2E9E5B),
+            onTertiary = Color(0xFF00240F),
+            tertiaryContainer = Color(0xFF0A4D29),
+            onTertiaryContainer = Color(0xFFA9F2C3),
 
             error = Color(0xFFFFB4AB),
             errorContainer = Color(0xFF93000A),
@@ -325,73 +329,74 @@ object Md3SchemeBuilder {
             onError = Color(0xFF690005),
 
             background = backgroundCol,
-            onBackground = Color(0xFFE4F8F8),
+            onBackground = Color(0xFFECECEC),
             surface = surfaceCol,
-            onSurface = Color(0xFFE4F8F8),
-            surfaceContainer = if (amoled) AmoledSurfaceContainer else Color(0xFF02272C),
-            surfaceContainerHigh = if (amoled) AmoledSurfaceContainerHigh else Color(0xFF04333A),
-            surfaceContainerHighest = if (amoled) AmoledSurfaceContainerHighest else Color(0xFF073F47),
+            onSurface = Color(0xFFECECEC),
+            surfaceContainer = if (amoled) AmoledSurfaceContainer else Color(0xFF131313),
+            surfaceContainerHigh = if (amoled) AmoledSurfaceContainerHigh else Color(0xFF1B1B1B),
+            surfaceContainerHighest = if (amoled) AmoledSurfaceContainerHighest else Color(0xFF242424),
             surfaceContainerLow = surfaceLowCol,
             surfaceContainerLowest = surfaceLowestCol,
-            surfaceVariant = if (amoled) AmoledSurfaceVariant else Color(0xFF063B42),
-            onSurfaceVariant = Color(0xFFA1CACE),
+            surfaceVariant = if (amoled) AmoledSurfaceVariant else Color(0xFF161616),
+            onSurfaceVariant = Color(0xFFABABAB),
 
-            outline = Color(0xFF23656E),
-            outlineVariant = Color(0xFF0A444C),
+            outline = Color(0xFF4A4A4A),
+            outlineVariant = Color(0xFF2A2A2A),
 
-            inverseSurface = Color(0xFFE4F8F8),
-            inverseOnSurface = darkTeal,
-            inversePrimary = Color(0xFF486300),
+            inverseSurface = Color(0xFFECECEC),
+            inverseOnSurface = Color(0xFF161616),
+            inversePrimary = Color(0xFFB3261E),
             scrim = Color.Black,
         )
     }
 
     /**
-     * Artify Signature Light Scheme built around the official app logo colors.
+     * Artify Signature Light Scheme — red and green accents on warm paper
+     * surfaces for users who override the default dark theme.
      */
     fun buildArtifyLightScheme(@Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false): ColorScheme {
-        val brandLime = Color(0xFFC9FB00)
-        val darkTeal = Color(0xFF012226)
+        val brandRed = Color(0xFFFF5449)
+        val inkBlack = Color(0xFF1C1414)
 
         return lightColorScheme(
-            primary = Color(0xFF486300),
+            primary = Color(0xFFB3261E),
             onPrimary = Color.White,
-            primaryContainer = Color(0xFFE0FE5B),
-            onPrimaryContainer = darkTeal,
+            primaryContainer = Color(0xFFFFDAD3),
+            onPrimaryContainer = Color(0xFF410001),
 
-            secondary = Color(0xFF014D56),
+            secondary = Color(0xFF176D3A),
             onSecondary = Color.White,
-            secondaryContainer = Color(0xFF9FF2E2),
-            onSecondaryContainer = darkTeal,
+            secondaryContainer = Color(0xFFA6F4BC),
+            onSecondaryContainer = Color(0xFF00210D),
 
-            tertiary = Color(0xFF2C6855),
+            tertiary = Color(0xFF226E33),
             onTertiary = Color.White,
-            tertiaryContainer = Color(0xFFB8F9A5),
-            onTertiaryContainer = Color(0xFF0E3800),
+            tertiaryContainer = Color(0xFFA9F2C0),
+            onTertiaryContainer = Color(0xFF00210C),
 
             error = Color(0xFFBA1A1A),
             errorContainer = Color(0xFFFFDAD6),
             onErrorContainer = Color(0xFF410002),
             onError = Color.White,
 
-            background = Color(0xFFF2FBF7),
-            onBackground = darkTeal,
-            surface = Color(0xFFF2FBF7),
-            onSurface = darkTeal,
-            surfaceContainer = Color(0xFFE0F1EC),
-            surfaceContainerHigh = Color(0xFFD6EAE5),
-            surfaceContainerHighest = Color(0xFFCCE4DE),
-            surfaceContainerLow = Color(0xFFEAF6F2),
+            background = Color(0xFFFFF8F6),
+            onBackground = inkBlack,
+            surface = Color(0xFFFFF8F6),
+            onSurface = inkBlack,
+            surfaceContainer = Color(0xFFF2E9E6),
+            surfaceContainerHigh = Color(0xFFECE3E0),
+            surfaceContainerHighest = Color(0xFFE6DDD9),
+            surfaceContainerLow = Color(0xFFF8EFEC),
             surfaceContainerLowest = Color.White,
-            surfaceVariant = Color(0xFFD6ECE8),
-            onSurfaceVariant = Color(0xFF1E464B),
+            surfaceVariant = Color(0xFFF0DFDB),
+            onSurfaceVariant = Color(0xFF534341),
 
-            outline = Color(0xFF5A8E89),
-            outlineVariant = Color(0xFFB0D5D0),
+            outline = Color(0xFF857370),
+            outlineVariant = Color(0xFFD8C2BE),
 
-            inverseSurface = darkTeal,
-            inverseOnSurface = Color(0xFFE4F8F8),
-            inversePrimary = brandLime,
+            inverseSurface = inkBlack,
+            inverseOnSurface = Color(0xFFF1EDEB),
+            inversePrimary = brandRed,
             scrim = Color.Black,
         )
     }

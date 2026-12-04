@@ -122,7 +122,12 @@ async function sendVerification(email: string, code: string) {
     subject: "Your Artify verification code",
     html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#171717"><h2>Verify your Artify account</h2><p>Enter this code in Artify to finish creating your account:</p><div style="font-size:32px;font-weight:700;letter-spacing:8px;padding:18px 0">${code}</div><p>This code expires in 10 minutes and can only be used once.</p><p>If you did not request this, you can ignore this email.</p></div>`,
   });
-  if (result.error) throw new Error("Could not send verification email");
+  if (result.error) {
+    // Surface Resend's own reason (test-mode restrictions, unverified domain,
+    // invalid sender …) instead of a blind 500 the app can only show as
+    // "Something went wrong".
+    throw new Error("RESEND_SEND_FAILED: " + (result.error.message ?? "unknown Resend error"));
+  }
 }
 
 async function emailRegister(req: VercelRequest, res: VercelResponse) {
@@ -151,7 +156,19 @@ async function emailRegister(req: VercelRequest, res: VercelResponse) {
     await sendVerification(email, code);
   } catch (error) {
     await sql`DELETE FROM artify_email_verifications WHERE email = ${email}`;
-    throw error;
+    // Translate delivery failures into specific, actionable messages the app
+    // can show verbatim instead of the generic 500 text.
+    const raw = error instanceof Error ? error.message : "";
+    const prefix = "RESEND_SEND_FAILED: ";
+    const detail = raw.startsWith(prefix) ? raw.slice(prefix.length) : raw;
+    if (/Server configuration missing: (RESEND_API_KEY|EMAIL_FROM)/.test(raw))
+      return json(res, 503, { error: raw + " — add it in Vercel → artify-auth-api → Settings → Environment Variables, then redeploy." });
+    if (/only send testing emails|own email address|account owner|verify (a|your) domain|domain is not/i.test(detail))
+      return json(res, 502, {
+        error: "Verification email blocked by Resend: " + detail +
+          " Until a sending domain is verified (resend.com → Domains), Resend can only deliver to the email that owns the Resend account.",
+      });
+    return json(res, 502, { error: "Could not send the verification email." + (detail ? " Reason: " + detail : "") });
   }
   return json(res, 200, { message: "Verification code sent. It expires in 10 minutes." });
 }

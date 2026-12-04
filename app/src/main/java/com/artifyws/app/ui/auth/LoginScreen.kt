@@ -22,6 +22,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -31,6 +32,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,6 +63,7 @@ fun LoginScreen(
 ) {
     var showEmailDialog by remember { mutableStateOf(false) }
     var isSignup by remember { mutableStateOf(false) }
+    var emailStep by remember { mutableStateOf(EmailStep.EMAIL) }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
@@ -99,7 +102,7 @@ fun LoginScreen(
                             Text("Continue with Discord")
                         }
                         Spacer(Modifier.height(10.dp))
-                        OutlinedButton(onClick = { showEmailDialog = true; localError = null }, enabled = !isBusy && !accountState.busy, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().height(54.dp)) {
+                        OutlinedButton(onClick = { showEmailDialog = true; emailStep = EmailStep.EMAIL; localError = null }, enabled = !isBusy && !accountState.busy, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().height(54.dp)) {
                             Text("Continue with Email")
                         }
                         if (accountState.busy) {
@@ -130,48 +133,173 @@ fun LoginScreen(
     }
 
     if (showEmailDialog) {
+        // Advance to the code entry step as soon as the server accepted the
+        // signup (it sends the Resend verification email at that point).
+        LaunchedEffect(accountState.needsVerification) {
+            if (accountState.needsVerification) emailStep = EmailStep.CODE
+        }
         AlertDialog(
             onDismissRequest = { if (!accountState.busy) showEmailDialog = false },
-            title = { Text(if (accountState.needsVerification) "Verify your email" else if (isSignup) "Create Artify account" else "Sign in with email") },
+            title = {
+                Text(
+                    when (emailStep) {
+                        EmailStep.EMAIL -> if (isSignup) "Create Artify account" else "Sign in with email"
+                        EmailStep.PASSWORD -> if (isSignup) "Create Artify account" else "Sign in with email"
+                        EmailStep.CODE -> "Verify your email"
+                    }
+                )
+            },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text("Email address") }, singleLine = true, enabled = !accountState.needsVerification)
-                    if (accountState.needsVerification) {
-                        OutlinedTextField(value = verificationCode, onValueChange = { verificationCode = it.filter(Char::isDigit).take(6) }, label = { Text("6-digit verification code") }, singleLine = true)
-                    } else {
-                        OutlinedTextField(value = password, onValueChange = { password = it }, label = { Text("Password (10+ characters)") }, visualTransformation = PasswordVisualTransformation(), singleLine = true)
-                        if (isSignup) OutlinedTextField(value = confirmPassword, onValueChange = { confirmPassword = it }, label = { Text("Confirm password") }, visualTransformation = PasswordVisualTransformation(), singleLine = true)
+                    when (emailStep) {
+                        EmailStep.EMAIL -> {
+                            Text(
+                                if (isSignup) "Step 1 of 3 — we'll email you a 6-digit verification code."
+                                else "Step 1 of 2 — enter the email of your account.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            OutlinedTextField(
+                                value = email,
+                                onValueChange = { email = it },
+                                label = { Text("Email address") },
+                                singleLine = true,
+                                enabled = !accountState.busy,
+                            )
+                        }
+                        EmailStep.PASSWORD -> if (isSignup) {
+                            Text(
+                                "Step 2 of 3 — choose a password of at least 10 characters.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            OutlinedTextField(
+                                value = password,
+                                onValueChange = { password = it },
+                                label = { Text("Password (10+ characters)") },
+                                visualTransformation = PasswordVisualTransformation(),
+                                singleLine = true,
+                                enabled = !accountState.busy,
+                            )
+                            OutlinedTextField(
+                                value = confirmPassword,
+                                onValueChange = { confirmPassword = it },
+                                label = { Text("Confirm password") },
+                                visualTransformation = PasswordVisualTransformation(),
+                                singleLine = true,
+                                enabled = !accountState.busy,
+                            )
+                        } else {
+                            Text(
+                                "Step 2 of 2 — enter your password.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            OutlinedTextField(
+                                value = password,
+                                onValueChange = { password = it },
+                                label = { Text("Password") },
+                                visualTransformation = PasswordVisualTransformation(),
+                                singleLine = true,
+                                enabled = !accountState.busy,
+                            )
+                        }
+                        EmailStep.CODE -> {
+                            Text(
+                                "Step 3 of 3 — we emailed a 6-digit code to\n$email. It expires in 10 minutes.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            OutlinedTextField(
+                                value = verificationCode,
+                                onValueChange = { verificationCode = it.filter(Char::isDigit).take(6) },
+                                label = { Text("6-digit verification code") },
+                                singleLine = true,
+                                enabled = !accountState.busy,
+                            )
+                            TextButton(
+                                enabled = !accountState.busy,
+                                onClick = {
+                                    localError = null
+                                    // Re-running register generates and emails a fresh code.
+                                    onEmailRegister(email, password)
+                                },
+                            ) { Text("Resend code") }
+                        }
                     }
                     localError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
-                    accountState.message?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+                    accountState.message?.let {
+                        val isGoodNews = accountState.signedIn ||
+                            accountState.message.startsWith("Verification code sent") ||
+                            accountState.message.startsWith("Signed in")
+                        Text(
+                            it,
+                            color = if (isGoodNews) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
                 }
             },
             confirmButton = {
                 TextButton(enabled = !accountState.busy, onClick = {
                     localError = null
-                    when {
-                        accountState.needsVerification -> {
+                    when (emailStep) {
+                        EmailStep.EMAIL -> {
+                            val trimmed = email.trim()
+                            if (!trimmed.contains("@") || trimmed.substringAfter("@", "").indexOf('.') <= 0) {
+                                localError = "Enter a valid email address."
+                            } else {
+                                email = trimmed
+                                emailStep = EmailStep.PASSWORD
+                            }
+                        }
+                        EmailStep.PASSWORD -> when {
+                            password.isBlank() -> localError = "Enter a password."
+                            isSignup && password.length < 10 -> localError = "Password must be at least 10 characters."
+                            isSignup && password != confirmPassword -> localError = "Passwords do not match."
+                            isSignup -> onEmailRegister(email, password)
+                            else -> onEmailLogin(email, password)
+                        }
+                        EmailStep.CODE -> {
                             if (verificationCode.length != 6) localError = "Enter the 6-digit code."
                             else onEmailVerify(email, verificationCode)
                         }
-                        email.isBlank() || password.isBlank() -> localError = "Enter your email and password."
-                        isSignup && password.length < 10 -> localError = "Password must be at least 10 characters."
-                        isSignup && password != confirmPassword -> localError = "Passwords do not match."
-                        isSignup -> onEmailRegister(email, password)
-                        else -> onEmailLogin(email, password)
                     }
-                }) { Text(if (accountState.needsVerification) "Verify" else if (isSignup) "Send code" else "Sign in") }
+                }) {
+                    if (accountState.busy) {
+                        CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                    } else {
+                        Text(
+                            when (emailStep) {
+                                EmailStep.EMAIL -> "Continue"
+                                EmailStep.PASSWORD -> if (isSignup) "Continue" else "Sign in"
+                                EmailStep.CODE -> "Verify & finish"
+                            }
+                        )
+                    }
+                }
             },
             dismissButton = {
-                TextButton(onClick = {
-                    if (accountState.needsVerification) {
-                        showEmailDialog = false
-                    } else {
-                        isSignup = !isSignup
-                        localError = null
+                TextButton(enabled = !accountState.busy, onClick = {
+                    localError = null
+                    when (emailStep) {
+                        EmailStep.EMAIL -> isSignup = !isSignup
+                        EmailStep.PASSWORD -> emailStep = EmailStep.EMAIL
+                        EmailStep.CODE -> emailStep = EmailStep.PASSWORD
                     }
-                }) { Text(if (accountState.needsVerification) "Close" else if (isSignup) "Have an account? Sign in" else "Create account") }
+                }) {
+                    Text(
+                        when (emailStep) {
+                            EmailStep.EMAIL -> if (isSignup) "Have an account? Sign in" else "New here? Create account"
+                            EmailStep.PASSWORD -> "Back"
+                            EmailStep.CODE -> "Back"
+                        }
+                    )
+                }
             },
         )
     }
 }
+
+/** Steps of the email sign-in/sign-up flow inside the login dialog. */
+private enum class EmailStep { EMAIL, PASSWORD, CODE }
