@@ -11,7 +11,8 @@ on:
   pull_request:
     types: [labeled]
 
-permissions: {}
+permissions:
+  contents: write
 
 concurrency:
   group: artify-api-check
@@ -29,3 +30,15 @@ jobs:
 
       - name: Run login check
         run: python3 .github/scripts/auth-api-check.py
+
+      - name: Publish results file (readable via git)
+        if: always()
+        run: |
+          git config user.name "artify-check-bot"
+          git config user.email "actions@noreply.github.com"
+          git fetch origin api-check-results || true
+          git checkout api-check-results 2>/dev/null || git checkout --orphan api-check-results
+          git rm -rf --ignore-unmatch . 2>/dev/null || true
+          git add -f .github/check-results/last-run.json
+          git commit -m "API check results for run ${GITHUB_RUN_ID}"
+          git push origin api-check-results --force

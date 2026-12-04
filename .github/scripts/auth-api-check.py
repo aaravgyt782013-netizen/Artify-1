@@ -9,6 +9,7 @@ Run manually: gh workflow run artify-api-check.yml --ref <branch>
 """
 
 import json
+from datetime import datetime
 import os
 import sys
 import time
@@ -108,6 +109,24 @@ def main() -> int:
     if failures:
         print("\nNOTE: email register 500s usually mean the Resend sender (EMAIL_FROM)")
         print("only delivers to the account owner's inbox (test sender) — see PR notes.")
+
+    # Persist results into the repo so environments without access to Actions
+    # log storage can read them via git.
+    out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "check-results")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "last-run.json"), "w", encoding="utf-8") as fh:
+        json.dump({
+            "run_id": os.environ.get("GITHUB_RUN_ID", "local"),
+            "checked_at": datetime.utcnow().isoformat(timespec="seconds") + "Z",
+            "base_url": BASE_URL,
+            "passed": len(results) - failures,
+            "total": len(results),
+            "checks": [
+                {"name": name, "expected": expected, "verdict": verdict, "detail": detail[:200]}
+                for name, expected, verdict, detail in results
+            ],
+        }, fh, indent=2)
+        fh.write("\n")
     return 1 if failures else 0
 
 
