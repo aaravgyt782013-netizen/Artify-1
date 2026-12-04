@@ -6,6 +6,10 @@ name: Artify API login check
 
 on:
   workflow_dispatch:
+  # Label-gated live check: adding the `run-login-check` label to a PR runs
+  # this against the PR's code (works before the workflow reaches main).
+  pull_request:
+    types: [labeled]
 
 permissions: {}
 
@@ -16,6 +20,7 @@ concurrency:
 jobs:
   check:
     name: Live login check
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'run-login-check'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
