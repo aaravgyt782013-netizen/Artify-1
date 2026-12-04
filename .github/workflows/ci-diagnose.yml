@@ -60,6 +60,23 @@ jobs:
         if: always()
         run: python3 .github/scripts/extract_test_failures.py .github/ci-diagnosis/last-run.txt
 
+      - name: Probe auth API reachability
+        if: always()
+        run: |
+          {
+            echo ""
+            echo "=== auth-api reachability probe (from this runner) ==="
+            echo "runner egress IP: $(curl -s https://api.ipify.org || echo '?')"
+            for u in \
+              "https://artify-auth-api-git-main-chawal.vercel.app/api/health" \
+              "https://artify-auth-api-chawal.vercel.app/api/health" \
+              "https://artify-auth-api.vercel.app/api/health"; do
+              echo "--- $u"
+              curl -s -m 15 -w "\nHTTP %{http_code}\n" "$u" || echo "curl failed"
+              echo ""
+            done
+          } >> .github/ci-diagnosis/last-run.txt
+
       - name: Publish diagnosis (readable via git)
         if: always()
         run: |
