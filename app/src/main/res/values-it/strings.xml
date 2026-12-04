@@ -1190,7 +1190,6 @@
     <string name="settings_section_app_icon">Icona dell\'app</string>
     <string name="settings_app_icon_sub">Scegli il logo della schermata Home e dell\'app</string>
     <string name="app_icon_default">Predefinita</string>
-    <string name="app_icon_default_sub">Electric Lime e Obsidian Teal originali</string>
     <string name="app_icon_desktop">Desktop</string>
     <string name="app_icon_desktop_sub">Edizione Artify Desktop Player</string>
     <string name="app_icon_white">Bianco puro</string>

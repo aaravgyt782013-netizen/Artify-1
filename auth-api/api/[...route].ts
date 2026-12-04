@@ -30,6 +30,7 @@ function ensureProfileColumns(): Promise<void> {
       const sql = db();
       await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS bio text`;
       await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS picture_url text`;
+      await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS instagram_id text`;
     })();
     profileColumnsReady.catch(() => { profileColumnsReady = null; });
   }
@@ -44,6 +45,7 @@ type UserRow = {
   picture_url: string | null;
   password_hash: string | null;
   discord_id: string | null;
+  instagram_id: string | null;
   created_at: string | Date;
 };
 
@@ -59,6 +61,7 @@ function shapeUser(row: UserRow) {
     providers: {
       email: row.password_hash != null,
       discord: row.discord_id != null,
+      instagram: row.instagram_id != null,
     },
     member_since: row.created_at,
   };
@@ -217,6 +220,103 @@ async function emailLogin(req: VercelRequest, res: VercelResponse) {
   return json(res, 200, { token: await issueSession(user), user: shapeUser(user) });
 }
 
+async function instagramStart(req: VercelRequest, res: VercelResponse) {
+  if (!(await rateLimit(`instagram:${ipOf(req)}`, 12, 15)))
+    return json(res, 429, { error: "Too many attempts. Try again later." });
+  if (!process.env.INSTAGRAM_CLIENT_ID)
+    return json(res, 503, {
+      error: "Instagram sign-in is not configured yet. Add INSTAGRAM_CLIENT_ID and INSTAGRAM_CLIENT_SECRET in Vercel → artify-auth-api → Settings → Environment Variables, then redeploy.",
+    });
+  const state = randomToken(32);
+  await db()`INSERT INTO artify_oauth_states (state_hash, expires_at) VALUES (${sha(state)}, now() + interval '10 minutes')`;
+  const params = new URLSearchParams({
+    client_id: required("INSTAGRAM_CLIENT_ID"),
+    redirect_uri: required("INSTAGRAM_REDIRECT_URI"),
+    response_type: "code",
+    scope: "instagram_business_basic",
+    state,
+  });
+  return json(res, 200, { authorization_url: `https://www.instagram.com/oauth/authorize?${params.toString()}` });
+}
+
+async function instagramCallback(req: VercelRequest, res: VercelResponse) {
+  const oauthCode = typeof req.query.code === "string" ? req.query.code : "";
+  const state = typeof req.query.state === "string" ? req.query.state : "";
+  if (!oauthCode || !state) return json(res, 400, { error: "Missing Instagram authorization details." });
+  if (req.query.error) {
+    const reason = String(req.query.error_description ?? req.query.error ?? "authorization was cancelled");
+    return json(res, 400, { error: "Instagram sign-in failed: " + reason });
+  }
+  await ensureProfileColumns();
+  const sql = db();
+  const states = await sql`DELETE FROM artify_oauth_states WHERE state_hash = ${sha(state)} AND expires_at > now() RETURNING state_hash`;
+  if (!states.length) return json(res, 400, { error: "Instagram sign-in expired. Please try again." });
+
+  const tokenResponse = await fetch("https://api.instagram.com/oauth/access_token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: required("INSTAGRAM_CLIENT_ID"),
+      client_secret: required("INSTAGRAM_CLIENT_SECRET"),
+      grant_type: "authorization_code",
+      code: oauthCode,
+      redirect_uri: required("INSTAGRAM_REDIRECT_URI"),
+    }),
+  });
+  if (!tokenResponse.ok) throw new Error("Instagram token exchange failed");
+  const tokenData = await tokenResponse.json() as { access_token: string };
+
+  const profileResponse = await fetch(
+    `https://graph.instagram.com/v21.0/me?fields=id,username&access_token=${encodeURIComponent(tokenData.access_token)}`,
+  );
+  if (!profileResponse.ok) throw new Error("Could not retrieve Instagram account");
+  const profile = await profileResponse.json() as { id: string; username?: string | null };
+  if (!profile.id) throw new Error("Instagram profile incomplete");
+
+  const displayName = (profile.username ?? `instagram_${profile.id.slice(0, 8)}`).slice(0, 80);
+  const syntheticEmail = `${profile.id}@instagram.artify`;
+
+  // Match an existing Instagram-linked user first; Instagram accounts have no
+  // email to share, so no email-based linking here.
+  let users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, instagram_id, created_at FROM artify_users WHERE instagram_id = ${profile.id} LIMIT 1`;
+  if (users.length) {
+    users = await sql`
+      UPDATE artify_users SET display_name = ${displayName}, updated_at = now()
+      WHERE id = ${(users[0] as UserRow).id}
+      RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, instagram_id, created_at
+    `;
+  } else {
+    users = await sql`
+      INSERT INTO artify_users (email, instagram_id, display_name, email_verified)
+      VALUES (${syntheticEmail}, ${profile.id}, ${displayName}, true)
+      RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, instagram_id, created_at
+    `;
+  }
+  const user = users[0] as UserRow;
+  const oneTimeCode = randomToken(32);
+  await sql`INSERT INTO artify_oauth_codes (code_hash, user_id, expires_at) VALUES (${sha(oneTimeCode)}, ${user.id}, now() + interval '3 minutes')`;
+  const deepLink = new URL(required("APP_DEEP_LINK"));
+  deepLink.searchParams.set("code", oneTimeCode);
+  deepLink.searchParams.set("provider", "instagram");
+  return res.status(302).setHeader("Cache-Control", "no-store").setHeader("Location", deepLink.toString()).end();
+}
+
+async function instagramExchange(req: VercelRequest, res: VercelResponse) {
+  const code = typeof req.body?.code === "string" ? req.body.code : "";
+  if (code.length < 20 || code.length > 200) return json(res, 400, { error: "Invalid sign-in code." });
+  await ensureProfileColumns();
+  const sql = db();
+  const rows = await sql`
+    DELETE FROM artify_oauth_codes WHERE code_hash = ${sha(code)} AND expires_at > now()
+    RETURNING user_id
+  `;
+  if (!rows.length) return json(res, 401, { error: "Instagram sign-in code expired or already used." });
+  const users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, instagram_id, created_at FROM artify_users WHERE id = ${rows[0].user_id} LIMIT 1`;
+  if (!users.length) return json(res, 401, { error: "Artify account not found." });
+  const user = users[0] as UserRow;
+  return json(res, 200, { token: await issueSession(user), user: shapeUser(user) });
+}
+
 async function discordStart(req: VercelRequest, res: VercelResponse) {
   if (!(await rateLimit(`discord:${ipOf(req)}`, 12, 15)))
     return json(res, 429, { error: "Too many attempts. Try again later." });
@@ -313,6 +413,7 @@ async function discordCallback(req: VercelRequest, res: VercelResponse) {
   await sql`INSERT INTO artify_oauth_codes (code_hash, user_id, expires_at) VALUES (${sha(oneTimeCode)}, ${user.id}, now() + interval '3 minutes')`;
   const deepLink = new URL(required("APP_DEEP_LINK"));
   deepLink.searchParams.set("code", oneTimeCode);
+  deepLink.searchParams.set("provider", "discord");
   return res.status(302).setHeader("Cache-Control", "no-store").setHeader("Location", deepLink.toString()).end();
 }
 
@@ -406,6 +507,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (route === "auth/discord/start" && req.method === "GET") return await discordStart(req, res);
     if (route === "auth/discord/callback" && req.method === "GET") return await discordCallback(req, res);
     if (route === "auth/discord/exchange" && req.method === "POST") return await discordExchange(req, res);
+    if (route === "auth/instagram/start" && req.method === "GET") return await instagramStart(req, res);
+    if (route === "auth/instagram/callback" && req.method === "GET") return await instagramCallback(req, res);
+    if (route === "auth/instagram/exchange" && req.method === "POST") return await instagramExchange(req, res);
     if (route === "auth/password/change" && req.method === "POST") return await changePassword(req, res);
     if (route === "auth/profile/update" && req.method === "POST") return await updateProfile(req, res);
     if (route === "auth/me" && req.method === "GET") {

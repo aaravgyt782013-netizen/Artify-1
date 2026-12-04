@@ -389,9 +389,7 @@ private fun RootNavHost(navController: NavHostController) {
                     navController.navigate(Screen.YouTubeLogin.route)
                 },
                 onDiscordLogin = artifyAccountViewModel::beginDiscordLogin,
-                onEmailLogin = artifyAccountViewModel::login,
-                onEmailRegister = artifyAccountViewModel::register,
-                onEmailVerify = artifyAccountViewModel::verify,
+                onInstagramLogin = artifyAccountViewModel::beginInstagramLogin,
                 accountState = artifyAccountState,
                 onDismissAccountMessage = artifyAccountViewModel::dismissMessage,
                 onDismissError = authViewModel::dismissError,

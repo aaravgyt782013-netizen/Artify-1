@@ -1131,7 +1131,6 @@
     <string name="settings_section_app_icon">应用图标</string>
     <string name="settings_app_icon_sub">选择主屏幕与应用内图标</string>
     <string name="app_icon_default">默认</string>
-    <string name="app_icon_default_sub">原版电光绿与曜石青</string>
     <string name="app_icon_desktop">桌面版</string>
     <string name="app_icon_desktop_sub">Artify 桌面播放器特别版</string>
     <string name="app_icon_white">纯白</string>

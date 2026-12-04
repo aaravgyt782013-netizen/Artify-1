@@ -14,22 +14,15 @@ import javax.inject.Singleton
 class ArtifyAuthApi @Inject constructor(
     private val client: OkHttpClient,
 ) {
-    suspend fun emailRegister(email: String, password: String) =
-        post("auth/email/register", JSONObject().put("email", email).put("password", password))
-
-    suspend fun emailVerify(email: String, code: String) =
-        post("auth/email/verify", JSONObject().put("email", email).put("code", code))
-
-    suspend fun emailLogin(email: String, password: String) =
-        post("auth/email/login", JSONObject().put("email", email).put("password", password))
-
     suspend fun discordStart(): JSONObject = request("GET", "auth/discord/start")
 
     suspend fun discordExchange(code: String) =
         post("auth/discord/exchange", JSONObject().put("code", code))
 
-    suspend fun changePassword(token: String, current: String, next: String) =
-        post("auth/password/change", JSONObject().put("current_password", current).put("new_password", next), token)
+    suspend fun instagramStart(): JSONObject = request("GET", "auth/instagram/start")
+
+    suspend fun instagramExchange(code: String) =
+        post("auth/instagram/exchange", JSONObject().put("code", code))
 
     suspend fun me(token: String) = request("GET", "auth/me", token)
 
