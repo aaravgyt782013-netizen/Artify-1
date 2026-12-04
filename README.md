@@ -38,7 +38,7 @@
 
 Artify is a fast, native YouTube Music client for Android that looks great and sounds even better. Built with Material 3 Expressive and Liquid Glass UI, it gives you a clean, fluid design that adapts to your music.
 
-For audio lovers, LastWave packs Bit-Perfect USB DAC output, Lossless FLAC addon support, AutoEQ headphone presets with parametric EQ, smooth Automix transitions, Spotify Canvas & integration, and real-time synced lyrics, all in a lightweight app.
+For audio lovers, Artify packs Bit-Perfect USB DAC output, Lossless FLAC addon support, AutoEQ headphone presets with parametric EQ, smooth Automix transitions, Spotify Canvas & integration, and real-time synced lyrics, all in a lightweight app.
 
 ---
 
@@ -152,7 +152,7 @@ For audio lovers, LastWave packs Bit-Perfect USB DAC output, Lossless FLAC addon
 ```bash
 # Clone the repository
 git clone https://github.com/aaravgyt782013-netizen/Artify-1.git
-cd LastWave-native
+cd Artify-1
 
 # Build the release APK
 ./gradlew assembleRelease

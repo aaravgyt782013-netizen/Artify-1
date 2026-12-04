@@ -45,7 +45,7 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <!-- WorkManager (pulled in by Glance widgets) adds a boot receiver. LastWave
+    <!-- WorkManager (pulled in by Glance widgets) adds a boot receiver. Artify
          schedules no persistent work and must never start at boot, so drop it:
          auto-start-at-boot is a key signal antivirus "dropper" heuristics use. -->
     <uses-permission
@@ -60,7 +60,7 @@
         android:required="false" />
 
     <application
-        android:name=".LastWaveApplication"
+        android:name=".ArtifyApplication"
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -69,7 +69,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.LastWave.Splash"
+        android:theme="@style/Theme.Artify.Splash"
         android:usesCleartextTraffic="false"
         android:networkSecurityConfig="@xml/network_security_config"
         android:localeConfig="@xml/locales_config"
@@ -79,7 +79,7 @@
 
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
-            android:value="com.lastwave.app.playback.cast.LastWaveCastOptionsProvider" />
+            android:value="com.artifyws.app.playback.cast.ArtifyCastOptionsProvider" />
         <meta-data
             android:name="com.google.android.gms.wearable.WEARABLE_CAPABILITY_RESOURCE"
             android:resource="@array/android_wear_capabilities" />
@@ -94,7 +94,7 @@
             android:name=".MainShellActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:theme="@style/Theme.LastWave.Splash"
+            android:theme="@style/Theme.Artify.Splash"
             android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
             android:windowSoftInputMode="adjustResize">
 
@@ -125,18 +125,21 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="lastwave" android:host="auth-callback" />
+                <data android:scheme="artify" android:host="auth-callback" />
             </intent-filter>
 
-            <!-- LastWave Jam deep links (lastwave://jam?code=... and lastwave://sync?code=...) -->
+            <!-- Artify Jam deep links (lastwave://jam?code=... and lastwave://sync?code=...) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="lastwave" android:host="jam" />
                 <data android:scheme="lastwave" android:host="sync" />
+                <data android:scheme="artify" android:host="jam" />
+                <data android:scheme="artify" android:host="sync" />
             </intent-filter>
 
-            <!-- LastWave Jam web invite deep links (https://jam.clashgram.org/?code=...) -->
+            <!-- Artify Jam web invite deep links (https://jam.clashgram.org/?code=...) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -393,8 +396,8 @@
             android:name=".data.download.DownloadCancelReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="com.lastwave.app.ACTION_CANCEL_DOWNLOAD" />
-                <action android:name="com.lastwave.app.ACTION_RECONNECT_DOWNLOAD" />
+                <action android:name="com.artifyws.app.ACTION_CANCEL_DOWNLOAD" />
+                <action android:name="com.artifyws.app.ACTION_RECONNECT_DOWNLOAD" />
             </intent-filter>
         </receiver>
 

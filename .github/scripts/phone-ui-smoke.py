@@ -24,7 +24,7 @@ PROFILES = [
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apk", type=Path, help="APK to install; omit to test an installed build")
-    parser.add_argument("--package", default=os.environ.get("APP_PACKAGE", "com.lastwave.app"))
+    parser.add_argument("--package", default=os.environ.get("APP_PACKAGE", "com.artifyws.app"))
     parser.add_argument("--out", type=Path, default=Path("phone-ui-smoke"))
     parser.add_argument("--serial", default=os.environ.get("ANDROID_SERIAL"))
     parser.add_argument("--profile", choices=[item[0] for item in PROFILES],
@@ -232,7 +232,7 @@ def main():
         else:
             raise RuntimeError("The local WAV fixture did not reach PLAYING; see media-session.txt")
         shell("am", "start", "-W", "-n", launcher_component,
-              "-a", "com.lastwave.app.action.OPEN_NOW_PLAYING")
+              "-a", "com.artifyws.app.action.OPEN_NOW_PLAYING")
         wait_for("Minimize player")
         capture("now-playing")
         tap(scroll_to("Audio controls", attempts=5))
@@ -299,7 +299,7 @@ def main():
                   "-d", "file:///sdcard/Music/lastwave-ui-smoke.wav", "-t", "audio/wav",
                   "--grant-read-uri-permission")
             shell("am", "start", "-W", "-n", launcher_component,
-                  "-a", "com.lastwave.app.action.OPEN_NOW_PLAYING")
+                  "-a", "com.artifyws.app.action.OPEN_NOW_PLAYING")
             wait_for("Minimize player")
             capture("player-" + design.lower())
             scroll_to("Next", attempts=5)

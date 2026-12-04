@@ -67,28 +67,28 @@ jobs:
         if: ${{ !inputs.build_only && github.ref_name != 'feature/android-tv' && github.head_ref != 'feature/android-tv' && !startsWith(github.ref_name, 'feature/wear-os') && !startsWith(github.head_ref, 'feature/wear-os') }}
         run: >-
           ./gradlew :app:testDebugUnitTest
-          --tests 'com.lastwave.app.data.download.YouTubeDownloadResolverTest'
-          --tests 'com.lastwave.app.data.download.TrackDownloadTransferTest'
-          --tests 'com.lastwave.app.data.download.DownloadPayloadValidationTest'
-          --tests 'com.lastwave.app.data.music.AwaitSharedStreamTest'
-          --tests 'com.lastwave.app.data.music.YtMusicRecommendationsTest'
-          --tests 'com.lastwave.app.ui.feed.*'
-          --tests 'com.lastwave.app.ui.home.*'
-          --tests 'com.lastwave.app.data.repository.LocalStatsRepositoryTest'
-          --tests 'com.lastwave.app.data.local.*'
-          --tests 'com.lastwave.app.ui.stats.*'
-          --tests 'com.lastwave.app.data.generate.GenresPeriodStatsTest'
-          --tests 'com.lastwave.app.data.download.ClearAllDownloadsTest'
-          --tests 'com.lastwave.app.data.download.AudioRestoreScanTest'
-          --tests 'com.lastwave.app.data.download.Mp4FlacRemuxerTest'
-          --tests 'com.lastwave.app.data.download.Fmp4IndexBuilderTest'
-          --tests 'com.lastwave.app.playback.ChunkedRangeDataSourceTest'
-          --tests 'com.lastwave.app.data.music.PlaybackCandidateRaceTest'
-          --tests 'com.lastwave.app.playback.automix.*'
-          --tests 'com.lastwave.app.data.scrobbler.*'
-          --tests 'com.lastwave.app.data.repository.ScrobbleRepositoryTest'
-          --tests 'com.lastwave.app.data.backup.BackupScrobblerCredentialsTest'
-          --tests 'com.lastwave.app.ui.settings.SettingsClearAllDataTest'
+          --tests 'com.artifyws.app.data.download.YouTubeDownloadResolverTest'
+          --tests 'com.artifyws.app.data.download.TrackDownloadTransferTest'
+          --tests 'com.artifyws.app.data.download.DownloadPayloadValidationTest'
+          --tests 'com.artifyws.app.data.music.AwaitSharedStreamTest'
+          --tests 'com.artifyws.app.data.music.YtMusicRecommendationsTest'
+          --tests 'com.artifyws.app.ui.feed.*'
+          --tests 'com.artifyws.app.ui.home.*'
+          --tests 'com.artifyws.app.data.repository.LocalStatsRepositoryTest'
+          --tests 'com.artifyws.app.data.local.*'
+          --tests 'com.artifyws.app.ui.stats.*'
+          --tests 'com.artifyws.app.data.generate.GenresPeriodStatsTest'
+          --tests 'com.artifyws.app.data.download.ClearAllDownloadsTest'
+          --tests 'com.artifyws.app.data.download.AudioRestoreScanTest'
+          --tests 'com.artifyws.app.data.download.Mp4FlacRemuxerTest'
+          --tests 'com.artifyws.app.data.download.Fmp4IndexBuilderTest'
+          --tests 'com.artifyws.app.playback.ChunkedRangeDataSourceTest'
+          --tests 'com.artifyws.app.data.music.PlaybackCandidateRaceTest'
+          --tests 'com.artifyws.app.playback.automix.*'
+          --tests 'com.artifyws.app.data.scrobbler.*'
+          --tests 'com.artifyws.app.data.repository.ScrobbleRepositoryTest'
+          --tests 'com.artifyws.app.data.backup.BackupScrobblerCredentialsTest'
+          --tests 'com.artifyws.app.ui.settings.SettingsClearAllDataTest'
           --stacktrace
 
       - name: Upload regression test results
@@ -240,10 +240,10 @@ jobs:
       - name: Verify TV playback and update regressions
         run: >-
           ./gradlew :app:testDebugUnitTest -PandroidTv=true
-          --tests 'com.lastwave.app.tv.TvMediaKeysTest'
-          --tests 'com.lastwave.app.tv.TvUpdateAssetTest'
-          --tests 'com.lastwave.app.tv.TvAutoMixPreferencesTest'
-          --tests 'com.lastwave.app.data.update.AppUpdateManagerTest' --stacktrace
+          --tests 'com.artifyws.app.tv.TvMediaKeysTest'
+          --tests 'com.artifyws.app.tv.TvUpdateAssetTest'
+          --tests 'com.artifyws.app.tv.TvAutoMixPreferencesTest'
+          --tests 'com.artifyws.app.data.update.AppUpdateManagerTest' --stacktrace
 
       - name: Upload TV test results
         if: failure()
@@ -271,7 +271,7 @@ jobs:
           BUILD_TOOLS=$(find "$SDKROOT/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
           "$BUILD_TOOLS/apksigner" verify --print-certs "$APK"
           "$BUILD_TOOLS/aapt" dump badging "$APK" > tv-badging.txt
-          grep -F "leanback-launchable-activity: name='com.lastwave.app.tv.TvActivity'" tv-badging.txt
+          grep -F "leanback-launchable-activity: name='com.artifyws.app.tv.TvActivity'" tv-badging.txt
           if grep -E "uses-feature: name='android.hardware.(touchscreen|microphone|camera|telephony|location|bluetooth|wifi)'" tv-badging.txt; then
             echo '::error::TV APK requires unsupported hardware'; exit 1
           fi
@@ -374,11 +374,11 @@ jobs:
         run: chmod +x gradlew
       - name: Verify Wear protocol and synchronization
         run: >-
-          ./gradlew :core:testDebugUnitTest --tests 'com.lastwave.core.sync.*'
-          :wear:testDebugUnitTest --tests 'com.lastwave.wear.sync.*'
-          --tests 'com.lastwave.wear.data.PlaylistPagesTest' --stacktrace
+          ./gradlew :core:testDebugUnitTest --tests 'com.artifyws.core.sync.*'
+          :wear:testDebugUnitTest --tests 'com.artifyws.wear.sync.*'
+          --tests 'com.artifyws.wear.data.PlaylistPagesTest' --stacktrace
       - name: Verify phone companion synchronization
-        run: ./gradlew :app:testDebugUnitTest --tests 'com.lastwave.app.sync.*' --stacktrace
+        run: ./gradlew :app:testDebugUnitTest --tests 'com.artifyws.app.sync.*' --stacktrace
       - name: Build signed companion and emulator test APKs
         run: ./gradlew :wear:assembleRelease :wear:assembleDebug :wear:assembleDebugAndroidTest --stacktrace
       - name: Stage and verify Wear OS APK
@@ -392,7 +392,7 @@ jobs:
           BUILD_TOOLS=$(find "$SDKROOT/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
           "$BUILD_TOOLS/apksigner" verify --print-certs "$APK"
           "$BUILD_TOOLS/aapt" dump badging "$APK" > wear-badging.txt
-          grep -F "package: name='com.lastwave.app'" wear-badging.txt
+          grep -F "package: name='com.artifyws.app'" wear-badging.txt
           grep -F "uses-feature: name='android.hardware.type.watch'" wear-badging.txt
           (cd final_wear_apk && sha256sum *.apk > SHA256SUMS.txt)
       - name: Upload signed Wear OS APK

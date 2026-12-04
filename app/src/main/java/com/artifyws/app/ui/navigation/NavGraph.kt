@@ -1,0 +1,879 @@
+package com.artifyws.app.ui.navigation
+
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.SaveableStateHolder
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.lifecycle.Lifecycle
+import androidx.navigation.NavController
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.LocalOwnersProvider
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.artifyws.app.data.local.SettingsPreferences
+import com.artifyws.app.data.model.AuthState
+import com.artifyws.app.ui.auth.AuthViewModel
+import com.artifyws.app.ui.auth.LoginScreen
+import com.artifyws.app.ui.settings.SettingsScreen
+import com.artifyws.app.ui.search.SearchScreen
+import com.artifyws.app.ui.discover.DiscoverScreen
+import com.artifyws.app.ui.genres.GenresScreen
+import com.artifyws.app.ui.shell.MainShell
+import com.artifyws.app.ui.common.PredictiveBackScreen
+import com.artifyws.app.ui.common.ExpressiveLoadingIndicator
+import com.artifyws.app.ui.common.ExpressiveMotion
+import com.artifyws.app.ui.genres.GenreExplorer
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+
+/** Thin bridge so ArtifyNavHost (a plain composable, no direct Hilt
+ *  singleton access) can observe GenreExplorer's pending genre and
+ *  navigate — same reasoning as MainShellViewModel's bridge to
+ *  MixLauncher. */
+@HiltViewModel
+class GenreExplorerNavBridge @Inject constructor(genreExplorer: GenreExplorer) : ViewModel() {
+    val pendingGenre = genreExplorer.pendingGenre
+}
+
+@HiltViewModel
+class MixLauncherNavBridge @Inject constructor(val mixLauncher: com.artifyws.app.ui.generate.MixLauncher) : ViewModel()
+
+@HiltViewModel
+class ArtistAlbumNavBridge @Inject constructor(val navigator: ArtistAlbumNavigator) : ViewModel()
+
+@HiltViewModel
+class AppRouteNavBridge @Inject constructor(val routeNavigator: AppRouteNavigator) : ViewModel()
+
+/** Opens the app for connected accounts, returning guests, and users with enabled addons. */
+@HiltViewModel
+class LaunchGateViewModel @Inject constructor(
+    authRepository: com.artifyws.app.data.repository.AuthRepository,
+    sessionPreferences: com.artifyws.app.data.local.SessionPreferences,
+    ytAuthManager: com.artifyws.app.data.ytmusic.YtMusicAuthManager,
+    settingsPreferences: SettingsPreferences,
+) : ViewModel() {
+    sealed interface GateTarget {
+        data object Loading : GateTarget
+        data object Login : GateTarget
+        data object MainShell : GateTarget
+    }
+
+    val gateTarget: kotlinx.coroutines.flow.StateFlow<GateTarget> =
+        kotlinx.coroutines.flow.combine(
+            authRepository.authState,
+            sessionPreferences.session,
+            sessionPreferences.guestMode,
+            ytAuthManager.connection,
+            settingsPreferences.settings.map { it.enabledHttpAddons.isNotEmpty() }.distinctUntilChanged(),
+        ) { authState, session, guestMode, ytConnection, hasAddon ->
+            when {
+                !session.isLoaded || authState is AuthState.Unknown -> GateTarget.Loading
+                authState is AuthState.SignedIn || guestMode || ytConnection.isConnected || hasAddon -> GateTarget.MainShell
+                else -> GateTarget.Login
+            }
+        }.stateIn(
+            scope = viewModelScope,
+            started = kotlinx.coroutines.flow.SharingStarted.WhileSubscribed(5_000),
+            initialValue = GateTarget.Loading,
+        )
+}
+
+private var lastPopTimeMs = 0L
+
+/**
+ * Safely pops the back stack to prevent blank black screens from consecutive back presses.
+ * - Prevents popping the root screen (MainShell, Splash, Login).
+ * - Prevents popping when there is no previous destination.
+ * - Prevents stale clicks from exiting screens (fromEntry != currentBackStackEntry).
+ * - Debounces rapid multi-taps (< 300ms) during transition animations.
+ */
+private fun NavController.safePopBackStack(fromEntry: NavBackStackEntry? = null): Boolean {
+    val now = android.os.SystemClock.elapsedRealtime()
+    if (now - lastPopTimeMs < 300L) {
+        return false
+    }
+    val current = currentDestination?.route
+    if (current == null ||
+        current == Screen.MainShell.route ||
+        current == Screen.Splash.route ||
+        current == Screen.Login.route
+    ) {
+        return false
+    }
+    if (fromEntry != null) {
+        if (currentBackStackEntry != fromEntry) {
+            return false
+        }
+        if (!fromEntry.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+            return false
+        }
+    }
+    if (previousBackStackEntry == null) {
+        return false
+    }
+    val currentEntry = currentBackStackEntry
+    if (currentEntry != null && !currentEntry.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+        return false
+    }
+    lastPopTimeMs = now
+    return popBackStack()
+}
+
+@Composable
+fun ArtifyNavHost(
+    navController: NavHostController = rememberNavController(),
+) {
+    val appRouteBridge: AppRouteNavBridge = hiltViewModel()
+    val pendingAppRoute by appRouteBridge.routeNavigator.pendingRoute.collectAsStateWithLifecycle()
+    val currentBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = currentBackStackEntry?.destination?.route
+    LaunchedEffect(pendingAppRoute, currentRoute) {
+        val route = pendingAppRoute
+        if (route != null && currentRoute != null &&
+            currentRoute != Screen.Splash.route && currentRoute != Screen.Login.route
+        ) {
+            if (currentRoute != route) {
+                navController.navigate(route) {
+                    launchSingleTop = true
+                }
+            }
+            appRouteBridge.routeNavigator.consumeRoute()
+        }
+    }
+    // "Explore this genre" from any track's context menu, anywhere in the
+    // app — Home, Discover, Playlist, Search — routes here since Genres
+    // is a pushed destination on THIS nav controller and none of those
+    // screens hold a reference to it. See GenreExplorer's doc comment.
+    val genreExplorerBridge: GenreExplorerNavBridge = hiltViewModel()
+    val pendingGenre by genreExplorerBridge.pendingGenre.collectAsStateWithLifecycle()
+    LaunchedEffect(pendingGenre) {
+        if (pendingGenre != null) {
+            navController.navigate(Screen.Genres.route) {
+                launchSingleTop = true
+            }
+        }
+    }
+
+    val navBridge: ArtistAlbumNavBridge = hiltViewModel()
+    LaunchedEffect(Unit) {
+        navBridge.navigator.events.collect { target ->
+            // Drill-down destinations MUST push a fresh back-stack entry every
+            // time: launchSingleTop would collapse Artist A -> Artist B (or
+            // Album X -> Album Y) into the top entry since they share one
+            // destination node, leaving taps on similar artists / more-by
+            // albums visibly dead and the detail ViewModel showing stale data.
+            // Rapid double-tap dedup already lives in ArtistAlbumNavigator.
+            when (target) {
+                is ArtistAlbumNavTarget.Artist -> {
+                    navController.navigate(Screen.ArtistDetail.createRoute(target.name, target.browseId))
+                }
+                is ArtistAlbumNavTarget.Album -> {
+                    navController.navigate(Screen.AlbumDetail.createRoute(target.title, target.artist, target.browseId))
+                }
+            }
+        }
+    }
+
+    // Home stays composed under pushed screens and only stops drawing while covered:
+    // when NavHost disposed it, every back press rebuilt the Feed in one ~90 ms frame.
+    val visibleEntries = navController.visibleEntries.collectAsState()
+    val shellEntry = remember(currentBackStackEntry) {
+        runCatching { navController.getBackStackEntry(Screen.MainShell.route) }.getOrNull()
+    }
+    val shellStateHolder = rememberSaveableStateHolder()
+    Box(Modifier.fillMaxSize()) {
+        if (shellEntry != null) key(shellEntry.id) {
+            KeptShell(navController, shellEntry, shellStateHolder, visibleEntries)
+        }
+        RootNavHost(navController)
+    }
+}
+
+// Its own restart scope: ArtifyNavHost recomposes on every navigation, and
+// re-running Home from there redrew every visible Feed row on each push and pop.
+@Composable
+private fun KeptShell(
+    navController: NavHostController,
+    entry: NavBackStackEntry,
+    stateHolder: SaveableStateHolder,
+    visibleEntries: State<List<NavBackStackEntry>>,
+) {
+    val currentEntry = navController.currentBackStackEntryAsState()
+    Box(
+        // Still measured while covered, so coming back only re-places it; the read sits in
+        // placement so a flip never recomposes Home.
+        Modifier.fillMaxSize().layout { measurable, constraints ->
+            val placeable = measurable.measure(constraints)
+            layout(placeable.width, placeable.height) {
+                if (visibleEntries.value.any { it.id == entry.id }) placeable.place(0, 0)
+            }
+        },
+    ) {
+        entry.LocalOwnersProvider(stateHolder) {
+            MainShell(
+                isCurrent = { currentEntry.value?.id == entry.id },
+                onOpenSettings = {
+                    navController.navigate(Screen.Settings.route) { launchSingleTop = true }
+                },
+                onOpenSearch = { navController.navigate(Screen.Search.createRoute()) },
+                onOpenDiscover = { navController.navigate(Screen.Discover.route) },
+                onOpenGenres = { navController.navigate(Screen.Genres.route) },
+                onOpenListeningStats = { navController.navigate(Screen.ListeningStats.route) },
+                onOpenFriends = { navController.navigate(Screen.Friends.route) },
+                onOpenFriendProfile = { username, displayName, avatarUrl ->
+                    navController.navigate(Screen.FriendProfile.createRoute(username, displayName, avatarUrl))
+                },
+                onOpenPlaylist = { playlistId ->
+                    navController.navigate(Screen.PlaylistDetail.createRoute(playlistId))
+                },
+                onOpenFeedPlaylist = { playlistId ->
+                    navController.navigate(Screen.FeedPlaylistDetail.createRoute(playlistId))
+                },
+                onOpenGenerator = {
+                    navController.navigate(Screen.Create.route) { launchSingleTop = true }
+                },
+                onOpenNewReleases = {
+                    navController.navigate(Screen.NewReleases.route)
+                },
+                onOpenDownloads = {
+                    navController.navigate(Screen.Downloads.route)
+                },
+                onOpenPodcasts = {
+                    navController.navigate(Screen.Podcasts.route)
+                },
+                onOpenPodcastShow = { showId ->
+                    navController.navigate(Screen.PodcastShow.createRoute(showId))
+                },
+                onOpenYouTubeLogin = {
+                    navController.navigate(Screen.YouTubeLogin.route)
+                },
+                onReturnToHome = {
+                    if (navController.currentDestination?.route != Screen.MainShell.route) {
+                        navController.popBackStack(Screen.MainShell.route, inclusive = false)
+                    } else {
+                        false
+                    }
+                },
+            )
+        }
+    }
+}
+
+// Keep the pre-095c7db4 page motion scoped to these screens.
+private val restoredMotionRoutes = setOf(
+    Screen.Settings.route, Screen.ListeningStats.route, Screen.Friends.route,
+    Screen.FriendProfile.route, Screen.Search.route, Screen.Storage.route,
+    Screen.Downloads.route, Screen.ProviderModules.route, Screen.HomeSections.route,
+    Screen.ExcludedSongs.route, Screen.YouTubeImport.route, Screen.YouTubeLogin.route,
+    Screen.SpotifyLogin.route, Screen.SpotifyTokenImport.route, Screen.ExternalPlaylistImport.route,
+)
+
+@Composable
+private fun RootNavHost(navController: NavHostController) {
+    NavHost(
+        navController = navController,
+        startDestination = Screen.Splash.route,
+        enterTransition = {
+            if (targetState.destination.route in restoredMotionRoutes) {
+                fadeIn(ExpressiveMotion.effectsDefault()) +
+                    scaleIn(ExpressiveMotion.spatialDefault(), initialScale = 0.92f) +
+                    slideInHorizontally(ExpressiveMotion.spatialDefault()) { it / 24 }
+            } else ExpressiveMotion.forwardEnter()
+        },
+        exitTransition = {
+            if (targetState.destination.route in restoredMotionRoutes) {
+                fadeOut(ExpressiveMotion.effectsDefault()) +
+                    scaleOut(ExpressiveMotion.effectsDefault(), targetScale = 0.95f)
+            } else ExpressiveMotion.forwardExit()
+        },
+        popEnterTransition = {
+            if (initialState.destination.route in restoredMotionRoutes) {
+                fadeIn(ExpressiveMotion.effectsDefault()) +
+                    scaleIn(ExpressiveMotion.spatialDefault(), initialScale = 0.95f)
+            } else ExpressiveMotion.backEnter()
+        },
+        popExitTransition = {
+            if (initialState.destination.route in restoredMotionRoutes) {
+                fadeOut(ExpressiveMotion.effectsFast()) +
+                    scaleOut(ExpressiveMotion.effectsDefault(), targetScale = 0.92f) +
+                    slideOutHorizontally(ExpressiveMotion.spatialDefault()) { it / 24 }
+            } else ExpressiveMotion.backExit()
+        },
+    ) {
+
+        // Wait for stored account and addon settings to avoid flashing Login.
+        composable(Screen.Splash.route) {
+            val gateViewModel: LaunchGateViewModel = hiltViewModel()
+            val gateTarget by gateViewModel.gateTarget.collectAsStateWithLifecycle()
+
+            LaunchedEffect(gateTarget) {
+                when (gateTarget) {
+                    LaunchGateViewModel.GateTarget.MainShell -> navController.navigate(Screen.MainShell.route) {
+                        popUpTo(Screen.Splash.route) { inclusive = true }
+                    }
+                    LaunchGateViewModel.GateTarget.Login -> navController.navigate(Screen.Login.route) {
+                        popUpTo(Screen.Splash.route) { inclusive = true }
+                    }
+                    LaunchGateViewModel.GateTarget.Loading -> Unit // keep waiting
+                }
+            }
+
+            LaunchGate()
+        }
+
+        composable(Screen.Login.route) {
+            val authViewModel: AuthViewModel = hiltViewModel()
+            val gateViewModel: LaunchGateViewModel = hiltViewModel()
+            val gateTarget by gateViewModel.gateTarget.collectAsStateWithLifecycle()
+            val webAuthState by authViewModel.webAuthState.collectAsStateWithLifecycle()
+
+            // YouTube sign-in pops back here before forwarding to MainShell.
+            LaunchedEffect(gateTarget, webAuthState) {
+                if (gateTarget == LaunchGateViewModel.GateTarget.MainShell &&
+                    webAuthState == com.artifyws.app.ui.auth.WebAuthState.Idle
+                ) {
+                    navController.navigate(Screen.MainShell.route) {
+                        popUpTo(Screen.Login.route) { inclusive = true }
+                    }
+                }
+            }
+
+            val loginError = (webAuthState as? com.artifyws.app.ui.auth.WebAuthState.Error)?.message
+            val artifyAccountViewModel: com.artifyws.app.ui.auth.ArtifyAccountViewModel = hiltViewModel()
+            val artifyAccountState by artifyAccountViewModel.state.collectAsState()
+            LaunchedEffect(artifyAccountState.signedIn) {
+                if (artifyAccountState.signedIn) {
+                    navController.navigate(Screen.MainShell.route) {
+                        popUpTo(Screen.Login.route) { inclusive = true }
+                    }
+                }
+            }
+            LoginScreen(
+                onLoginWithYouTube = {
+                    navController.navigate(Screen.YouTubeLogin.route)
+                },
+                onDiscordLogin = artifyAccountViewModel::beginDiscordLogin,
+                onEmailLogin = artifyAccountViewModel::login,
+                onEmailRegister = artifyAccountViewModel::register,
+                onEmailVerify = artifyAccountViewModel::verify,
+                accountState = artifyAccountState,
+                onDismissAccountMessage = artifyAccountViewModel::dismissMessage,
+                onDismissError = authViewModel::dismissError,
+                errorMessage = loginError,
+                isBusy = webAuthState == com.artifyws.app.ui.auth.WebAuthState.CompletingSignIn,
+                onOpenDownloads = {
+                    navController.navigate(Screen.Downloads.route)
+                },
+            )
+        }
+
+        // Post-login container: Material3 bottom nav with Home/Generate/
+        // Playlists as swipeable tabs. Settings, Search, and Discover are
+        // NOT tabs — they're pushed screens reached from Home's top app bar
+        // (profile icon / search icon / discover icon), on this same root
+        // nav controller, so they can pop back cleanly and (on log out /
+        // clear session) return all the way to Login.
+        // Drawn by ArtifyNavHost underneath, so it survives pushes.
+        composable(Screen.MainShell.route) {}
+
+        composable(Screen.Create.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.generate.GenerateScreen(
+                    onNavigateToPlaylist = { playlistId ->
+                        navController.safePopBackStack(backStackEntry)
+                        if (playlistId != null) {
+                            navController.navigate(Screen.PlaylistDetail.createRoute(playlistId))
+                        }
+                    },
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                )
+            }
+        }
+
+        // Friends is a real pushed screen (not a Dialog/ModalBottomSheet) —
+        // both of those were tried first and both had the same underlying
+        // problem: getting a Compose overlay to genuinely claim the full
+        // real window (not just "as tall as its own content measured
+        // itself to be", which is all either API reliably guarantees
+        // without extra low-level workarounds) turned out to be fragile
+        // enough, even after direct fixes, that it kept regressing. A
+        // normal NavHost destination gets full-screen sizing for free —
+        // every other pushed screen here (Settings, Search, Discover,
+        // Genres) already renders correctly edge-to-edge —
+        // so Friends now works exactly like those instead of being a
+        // special case. It shares Home's own HomeViewModel (scoped to
+        // MainShell's back stack entry) rather than getting a fresh one,
+        // since the friends list / switch-profile state already lives
+        // there and switching profile needs to affect the Home tab
+        // underneath once you pop back.
+        composable(Screen.Friends.route) { backStackEntry ->
+            val parentEntry = remember(backStackEntry) {
+                navController.getBackStackEntry(Screen.MainShell.route)
+            }
+            val homeViewModel: com.artifyws.app.ui.home.HomeViewModel = hiltViewModel(parentEntry)
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.home.FriendsScreen(
+                    viewModel = homeViewModel,
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onOpenFriendProfile = { username, displayName, avatarUrl ->
+                        navController.navigate(Screen.FriendProfile.createRoute(username, displayName, avatarUrl))
+                    },
+                )
+            }
+        }
+
+        composable(
+            route = Screen.FriendProfile.route,
+            arguments = listOf(
+                androidx.navigation.navArgument("username") { type = androidx.navigation.NavType.StringType },
+                androidx.navigation.navArgument("displayName") {
+                    type = androidx.navigation.NavType.StringType
+                    defaultValue = ""
+                },
+                androidx.navigation.navArgument("avatarUrl") {
+                    type = androidx.navigation.NavType.StringType
+                    defaultValue = ""
+                },
+            ),
+        ) { backStackEntry ->
+            val username = backStackEntry.arguments?.getString("username").orEmpty()
+            val displayName = backStackEntry.arguments?.getString("displayName")?.takeIf(String::isNotBlank)
+            val avatarUrl = backStackEntry.arguments?.getString("avatarUrl")?.takeIf(String::isNotBlank)
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.home.FriendProfileScreen(
+                    username = username,
+                    initialDisplayName = displayName,
+                    initialAvatarUrl = avatarUrl,
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onOpenArtist = { artistName ->
+                        navController.navigate(Screen.ArtistDetail.createRoute(artistName))
+                    },
+                    onOpenAlbum = { albumTitle, artistName ->
+                        navController.navigate(Screen.AlbumDetail.createRoute(albumTitle, artistName))
+                    },
+                )
+            }
+        }
+
+        // Every pushed-on-top destination below is wrapped in
+        // PredictiveBackScreen so Android's predictive back gesture (drag
+        // in from the edge) scales/rounds/dims the screen in real time
+        // instead of using a canned pop transition — see its doc comment
+        // for exactly what it does and does not animate. The screen's own
+        // onBack (its toolbar back button) still pops directly; the wrap
+        // only adds the gesture-driven path, it doesn't replace the
+        // button's.
+        composable(Screen.Genres.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                GenresScreen(
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onNavigateToPlaylist = {
+                        navController.safePopBackStack(backStackEntry)
+                        // Playlist tab already re-reads on resume (PlaylistViewModel's
+                        // LifecycleResumeEffect), so popping back to MainShell is
+                        // sufficient — no separate "switch tab" signal is needed here
+                        // since MainShell always shows Playlists as one of its tabs
+                        // and the user lands back wherever they left MainShell.
+                    },
+                )
+            }
+        }
+
+        composable(Screen.ListeningStats.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.stats.ListeningStatsScreen(
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                )
+            }
+        }
+
+        composable(Screen.Settings.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                SettingsScreen(
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onLoggedOut = {
+                        navController.navigate(Screen.Login.route) {
+                            popUpTo(Screen.MainShell.route) { inclusive = true }
+                        }
+                    },
+                    onOpenDownloads = { navController.navigate(Screen.Downloads.route) },
+                    onOpenStorage = { navController.navigate(Screen.Storage.route) },
+                    onOpenModules = { navController.navigate(Screen.ProviderModules.route) },
+                    onOpenHomeSections = { navController.navigate(Screen.HomeSections.route) },
+                    onOpenExcludedSongs = { navController.navigate(Screen.ExcludedSongs.route) },
+                    onOpenYouTubeImport = { navController.navigate(Screen.YouTubeImport.route) },
+                    onOpenYouTubeLogin = { navController.navigate(Screen.YouTubeLogin.route) },
+                    onOpenSpotifyLogin = { navController.navigate(Screen.SpotifyLogin.route) },
+                    onOpenSpotifyTokenImport = { navController.navigate(Screen.SpotifyTokenImport.route) },
+                    onOpenExternalImport = { navController.navigate(Screen.ExternalPlaylistImport.route) },
+                    onOpenJam = { navController.navigate(Screen.Jam.createRoute()) },
+                )
+            }
+        }
+
+      composable(Screen.SpotifyLogin.route) { backStackEntry ->
+      PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+      com.artifyws.app.ui.settings.SpotifyLoginScreen(
+      onBack = { navController.safePopBackStack(backStackEntry) },
+      onConnected = { navController.safePopBackStack(backStackEntry) },
+      )
+      }
+      }
+
+      composable(Screen.SpotifyTokenImport.route) { backStackEntry ->
+      PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+      com.artifyws.app.ui.settings.SpotifyLoginScreen(
+      onBack = { navController.safePopBackStack(backStackEntry) },
+      onConnected = { navController.safePopBackStack(backStackEntry) },
+      openManualEntryInitially = true,
+      )
+      }
+      }
+
+        composable(
+            route = Screen.Jam.route,
+            arguments = listOf(
+                androidx.navigation.navArgument("code") {
+                    type = androidx.navigation.NavType.StringType
+                    nullable = true
+                    defaultValue = null
+                },
+            ),
+        ) { backStackEntry ->
+            val code = backStackEntry.arguments?.getString("code")
+            val jamViewModel: com.artifyws.app.ui.jam.ArtifyJamViewModel = hiltViewModel()
+            androidx.compose.runtime.LaunchedEffect(code) {
+                if (!code.isNullOrBlank()) {
+                    jamViewModel.setPendingCode(code)
+                }
+            }
+            com.artifyws.app.ui.jam.JamScreen(
+                viewModel = jamViewModel,
+                onBack = { navController.safePopBackStack(backStackEntry) },
+            )
+        }
+
+        composable(Screen.YouTubeImport.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.settings.YouTubePlaylistImportScreen(
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onImportSuccess = {
+                        navController.safePopBackStack(backStackEntry)
+                    },
+                )
+            }
+        }
+
+        composable(Screen.YouTubeLogin.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.settings.YouTubeLoginScreen(
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onConnected = { navController.safePopBackStack(backStackEntry) },
+                )
+            }
+        }
+
+        composable(Screen.ExternalPlaylistImport.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.settings.ExternalPlaylistImportScreen(
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onImportSuccess = {
+                        navController.safePopBackStack(backStackEntry)
+                    },
+                    onOpenSpotifyLogin = {
+                        navController.navigate(Screen.SpotifyLogin.route)
+                    },
+                )
+            }
+        }
+
+        composable(Screen.Downloads.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.settings.DownloadsScreen(onBack = { navController.safePopBackStack(backStackEntry) })
+            }
+        }
+
+        composable(Screen.Storage.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.settings.StorageScreen(
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onOpenDownloads = { navController.navigate(Screen.Downloads.route) },
+                )
+            }
+        }
+
+        composable(Screen.ProviderModules.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.settings.ModulesScreen(onBack = { navController.safePopBackStack(backStackEntry) })
+            }
+        }
+
+        composable(Screen.HomeSections.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.settings.HomeSectionsScreen(onBack = { navController.safePopBackStack(backStackEntry) })
+            }
+        }
+
+        composable(Screen.ExcludedSongs.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.settings.ExcludedSongsScreen(onBack = { navController.safePopBackStack(backStackEntry) })
+            }
+        }
+
+
+        composable(
+            route = Screen.Search.route,
+            arguments = listOf(
+                androidx.navigation.navArgument("q") {
+                    type = androidx.navigation.NavType.StringType
+                    defaultValue = ""
+                },
+            ),
+        ) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                SearchScreen(
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onOpenArtist = { name, browseId ->
+                        navController.navigate(Screen.ArtistDetail.createRoute(name, browseId))
+                    },
+                    onOpenAlbum = { title, artist, browseId ->
+                        navController.navigate(Screen.AlbumDetail.createRoute(title, artist, browseId))
+                    },
+                    onOpenPlaylist = { playlistId ->
+                        navController.navigate(Screen.FeedPlaylistDetail.createRoute(playlistId))
+                    },
+                )
+            }
+        }
+
+        composable(Screen.Discover.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                DiscoverScreen(onBack = { navController.safePopBackStack(backStackEntry) })
+            }
+        }
+
+        composable(Screen.NewReleases.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.newreleases.NewReleasesScreen(
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                )
+            }
+        }
+
+        composable(com.artifyws.app.ui.moods.MoodsRoutes.GROUPS) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.moods.MoodsScreen(
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                )
+            }
+        }
+
+        composable(
+            route = com.artifyws.app.ui.moods.MoodsRoutes.CATEGORY,
+            arguments = listOf("browseId", "params", "title").map { name ->
+                androidx.navigation.navArgument(name) {
+                    type = androidx.navigation.NavType.StringType
+                    defaultValue = ""
+                }
+            },
+        ) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.moods.MoodsCategoryScreen(
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onOpenPlaylist = { playlistId ->
+                        navController.navigate(Screen.FeedPlaylistDetail.createRoute(playlistId))
+                    },
+                    onOpenAlbum = { title, artist, browseId ->
+                        navController.navigate(Screen.AlbumDetail.createRoute(title, artist, browseId))
+                    },
+                )
+            }
+        }
+
+        composable(Screen.Podcasts.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.podcast.PodcastsScreen(
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onOpenShow = { showId ->
+                        navController.navigate(Screen.PodcastShow.createRoute(showId))
+                    },
+                )
+            }
+        }
+
+        composable(
+            route = Screen.PodcastShow.route,
+            arguments = listOf(
+                androidx.navigation.navArgument("showId") {
+                    type = androidx.navigation.NavType.StringType
+                },
+            ),
+        ) { backStackEntry ->
+            val showId = backStackEntry.arguments?.getString("showId").orEmpty()
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.podcast.PodcastShowScreen(
+                    showId = showId,
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                )
+            }
+        }
+
+        composable(
+            route = Screen.FeedPlaylistDetail.route,
+            arguments = listOf(
+                androidx.navigation.navArgument("playlistId") {
+                    type = androidx.navigation.NavType.StringType
+                },
+            ),
+        ) { backStackEntry ->
+            val playlistId = backStackEntry.arguments?.getString("playlistId").orEmpty()
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.feed.FeedPlaylistDetailScreen(
+                    playlistId = playlistId,
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                )
+            }
+        }
+
+        composable(
+            route = Screen.PlaylistDetail.route,
+            arguments = listOf(
+                androidx.navigation.navArgument("playlistId") {
+                    type = androidx.navigation.NavType.LongType
+                },
+            ),
+        ) { backStackEntry ->
+            val playlistId = backStackEntry.arguments?.getLong("playlistId") ?: return@composable
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.playlist.PlaylistDetailScreen(
+                    playlistId = playlistId,
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onOpenPlaylist = { newId ->
+                        navController.navigate(Screen.PlaylistDetail.createRoute(newId))
+                    },
+                )
+            }
+        }
+
+        composable(
+            route = Screen.ArtistDetail.route,
+            arguments = listOf(
+                androidx.navigation.navArgument("artistName") { type = androidx.navigation.NavType.StringType },
+                androidx.navigation.navArgument("browseId") {
+                    type = androidx.navigation.NavType.StringType
+                    defaultValue = ""
+                },
+            ),
+        ) { backStackEntry ->
+            val artistName = backStackEntry.arguments?.getString("artistName").orEmpty()
+            val browseId = backStackEntry.arguments?.getString("browseId")?.takeIf(String::isNotBlank)
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.artist.ArtistDetailScreen(
+                    artistName = artistName,
+                    browseId = browseId,
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onOpenAlbum = { title, artist, id ->
+                        navController.navigate(Screen.AlbumDetail.createRoute(title, artist, id))
+                    },
+                    onOpenArtist = { name, id ->
+                        navController.navigate(Screen.ArtistDetail.createRoute(name, id))
+                    },
+                )
+            }
+        }
+
+        composable(
+            route = Screen.AlbumDetail.route,
+            arguments = listOf(
+                androidx.navigation.navArgument("albumTitle") { type = androidx.navigation.NavType.StringType },
+                androidx.navigation.navArgument("artistName") {
+                    type = androidx.navigation.NavType.StringType
+                    defaultValue = ""
+                },
+                androidx.navigation.navArgument("browseId") {
+                    type = androidx.navigation.NavType.StringType
+                    defaultValue = ""
+                },
+            ),
+        ) { backStackEntry ->
+            val albumTitle = backStackEntry.arguments?.getString("albumTitle").orEmpty()
+            val artistName = backStackEntry.arguments?.getString("artistName").orEmpty()
+            val browseId = backStackEntry.arguments?.getString("browseId")?.takeIf(String::isNotBlank)
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                com.artifyws.app.ui.album.AlbumDetailScreen(
+                    albumTitle = albumTitle,
+                    artistName = artistName,
+                    browseId = browseId,
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onOpenArtist = { name, id ->
+                        navController.navigate(Screen.ArtistDetail.createRoute(name, id))
+                    },
+                    onOpenAlbum = { title, artist, id ->
+                        navController.navigate(Screen.AlbumDetail.createRoute(title, artist, id))
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun LaunchGate() {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Surface(
+                shape = RoundedCornerShape(28.dp),
+                color = MaterialTheme.colorScheme.primaryContainer,
+                tonalElevation = 6.dp,
+                shadowElevation = 10.dp,
+                modifier = Modifier.size(88.dp),
+            ) {
+                androidx.compose.foundation.Image(
+                    painter = painterResource(com.artifyws.app.R.drawable.ic_launcher_foreground),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+            Spacer(Modifier.height(18.dp))
+            Text("Artify", style = MaterialTheme.typography.headlineSmall)
+            Spacer(Modifier.height(20.dp))
+            ExpressiveLoadingIndicator(message = "Preparing your music")
+        }
+    }
+}

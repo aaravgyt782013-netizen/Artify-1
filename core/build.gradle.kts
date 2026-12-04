@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.lastwave.core"
+    namespace = "com.artifyws.core"
     compileSdk = 37
 
     defaultConfig {
