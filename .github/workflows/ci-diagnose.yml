@@ -33,7 +33,28 @@ jobs:
       - name: Run regression test subset
         run: |
           chmod +x gradlew
-          ./gradlew :app:testDebugUnitTest --tests 'com.artifyws.app.ui.feed.*' --tests 'com.artifyws.app.data.local.*' --tests 'com.artifyws.app.ui.home.*' --tests 'com.artifyws.app.data.scrobbler.*' --tests 'com.artifyws.app.data.repository.*' || true
+          ./gradlew :app:testDebugUnitTest \
+            --tests 'com.artifyws.app.data.download.YouTubeDownloadResolverTest' \
+            --tests 'com.artifyws.app.data.download.TrackDownloadTransferTest' \
+            --tests 'com.artifyws.app.data.download.DownloadPayloadValidationTest' \
+            --tests 'com.artifyws.app.data.music.AwaitSharedStreamTest' \
+            --tests 'com.artifyws.app.data.music.YtMusicRecommendationsTest' \
+            --tests 'com.artifyws.app.ui.feed.*' \
+            --tests 'com.artifyws.app.ui.home.*' \
+            --tests 'com.artifyws.app.data.repository.LocalStatsRepositoryTest' \
+            --tests 'com.artifyws.app.data.local.*' \
+            --tests 'com.artifyws.app.ui.stats.*' \
+            --tests 'com.artifyws.app.data.generate.GenresPeriodStatsTest' \
+            --tests 'com.artifyws.app.data.download.ClearAllDownloadsTest' \
+            --tests 'com.artifyws.app.data.download.AudioRestoreScanTest' \
+            --tests 'com.artifyws.app.data.download.Mp4FlacRemuxerTest' \
+            --tests 'com.artifyws.app.data.download.Fmp4IndexBuilderTest' \
+            --tests 'com.artifyws.app.playback.ChunkedRangeDataSourceTest' \
+            --tests 'com.artifyws.app.data.music.PlaybackCandidateRaceTest' \
+            --tests 'com.artifyws.app.playback.automix.*' \
+            --tests 'com.artifyws.app.data.scrobbler.*' \
+            --tests 'com.artifyws.app.data.repository.ScrobbleRepositoryTest' \
+            --tests 'com.artifyws.app.data.backup.BackupScrobblerCredentialsTest' || true
 
       - name: Extract failures
         if: always()

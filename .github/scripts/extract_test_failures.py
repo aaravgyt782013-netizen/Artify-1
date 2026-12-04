@@ -2,6 +2,7 @@
 """Collects failed unit tests from Gradle JUnit XML reports into one text file."""
 
 import glob
+from datetime import datetime, timezone
 import os
 import sys
 import xml.etree.ElementTree as ET
