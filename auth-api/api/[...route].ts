@@ -20,6 +20,50 @@ const validEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const codeHash = (code: string) => createHmac("sha256", required("JWT_SECRET")).update(code).digest("hex");
 const randomToken = (bytes = 32) => randomBytes(bytes).toString("base64url");
 
+// Profile columns added after the initial deployment. The ALTERs are idempotent
+// and run once per cold start so existing Neon databases self-migrate without
+// any manual step.
+let profileColumnsReady: Promise<void> | null = null;
+function ensureProfileColumns(): Promise<void> {
+  if (!profileColumnsReady) {
+    profileColumnsReady = (async () => {
+      const sql = db();
+      await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS bio text`;
+      await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS picture_url text`;
+    })();
+    profileColumnsReady.catch(() => { profileColumnsReady = null; });
+  }
+  return profileColumnsReady;
+}
+
+type UserRow = {
+  id: string;
+  email: string;
+  display_name: string | null;
+  bio: string | null;
+  picture_url: string | null;
+  password_hash: string | null;
+  discord_id: string | null;
+  created_at: string | Date;
+};
+
+// One consistent public profile shape for every response. Never exposes
+// password_hash or discord_id values, only whether they exist.
+function shapeUser(row: UserRow) {
+  return {
+    id: row.id,
+    email: row.email,
+    display_name: row.display_name,
+    bio: row.bio,
+    picture_url: row.picture_url,
+    providers: {
+      email: row.password_hash != null,
+      discord: row.discord_id != null,
+    },
+    member_since: row.created_at,
+  };
+}
+
 function ipOf(req: VercelRequest) {
   const forwarded = req.headers["x-forwarded-for"];
   return (Array.isArray(forwarded) ? forwarded[0] : forwarded?.split(",")[0])?.trim() || "unknown";
@@ -55,7 +99,7 @@ async function issueSession(user: { id: string; email: string; display_name?: st
     .sign(secret());
 }
 
-async function authenticatedUser(req: VercelRequest) {
+async function authenticatedUser(req: VercelRequest): Promise<UserRow> {
   const header = req.headers.authorization ?? "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
   if (!token) throw new Error("UNAUTHORIZED");
@@ -64,9 +108,9 @@ async function authenticatedUser(req: VercelRequest) {
     audience: "artify-app",
   });
   if (!payload.sub) throw new Error("UNAUTHORIZED");
-  const rows = await db()`SELECT id, email, display_name FROM artify_users WHERE id = ${payload.sub} LIMIT 1`;
+  const rows = await db()`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, created_at FROM artify_users WHERE id = ${payload.sub} LIMIT 1`;
   if (!rows[0]) throw new Error("UNAUTHORIZED");
-  return rows[0] as { id: string; email: string; display_name: string | null };
+  return rows[0] as UserRow;
 }
 
 async function sendVerification(email: string, code: string) {
@@ -118,6 +162,7 @@ async function emailVerify(req: VercelRequest, res: VercelResponse) {
   if (!validEmail(email) || !/^\d{6}$/.test(code)) return json(res, 400, { error: "Enter your email and six-digit code." });
   if (!(await rateLimit(`verify:${sha(email)}:${ipOf(req)}`, 8, 15)))
     return json(res, 429, { error: "Too many verification attempts. Try again later." });
+  await ensureProfileColumns();
   const sql = db();
   const rows = await sql`
     UPDATE artify_email_verifications
@@ -129,15 +174,15 @@ async function emailVerify(req: VercelRequest, res: VercelResponse) {
   if (!pending || pending.code_hash !== codeHash(code))
     return json(res, 400, { error: "The code is invalid or expired. Request a new code." });
   const inserted = await sql`
-    INSERT INTO artify_users (email, password_hash, email_verified)
-    VALUES (${email}, ${pending.password_hash}, true)
+    INSERT INTO artify_users (email, password_hash, email_verified, display_name)
+    VALUES (${email}, ${pending.password_hash}, true, ${email.split("@")[0].slice(0, 80)})
     ON CONFLICT (email) DO NOTHING
-    RETURNING id, email, display_name
+    RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, created_at
   `;
   await sql`DELETE FROM artify_email_verifications WHERE email = ${email}`;
-  const user = inserted[0] as { id: string; email: string; display_name: string | null } | undefined;
+  const user = inserted[0] as UserRow | undefined;
   if (!user) return json(res, 409, { error: "An account already exists. Please log in." });
-  return json(res, 201, { token: await issueSession(user), user });
+  return json(res, 201, { token: await issueSession(user), user: shapeUser(user) });
 }
 
 async function emailLogin(req: VercelRequest, res: VercelResponse) {
@@ -147,11 +192,12 @@ async function emailLogin(req: VercelRequest, res: VercelResponse) {
     return json(res, 400, { error: "Enter your email and password." });
   if (!(await rateLimit(`login:${sha(email)}:${ipOf(req)}`, 8, 15)))
     return json(res, 429, { error: "Too many login attempts. Try again later." });
-  const rows = await db()`SELECT id, email, password_hash, display_name FROM artify_users WHERE email = ${email} AND email_verified = true LIMIT 1`;
-  const user = rows[0] as { id: string; email: string; password_hash: string | null; display_name: string | null } | undefined;
+  await ensureProfileColumns();
+  const rows = await db()`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, created_at FROM artify_users WHERE email = ${email} AND email_verified = true LIMIT 1`;
+  const user = rows[0] as UserRow | undefined;
   if (!user?.password_hash || !(await bcrypt.compare(password, user.password_hash)))
     return json(res, 401, { error: "Incorrect email or password." });
-  return json(res, 200, { token: await issueSession(user), user: { id: user.id, email: user.email, display_name: user.display_name } });
+  return json(res, 200, { token: await issueSession(user), user: shapeUser(user) });
 }
 
 async function discordStart(req: VercelRequest, res: VercelResponse) {
@@ -174,6 +220,7 @@ async function discordCallback(req: VercelRequest, res: VercelResponse) {
   const oauthCode = typeof req.query.code === "string" ? req.query.code : "";
   const state = typeof req.query.state === "string" ? req.query.state : "";
   if (!oauthCode || !state) return json(res, 400, { error: "Missing Discord authorization details." });
+  await ensureProfileColumns();
   const sql = db();
   const states = await sql`DELETE FROM artify_oauth_states WHERE state_hash = ${sha(state)} AND expires_at > now() RETURNING state_hash`;
   if (!states.length) return json(res, 400, { error: "Discord sign-in expired. Please try again." });
@@ -191,36 +238,60 @@ async function discordCallback(req: VercelRequest, res: VercelResponse) {
   });
   if (!tokenResponse.ok) throw new Error("Discord token exchange failed");
   const tokenData = await tokenResponse.json() as { access_token: string };
+  // /users/@me for the authorized user includes bio and avatar alongside
+  // identity and email, so name, bio and profile picture all come from Discord.
   const profileResponse = await fetch("https://discord.com/api/users/@me", {
     headers: { Authorization: `Bearer ${tokenData.access_token}` },
   });
   if (!profileResponse.ok) throw new Error("Could not retrieve Discord account");
-  const profile = await profileResponse.json() as { id: string; username: string; global_name?: string | null; email?: string | null; verified?: boolean };
+  const profile = await profileResponse.json() as {
+    id: string;
+    username: string;
+    global_name?: string | null;
+    bio?: string | null;
+    avatar?: string | null;
+    email?: string | null;
+    verified?: boolean;
+  };
   const email = normalEmail(profile.email);
   if (!profile.verified || !validEmail(email))
     return json(res, 403, { error: "Your Discord account must have a verified email address." });
 
-  let users = await sql`SELECT id, email, display_name FROM artify_users WHERE discord_id = ${profile.id} LIMIT 1`;
-  if (!users.length) {
-    const byEmail = await sql`SELECT id, email, display_name, discord_id FROM artify_users WHERE email = ${email} LIMIT 1`;
+  const displayName = (profile.global_name || profile.username).slice(0, 80);
+  const bio = typeof profile.bio === "string" ? profile.bio.slice(0, 500) : null;
+  const pictureUrl = profile.avatar
+    ? `https://cdn.discordapp.com/avatars/${profile.id}/${profile.avatar}.${profile.avatar.startsWith("a_") ? "gif" : "png"}?size=256`
+    : null;
+
+  // Every Discord sign-in re-syncs name, bio and picture from the provider so
+  // the Account tab always reflects the connected Discord profile.
+  let users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, created_at FROM artify_users WHERE discord_id = ${profile.id} LIMIT 1`;
+  if (users.length) {
+    users = await sql`
+      UPDATE artify_users SET display_name = ${displayName}, bio = ${bio}, picture_url = ${pictureUrl}, updated_at = now()
+      WHERE id = ${(users[0] as UserRow).id}
+      RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, created_at
+    `;
+  } else {
+    const byEmail = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, created_at FROM artify_users WHERE email = ${email} LIMIT 1`;
     if (byEmail.length) {
-      if ((byEmail[0] as { discord_id: string | null }).discord_id)
+      if ((byEmail[0] as UserRow).discord_id)
         return json(res, 409, { error: "This email is already linked to another Discord account." });
       users = await sql`
         UPDATE artify_users SET discord_id = ${profile.id}, email_verified = true,
-          display_name = ${profile.global_name || profile.username}, updated_at = now()
-        WHERE id = ${(byEmail[0] as { id: string }).id}
-        RETURNING id, email, display_name
+          display_name = ${displayName}, bio = ${bio}, picture_url = ${pictureUrl}, updated_at = now()
+        WHERE id = ${(byEmail[0] as UserRow).id}
+        RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, created_at
       `;
     } else {
       users = await sql`
-        INSERT INTO artify_users (email, discord_id, display_name, email_verified)
-        VALUES (${email}, ${profile.id}, ${profile.global_name || profile.username}, true)
-        RETURNING id, email, display_name
+        INSERT INTO artify_users (email, discord_id, display_name, bio, picture_url, email_verified)
+        VALUES (${email}, ${profile.id}, ${displayName}, ${bio}, ${pictureUrl}, true)
+        RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, created_at
       `;
     }
   }
-  const user = users[0] as { id: string; email: string; display_name: string | null };
+  const user = users[0] as UserRow;
   const oneTimeCode = randomToken(32);
   await sql`INSERT INTO artify_oauth_codes (code_hash, user_id, expires_at) VALUES (${sha(oneTimeCode)}, ${user.id}, now() + interval '3 minutes')`;
   const deepLink = new URL(required("APP_DEEP_LINK"));
@@ -231,19 +302,21 @@ async function discordCallback(req: VercelRequest, res: VercelResponse) {
 async function discordExchange(req: VercelRequest, res: VercelResponse) {
   const code = typeof req.body?.code === "string" ? req.body.code : "";
   if (code.length < 20 || code.length > 200) return json(res, 400, { error: "Invalid sign-in code." });
+  await ensureProfileColumns();
   const sql = db();
   const rows = await sql`
     DELETE FROM artify_oauth_codes WHERE code_hash = ${sha(code)} AND expires_at > now()
     RETURNING user_id
   `;
   if (!rows.length) return json(res, 401, { error: "Discord sign-in code expired or already used." });
-  const users = await sql`SELECT id, email, display_name FROM artify_users WHERE id = ${rows[0].user_id} LIMIT 1`;
+  const users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, created_at FROM artify_users WHERE id = ${rows[0].user_id} LIMIT 1`;
   if (!users.length) return json(res, 401, { error: "Artify account not found." });
-  const user = users[0] as { id: string; email: string; display_name: string | null };
-  return json(res, 200, { token: await issueSession(user), user });
+  const user = users[0] as UserRow;
+  return json(res, 200, { token: await issueSession(user), user: shapeUser(user) });
 }
 
 async function changePassword(req: VercelRequest, res: VercelResponse) {
+  await ensureProfileColumns();
   const user = await authenticatedUser(req);
   const current = req.body?.current_password;
   const next = req.body?.new_password;
@@ -251,10 +324,49 @@ async function changePassword(req: VercelRequest, res: VercelResponse) {
     return json(res, 400, { error: "Enter your current password and a new password of at least 10 characters." });
   const rows = await db()`SELECT password_hash FROM artify_users WHERE id = ${user.id} LIMIT 1`;
   const hash = (rows[0] as { password_hash: string | null } | undefined)?.password_hash;
-  if (!hash || !(await bcrypt.compare(current, hash))) return json(res, 401, { error: "Current password is incorrect." });
+  if (!hash)
+    return json(res, 400, { error: "This account was created with Discord and has no password to change." });
+  if (!(await bcrypt.compare(current, hash))) return json(res, 401, { error: "Current password is incorrect." });
   const newHash = await bcrypt.hash(next, 12);
   await db()`UPDATE artify_users SET password_hash = ${newHash}, updated_at = now() WHERE id = ${user.id}`;
   return json(res, 200, { message: "Password updated." });
+}
+
+async function updateProfile(req: VercelRequest, res: VercelResponse) {
+  await ensureProfileColumns();
+  const user = await authenticatedUser(req);
+  if (!(await rateLimit(`profile:${user.id}`, 20, 15)))
+    return json(res, 429, { error: "Too many profile updates. Try again later." });
+  const sql = db();
+  const body = (req.body ?? {}) as {
+    display_name?: unknown;
+    bio?: unknown;
+    picture?: unknown;
+  };
+
+  // Merge semantics: fields that are present are replaced; absent fields keep
+  // their current value. picture: null clears a custom picture.
+  const displayName = typeof body.display_name === "string" ? body.display_name.trim().slice(0, 80) : user.display_name;
+  if (typeof body.display_name === "string" && !displayName)
+    return json(res, 400, { error: "Name cannot be empty." });
+  const bio = typeof body.bio === "string" ? body.bio.trim().slice(0, 500) : user.bio;
+  let picture = user.picture_url;
+  if (body.picture === null) {
+    picture = null;
+  } else if (typeof body.picture === "string") {
+    const value = body.picture;
+    const okImage = /^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=\s]+$/.test(value);
+    if (!okImage || value.length > 400_000)
+      return json(res, 400, { error: "Picture must be a base64 PNG, JPEG or WebP image up to about 300KB." });
+    picture = value;
+  }
+
+  const updated = await sql`
+    UPDATE artify_users SET display_name = ${displayName}, bio = ${bio}, picture_url = ${picture}, updated_at = now()
+    WHERE id = ${user.id}
+    RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, created_at
+  `;
+  return json(res, 200, { user: shapeUser(updated[0] as UserRow) });
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -278,9 +390,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (route === "auth/discord/callback" && req.method === "GET") return await discordCallback(req, res);
     if (route === "auth/discord/exchange" && req.method === "POST") return await discordExchange(req, res);
     if (route === "auth/password/change" && req.method === "POST") return await changePassword(req, res);
+    if (route === "auth/profile/update" && req.method === "POST") return await updateProfile(req, res);
     if (route === "auth/me" && req.method === "GET") {
+      await ensureProfileColumns();
       const user = await authenticatedUser(req);
-      return json(res, 200, { user });
+      return json(res, 200, { user: shapeUser(user) });
     }
     return json(res, 404, { error: "Endpoint not found." });
   } catch (error) {

@@ -1152,6 +1152,8 @@
     <string name="toast_import_result">Imported “%1$s”: %2$d tracks, %3$d skipped</string>
     <string name="toast_import_fail">Import failed: %1$s</string>
     <string name="toast_excl_cleared">Exclusion history cleared</string>
+    <string name="set_cat_account">Account</string>
+    <string name="set_cat_account_sub">Your profile, sign-in and password</string>
     <string name="set_cat_audio">Audio &amp; Playback</string>
     <string name="set_cat_audio_sub">Streaming quality, Audio engine, Output &amp; Loudness</string>
     <string name="set_cat_appear">Appearance &amp; Visuals</string>

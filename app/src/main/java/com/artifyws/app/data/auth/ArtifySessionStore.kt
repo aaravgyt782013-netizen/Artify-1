@@ -29,14 +29,23 @@ class ArtifySessionStore @Inject constructor(
             .putString(KEY_NAME, displayName.orEmpty()).apply()
     }
 
+    /** Caches the latest /auth/me profile JSON so the Account tab renders instantly offline. */
+    fun saveProfile(profileJson: String) {
+        preferences.edit().putString(KEY_PROFILE, profileJson).apply()
+    }
+
+    fun cachedProfile(): String? = preferences.getString(KEY_PROFILE, null)
+
     fun token(): String? = preferences.getString(KEY_TOKEN, null)
     fun email(): String = preferences.getString(KEY_EMAIL, "").orEmpty()
     fun displayName(): String = preferences.getString(KEY_NAME, "").orEmpty()
+
     fun clear() = preferences.edit().clear().apply()
 
     private companion object {
         const val KEY_TOKEN = "session_token"
         const val KEY_EMAIL = "email"
         const val KEY_NAME = "display_name"
+        const val KEY_PROFILE = "cached_profile"
     }
 }

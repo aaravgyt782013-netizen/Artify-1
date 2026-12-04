@@ -33,6 +33,24 @@ class ArtifyAuthApi @Inject constructor(
 
     suspend fun me(token: String) = request("GET", "auth/me", token)
 
+    /** Edits the account profile. Absent fields keep their value; [clearPicture] removes the picture. */
+    suspend fun updateProfile(
+        token: String,
+        displayName: String? = null,
+        bio: String? = null,
+        pictureDataUri: String? = null,
+        clearPicture: Boolean = false,
+    ): JSONObject {
+        val body = JSONObject()
+        if (displayName != null) body.put("display_name", displayName)
+        if (bio != null) body.put("bio", bio)
+        when {
+            clearPicture -> body.putOpt("picture", JSONObject.NULL)
+            pictureDataUri != null -> body.put("picture", pictureDataUri)
+        }
+        return post("auth/profile/update", body, token)
+    }
+
     private suspend fun post(path: String, body: JSONObject, token: String? = null) =
         request("POST", path, token, body)
 
@@ -55,7 +73,9 @@ class ArtifyAuthApi @Inject constructor(
         }
 
     companion object {
-        const val BASE_URL = "https://artify-auth-api-git-artify-login-branding-multirelease-chawal.vercel.app/api/"
+        // Stable git-branch production alias: follows main, survives branch cleanup,
+        // unlike the original integration-branch preview URL.
+        const val BASE_URL = "https://artify-auth-api-git-main-chawal.vercel.app/api/"
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
     }
 }

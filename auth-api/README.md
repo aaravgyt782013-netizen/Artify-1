@@ -11,7 +11,8 @@ API-only Vercel Functions project. It does not serve a user-facing website.
 - `GET /api/auth/discord/start` — returns Discord authorization URL
 - `GET /api/auth/discord/callback` — server-side token exchange, then redirects to the app deep link with a short-lived one-time code
 - `POST /api/auth/discord/exchange` — consumes that code and returns an Artify session
-- `GET /api/auth/me`
+- `GET /api/auth/me` — full account profile: name, bio, picture, email, providers, member-since
+- `POST /api/auth/profile/update` — edit name, bio and profile picture (base64 image); authenticated
 - `POST /api/auth/password/change`
 
 ## Database
