@@ -41,13 +41,13 @@ def request(method: str, path: str, body: dict | None = None, token: str | None 
         headers["Content-Type"] = "application/json"
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    req = urllib.request.Request(url, data=data, headers=headers, method=method)
     try:
+        req = urllib.request.Request(url, data=data, headers=headers, method=method)
         with urllib.request.urlopen(req, timeout=20) as response:
             return response.status, response.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as error:
         return error.code, error.read().decode("utf-8", "replace")
-    except Exception as failure:  # network-level failure
+    except Exception as failure:  # network-level or URL-construction failure
         return None, str(failure)
 
 
@@ -97,6 +97,12 @@ def main() -> int:
         check("base url", "a candidate answers /health", False, " | ".join(probes))
         for probe in probes:
             check("probe", "-", False, probe)
+        width = max(len(name) for name, _, _, _ in results)
+        print("\nARTIFY LOGIN CHECK — no reachable base URL; aborting suite.")
+        for name, expected, verdict, detail in results:
+            print(f"{name.ljust(width)}  {verdict}  | {detail[:90]}")
+        save_results()
+        return 1
 
     # B. Discord sign-in start
     status, body = request("GET", "auth/discord/start")
