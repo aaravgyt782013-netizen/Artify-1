@@ -1,0 +1,50 @@
+name: Network probe
+
+# Manual-only: curls every known auth-api URL from a GitHub runner and pushes
+# the raw responses to the net-probe branch, to diagnose why runners see 404s
+# where other clients succeed.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: net-probe
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    name: Probe auth API URLs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe all URLs
+        run: |
+          mkdir -p .github/net-probe
+          {
+            echo "probe run ${GITHUB_RUN_ID} at $(date -u +%FT%TZ)"
+            echo "runner egress IP: $(curl -s https://api.ipify.org || echo '?')"
+            for u in \
+              "https://artify-auth-api-git-main-chawal.vercel.app/api/health" \
+              "https://artify-auth-api-chawal.vercel.app/api/health" \
+              "https://artify-auth-api.vercel.app/api/health" \
+              "https://artifyws.vercel.app/api/auth/me"; do
+              echo "=== $u"
+              curl -s -o - -w "\nHTTP %{http_code} | server=%header{x-vercel-id} | region=%header{x-vercel-cache}\n" -m 15 "$u" || echo "curl failed"
+              echo
+            done
+          } > .github/net-probe/last-run.txt
+          cat .github/net-probe/last-run.txt
+
+      - name: Publish probe output (readable via git)
+        if: always()
+        run: |
+          git config user.name "artify-check-bot"
+          git config user.email "actions@noreply.github.com"
+          git checkout --orphan net-probe
+          git reset --quiet
+          git add -f .github/net-probe/last-run.txt
+          git commit -m "net probe for run ${GITHUB_RUN_ID}"
+          git push origin net-probe --force
