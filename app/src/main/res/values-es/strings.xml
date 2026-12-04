@@ -161,8 +161,6 @@
     <string name="settings_diagnostics">Exportar diagnóstico</string>
     <string name="settings_diagnostics_sub">Comparte registros para solucionar problemas</string>
     <string name="settings_check_updates">Buscar actualizaciones</string>
-    <string name="settings_source_code">Código fuente</string>
-    <string name="settings_desktop_app">Descargar la app de escritorio</string>
     <string name="about_made_by">Creado por el equipo de Artify</string>
 
     <string name="common_cancel">Cancelar</string>
@@ -1020,11 +1018,7 @@
     <string name="set_discord_title">Presencia rica en discordia</string>
     <string name="set_discord_on">En • tu pista, la calidad y la portada se muestran en tu perfil de Discord</string>
     <string name="set_discord_off">Desactivado • Artify permanece fuera de tu perfil de Discord</string>
-    <string name="set_tg_sub">Únase a @clashprojects en Telegram</string>
     <string name="set_discord_support">Soporte de discordia</string>
-    <string name="set_discord_support_sub">Únete a nuestra comunidad de Discord</string>
-    <string name="set_more_apps_sub">Únase a @MaterialYouApp en Telegram</string>
-    <string name="toast_no_browser_tg">No hay ningún navegador compatible ni aplicación de Telegram disponible</string>
     <string name="toast_no_browser">No hay ningún navegador compatible disponible</string>
     <string name="toast_no_browser_plain">No hay ningún navegador disponible</string>
     <string name="toast_no_browser_lfm">No hay navegador disponible para conectar Last.fm</string>

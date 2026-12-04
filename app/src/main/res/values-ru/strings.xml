@@ -97,7 +97,6 @@
     <string name="settings_diagnostics">Экспорт диагностики</string>
     <string name="settings_diagnostics_sub">Поделиться журналами для решения проблем</string>
     <string name="settings_check_updates">Проверить обновления</string>
-    <string name="settings_source_code">Исходный код</string>
 
     <string name="common_cancel">Отмена</string>
     <string name="common_done">Готово</string>
@@ -814,11 +813,7 @@
     <string name="set_discord_title">Богатое присутствие Discord</string>
     <string name="set_discord_on">Включите • ваш трек, качество и обложку в вашем профиле Discord.</string>
     <string name="set_discord_off">Выкл. • Artify остается вне вашего профиля Discord.</string>
-    <string name="set_tg_sub">Присоединяйтесь к @clashprojects в Telegram</string>
     <string name="set_discord_support">Поддержка Дискорда</string>
-    <string name="set_discord_support_sub">Присоединяйтесь к нашему сообществу Discord</string>
-    <string name="set_more_apps_sub">Присоединяйтесь к @MaterialYouApp в Telegram</string>
-    <string name="toast_no_browser_tg">Совместимый браузер или приложение Telegram недоступны.</string>
     <string name="toast_no_browser">Совместимый браузер не доступен</string>
     <string name="toast_no_browser_plain">Браузер недоступен</string>
     <string name="toast_no_browser_lfm">Нет браузера для подключения Last.fm</string>

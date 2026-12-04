@@ -110,6 +110,7 @@ import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.CloudSync
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.Colorize
 import androidx.compose.material.icons.rounded.Contrast
 import androidx.compose.material.icons.rounded.Delete
@@ -394,7 +395,7 @@ enum class SettingsTab(
         titleRes = R.string.set_cat_about,
         subtitleRes = R.string.set_cat_about_sub,
         title = "About",
-        subtitle = "Version info, Telegram community, GitHub repository",
+        subtitle = "Version info, community, updates",
         icon = Icons.Rounded.Info,
     ),
     LYRICS(
@@ -902,7 +903,7 @@ fun SettingsScreen(
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                             title = stringResource(R.string.set_cat_about),
-                                            subtitle = if (updateInfo.isUpdateAvailable) "Update Available (${updateInfo.latestVersion}) \u2022 v${appVersionName(context)}" else "v${appVersionName(context)} \u2022 Language, Community, Source code",
+                                            subtitle = if (updateInfo.isUpdateAvailable) "Update Available (${updateInfo.latestVersion}) \u2022 v${appVersionName(context)}" else "v${appVersionName(context)} \u2022 Language, Community, Updates",
                                             onClick = { activeTab = SettingsTab.ABOUT },
                                             position = position,
                                         )
@@ -2548,8 +2549,9 @@ fun SettingsScreen(
                                 title = stringResource(R.string.settings_updates_support),
                                 subtitle = stringResource(R.string.set_tg_sub),
                                 onClick = {
-                                    if (!openTelegramChannel(context, "clashprojects")) {
-                                        viewModel.showToast(context.getString(R.string.toast_no_browser_tg))
+                                    val instagramIntent = Intent(Intent.ACTION_VIEW, Uri.parse(ARTIFY_INSTAGRAM_URL))
+                                    if (!startActivitySafely(context, instagramIntent)) {
+                                        viewModel.showToast(context.getString(R.string.toast_no_browser_plain))
                                     }
                                 },
                                 position = position,
@@ -2562,7 +2564,7 @@ fun SettingsScreen(
                                 title = stringResource(R.string.set_discord_support),
                                 subtitle = stringResource(R.string.set_discord_support_sub),
                                 onClick = {
-                                    val discordIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://discord.gg/TMCEPSUNk2"))
+                                    val discordIntent = Intent(Intent.ACTION_VIEW, Uri.parse(ARTIFY_DISCORD_URL))
                                     if (!startActivitySafely(context, discordIntent)) {
                                         viewModel.showToast(context.getString(R.string.toast_no_browser))
                                     }
@@ -2577,8 +2579,9 @@ fun SettingsScreen(
                                 title = stringResource(R.string.settings_more_from_us),
                                 subtitle = stringResource(R.string.set_more_apps_sub),
                                 onClick = {
-                                    if (!openTelegramChannel(context, "MaterialYouApp")) {
-                                        viewModel.showToast(context.getString(R.string.toast_no_browser_tg))
+                                    val instagramIntent = Intent(Intent.ACTION_VIEW, Uri.parse(ARTIFY_INSTAGRAM_URL))
+                                    if (!startActivitySafely(context, instagramIntent)) {
+                                        viewModel.showToast(context.getString(R.string.toast_no_browser_plain))
                                     }
                                 },
                                 position = position,
@@ -2598,11 +2601,11 @@ fun SettingsScreen(
                     }
                     Spacer(Modifier.height(4.dp))
 
-                    // Prominent Update Available Banner Card (if newer version detected)
+                    // Caution banner: this build is older than the latest GitHub release.
                     if (updateInfo.isUpdateAvailable) {
                         Surface(
                             shape = CardOuterShape,
-                            color = MaterialTheme.colorScheme.primaryContainer,
+                            color = MaterialTheme.colorScheme.errorContainer,
                             shadowElevation = 3.dp,
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -2619,38 +2622,38 @@ fun SettingsScreen(
                                 Box(
                                     modifier = Modifier
                                         .size(46.dp)
-                                        .background(MaterialTheme.colorScheme.primary, CircleShape),
+                                        .background(MaterialTheme.colorScheme.error, CircleShape),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Rounded.CloudDownload,
+                                        imageVector = Icons.Rounded.Warning,
                                         contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onPrimary,
+                                        tint = MaterialTheme.colorScheme.onError,
                                         modifier = Modifier.size(24.dp),
                                     )
                                 }
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Update Available!",
+                                        text = "Caution: app version is outdated",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        color = MaterialTheme.colorScheme.onErrorContainer,
                                     )
                                     Text(
-                                        text = "Version ${updateInfo.latestVersion} is ready to install",
+                                        text = "Version ${updateInfo.latestVersion} is available (you have v${updateInfo.currentVersion}). Tap to update automatically.",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
+                                        color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.85f),
                                     )
                                 }
                                 Surface(
                                     shape = RoundedCornerShape(14.dp),
-                                    color = MaterialTheme.colorScheme.primary,
+                                    color = MaterialTheme.colorScheme.error,
                                 ) {
                                     Text(
                                         text = "Update",
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onPrimary,
+                                        color = MaterialTheme.colorScheme.onError,
                                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
                                     )
                                 }
@@ -2666,7 +2669,7 @@ fun SettingsScreen(
 
                     Spacer(Modifier.height(10.dp))
 
-                    SettingsGroup(rowCount = 3) { index, position ->
+                    SettingsGroup(rowCount = 2) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
                                 icon = Icons.Rounded.CloudDownload,
@@ -2680,7 +2683,7 @@ fun SettingsScreen(
                                         if (!fileName.isNullOrBlank()) "Tap to download $fileName" else "Tap to download new version"
                                     }
                                     !updateInfo.message.isNullOrBlank() -> updateInfo.message.orEmpty()
-                                    else -> "Current version: ${appVersionName(context)}"
+                                    else -> "You're on the latest version (v${appVersionName(context)})"
                                 },
                                 onClick = {
                                     if (updateInfo.isUpdateAvailable) {
@@ -2692,35 +2695,20 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "about.check_updates"),
                             )
-                            1 -> SettingsActionCard(
-                                icon = Icons.Rounded.Code,
-                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
-                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = stringResource(R.string.settings_source_code),
-                                subtitle = "github.com/Clash-Projects/Artify-native",
-                                onClick = {
-                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Clash-Projects/Artify-native"))
-                                    if (!startActivitySafely(context, intent)) {
-                                        viewModel.showToast(context.getString(R.string.toast_no_browser_plain))
-                                    }
-                                },
-                                position = position,
-                                isHighlighted = (highlightedSettingId == "about.source_code"),
-                            )
                             else -> SettingsActionCard(
                                 icon = Icons.Rounded.Download,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                                title = stringResource(R.string.settings_desktop_app),
-                                subtitle = "github.com/Clash-Projects/Artify-Desktop",
-                                onClick = {
-                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Clash-Projects/Artify-Desktop"))
-                                    if (!startActivitySafely(context, intent)) {
-                                        viewModel.showToast(context.getString(R.string.toast_no_browser_plain))
-                                    }
+                                title = "Download Latest Release",
+                                subtitle = when {
+                                    !updateInfo.latestVersion.isBlank() && !updateInfo.downloadFileName.isNullOrBlank() ->
+                                        "v${updateInfo.latestVersion} • ${updateInfo.downloadFileName}"
+                                    !updateInfo.downloadUrl.isNullOrBlank() -> updateInfo.downloadFileName ?: "Latest APK from GitHub Releases"
+                                    else -> "Latest APK from GitHub Releases"
                                 },
+                                onClick = { viewModel.downloadLatestRelease(context) },
                                 position = position,
-                                isHighlighted = (highlightedSettingId == "about.desktop_app"),
+                                isHighlighted = (highlightedSettingId == "about.download_release"),
                             )
                         }
                     }
@@ -2728,14 +2716,7 @@ fun SettingsScreen(
                     Spacer(Modifier.height(14.dp))
                     SectionLabel("More from us")
                     Spacer(Modifier.height(8.dp))
-                    MoreFromUsCard(
-                        onOpenUrl = { url ->
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                            if (!startActivitySafely(context, intent)) {
-                                viewModel.showToast(context.getString(R.string.toast_no_browser_plain))
-                            }
-                        }
-                    )
+                    MoreFromUsCard()
                 }
             }
                     }

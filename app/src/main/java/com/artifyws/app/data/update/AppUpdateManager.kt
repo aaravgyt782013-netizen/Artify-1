@@ -126,7 +126,7 @@ class AppUpdateManager @Inject constructor(
             }
             try {
                 val request = Request.Builder()
-                    .url("https://api.github.com/repos/Clash-Projects/Artify-native/releases/latest")
+                    .url("https://api.github.com/repos/aaravgyt782013-netizen/Artify-1/releases/latest")
                     .header("Accept", "application/vnd.github.v3+json")
                     .header("User-Agent", "Artify-Android")
                     .build()
@@ -149,7 +149,7 @@ class AppUpdateManager @Inject constructor(
                 val body = response.body?.string().orEmpty()
                 val json = JSONObject(body)
                 val tagName = json.optString("tag_name", "")
-                val releaseUrl = json.optString("html_url", "https://github.com/Clash-Projects/Artify-native/releases")
+                val releaseUrl = json.optString("html_url", "https://github.com/aaravgyt782013-netizen/Artify-1/releases")
                 val releaseNotes = json.optString("body", "")
                 val releaseTitle = json.optString("name", "")
                 val publishedAt = json.optString("published_at", "")

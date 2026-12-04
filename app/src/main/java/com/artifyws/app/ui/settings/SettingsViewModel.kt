@@ -173,6 +173,9 @@ class SettingsViewModel @Inject constructor(
     fun checkForUpdates() = appUpdateManager.checkForUpdate(isSilent = false)
     fun openUpdate(context: android.content.Context) = appUpdateManager.openUpdate(context)
 
+    /** Opens the latest release's APK download (always available, even when up to date). */
+    fun downloadLatestRelease(context: android.content.Context) = appUpdateManager.openDownload(context)
+
     val spotifyConnected: StateFlow<Boolean> = spotifyPreferences.isConnected
         .withSettingsFallback("Spotify connection", false)
         .stateIn(viewModelScope, SettingsSharing, false)

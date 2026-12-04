@@ -277,8 +277,6 @@
     <string name="settings_diagnostics">Export diagnostics</string>
     <string name="settings_diagnostics_sub">Share logs for troubleshooting</string>
     <string name="settings_check_updates">Check for Updates</string>
-    <string name="settings_source_code">Source Code</string>
-    <string name="settings_desktop_app">Download Desktop App</string>
     <string name="about_made_by">Made by Artify Team</string>
 
     <!-- Common dialog buttons -->
@@ -1110,11 +1108,10 @@
     <string name="set_discord_title">Discord Rich Presence</string>
     <string name="set_discord_on">On • your track, quality and cover show on your Discord profile</string>
     <string name="set_discord_off">Off • Artify stays off your Discord profile</string>
-    <string name="set_tg_sub">Join @clashprojects on Telegram</string>
+    <string name="set_tg_sub">Follow @aaravg782013.exe on Instagram for updates &amp; support</string>
     <string name="set_discord_support">Discord Support</string>
-    <string name="set_discord_support_sub">Join our Discord community</string>
-    <string name="set_more_apps_sub">Join @MaterialYouApp on Telegram</string>
-    <string name="toast_no_browser_tg">No compatible browser or Telegram app is available</string>
+    <string name="set_discord_support_sub">Join the Artify Discord community</string>
+    <string name="set_more_apps_sub">More creations from us — coming soon</string>
     <string name="toast_no_browser">No compatible browser is available</string>
     <string name="toast_no_browser_plain">No browser is available</string>
     <string name="toast_no_browser_lfm">No browser available to connect Last.fm</string>
