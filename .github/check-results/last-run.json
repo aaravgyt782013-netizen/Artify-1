@@ -1,0 +1,33 @@
+{
+  "run_id": "47361761774",
+  "checked_at": "2026-12-04T15:10:04+00:00",
+  "base_url": "",
+  "passed": 0,
+  "total": 4,
+  "checks": [
+    {
+      "name": "base url",
+      "expected": "a candidate answers /health",
+      "verdict": "FAIL",
+      "detail": "https://artify-auth-api-git-main-chawal.vercel.app/api -> 404 {\"error\": {\"code\": \"404\", \"message\": \"The page could not be  | https://artify-auth-api-chawal.vercel.app/api -> 404 {\"error\": {\"code\": \"40"
+    },
+    {
+      "name": "probe",
+      "expected": "-",
+      "verdict": "FAIL",
+      "detail": "https://artify-auth-api-git-main-chawal.vercel.app/api -> 404 {\"error\": {\"code\": \"404\", \"message\": \"The page could not be "
+    },
+    {
+      "name": "probe",
+      "expected": "-",
+      "verdict": "FAIL",
+      "detail": "https://artify-auth-api-chawal.vercel.app/api -> 404 {\"error\": {\"code\": \"404\", \"message\": \"The page could not be "
+    },
+    {
+      "name": "probe",
+      "expected": "-",
+      "verdict": "FAIL",
+      "detail": "https://artify-auth-api.vercel.app/api -> 404 {\"error\": {\"code\": \"404\", \"message\": \"The page could not be "
+    }
+  ]
+}
