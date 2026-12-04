@@ -403,6 +403,7 @@ val DEFAULT_SECTION_ORDER: List<String> = listOf(
     "quick_picks",
     "because_you_listen_to",
     "fresh_finds",
+    "new_on_artify",
     "yt:Fresh finds, old favorites",
     "yt:Listen again",
     "jump_back_in",

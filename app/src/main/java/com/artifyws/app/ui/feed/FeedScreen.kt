@@ -621,6 +621,7 @@ fun FeedScreen(
                         key == "quick_picks" -> showSynthetic && combinedQuickPicks.isNotEmpty()
                         key == "because_you_listen_to" -> showSynthetic && state.feedData.becauseYouListenTo?.items?.isNotEmpty() == true
                         key == "fresh_finds" -> showSynthetic && state.feedData.freshFinds.isNotEmpty()
+                        key == "new_on_artify" -> showSynthetic && state.feedData.newOnArtify.isNotEmpty()
                         key == "jump_back_in" -> showSynthetic && state.feedData.jumpBackIn.isNotEmpty()
                         key == "mixed_for_you" || key == "mixes" -> showSynthetic && state.feedData.mixes.isNotEmpty()
                         key == "spotlight_hero" || key == "spotlight" -> showSynthetic && state.feedData.spotlight != null
@@ -1192,6 +1193,46 @@ fun FeedScreen(
                                                     },
                                                 )
                                             }
+                                        }
+                                    }
+                                }
+                                sectionKey == "new_on_artify" -> {
+                                    feedSectionItem(key = "new_on_artify", contentType = "new_on_artify") {
+                                        HomeContainerSection(
+                                            shape = getContainerShape("new_on_artify"),
+                                        ) {
+                                            FeedSectionHeader(
+                                                title = stringResource(R.string.feed_new_on_artify),
+                                                subtitle = stringResource(R.string.feed_new_on_artify_sub),
+                                                onShuffleClick = { viewModel.shuffleTracksQueue(state.feedData.newOnArtify, "New on Artify") },
+                                                onLongClick = { sectionMenuTarget = "new_on_artify" to "New on Artify" },
+                                            )
+                                            FeedMediaRow(
+                                                content = {
+                                                    itemsIndexed(state.feedData.newOnArtify) { index, track ->
+                                                        FeedMediaCard(
+                                                            title = track.title,
+                                                            subtitle = ArtistHelper.primaryArtist(track.artist),
+                                                            artworkUrl = track.artworkUrl,
+                                                            fallbackIcon = Icons.Rounded.NewReleases,
+                                                            badgeText = "NEW",
+                                                            onLongClick = {
+                                                                miniTrayTrack = TrackMiniTrayData(
+                                                                    title = track.title,
+                                                                    artist = track.artist,
+                                                                    album = track.album,
+                                                                    artworkUrl = track.artworkUrl,
+                                                                    videoId = track.videoId.takeIf(String::isNotBlank),
+                                                                    sourceLabel = "Home",
+                                                                    onPlay = { viewModel.playTrack(track, "New on Artify") },
+                                                                )
+                                                            },
+                                                            onClick = { viewModel.playTrack(track, "New on Artify") },
+                                                            onPlayClick = { viewModel.playTrack(track, "New on Artify") },
+                                                        )
+                                                    }
+                                                },
+                                            )
                                         }
                                     }
                                 }

@@ -125,6 +125,7 @@ data class FeedData(
     val ytRecentSongs: List<YouTubeMusicTrack> = emptyList(),
     val becauseYouListenTo: FeedSectionData<YouTubeMusicTrack>? = null,
     val freshFinds: List<YouTubeMusicTrack> = emptyList(),
+    val newOnArtify: List<YouTubeMusicTrack> = emptyList(),
     val friends: List<FriendEntry> = emptyList(),
     val podcastShows: List<PodcastShow> = emptyList(),
     val podcastShelfTitle: String? = null,
@@ -150,10 +151,63 @@ class FeedRepository @Inject constructor(
     private val playlistRepository: PlaylistRepository,
     private val podcastRepository: PodcastRepository,
     private val settingsPreferences: SettingsPreferences,
+    private val okHttpClient: okhttp3.OkHttpClient,
     @ApplicationContext context: Context,
 ) {
+    private companion object {
+        const val NEW_ON_ARTIFY_CATALOG_URL = "https://artifyws.vercel.app/catalog/new-songs.json"
+        const val NEW_ON_ARTIFY_TTL_MILLIS = 3 * 60 * 60 * 1000L
+    }
+
     @Volatile private var cached: Pair<String, FeedData>? = null
     private val artistEntityCache = ConcurrentHashMap<String, FeedArtist>()
+
+    // ---- "New on Artify" daily catalog (yt-dlp workflow output) ----
+    private fun fetchNewOnArtify(): List<YouTubeMusicTrack> {
+        cachedNewOnArtify?.let { (at, items) ->
+            if (System.currentTimeMillis() - at < NEW_ON_ARTIFY_TTL_MILLIS) return items
+        }
+        val fetched = runCatching {
+            withTimeoutOrNull(6_000L) {
+                withContext(Dispatchers.IO) {
+                    val request = okhttp3.Request.Builder()
+                        .url(NEW_ON_ARTIFY_CATALOG_URL)
+                        .header("Accept", "application/json")
+                        .build()
+                    okHttpClient.newCall(request).execute().use { response ->
+                        if (!response.isSuccessful) return@use emptyList()
+                        val body = response.body?.string().orEmpty()
+                        if (body.isBlank()) return@use emptyList()
+                        val payload = org.json.JSONObject(body)
+                        val items = org.json.JSONArray(payload.optJSONArray("items") ?: org.json.JSONArray())
+                        buildList {
+                            for (i in 0 until items.length()) {
+                                val entry = items.optJSONObject(i) ?: continue
+                                val videoId = entry.optString("id").orEmpty().trim()
+                                val title = entry.optString("title").orEmpty().trim()
+                                val artist = entry.optString("artist").orEmpty().trim()
+                                if (videoId.isBlank() || title.isBlank()) continue
+                                add(
+                                    YouTubeMusicTrack(
+                                        videoId = videoId,
+                                        title = title,
+                                        artist = artist.ifBlank { "Unknown artist" },
+                                        album = null,
+                                        artworkUrl = entry.optString("artwork").orEmpty().ifBlank { null },
+                                        durationSeconds = entry.optInt("duration_seconds", -1).takeIf { it > 0 },
+                                    )
+                                )
+                            }
+                        }.distinctBy { it.videoId }.take(30)
+                    }
+                }
+            }
+        }.getOrNull().orEmpty()
+        if (fetched.isNotEmpty()) cachedNewOnArtify = System.currentTimeMillis() to fetched
+        return fetched
+    }
+
+    @Volatile private var cachedNewOnArtify: Pair<Long, List<YouTubeMusicTrack>>? = null
     private val diskFile = File(context.filesDir, "home_feed.json")
 
     @kotlinx.serialization.Serializable
@@ -903,6 +957,8 @@ class FeedRepository @Inject constructor(
         // picks) never waits for it.
         val podcastShelf = podcastShelfDef.await()
 
+        val newOnArtify = fetchNewOnArtify()
+
         val result = FeedData(
             isYtConnected = isYtConnected,
             ytAccountName = connection.accountName.takeIf { isYtConnected },
@@ -929,6 +985,7 @@ class FeedRepository @Inject constructor(
             ytRecentSongs = ytRecentSongs,
             becauseYouListenTo = becauseSection,
             freshFinds = freshFinds,
+            newOnArtify = newOnArtify,
             friends = friends.take(10),
             podcastShows = podcastShelf?.shows.orEmpty(),
             podcastShelfTitle = podcastShelf?.title,
