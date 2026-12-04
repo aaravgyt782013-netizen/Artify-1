@@ -61,7 +61,8 @@ jobs:
           {
             echo ""
             echo "=== Artify login check (auth API, app-mimicking UA) ==="
-            python3 .github/scripts/auth-api-check.py
+            # || true: failing checks must not skip the diagnostics below
+            python3 .github/scripts/auth-api-check.py || true
           } >> .github/ci-diagnosis/last-run.txt 2>&1
 
       - name: Regression test subset
