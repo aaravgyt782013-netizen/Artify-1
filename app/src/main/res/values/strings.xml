@@ -1133,9 +1133,9 @@
     <string name="toast_sync_fail">Playlist sync failed: %1$s</string>
     <string name="toast_synced">Synced %1$d playlist(s) from local JSON</string>
     <string name="toast_restored">Restored %1$d playlist(s)%2$s</string>
-    <string name="toast_newer_backup">This backup was made with a newer version of LastWave</string>
-    <string name="toast_not_backup">That file doesn\'t look like a LastWave backup</string>
-    <string name="toast_not_json">That isn\'t a LastWave backup or playlist JSON</string>
+    <string name="toast_newer_backup">This backup was made with a newer version of Artify</string>
+    <string name="toast_not_backup">That file doesn\'t look like a Artify backup</string>
+    <string name="toast_not_json">That isn\'t a Artify backup or playlist JSON</string>
     <string name="toast_empty_file">Selected file is empty or unreadable</string>
     <string name="toast_restore_fail">Restore failed: %1$s</string>
     <string name="toast_restore_read">Restore read error: %1$s</string>
@@ -1412,7 +1412,7 @@
     <string name="lyshare_mode_lyrics">Lyrics</string>
     <string name="lyshare_action_share">Share</string>
     <string name="lyshare_action_save">Save</string>
-    <string name="lyshare_saved_to_gallery">Saved to Pictures/LastWave</string>
+    <string name="lyshare_saved_to_gallery">Saved to Pictures/Artify</string>
     <string name="lyshare_save_failed">Couldn\'t save image</string>
     <string name="lyshare_share_failed">Couldn\'t share image</string>
     <string name="lyshare_button_cd">Share lyrics</string>

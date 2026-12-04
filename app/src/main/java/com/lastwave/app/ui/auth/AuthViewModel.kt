@@ -2,6 +2,9 @@ package com.lastwave.app.ui.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.lastwave.app.data.backup.BackupCheck
+import com.lastwave.app.data.backup.BackupRepository
+import com.lastwave.app.data.backup.RestoreResult
 import com.lastwave.app.data.model.AuthState
 import com.lastwave.app.data.repository.LastFmAuthCallbackCoordinator
 import com.lastwave.app.data.repository.AuthRepository
@@ -17,6 +20,7 @@ sealed interface WebAuthState {
     data object Idle : WebAuthState
     data class AwaitingApproval(val authUrl: String) : WebAuthState
     data object CompletingSignIn : WebAuthState
+    data object RestoringBackup : WebAuthState
     data class Error(val message: String) : WebAuthState
 }
 
@@ -24,6 +28,7 @@ sealed interface WebAuthState {
 class AuthViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val authCallback: LastFmAuthCallbackCoordinator,
+    private val backupRepository: BackupRepository,
     private val sessionPreferences: com.lastwave.app.data.local.SessionPreferences,
 ) : ViewModel() {
 
@@ -40,6 +45,7 @@ class AuthViewModel @Inject constructor(
     val webAuthState: StateFlow<WebAuthState> = _webAuthState.asStateFlow()
 
     private var completingToken: String? = null
+    private var pendingRestoreContent: String? = null
 
     init {
         viewModelScope.launch {
@@ -52,12 +58,51 @@ class AuthViewModel @Inject constructor(
 
     /** Opens Last.fm's callback-based web authorization flow. */
     fun beginSignIn() {
+        pendingRestoreContent = null
         val url = authRepository.authUrl()
         if (url == null) {
             _webAuthState.value = WebAuthState.Error("Add your Last.fm API key in Settings → Integrations first")
             return
         }
         _webAuthState.value = WebAuthState.AwaitingApproval(url)
+    }
+
+    /**
+     * Onboarding restore path for the YouTube Music-first flow: restores the
+     * backup immediately without requiring Last.fm web auth. The LaunchGate
+     * then routes based on whatever session the backup itself contained
+     * (YouTube cookies, Last.fm session, or guest flag).
+     */
+    fun restoreBackupOnly(content: String) {
+        when (backupRepository.checkBackup(content)) {
+            BackupCheck.UnsupportedSchema -> {
+                _webAuthState.value = WebAuthState.Error("This backup was created by a newer Artify version")
+                return
+            }
+            BackupCheck.Invalid -> {
+                _webAuthState.value = WebAuthState.Error("That file is not a valid Artify backup")
+                return
+            }
+            is BackupCheck.Valid -> Unit
+        }
+        _webAuthState.value = WebAuthState.RestoringBackup
+        viewModelScope.launch {
+            _webAuthState.value = when (
+                val restoreResult = backupRepository.restore(
+                    content = content,
+                    preserveSignedInSession = false,
+                )
+            ) {
+                is RestoreResult.Success -> WebAuthState.Idle
+                RestoreResult.UnsupportedSchema -> WebAuthState.Error(
+                    "This backup was created by a newer Artify version",
+                )
+                RestoreResult.InvalidFile -> WebAuthState.Error(
+                    "That file is not a valid Artify backup",
+                )
+                is RestoreResult.Failed -> WebAuthState.Error(restoreResult.message)
+            }
+        }
     }
 
     fun signInDirect(username: String) {
@@ -99,6 +144,7 @@ class AuthViewModel @Inject constructor(
     }
 
     fun cancelSignIn() {
+        pendingRestoreContent = null
         _webAuthState.value = WebAuthState.Idle
     }
 
@@ -125,6 +171,7 @@ class AuthViewModel @Inject constructor(
     }
 
     fun dismissError() {
+        pendingRestoreContent = null
         authRepository.clearError()
         _webAuthState.value = WebAuthState.Idle
     }
