@@ -36,7 +36,13 @@ results = []
 def request(method: str, path: str, body: dict | None = None, token: str | None = None, base: str | None = None):
     url = (base or BASE_URL) + path
     data = json.dumps(body).encode() if body is not None else None
-    headers = {"Accept": "application/json"}
+    headers = {
+        "Accept": "application/json",
+        # Mirror the User-Agent the Android app sends (okhttp). Vercel's
+        # platform rejected the default Python-urllib UA with a 404 page in
+        # earlier probes, so never send it to the auth API.
+        "User-Agent": "Artify/5.3.2 (Android; okhttp)",
+    }
     if data:
         headers["Content-Type"] = "application/json"
     if token:

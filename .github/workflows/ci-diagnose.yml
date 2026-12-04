@@ -1,12 +1,28 @@
 name: CI diagnosis
 
-# Manual-only diagnostic: runs the unit-test subset around the current APK
-# build failure, and pushes the failing test names/messages to the
+# Manual-only diagnostics + test builds. Publishes results to the
 # ci-diagnosis branch so environments without Actions log access can read
-# them via git.
+# them via git:  git fetch origin ci-diagnosis && git show FETCH_HEAD:.github/ci-diagnosis/last-run.txt
 
 on:
   workflow_dispatch:
+    inputs:
+      run_tests:
+        description: Run the regression unit-test subset
+        type: boolean
+        default: false
+      login_check:
+        description: Live check of the auth API login endpoints
+        type: boolean
+        default: true
+      signing_probe:
+        description: Probe assembleRelease to capture signing/config failures
+        type: boolean
+        default: false
+      build_test_apk:
+        description: Build a debug-signed test APK and publish it as a pre-release
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -17,9 +33,9 @@ concurrency:
 
 jobs:
   diagnose:
-    name: Unit test diagnosis
+    name: Diagnostics
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 100
     steps:
       - name: Checkout code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -29,8 +45,27 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          cache: gradle
 
-      - name: Run regression test subset
+      - name: Start results file
+        run: |
+          mkdir -p .github/ci-diagnosis
+          {
+            echo "Artify CI diagnosis — run ${GITHUB_RUN_ID} on ${GITHUB_REF_NAME} at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "inputs: tests=${{ inputs.run_tests }} login=${{ inputs.login_check }} signing=${{ inputs.signing_probe }} test_apk=${{ inputs.build_test_apk }}"
+          } > .github/ci-diagnosis/last-run.txt
+
+      - name: Live login check (auth API)
+        if: ${{ inputs.login_check }}
+        run: |
+          {
+            echo ""
+            echo "=== Artify login check (auth API, app-mimicking UA) ==="
+            python3 .github/scripts/auth-api-check.py
+          } >> .github/ci-diagnosis/last-run.txt 2>&1
+
+      - name: Regression test subset
+        if: ${{ inputs.run_tests }}
         run: |
           chmod +x gradlew
           ./gradlew :app:testDebugUnitTest \
@@ -55,30 +90,74 @@ jobs:
             --tests 'com.artifyws.app.data.scrobbler.*' \
             --tests 'com.artifyws.app.data.repository.ScrobbleRepositoryTest' \
             --tests 'com.artifyws.app.data.backup.BackupScrobblerCredentialsTest' || true
+          echo "=== regression test subset done ===" >> .github/ci-diagnosis/last-run.txt
+          python3 .github/scripts/extract_test_failures.py .github/ci-diagnosis/last-run.txt || true
 
-      - name: Extract failures
-        if: always()
-        run: python3 .github/scripts/extract_test_failures.py .github/ci-diagnosis/last-run.txt
-
-      - name: Probe auth API reachability + user-agent matrix
-        if: always()
+      - name: Release signing probe
+        if: ${{ inputs.signing_probe }}
         run: |
+          chmod +x gradlew
+          set +e
+          ./gradlew :app:assembleRelease --stacktrace > /tmp/relbuild.log 2>&1
+          rc=$?
           {
             echo ""
-            echo "=== auth-api reachability probe (from this runner) ==="
-            echo "runner egress IP: $(curl -s https://api.ipify.org || echo '?')"
-            U="https://artify-auth-api-git-main-chawal.vercel.app/api/health"
-            for ua in \
-              "curl/8.5.0" \
-              "okhttp/4.12.0" \
-              "Python-urllib/3.11" \
-              "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36" \
-              "Artify/5.3.2 (Android; okhttp)"; do
-              echo "--- UA: $ua"
-              curl -s -m 15 -A "$ua" -w "\nHTTP %{http_code}\n" "$U" || echo "curl failed"
-              echo ""
-            done
+            echo "=== assembleRelease probe — exit $rc ==="
+            tail -n 50 /tmp/relbuild.log
           } >> .github/ci-diagnosis/last-run.txt
+
+      - name: Build debug test APK
+        if: ${{ inputs.build_test_apk }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          chmod +x gradlew
+          set +e
+          ./gradlew :app:assembleDebug --stacktrace > /tmp/dbgbuild.log 2>&1
+          rc=$?
+          if [ $rc -ne 0 ]; then
+            {
+              echo ""
+              echo "=== assembleDebug FAILED — exit $rc ==="
+              tail -n 80 /tmp/dbgbuild.log
+            } >> .github/ci-diagnosis/last-run.txt
+            exit 1
+          fi
+          VERSION=$(grep 'versionName = ' app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')
+          [ -z "$VERSION" ] && VERSION=5.3.2
+          mkdir -p final_apk
+          cp app/build/outputs/apk/debug/app-debug.apk "final_apk/Artify-v${VERSION}-debug-test.apk"
+          (cd final_apk && sha256sum *.apk > SHA256SUMS.txt)
+          TAG="apk-test-${GITHUB_RUN_NUMBER}"
+          gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
+          printf '%s\n' \
+            "TEST BUILD — Artify v${VERSION} (debug-signed, universal, Android 10+)." \
+            "" \
+            "Installable preview of the final Artify APK while release signing is being configured." \
+            "" \
+            "Includes: Artify branding, Account tab (editable profile, gallery avatar), Discord / Email / YouTube Music logins, daily New-on-Artify shelf." \
+            "" \
+            "IMPORTANT: this build is debug-signed. Before installing the FINAL release APK, uninstall this one — Android refuses updates whose signature changes." \
+            "" \
+            "SHA256 checksums are in SHA256SUMS.txt." \
+            > /tmp/notes.md
+          URL=$(gh release create "$TAG" --prerelease --title "Artify v${VERSION} — TEST build (debug-signed)" --notes-file /tmp/notes.md "final_apk/Artify-v${VERSION}-debug-test.apk" "final_apk/SHA256SUMS.txt")
+          {
+            echo ""
+            echo "=== debug test APK ==="
+            echo "version: ${VERSION}"
+            echo "release url: ${URL}"
+            echo "(download from the Assets section of that release page)"
+            ls -lh final_apk/
+          } >> .github/ci-diagnosis/last-run.txt
+
+      - name: Upload test APK artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: Artify-debug-test-APK
+          path: final_apk/*
+          if-no-files-found: ignore
 
       - name: Publish diagnosis (readable via git)
         if: always()

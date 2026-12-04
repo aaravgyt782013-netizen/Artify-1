@@ -1,0 +1,135 @@
+name: Artify Release APKs
+
+# Final signed release builds: universal, universal-uncompressed, android7,
+# vivo-origin + SHA256SUMS, published as a GitHub Release.
+# Requires repository secrets: SIGNING_KEY, RELEASE_STORE_PASSWORD,
+# RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD (see signing/SECRETS.md).
+
+on:
+  workflow_dispatch:
+    inputs:
+      variants:
+        description: 'Comma list: universal, universal-uncompressed, android7, vivo-origin'
+        required: false
+        default: 'universal,universal-uncompressed,android7,vivo-origin'
+      release_tag:
+        description: 'GitHub Release tag (empty = v<versionName>)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: artify-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish signed release
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+      RELEASE_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD || secrets.RELEASE_STORE_PASSWORD }}
+      RELEASE_KEY_ALIAS: ${{ secrets.ALIAS || secrets.RELEASE_KEY_ALIAS || 'release_key' }}
+      RELEASE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.RELEASE_KEY_PASSWORD }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Grant Gradle execute permission
+        run: chmod +x gradlew
+
+      - name: Require signing secrets
+        run: |
+          if [ -z "${SIGNING_KEY:-}" ] || [ -z "${RELEASE_STORE_PASSWORD:-}" ]; then
+            echo "::error::Missing signing secrets. Add SIGNING_KEY, RELEASE_STORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD (see signing/SECRETS.md)."
+            exit 1
+          fi
+          echo "Signing secrets present (SIGNING_KEY: ${#SIGNING_KEY} chars)."
+
+      - name: Build variants
+        run: |
+          set +e
+          mkdir -p final_apk
+          VERSION=$(grep 'versionName = ' app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')
+          [ -z "$VERSION" ] && VERSION=5.3.2
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          VARIANTS="${{ inputs.variants }}"
+          IFS=',' read -ra LIST <<< "$VARIANTS"
+          for v in "${LIST[@]}"; do
+            v="$(echo "$v" | xargs)"
+            case "$v" in
+              universal)              TASK=":app:assembleRelease";    PROPS=""; OUTDIR="app/build/outputs/apk/release";;
+              universal-uncompressed) TASK=":app:assembleRawRelease"; PROPS=""; OUTDIR="app/build/outputs/apk/rawRelease";;
+              android7)               TASK=":app:assembleRelease";    PROPS="-PminSdk=24"; OUTDIR="app/build/outputs/apk/release";;
+              vivo-origin)            TASK=":app:assembleRelease";    PROPS="-PvivoOrigin=true"; OUTDIR="app/build/outputs/apk/release";;
+              *) echo "::error::Unknown variant: $v"; exit 1 ;;
+            esac
+            echo "### Building variant: $v ($TASK $PROPS)"
+            ./gradlew $TASK $PROPS --stacktrace > "/tmp/build-${v}.log" 2>&1
+            rc=$?
+            if [ $rc -ne 0 ]; then
+              echo "::error::Variant '$v' failed (exit $rc). Log tail:"
+              tail -n 50 "/tmp/build-${v}.log"
+              exit 1
+            fi
+            APK=$(find "$OUTDIR" -maxdepth 1 -name '*.apk' | head -n1)
+            if [ -z "$APK" ]; then echo "::error::No APK found in $OUTDIR for $v"; exit 1; fi
+            cp "$APK" "final_apk/Artify-v${VERSION}-${v}.apk"
+            echo "staged final_apk/Artify-v${VERSION}-${v}.apk ($(du -h "$APK" | cut -f1))"
+          done
+          (cd final_apk && sha256sum *.apk > SHA256SUMS.txt)
+          cat final_apk/SHA256SUMS.txt
+
+      - name: Verify APK signatures
+        run: |
+          SDKROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          APKSIGNER=$(find "$SDKROOT/build-tools" -maxdepth 2 -name apksigner 2>/dev/null | head -n1)
+          if [ -z "$APKSIGNER" ]; then
+            echo "::warning::apksigner not found under $SDKROOT, skipping signature verification"
+          else
+            for apk in final_apk/*.apk; do
+              "$APKSIGNER" verify --print-certs "$apk" > /dev/null || { echo "::error::Signature check failed: $apk"; exit 1; }
+            done
+            echo "All APK signatures valid."
+          fi
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ inputs.release_tag }}"
+          [ -z "$TAG" ] && TAG="v${VERSION}"
+          gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
+          printf '%s\n' \
+            "Artify v${VERSION} — official signed release APKs." \
+            "" \
+            "| Variant | File | Use |" \
+            "|---|---|---|" \
+            "| Universal | Artify-v${VERSION}-universal.apk | Android 10+ (recommended) |" \
+            "| Universal uncompressed | Artify-v${VERSION}-universal-uncompressed.apk | Same app without R8 shrinking |" \
+            "| Android 7 | Artify-v${VERSION}-android7.apk | Devices down to Android 7 (API 24) |" \
+            "| vivo Origin | Artify-v${VERSION}-vivo-origin.apk | vivo OriginOS music widget integration |" \
+            "" \
+            "All files are signed with the Artify release key — they install over each other without uninstalling." \
+            "SHA256 checksums in SHA256SUMS.txt." \
+            > /tmp/notes.md
+          gh release create "$TAG" --title "Artify v${VERSION}" --notes-file /tmp/notes.md final_apk/*
+          echo "Published release: $TAG"
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: Artify-v${{ env.VERSION }}-release-APKs
+          path: final_apk/*
+          if-no-files-found: warn
