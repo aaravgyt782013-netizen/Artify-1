@@ -380,7 +380,7 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                     Text("Location is approximate (country/state/city level), never exact coordinates.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = { devicesFor = null; viewModel.clearDevices() }) { Text("Close") }
+                    Button(onClick = { devicesFor = null; viewModel.clearDevices() }) { Text("Close") }
                     
                 }
             }
@@ -394,7 +394,7 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("Suspend ${user.email}?")
+                Text("Suspend ${user.email}?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("They are signed out everywhere immediately and cannot sign back in.")
                     OutlinedTextField(value = reason, onValueChange = { reason = it }, label = { Text("Reason (shown to them)") }, singleLine = true)
@@ -412,7 +412,7 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("Unban ${user.email}?")
+                Text("Unban ${user.email}?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text("They can sign in again right away.")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = { viewModel.unban(user); unbanning = null }) { Text("Unban") }
