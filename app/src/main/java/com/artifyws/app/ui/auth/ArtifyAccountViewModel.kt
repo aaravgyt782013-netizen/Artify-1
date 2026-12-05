@@ -277,6 +277,7 @@ private fun JSONObject.toProfile(): ArtifyProfile {
         pictureUrl = optString("picture_url").takeIf { it.isNotBlank() },
         emailProvider = providers.optBoolean("email"),
         discordProvider = providers.optBoolean("discord"),
+        googleProvider = providers.optBoolean("google"),
         memberSince = optString("member_since").takeIf { it.isNotBlank() },
     )
 }

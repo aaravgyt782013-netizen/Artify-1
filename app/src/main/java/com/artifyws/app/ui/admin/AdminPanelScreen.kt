@@ -26,9 +26,9 @@ import androidx.compose.material.icons.rounded.Group
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Smartphone
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
@@ -295,10 +295,12 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
         var ter by remember(user.email) { mutableStateOf(current["tertiary"] ?: "") }
         var bg by remember(user.email) { mutableStateOf(current["background"] ?: "") }
         var sf by remember(user.email) { mutableStateOf(current["surface"] ?: "") }
-        AlertDialog(
-            onDismissRequest = { theming = null },
-            title = { Text("Theme for " + user.email) },
-            text = {
+        ModalBottomSheet(onDismissRequest = { theming = null }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Theme for " + user.email)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         "Only this account's app gets these colors. Leave a field empty to keep the global color.",
@@ -310,39 +312,43 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                     OutlinedTextField(value = bg, onValueChange = { bg = it }, label = { Text("Background (#RRGGBB)") }, singleLine = true)
                     OutlinedTextField(value = sf, onValueChange = { sf = it }, label = { Text("Surface (#RRGGBB)") }, singleLine = true)
                 }
-            },
-            confirmButton = {
-                Button(onClick = {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = {
                     viewModel.publishUserTheme(
                         user.email,
                         mapOf("primary" to p, "secondary" to sec, "tertiary" to ter, "background" to bg, "surface" to sf),
                     )
                     theming = null
                 }) { Text("Publish") }
-            },
-            dismissButton = {
-                TextButton(onClick = { viewModel.removeUserTheme(user.email); theming = null }) { Text("Remove override") }
-            },
-        )
+                    TextButton(onClick = { viewModel.removeUserTheme(user.email); theming = null }) { Text("Remove override") }
+                }
+            }
+        }
     }
 
     revoking?.let { user ->
-        AlertDialog(
-            onDismissRequest = { revoking = null },
-            title = { Text("Sign out " + user.email + " everywhere?") },
-            text = { Text("Every phone signed into this account is logged out of the app on its next check — usually seconds.") },
-            confirmButton = {
-                Button(onClick = { viewModel.revokeSessions(user); revoking = null }) { Text("Sign out all") }
-            },
-            dismissButton = { TextButton(onClick = { revoking = null }) { Text("Cancel") } },
-        )
+        ModalBottomSheet(onDismissRequest = { revoking = null }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Sign out " + user.email + " everywhere?")
+                Text("Every phone signed into this account is logged out of the app on its next check — usually seconds.")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = { viewModel.revokeSessions(user); revoking = null }) { Text("Sign out all") }
+                    TextButton(onClick = { revoking = null }) { Text("Cancel") }
+                }
+            }
+        }
     }
 
     devicesFor?.let { user ->
-        AlertDialog(
-            onDismissRequest = { devicesFor = null; viewModel.clearDevices() },
-            title = { Text("Devices — " + user.email) },
-            text = {
+        ModalBottomSheet(onDismissRequest = { devicesFor = null; viewModel.clearDevices() }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Devices — " + user.email)
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (state.devicesLoading) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -371,36 +377,47 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                     }
                     Text("Location is approximate (country/state/city level), never exact coordinates.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-            },
-            confirmButton = { TextButton(onClick = { devicesFor = null; viewModel.clearDevices() }) { Text("Close") } },
-        )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { devicesFor = null; viewModel.clearDevices() }) { Text("Close") }
+                    
+                }
+            }
+        }
     }
 
     banning?.let { user ->
         var reason by remember { mutableStateOf("") }
-        AlertDialog(
-            onDismissRequest = { banning = null },
-            title = { Text("Suspend ${user.email}?") },
-            text = {
+        ModalBottomSheet(onDismissRequest = { banning = null }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Suspend ${user.email}?")
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("They are signed out everywhere immediately and cannot sign back in.")
                     OutlinedTextField(value = reason, onValueChange = { reason = it }, label = { Text("Reason (shown to them)") }, singleLine = true)
                 }
-            },
-            confirmButton = {
-                Button(onClick = { viewModel.ban(user, reason.ifBlank { "No reason given" }); banning = null }) { Text("Suspend") }
-            },
-            dismissButton = { TextButton(onClick = { banning = null }) { Text("Cancel") } },
-        )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = { viewModel.ban(user, reason.ifBlank { "No reason given" }); banning = null }) { Text("Suspend") }
+                    TextButton(onClick = { banning = null }) { Text("Cancel") }
+                }
+            }
+        }
     }
     unbanning?.let { user ->
-        AlertDialog(
-            onDismissRequest = { unbanning = null },
-            title = { Text("Unban ${user.email}?") },
-            text = { Text("They can sign in again right away.") },
-            confirmButton = { Button(onClick = { viewModel.unban(user); unbanning = null }) { Text("Unban") } },
-            dismissButton = { TextButton(onClick = { unbanning = null }) { Text("Cancel") } },
-        )
+        ModalBottomSheet(onDismissRequest = { unbanning = null }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Unban ${user.email}?")
+                Text("They can sign in again right away.")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = { viewModel.unban(user); unbanning = null }) { Text("Unban") }
+                    TextButton(onClick = { unbanning = null }) { Text("Cancel") }
+                }
+            }
+        }
     }
 }
 
