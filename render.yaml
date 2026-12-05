@@ -1,0 +1,43 @@
+# Render Blueprint for the Aaravune auth API.
+# Deploy: Render dashboard → New → Blueprint → pick this repo.
+# All secrets are `sync: false` — Render asks you to fill them in the
+# dashboard (never stored in the repo). Values: see auth-api/.env locally.
+services:
+  - type: web
+    name: artify-auth-api
+    runtime: node
+    plan: free
+    rootDir: auth-api
+    buildCommand: npm install
+    startCommand: npx tsx render-server.mjs
+    healthCheckPath: /api/health
+    autoDeploy: false   # deploys via deploy-hook workflow (only when auth-api changes) or Manual Deploy
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: APP_DEEP_LINK
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_REDIRECT_URI
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
