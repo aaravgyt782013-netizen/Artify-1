@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.settings
 
 import androidx.compose.foundation.Canvas
@@ -406,13 +408,19 @@ internal fun EqualizerSheet(
             })
     }
     deleteConfirmFor?.let { name ->
-        androidx.compose.material3.AlertDialog(
-            onDismissRequest = { deleteConfirmFor = null },
-            title = { Text("Delete “$name”?") },
-            text = { Text("The current sound stays active as Custom.") },
-            confirmButton = { TextButton(onClick = { onDeletePreset(name); deleteConfirmFor = null }) { Text("Delete") } },
-            dismissButton = { TextButton(onClick = { deleteConfirmFor = null }) { Text("Cancel") } },
-        )
+        androidx.compose.material3.ModalBottomSheet(onDismissRequest = { deleteConfirmFor = null }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Delete “$name”?")
+                Text("The current sound stays active as Custom.")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { onDeletePreset(name); deleteConfirmFor = null }) { Text("Delete") }
+                    TextButton(onClick = { deleteConfirmFor = null }) { Text("Cancel") }
+                }
+            }
+        }
     }
 }
 
@@ -428,10 +436,12 @@ private fun EqPresetNameDialog(
         mutableStateOf(renaming ?: com.artifyws.app.data.local.nextEqPresetName(eq))
     }
     val problem = com.artifyws.app.data.local.eqPresetNameProblem(name, eq, renaming)
-    androidx.compose.material3.AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(if (renaming == null) "Save preset" else "Rename preset") },
-        text = {
+    androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(if (renaming == null) "Save preset" else "Rename preset")
             androidx.compose.material3.OutlinedTextField(
                 value = name,
                 onValueChange = { name = it.take(com.artifyws.app.data.local.MAX_EQ_PRESET_NAME_LENGTH + 5) },
@@ -440,17 +450,15 @@ private fun EqPresetNameDialog(
                 isError = problem != null,
                 supportingText = { problem?.let { Text(it) } },
             )
-        },
-        confirmButton = {
-            androidx.compose.material3.TextButton(
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                androidx.compose.material3.TextButton(
                 enabled = problem == null,
                 onClick = { onConfirm(com.artifyws.app.data.local.cleanEqPresetName(name)) },
             ) { Text(if (renaming == null) "Save" else "Rename") }
-        },
-        dismissButton = {
-            androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Cancel") }
-        },
-    )
+                androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Cancel") }
+            }
+        }
+    }
 }
 
 /** Gain steps the fader lands on. Fine enough to feel continuous under a finger. */

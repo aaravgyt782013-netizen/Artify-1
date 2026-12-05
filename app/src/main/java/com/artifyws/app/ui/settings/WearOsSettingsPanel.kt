@@ -1,8 +1,11 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.settings
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
@@ -40,10 +43,12 @@ internal fun WearOsSettingsPanel(viewModel: SettingsViewModel) {
         )
     }
     if (editing) {
-        AlertDialog(
-            onDismissRequest = { editing = false },
-            title = { Text("Watch playlists") },
-            text = {
+        ModalBottomSheet(onDismissRequest = { editing = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Watch playlists")
                 androidx.compose.foundation.lazy.LazyColumn(Modifier.heightIn(max = 360.dp)) {
                     if (playlists.isEmpty()) item { Text("No playlists available yet.") }
                     items(playlists.size, key = { playlists[it].id }) { index ->
@@ -64,12 +69,14 @@ internal fun WearOsSettingsPanel(viewModel: SettingsViewModel) {
                         }
                     }
                 }
-            },
-            confirmButton = { TextButton(onClick = {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = {
                 viewModel.setAllWatchPlaylistsSynced(draft)
                 editing = false
-            }) { Text("Save") } },
-            dismissButton = { TextButton(onClick = { editing = false }) { Text("Cancel") } },
-        )
+            }) { Text("Save") }
+                    TextButton(onClick = { editing = false }) { Text("Cancel") }
+                }
+            }
+        }
     }
 }

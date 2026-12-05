@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.playlist
 
 import android.content.Intent
@@ -86,6 +88,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -1344,10 +1347,12 @@ fun PlaylistDetailScreen(
 
     // Cover Editor Dialog
     if (coverEditorOpen) {
-        AlertDialog(
-            onDismissRequest = { coverEditorOpen = false },
-            title = { Text(stringResource(com.artifyws.app.R.string.pl_cover_title)) },
-            text = {
+        ModalBottomSheet(onDismissRequest = { coverEditorOpen = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(com.artifyws.app.R.string.pl_cover_title))
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -1365,9 +1370,8 @@ fun PlaylistDetailScreen(
                         textAlign = TextAlign.Center,
                     )
                 }
-            },
-            confirmButton = {
-                TextButton(
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
                     onClick = {
                         coverPickerPending = true
                         coverEditorOpen = false
@@ -1376,9 +1380,7 @@ fun PlaylistDetailScreen(
                 ) {
                     Text(if (playlist.customCoverUri.isNullOrBlank()) stringResource(com.artifyws.app.R.string.pl_choose_image) else stringResource(com.artifyws.app.R.string.pl_change_image))
                 }
-            },
-            dismissButton = {
-                Row {
+                    Row {
                     if (!playlist.customCoverUri.isNullOrBlank()) {
                         TextButton(
                             onClick = {
@@ -1389,8 +1391,9 @@ fun PlaylistDetailScreen(
                     }
                     TextButton(onClick = { coverEditorOpen = false }) { Text(stringResource(com.artifyws.app.R.string.common_done)) }
                 }
-            },
-        )
+                }
+            }
+        }
     }
 
     // Move target picker: local playlists that accept added songs, Liked Songs first.
@@ -1398,10 +1401,12 @@ fun PlaylistDetailScreen(
         val targets = state.playlists
             .filter { it.id != playlistId && !it.isYouTubeOnly && (it.mode == "custom" || it.mode == LIKED_SONGS_MODE) }
             .sortedByDescending { it.mode == LIKED_SONGS_MODE }
-        AlertDialog(
-            onDismissRequest = { moveDialogOpen = false },
-            title = { Text(stringResource(com.artifyws.app.R.string.pd_move_to)) },
-            text = {
+        ModalBottomSheet(onDismissRequest = { moveDialogOpen = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(com.artifyws.app.R.string.pd_move_to))
                 LazyColumn(Modifier.heightIn(max = 360.dp)) {
                     items(targets, key = { it.id }) { target ->
                         Text(
@@ -1424,35 +1429,42 @@ fun PlaylistDetailScreen(
                         )
                     }
                 }
-            },
-            confirmButton = {},
-            dismissButton = { TextButton(onClick = { moveDialogOpen = false }) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) } },
-        )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { moveDialogOpen = false }) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) }
+                }
+            }
+        }
     }
 
     // Delete confirmation dialog
     if (state.deleteConfirmForPlaylistId != null) {
-        AlertDialog(
-            onDismissRequest = viewModel::dismissDeleteConfirm,
-            title = { Text(stringResource(com.artifyws.app.R.string.pd_delete_title)) },
-            text = { Text(stringResource(com.artifyws.app.R.string.pd_delete_text, playlist.title)) },
-            confirmButton = {
-                TextButton(onClick = {
+        ModalBottomSheet(onDismissRequest = viewModel::dismissDeleteConfirm) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(com.artifyws.app.R.string.pd_delete_title))
+                Text(stringResource(com.artifyws.app.R.string.pd_delete_text, playlist.title))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = {
                     viewModel.confirmDelete()
                     onBack()
                 }) { Text(stringResource(com.artifyws.app.R.string.common_delete), color = MaterialTheme.colorScheme.error) }
-            },
-            dismissButton = { TextButton(onClick = viewModel::dismissDeleteConfirm) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) } },
-        )
+                    TextButton(onClick = viewModel::dismissDeleteConfirm) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) }
+                }
+            }
+        }
     }
 
     // Rename dialog
     state.renamePlaylistId?.let { id ->
         var title by remember(id) { mutableStateOf(playlist.title) }
-        AlertDialog(
-            onDismissRequest = viewModel::dismissRename,
-            title = { Text(stringResource(com.artifyws.app.R.string.pl_rename_title)) },
-            text = {
+        ModalBottomSheet(onDismissRequest = viewModel::dismissRename) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(com.artifyws.app.R.string.pl_rename_title))
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
@@ -1460,12 +1472,12 @@ fun PlaylistDetailScreen(
                     singleLine = true,
                     shape = RoundedCornerShape(16.dp),
                 )
-            },
-            confirmButton = {
-                TextButton(onClick = { viewModel.renamePlaylist(title) }, enabled = title.isNotBlank()) { Text(stringResource(com.artifyws.app.R.string.common_save)) }
-            },
-            dismissButton = { TextButton(onClick = viewModel::dismissRename) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) } },
-        )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { viewModel.renamePlaylist(title) }, enabled = title.isNotBlank()) { Text(stringResource(com.artifyws.app.R.string.common_save)) }
+                    TextButton(onClick = viewModel::dismissRename) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) }
+                }
+            }
+        }
     }
 
     // Export bottom sheet

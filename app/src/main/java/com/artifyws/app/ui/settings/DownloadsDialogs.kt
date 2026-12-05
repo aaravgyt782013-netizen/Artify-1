@@ -71,6 +71,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
@@ -139,10 +140,12 @@ internal fun DownloadLocationDialog(
     onReset: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(com.artifyws.app.R.string.dl_location)) },
-        text = {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(stringResource(com.artifyws.app.R.string.dl_location))
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     stringResource(com.artifyws.app.R.string.dl_location_desc),
@@ -167,14 +170,11 @@ internal fun DownloadLocationDialog(
                     )
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = onChoose) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(onClick = onChoose) {
                 Text(stringResource(com.artifyws.app.R.string.dl_location_choose))
             }
-        },
-        dismissButton = {
-            Row {
+                Row {
                 if (isCustom) {
                     TextButton(onClick = onReset) {
                         Text(stringResource(com.artifyws.app.R.string.dl_location_reset))
@@ -182,8 +182,9 @@ internal fun DownloadLocationDialog(
                 }
                 TextButton(onClick = onDismiss) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) }
             }
-        },
-    )
+            }
+        }
+    }
 }
 
 @Composable
@@ -197,10 +198,12 @@ internal fun DownloadFolderDialog(
         com.artifyws.app.data.local.sanitizeDownloadFolderName(input.ifBlank { currentFolder })
     }
     val isChanged = sanitized != currentFolder
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(com.artifyws.app.R.string.dl_folder)) },
-        text = {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(stringResource(com.artifyws.app.R.string.dl_folder))
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     stringResource(com.artifyws.app.R.string.dl_folder_desc),
@@ -224,15 +227,12 @@ internal fun DownloadFolderDialog(
                     )
                 }
             }
-        },
-        confirmButton = {
-            TextButton(
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(
                 onClick = { onConfirm(input) },
                 enabled = input.isNotBlank() && isChanged,
             ) { Text(stringResource(com.artifyws.app.R.string.common_save)) }
-        },
-        dismissButton = {
-            Row {
+                Row {
                 if (currentFolder != com.artifyws.app.data.local.DEFAULT_DOWNLOAD_FOLDER) {
                     TextButton(onClick = { onConfirm(com.artifyws.app.data.local.DEFAULT_DOWNLOAD_FOLDER) }) {
                         Text(stringResource(com.artifyws.app.R.string.common_reset))
@@ -240,8 +240,9 @@ internal fun DownloadFolderDialog(
                 }
                 TextButton(onClick = onDismiss) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) }
             }
-        },
-    )
+            }
+        }
+    }
 }
 
 @Composable
@@ -255,10 +256,12 @@ internal fun FolderOrganizationDialog(
     onUseAlbumArtistChange: (Boolean) -> Unit,
     onPrimaryOnlyChange: (Boolean) -> Unit,
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(com.artifyws.app.R.string.dl_org)) },
-        text = {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(stringResource(com.artifyws.app.R.string.dl_org))
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -327,9 +330,9 @@ internal fun FolderOrganizationDialog(
                     Switch(checked = primaryOnly, onCheckedChange = onPrimaryOnlyChange)
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(com.artifyws.app.R.string.common_done)) }
-        },
-    )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(onClick = onDismiss) { Text(stringResource(com.artifyws.app.R.string.common_done)) }
+            }
+        }
+    }
 }

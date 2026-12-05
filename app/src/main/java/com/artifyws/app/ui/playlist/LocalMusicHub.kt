@@ -1648,13 +1648,12 @@ fun LocalMusicHub(
     // Create Offline Playlist Dialog
     if (showCreatePlaylistDialog) {
         var nameInput by remember { mutableStateOf("") }
-        AlertDialog(
-            onDismissRequest = {
-                showCreatePlaylistDialog = false
-                createPlaylistSeedTracks = emptyList()
-            },
-            title = { Text(stringResource(R.string.local_new_playlist)) },
-            text = {
+        ModalBottomSheet(onDismissRequest = { showCreatePlaylistDialog = false                 createPlaylistSeedTracks = emptyList() }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.local_new_playlist))
                 OutlinedTextField(
                     value = nameInput,
                     onValueChange = { nameInput = it },
@@ -1662,9 +1661,8 @@ fun LocalMusicHub(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-            },
-            confirmButton = {
-                TextButton(
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
                     enabled = nameInput.isNotBlank(),
                     onClick = {
                         viewModel.createOfflinePlaylist(nameInput.trim(), createPlaylistSeedTracks)
@@ -1675,9 +1673,7 @@ fun LocalMusicHub(
                 ) {
                     Text(stringResource(R.string.common_save))
                 }
-            },
-            dismissButton = {
-                TextButton(
+                    TextButton(
                     onClick = {
                         showCreatePlaylistDialog = false
                         createPlaylistSeedTracks = emptyList()
@@ -1685,17 +1681,20 @@ fun LocalMusicHub(
                 ) {
                     Text(stringResource(R.string.common_cancel))
                 }
-            },
-        )
+                }
+            }
+        }
     }
 
     // Rename Offline Playlist Dialog
     renamingPlaylist?.let { target ->
         var nameInput by remember(target.id) { mutableStateOf(target.name) }
-        AlertDialog(
-            onDismissRequest = { renamingPlaylist = null },
-            title = { Text(stringResource(R.string.local_rename_playlist)) },
-            text = {
+        ModalBottomSheet(onDismissRequest = { renamingPlaylist = null }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.local_rename_playlist))
                 OutlinedTextField(
                     value = nameInput,
                     onValueChange = { nameInput = it },
@@ -1703,9 +1702,8 @@ fun LocalMusicHub(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-            },
-            confirmButton = {
-                TextButton(
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
                     enabled = nameInput.isNotBlank(),
                     onClick = {
                         viewModel.renameOfflinePlaylist(target.id, nameInput.trim())
@@ -1714,23 +1712,25 @@ fun LocalMusicHub(
                 ) {
                     Text(stringResource(R.string.common_save))
                 }
-            },
-            dismissButton = {
-                TextButton(onClick = { renamingPlaylist = null }) {
+                    TextButton(onClick = { renamingPlaylist = null }) {
                     Text(stringResource(R.string.common_cancel))
                 }
-            },
-        )
+                }
+            }
+        }
     }
 
     // Delete Offline Playlist Confirmation
     deletingPlaylist?.let { target ->
-        AlertDialog(
-            onDismissRequest = { deletingPlaylist = null },
-            title = { Text(stringResource(R.string.local_delete_playlist)) },
-            text = { Text(stringResource(R.string.local_delete_playlist_confirm, target.name)) },
-            confirmButton = {
-                TextButton(
+        ModalBottomSheet(onDismissRequest = { deletingPlaylist = null }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.local_delete_playlist))
+                Text(stringResource(R.string.local_delete_playlist_confirm, target.name))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
                     onClick = {
                         viewModel.deleteOfflinePlaylist(target.id)
                         if ((detailRoute as? LocalDetailRoute.OfflinePlaylistDetail)?.playlistId == target.id) {
@@ -1741,13 +1741,12 @@ fun LocalMusicHub(
                 ) {
                     Text(stringResource(R.string.local_delete_playlist), color = MaterialTheme.colorScheme.error)
                 }
-            },
-            dismissButton = {
-                TextButton(onClick = { deletingPlaylist = null }) {
+                    TextButton(onClick = { deletingPlaylist = null }) {
                     Text(stringResource(R.string.common_cancel))
                 }
-            },
-        )
+                }
+            }
+        }
     }
 }
 

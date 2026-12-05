@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.settings
 
 import androidx.compose.animation.animateContentSize
@@ -19,6 +21,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -173,20 +176,22 @@ internal fun ScrobblerIntegrationCard(
     }
 
     if (showDisconnectConfirm) {
-        AlertDialog(
-            onDismissRequest = { showDisconnectConfirm = false },
-            title = { Text(stringResource(R.string.set_scrobbler_disconnect_title, service.displayName)) },
-            text = { Text(stringResource(R.string.set_scrobbler_disconnect_text)) },
-            confirmButton = {
-                TextButton(onClick = {
+        ModalBottomSheet(onDismissRequest = { showDisconnectConfirm = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.set_scrobbler_disconnect_title, service.displayName))
+                Text(stringResource(R.string.set_scrobbler_disconnect_text))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = {
                     showDisconnectConfirm = false
                     onDisconnect()
                 }) { Text(stringResource(R.string.common_disconnect)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDisconnectConfirm = false }) { Text(stringResource(R.string.common_cancel)) }
-            },
-        )
+                    TextButton(onClick = { showDisconnectConfirm = false }) { Text(stringResource(R.string.common_cancel)) }
+                }
+            }
+        }
     }
 }
 

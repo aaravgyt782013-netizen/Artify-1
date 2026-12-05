@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.settings.autoeq
 
 import android.content.Intent
@@ -970,10 +972,12 @@ private fun ImportPeqDialog(
         }
     }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.autoeq_import_title)) },
-        text = {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(stringResource(R.string.autoeq_import_title))
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(
@@ -1014,9 +1018,8 @@ private fun ImportPeqDialog(
                     } else null,
                 )
             }
-        },
-        confirmButton = {
-            Button(
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
                 onClick = {
                     if (onImport(text)) {
                         onDismiss()
@@ -1028,11 +1031,10 @@ private fun ImportPeqDialog(
             ) {
                 Text(stringResource(R.string.autoeq_import_apply))
             }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
+                TextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.common_cancel))
             }
-        },
-    )
+            }
+        }
+    }
 }

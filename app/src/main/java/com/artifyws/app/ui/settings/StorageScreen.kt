@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.settings
 
 import android.text.format.Formatter
@@ -34,6 +36,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SnackbarHostState
@@ -135,29 +138,33 @@ fun StorageScreen(
     }
 
     if (showClearCacheDialog) {
-        AlertDialog(
-            onDismissRequest = { showClearCacheDialog = false },
-            title = { Text(stringResource(R.string.storage_clear_cache_title)) },
-            text = { Text(stringResource(R.string.storage_clear_cache_message)) },
-            confirmButton = {
-                TextButton(onClick = {
+        ModalBottomSheet(onDismissRequest = { showClearCacheDialog = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.storage_clear_cache_title))
+                Text(stringResource(R.string.storage_clear_cache_message))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = {
                     showClearCacheDialog = false
                     viewModel.clearCache()
                 }) { Text(stringResource(R.string.storage_clear_cache)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showClearCacheDialog = false }) {
+                    TextButton(onClick = { showClearCacheDialog = false }) {
                     Text(stringResource(android.R.string.cancel))
                 }
-            },
-        )
+                }
+            }
+        }
     }
 
     if (showDeleteDownloadsDialog) {
-        AlertDialog(
-            onDismissRequest = { showDeleteDownloadsDialog = false },
-            title = { Text(stringResource(R.string.storage_delete_downloads_title)) },
-            text = {
+        ModalBottomSheet(onDismissRequest = { showDeleteDownloadsDialog = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.storage_delete_downloads_title))
                 Text(
                     stringResource(
                         R.string.storage_delete_downloads_message,
@@ -165,41 +172,41 @@ fun StorageScreen(
                         Formatter.formatShortFileSize(context, state.downloadBytes),
                     ),
                 )
-            },
-            confirmButton = {
-                TextButton(
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
                     onClick = {
                         showDeleteDownloadsDialog = false
                         viewModel.deleteDownloadedMusic()
                     },
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                 ) { Text(stringResource(R.string.storage_delete_downloads)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDeleteDownloadsDialog = false }) {
+                    TextButton(onClick = { showDeleteDownloadsDialog = false }) {
                     Text(stringResource(android.R.string.cancel))
                 }
-            },
-        )
+                }
+            }
+        }
     }
 
     pendingCacheLimit?.let { newLimit ->
-        AlertDialog(
-            onDismissRequest = resetCacheLimitSelection,
-            title = { Text(stringResource(R.string.storage_limit_warning_title)) },
-            text = { Text(stringResource(R.string.storage_limit_warning)) },
-            confirmButton = {
-                TextButton(onClick = {
+        ModalBottomSheet(onDismissRequest = resetCacheLimitSelection) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.storage_limit_warning_title))
+                Text(stringResource(R.string.storage_limit_warning))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = {
                     pendingCacheLimit = null
                     viewModel.setCacheLimit(newLimit)
                 }) { Text(stringResource(R.string.storage_limit_confirm)) }
-            },
-            dismissButton = {
-                TextButton(onClick = resetCacheLimitSelection) {
+                    TextButton(onClick = resetCacheLimitSelection) {
                     Text(stringResource(android.R.string.cancel))
                 }
-            },
-        )
+                }
+            }
+        }
     }
 
     Scaffold(

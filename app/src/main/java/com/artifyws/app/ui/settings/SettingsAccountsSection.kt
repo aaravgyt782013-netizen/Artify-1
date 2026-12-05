@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.settings
 
 import androidx.compose.material3.HorizontalDivider
@@ -613,17 +615,21 @@ internal fun LastFmIntegrationCard(
     }
 
     if (showDisconnectConfirm) {
-        AlertDialog(
-            onDismissRequest = { showDisconnectConfirm = false },
-            title = { Text(stringResource(R.string.set_lfm_disc_title)) },
-            text = { Text(stringResource(R.string.set_lfm_disc_text)) },
-            confirmButton = {
-                TextButton(onClick = {
+        ModalBottomSheet(onDismissRequest = { showDisconnectConfirm = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.set_lfm_disc_title))
+                Text(stringResource(R.string.set_lfm_disc_text))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = {
                     showDisconnectConfirm = false
                     onDisconnect()
                 }) { Text(stringResource(R.string.set_lfm_disc_btn)) }
-            },
-            dismissButton = { TextButton(onClick = { showDisconnectConfirm = false }) { Text(stringResource(R.string.common_cancel)) } },
-        )
+                    TextButton(onClick = { showDisconnectConfirm = false }) { Text(stringResource(R.string.common_cancel)) }
+                }
+            }
+        }
     }
 }

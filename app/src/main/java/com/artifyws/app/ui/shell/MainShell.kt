@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.shell
 
 import android.os.Build
@@ -363,25 +365,16 @@ fun MainShell(
 
     if (shouldShowLoginPrompt) {
         var dontShowAgain by remember { mutableStateOf(false) }
-        AlertDialog(
-            onDismissRequest = {
-                if (dontShowAgain) mainShellViewModel.setSuppressYouTubeLoginPrompt(true)
-                promptDismissedThisSession = true
-            },
-            shape = RoundedCornerShape(28.dp),
-            containerColor = if (LocalLiquidGlass.current) {
-                MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.85f)
-            } else {
-                MaterialTheme.colorScheme.surfaceContainerHigh
-            },
-            title = {
+        ModalBottomSheet(onDismissRequest = { if (dontShowAgain) mainShellViewModel.setSuppressYouTubeLoginPrompt(true)                 promptDismissedThisSession = true }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
                 Text(
                     text = "Get better recommendations",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                 )
-            },
-            text = {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     Text(
                         text = "Log in to YouTube Music, or create a free account, to get personalized songs and queues.",
@@ -406,9 +399,8 @@ fun MainShell(
                         )
                     }
                 }
-            },
-            confirmButton = {
-                Button(
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
                     onClick = {
                         if (dontShowAgain) mainShellViewModel.setSuppressYouTubeLoginPrompt(true)
                         promptDismissedThisSession = true
@@ -418,9 +410,7 @@ fun MainShell(
                 ) {
                     Text("Take me to YT Music login")
                 }
-            },
-            dismissButton = {
-                TextButton(
+                    TextButton(
                     onClick = {
                         if (dontShowAgain) mainShellViewModel.setSuppressYouTubeLoginPrompt(true)
                         promptDismissedThisSession = true
@@ -428,8 +418,9 @@ fun MainShell(
                 ) {
                     Text("OK, thanks")
                 }
-            },
-        )
+                }
+            }
+        }
     }
 
     val backgroundColor = MaterialTheme.colorScheme.background
@@ -1235,11 +1226,11 @@ private fun JoinSupportDialog(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        shape = RoundedCornerShape(24.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        title = {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -1289,8 +1280,6 @@ private fun JoinSupportDialog(
                     )
                 }
             }
-        },
-        text = {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -1413,9 +1402,8 @@ private fun JoinSupportDialog(
                     }
                 }
             }
-        },
-        confirmButton = {
-            FilledTonalButton(
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilledTonalButton(
                 onClick = onDismiss,
                 shape = RoundedCornerShape(14.dp),
             ) {
@@ -1425,8 +1413,9 @@ private fun JoinSupportDialog(
                     fontWeight = FontWeight.SemiBold,
                 )
             }
-        },
-    )
+            }
+        }
+    }
 }
 
 private fun openInstagramProfile(context: android.content.Context) {

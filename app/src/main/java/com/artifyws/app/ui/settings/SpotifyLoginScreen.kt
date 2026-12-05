@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.settings
 
 import android.annotation.SuppressLint
@@ -49,6 +51,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -569,10 +572,12 @@ fun SpotifyLoginScreen(
         }
 
         if (showManualDialog) {
-            AlertDialog(
-                onDismissRequest = { showManualDialog = false },
-                title = { Text("Manual sp_dc Entry") },
-                text = {
+            ModalBottomSheet(onDismissRequest = { showManualDialog = false }) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text("Manual sp_dc Entry")
                     Column {
                         Text(
                             "Paste your Spotify 'sp_dc' cookie value from your web browser developer tools:",
@@ -588,9 +593,8 @@ fun SpotifyLoginScreen(
                             singleLine = true,
                         )
                     }
-                },
-                confirmButton = {
-                    Button(
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
                         onClick = {
                             if (manualSpDcInput.isNotBlank()) {
                                 viewModel.saveSpdc(manualSpDcInput.trim()) { outcome ->
@@ -606,13 +610,12 @@ fun SpotifyLoginScreen(
                     ) {
                         Text("Save")
                     }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showManualDialog = false }) {
+                        TextButton(onClick = { showManualDialog = false }) {
                         Text("Cancel")
                     }
-                },
-            )
+                    }
+                }
+            }
         }
     }
 }
