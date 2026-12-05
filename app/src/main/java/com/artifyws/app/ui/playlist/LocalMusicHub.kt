@@ -1648,7 +1648,10 @@ fun LocalMusicHub(
     // Create Offline Playlist Dialog
     if (showCreatePlaylistDialog) {
         var nameInput by remember { mutableStateOf("") }
-        ModalBottomSheet(onDismissRequest = { showCreatePlaylistDialog = false                 createPlaylistSeedTracks = emptyList() }) {
+        ModalBottomSheet(onDismissRequest = {
+            showCreatePlaylistDialog = false
+            createPlaylistSeedTracks = emptyList()
+        }) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),

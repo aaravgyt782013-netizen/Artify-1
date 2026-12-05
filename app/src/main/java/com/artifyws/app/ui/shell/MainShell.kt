@@ -365,7 +365,10 @@ fun MainShell(
 
     if (shouldShowLoginPrompt) {
         var dontShowAgain by remember { mutableStateOf(false) }
-        ModalBottomSheet(onDismissRequest = { if (dontShowAgain) mainShellViewModel.setSuppressYouTubeLoginPrompt(true)                 promptDismissedThisSession = true }) {
+        ModalBottomSheet(onDismissRequest = {
+            if (dontShowAgain) mainShellViewModel.setSuppressYouTubeLoginPrompt(true)
+            promptDismissedThisSession = true
+        }) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
