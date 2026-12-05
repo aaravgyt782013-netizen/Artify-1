@@ -10,13 +10,14 @@ CREATE TABLE IF NOT EXISTS artify_users (
   email_verified boolean NOT NULL DEFAULT false,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT artify_user_has_login CHECK (password_hash IS NOT NULL OR discord_id IS NOT NULL)
+  CONSTRAINT artify_user_has_login CHECK (password_hash IS NOT NULL OR discord_id IS NOT NULL OR google_id IS NOT NULL)
 );
 
 -- Migration for databases created before bio/picture_url existed. The API also
 -- runs these idempotently at cold start, so this block is optional but safe.
 ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS bio text;
 ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS picture_url text;
+ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS google_id text;
 
 CREATE TABLE IF NOT EXISTS artify_email_verifications (
   email text PRIMARY KEY,

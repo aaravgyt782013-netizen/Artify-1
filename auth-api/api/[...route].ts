@@ -31,6 +31,20 @@ function ensureProfileColumns(): Promise<void> {
       await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS bio text`;
       await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS picture_url text`;
       await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS google_id text`;
+      // Databases created before Google login carry a login constraint that
+      // only knows password + Discord, so a Google-only user is rejected at
+      // INSERT ("violates check constraint artify_user_has_login"). Rebuild
+      // it once per process when the definition predates google_id.
+      const constraintRows = await sql`
+        SELECT pg_get_constraintdef(oid) AS def
+        FROM pg_constraint
+        WHERE conname = 'artify_user_has_login' AND conrelid = 'artify_users'::regclass
+      `;
+      const constraintDef = String((constraintRows[0] as { def?: string } | undefined)?.def ?? "");
+      if (constraintDef && !constraintDef.includes("google_id")) {
+        await sql`ALTER TABLE artify_users DROP CONSTRAINT artify_user_has_login`;
+        await sql`ALTER TABLE artify_users ADD CONSTRAINT artify_user_has_login CHECK (password_hash IS NOT NULL OR discord_id IS NOT NULL OR google_id IS NOT NULL)`;
+      }
     })();
     profileColumnsReady.catch(() => { profileColumnsReady = null; });
   }
