@@ -305,7 +305,9 @@ private data class AdminStat(val label: String, val value: String, val accent: C
 @Composable
 private fun OverviewTab(state: AdminUiState) {
     if (state.loading && state.totalUsers == 0) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            com.artifyws.app.ui.common.ExpressiveLoadingIndicator(message = "Loading dashboard…")
+        }
         return
     }
     val stats = listOf(
@@ -527,9 +529,9 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
 
         data class UserSlot(val label: String, val hex: String, val fallback: Color, val set: (String) -> Unit)
         val slots = listOf(
-            UserSlot("Primary", p, Color(0xFFFFD34D)) { p = it },
-            UserSlot("Secondary", sec, Color(0xFFFFB74D)) { sec = it },
-            UserSlot("Tertiary", ter, Color(0xFF5FC9F3)) { ter = it },
+            UserSlot("Primary", p, Color(0xFF4D9FFF)) { p = it },
+            UserSlot("Secondary", sec, Color(0xFFFFD34D)) { sec = it },
+            UserSlot("Tertiary", ter, Color(0xFFFFB74D)) { ter = it },
             UserSlot("Background", bg, Color(0xFF050505)) { bg = it },
             UserSlot("Surface", sf, Color(0xFF050505)) { sf = it },
         )

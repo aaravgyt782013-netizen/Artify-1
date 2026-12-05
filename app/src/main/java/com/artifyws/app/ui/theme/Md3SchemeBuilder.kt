@@ -288,17 +288,17 @@ object Md3SchemeBuilder {
 
     /**
      * Artify Signature Dark Scheme — the default Artify brand palette:
-     * pure black surfaces, yellow primary accents, amber secondary accents.
+     * pure black background, blue primary, yellow accent.
      */
     fun buildArtifyDarkScheme(
         amoled: Boolean,
         @Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false,
         useLegacyColors: Boolean = false,
     ): ColorScheme {
-        val brandRed = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.primary.value) ?: Color(0xFFFFD34D)
-        val deepRed = Color(0xFF3A2B00)
-        val brandGreen = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.secondary.value) ?: Color(0xFFFFB74D)
-        val deepGreen = Color(0xFF3D2600)
+        val brandRed = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.primary.value) ?: Color(0xFF4D9FFF)
+        val deepRed = Color(0xFF0A2C4F)
+        val brandGreen = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.secondary.value) ?: Color(0xFFFFD34D)
+        val deepGreen = Color(0xFF3A2B00)
         val remoteTertiary = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.tertiary.value)
 
         // Signature theme is always black; the AMOLED switch only shifts the
@@ -321,7 +321,7 @@ object Md3SchemeBuilder {
             secondaryContainer = Color(0xFF0B5227),
             onSecondaryContainer = Color(0xFF9CF6B7),
 
-            tertiary = remoteTertiary ?: Color(0xFF2E9E5B),
+            tertiary = remoteTertiary ?: Color(0xFFFFB74D),
             onTertiary = Color(0xFF00240F),
             tertiaryContainer = Color(0xFF0A4D29),
             onTertiaryContainer = Color(0xFFA9F2C3),

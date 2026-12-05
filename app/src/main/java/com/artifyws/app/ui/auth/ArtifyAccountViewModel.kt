@@ -69,15 +69,19 @@ class ArtifyAccountViewModel @Inject constructor(
     init {
         loadCachedProfile()
         refreshProfile(showError = false)
-        viewModelScope.launch {
+            viewModelScope.launch {
             callback.pending.collect { pending ->
                 if (pending == null) return@collect
                 callback.consume(pending.code)
                 val result = runCatching {
+                    // Cold Render instances can take 50s+ to wake; never let
+                    // the spinner run forever — time out with a clear message.
                     when (pending.provider) {
-                        com.artifyws.app.data.auth.ArtifyAuthProvider.GOOGLE -> api.googleExchange(pending.code)
-                        com.artifyws.app.data.auth.ArtifyAuthProvider.DISCORD -> api.discordExchange(pending.code)
-                    }
+                        com.artifyws.app.data.auth.ArtifyAuthProvider.GOOGLE ->
+                            kotlinx.coroutines.withTimeoutOrNull(25_000L) { api.googleExchange(pending.code) }
+                        com.artifyws.app.data.auth.ArtifyAuthProvider.DISCORD ->
+                            kotlinx.coroutines.withTimeoutOrNull(25_000L) { api.discordExchange(pending.code) }
+                    } ?: error("Sign-in took too long — the service may be waking up. Please try again.")
                 }
                 result.onSuccess { completeLogin(it) }
                     .onFailure { showError(it) }
@@ -123,7 +127,10 @@ class ArtifyAccountViewModel @Inject constructor(
         }.getOrNull()
 
         if (!nativeToken.isNullOrBlank()) {
-            completeLogin(api.googleNative(nativeToken))
+            // Same guard as the browser path: bounded wait + clear retry message.
+            val nativeResult = kotlinx.coroutines.withTimeoutOrNull(25_000L) { api.googleNative(nativeToken) }
+                ?: error("Sign-in took too long — the service may be waking up. Please try again.")
+            completeLogin(nativeResult)
             return@runRequest
         }
 
