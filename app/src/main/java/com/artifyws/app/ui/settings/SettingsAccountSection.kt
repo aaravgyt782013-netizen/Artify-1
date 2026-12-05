@@ -20,11 +20,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AlternateEmail
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Logout
 import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -112,14 +112,14 @@ internal fun ArtifyAccountSection(accountViewModel: ArtifyAccountViewModel) {
                         position = position,
                     )
                     1 -> SettingsActionCard(
-                        icon = Icons.Rounded.PhotoCamera,
+                        icon = Icons.Rounded.AlternateEmail,
                         iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                         iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                        title = "Continue with Instagram",
-                        subtitle = "Sign in with your Instagram account",
+                        title = "Continue with Google",
+                        subtitle = "Sign in with your Google account",
                         onClick = {
                             localError = null
-                            accountViewModel.beginInstagramLogin()
+                            accountViewModel.beginGoogleLogin()
                         },
                         position = position,
                     )

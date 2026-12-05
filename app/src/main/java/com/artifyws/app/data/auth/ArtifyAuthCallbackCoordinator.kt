@@ -8,7 +8,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /** Which Artify sign-in provider a pending deep-link OAuth code belongs to. */
-enum class ArtifyAuthProvider { DISCORD, INSTAGRAM }
+enum class ArtifyAuthProvider { DISCORD, GOOGLE }
 
 data class PendingAuthCode(val code: String, val provider: ArtifyAuthProvider)
 
@@ -23,7 +23,7 @@ class ArtifyAuthCallbackCoordinator @Inject constructor() {
         val code = uri.getQueryParameter("code") ?: return
         if (code.length !in 20..200) return
         val provider = when (uri.getQueryParameter("provider")) {
-            "instagram" -> ArtifyAuthProvider.INSTAGRAM
+            "google" -> ArtifyAuthProvider.GOOGLE
             else -> ArtifyAuthProvider.DISCORD
         }
         _pending.value = PendingAuthCode(code, provider)

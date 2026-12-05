@@ -47,7 +47,7 @@ import com.artifyws.app.ui.common.adaptiveContentWidth
 fun LoginScreen(
     onLoginWithYouTube: () -> Unit,
     onDiscordLogin: () -> Unit,
-    onInstagramLogin: () -> Unit,
+    onGoogleLogin: () -> Unit,
     accountState: ArtifyAccountUiState = ArtifyAccountUiState(),
     onDismissAccountMessage: () -> Unit = {},
     onDismissError: (() -> Unit)? = null,
@@ -89,8 +89,8 @@ fun LoginScreen(
                             Text("Continue with Discord")
                         }
                         Spacer(Modifier.height(10.dp))
-                        OutlinedButton(onClick = { localError = null; onInstagramLogin() }, enabled = !isBusy && !accountState.busy, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().height(54.dp)) {
-                            Text("Continue with Instagram")
+                        OutlinedButton(onClick = { localError = null; onGoogleLogin() }, enabled = !isBusy && !accountState.busy, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().height(54.dp)) {
+                            Text("Continue with Google")
                         }
                         if (accountState.busy) {
                             Spacer(Modifier.height(12.dp))

@@ -162,17 +162,17 @@ def main() -> int:
     status, body = request("POST", "auth/password/change", {"current_password": "a", "new_password": "b"})
     check("password/change (no token)", "401", status == 401, f"{status} {body[:80]}")
 
-    # H2. Instagram sign-in start (may be 503 while INSTAGRAM_* env vars are unset)
-    status, body = request("GET", "auth/instagram/start")
-    ig_url = ""
+    # H2. Google sign-in start (may be 503 while GOOGLE_* env vars are unset)
+    status, body = request("GET", "auth/google/start")
+    g_url = ""
     try:
-        ig_url = json.loads(body).get("authorization_url", "")
+        g_url = json.loads(body).get("authorization_url", "")
     except ValueError:
         pass
     check(
-        "instagram start",
-        "200 + authorize URL (or 503 unconfigured)",
-        (status == 200 and ig_url.startswith("https://www.instagram.com/oauth/authorize")) or (status == 503),
+        "google start",
+        "200 + accounts.google.com URL (or 503 unconfigured)",
+        (status == 200 and g_url.startswith("https://accounts.google.com/o/oauth2")) or (status == 503),
         f"{status} {body[:90]}",
     )
 

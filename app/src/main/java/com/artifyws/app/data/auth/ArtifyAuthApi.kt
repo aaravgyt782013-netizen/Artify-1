@@ -19,10 +19,10 @@ class ArtifyAuthApi @Inject constructor(
     suspend fun discordExchange(code: String) =
         post("auth/discord/exchange", JSONObject().put("code", code))
 
-    suspend fun instagramStart(): JSONObject = request("GET", "auth/instagram/start")
+    suspend fun googleStart(): JSONObject = request("GET", "auth/google/start")
 
-    suspend fun instagramExchange(code: String) =
-        post("auth/instagram/exchange", JSONObject().put("code", code))
+    suspend fun googleExchange(code: String) =
+        post("auth/google/exchange", JSONObject().put("code", code))
 
     suspend fun me(token: String) = request("GET", "auth/me", token)
 

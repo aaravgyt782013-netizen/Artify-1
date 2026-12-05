@@ -61,7 +61,7 @@ class ArtifyAccountViewModel @Inject constructor(
                 callback.consume(pending.code)
                 val result = runCatching {
                     when (pending.provider) {
-                        com.artifyws.app.data.auth.ArtifyAuthProvider.INSTAGRAM -> api.instagramExchange(pending.code)
+                        com.artifyws.app.data.auth.ArtifyAuthProvider.GOOGLE -> api.googleExchange(pending.code)
                         com.artifyws.app.data.auth.ArtifyAuthProvider.DISCORD -> api.discordExchange(pending.code)
                     }
                 }
@@ -79,14 +79,12 @@ class ArtifyAccountViewModel @Inject constructor(
         _state.value = _state.value.copy(message = "Finish signing in with Discord in your browser.")
     }
 
-    fun beginInstagramLogin() = runRequest {
-        val result = api.instagramStart()
+    fun beginGoogleLogin() = runRequest {
+        val result = api.googleStart()
         val url = result.optString("authorization_url")
-        check(url.startsWith("https://www.instagram.com/oauth/authorize") || url.startsWith("https://api.instagram.com/oauth/authorize")) {
-            "Instagram sign-in link was not returned."
-        }
+        check(url.startsWith("https://accounts.google.com/o/oauth2")) { "Google sign-in link was not returned." }
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        _state.value = _state.value.copy(message = "Finish signing in with Instagram in your browser.")
+        _state.value = _state.value.copy(message = "Finish signing in with Google in your browser.")
     }
 
     /** Re-syncs the profile from the server. [showError] = surface failures as UI messages. */
