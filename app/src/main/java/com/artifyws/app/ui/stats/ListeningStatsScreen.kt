@@ -177,7 +177,7 @@ fun ListeningStatsScreen(
                             Icon(Icons.Rounded.BarChart, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(40.dp))
                             Text("Your next listen starts the story", style = MaterialTheme.typography.titleLarge)
                             Text(if (state.selectedSource == HomeStatsSource.LOCAL)
-                                "Play music in Artify, or save your ListenBrainz history from Settings → Scrobblers → ListenBrainz."
+                                "Play music in Aaravune, or save your ListenBrainz history from Settings → Scrobblers → ListenBrainz."
                                 else "There are no dated listens in this range. Try All Time or choose another source.",
                                 style = MaterialTheme.typography.bodyMedium)
                         }

@@ -188,7 +188,7 @@ class ArtifyAccountViewModel @Inject constructor(
     }
 
     private fun showError(error: Throwable) {
-        _state.value = _state.value.copy(message = error.message ?: "Artify sign-in failed.")
+        _state.value = _state.value.copy(message = error.message ?: "Aaravune sign-in failed.")
     }
 }
 

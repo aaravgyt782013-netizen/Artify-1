@@ -541,9 +541,18 @@ private fun RootNavHost(navController: NavHostController) {
                     onOpenSpotifyTokenImport = { navController.navigate(Screen.SpotifyTokenImport.route) },
                     onOpenExternalImport = { navController.navigate(Screen.ExternalPlaylistImport.route) },
                     onOpenJam = { navController.navigate(Screen.Jam.createRoute()) },
+                    onOpenAdminPanel = { navController.navigate(Screen.AdminPanel.route) },
                 )
             }
         }
+
+      composable(Screen.AdminPanel.route) { backStackEntry ->
+      PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+      com.artifyws.app.ui.admin.AdminPanelScreen(
+      onBack = { navController.safePopBackStack(backStackEntry) },
+      )
+      }
+      }
 
       composable(Screen.SpotifyLogin.route) { backStackEntry ->
       PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
@@ -869,7 +878,7 @@ private fun LaunchGate() {
                 )
             }
             Spacer(Modifier.height(18.dp))
-            Text("Artify", style = MaterialTheme.typography.headlineSmall)
+            Text("Aaravune", style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(20.dp))
             ExpressiveLoadingIndicator(message = "Preparing your music")
         }

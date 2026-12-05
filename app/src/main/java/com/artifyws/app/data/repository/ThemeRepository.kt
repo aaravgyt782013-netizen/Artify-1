@@ -78,6 +78,7 @@ class ThemeRepository @Inject constructor(
     private val paletteExtractor: NowPlayingPaletteExtractor,
     private val artworkRepository: ArtworkRepository,
     private val homeRepository: HomeRepository,
+    private val remoteConfigRepository: com.artifyws.app.data.admin.RemoteConfigRepository,
     private val applicationScope: CoroutineScope,
 ) {
     /** Hex captured from the device wallpaper, when accentMode == DYNAMIC and
@@ -245,7 +246,8 @@ class ThemeRepository @Inject constructor(
         settingsPreferences.settings.distinctUntilChangedBy {
             Triple(it.dynamicNowPlayingEnabled, it.useCustomFont, it.useBoldFont)
         },
-    ) { prefs: ThemePrefs, dynamic: String?, nowPlaying: ArtworkAccent?, misc: MiscSettings ->
+        remoteConfigRepository.revision,
+    ) { prefs: ThemePrefs, dynamic: String?, nowPlaying: ArtworkAccent?, misc: MiscSettings, _ ->
         val isAmoled = prefs.amoled
         val isGlass = prefs.liquidGlass
         val isArtify = prefs.lastWaveTheme

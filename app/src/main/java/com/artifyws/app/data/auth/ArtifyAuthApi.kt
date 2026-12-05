@@ -26,6 +26,36 @@ class ArtifyAuthApi @Inject constructor(
 
     suspend fun me(token: String) = request("GET", "auth/me", token)
 
+    // ---- Admin panel (server decides by ADMIN_EMAILS allowlist + session JWT) ----
+
+    suspend fun adminStats(token: String) = request("GET", "auth/admin/stats", token)
+
+    suspend fun adminUsers(token: String, query: String = "", limit: Int = 50): JSONObject {
+        val suffix = if (query.isBlank()) "?limit=$limit" else "?query=${android.net.Uri.encode(query)}&limit=$limit"
+        return request("GET", "auth/admin/users$suffix", token)
+    }
+
+    suspend fun adminGetConfig(token: String) = request("GET", "auth/admin/config", token)
+
+    suspend fun adminSetConfig(token: String, key: String, value: JSONObject) =
+        post("auth/admin/config/set", JSONObject().put("key", key).put("value", value), token)
+
+    suspend fun adminBan(token: String, email: String, reason: String) =
+        post("auth/admin/ban", JSONObject().put("email", email.trim()).put("reason", reason), token)
+
+    suspend fun adminUnban(token: String, email: String) =
+        post("auth/admin/unban", JSONObject().put("email", email.trim()), token)
+
+    /** Public remote config every app fetches on launch (theme, announcement, update override). */
+    suspend fun fetchAppConfig(): JSONObject = request("GET", "config/app")
+
+    /** Anonymous live-usage ping (random per-install session id, no account data). */
+    suspend fun heartbeat(sessionId: String, playing: Boolean, version: String) =
+        post(
+            "analytics/heartbeat",
+            JSONObject().put("session_id", sessionId).put("playing", playing).put("version", version),
+        )
+
     /** Edits the account profile. Absent fields keep their value; [clearPicture] removes the picture. */
     suspend fun updateProfile(
         token: String,
@@ -59,7 +89,7 @@ class ArtifyAuthApi @Inject constructor(
                 val raw = response.body?.string().orEmpty()
                 val payload = runCatching { JSONObject(raw) }.getOrElse { JSONObject() }
                 if (!response.isSuccessful) {
-                    throw IllegalStateException(payload.optString("error").ifBlank { "Artify sign-in failed (${response.code})." })
+                    throw IllegalStateException(payload.optString("error").ifBlank { "Aaravune sign-in failed (${response.code})." })
                 }
                 payload
             }

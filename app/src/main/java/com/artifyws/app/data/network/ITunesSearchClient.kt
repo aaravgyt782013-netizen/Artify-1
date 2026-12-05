@@ -212,7 +212,7 @@ class ITunesSearchClient @Inject constructor(
     }
 
     companion object {
-        private const val USER_AGENT = "Artify"
+        private const val USER_AGENT = "Aaravune"
         private const val MAX_DURATION_DIFF_MS = 12_000L
     }
 }

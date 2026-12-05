@@ -134,6 +134,6 @@ class PrefetchResolver(
     }
 
     private companion object {
-        const val TAG = "ArtifyResolver"
+        const val TAG = "AaravuneResolver"
     }
 }

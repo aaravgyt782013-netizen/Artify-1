@@ -157,7 +157,7 @@ class FeedRepository @Inject constructor(
     @Volatile private var cached: Pair<String, FeedData>? = null
     private val artistEntityCache = ConcurrentHashMap<String, FeedArtist>()
 
-    // ---- "New on Artify" daily catalog (yt-dlp workflow output) ----
+    // ---- "New on Aaravune" daily catalog (yt-dlp workflow output) ----
     private suspend fun fetchNewOnArtify(): List<YouTubeMusicTrack> {
         cachedNewOnArtify?.let { (at, items) ->
             if (System.currentTimeMillis() - at < NEW_ON_ARTIFY_TTL_MILLIS) return items

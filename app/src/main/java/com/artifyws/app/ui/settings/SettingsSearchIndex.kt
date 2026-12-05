@@ -276,7 +276,7 @@ object SettingsSearchIndex {
                 SettingsEntry(
                     id = "audio.stop_on_recents",
                     title = "Stop Playback When Swiped Away",
-                    subtitle = "Stop music when Artify is removed from Recents",
+                    subtitle = "Stop music when Aaravune is removed from Recents",
                     keywords = listOf(
                         "recents", "swipe", "swipe away", "stop playback", "background playback",
                         "continue playing", "task removed", "kill app", "close app"
@@ -498,7 +498,7 @@ object SettingsSearchIndex {
             add(
                 SettingsEntry(
                     id = "appearance.lastwave_theme",
-                    title = "Artify Signature Theme",
+                    title = "Aaravune Signature Theme",
                     subtitle = "Signature black, red and green brand palette",
                     keywords = listOf(
                         "lastwave theme", "brand theme", "special theme", "logo theme", "red",
@@ -1091,7 +1091,7 @@ object SettingsSearchIndex {
                 SettingsEntry(
                     id = "youtube.shown_playlists",
                     title = "Show / Hide Account Playlists",
-                    subtitle = "Control which playlists from your YouTube account appear in Artify",
+                    subtitle = "Control which playlists from your YouTube account appear in Aaravune",
                     keywords = listOf(
                         "show playlists", "hide playlists", "visibility", "account playlists",
                         "library visibility", "filter playlists"
@@ -1511,7 +1511,7 @@ object SettingsSearchIndex {
                 SettingsEntry(
                     id = "backup.restore",
                     title = "Restore from Backup",
-                    subtitle = "Import a previously saved Artify backup file to restore settings & playlists",
+                    subtitle = "Import a previously saved Aaravune backup file to restore settings & playlists",
                     keywords = listOf(
                         "restore", "import backup", "recover data", "load backup", "restore playlists",
                         "restore settings", "json restore"

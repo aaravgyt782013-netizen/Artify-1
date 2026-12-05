@@ -37,6 +37,99 @@ function ensureProfileColumns(): Promise<void> {
   return profileColumnsReady;
 }
 
+// Ban columns + audit trail for the anti-abuse layer. Memoized like
+// ensureProfileColumns so the DDL runs once per cold start.
+let securityTablesReady: Promise<void> | null = null;
+function ensureSecurityColumns(): Promise<void> {
+  if (!securityTablesReady) {
+    securityTablesReady = (async () => {
+      const sql = db();
+      await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS banned_at timestamptz`;
+      await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS ban_reason text`;
+      await sql`CREATE TABLE IF NOT EXISTS artify_audit_log (
+        id bigserial PRIMARY KEY,
+        created_at timestamptz NOT NULL DEFAULT now(),
+        ip text,
+        user_id text,
+        action text NOT NULL,
+        details text
+      )`;
+      await sql`CREATE INDEX IF NOT EXISTS artify_audit_log_created_idx ON artify_audit_log (created_at DESC)`;
+      await sql`CREATE TABLE IF NOT EXISTS artify_admin_config (
+        key text PRIMARY KEY,
+        value jsonb NOT NULL,
+        updated_at timestamptz NOT NULL DEFAULT now(),
+        updated_by text
+      )`;
+      await sql`CREATE TABLE IF NOT EXISTS artify_heartbeats (
+        session_id text PRIMARY KEY,
+        playing boolean NOT NULL DEFAULT false,
+        version text,
+        ip text,
+        seen_at timestamptz NOT NULL DEFAULT now()
+      )`;
+      await sql`CREATE INDEX IF NOT EXISTS artify_heartbeats_seen_idx ON artify_heartbeats (seen_at DESC)`;
+    })();
+    securityTablesReady.catch(() => { securityTablesReady = null; });
+  }
+  return securityTablesReady;
+}
+
+// Fire-and-forget security event log; logging must never break a request.
+async function audit(ip: string | null, userId: string | null, action: string, details: string | null) {
+  try {
+    await db()`INSERT INTO artify_audit_log (ip, user_id, action, details) VALUES (${ip}, ${userId}, ${action}, ${details})`;
+  } catch { /* ignore */ }
+}
+
+// Known attack-tool user agents are refused outright. Browsers, the Artify
+// app and normal scripts never match these.
+const BLOCKED_AGENTS = /sqlmap|nikto|nmap|masscan|zgrab|nuclei|ffuf|wfuzz|dirbuster|gobuster|hydra|acunetix|nessus|openvas|wpscan|arachni|whatweb|w3af/i;
+
+// Failed sign-ins (wrong password, invalid/expired OAuth codes) feed a
+// per-IP counter; the 10th failure within 15 minutes locks that IP out of
+// sign-in endpoints until the window passes.
+async function registerAuthFailure(ip: string) {
+  const stillAllowed = await rateLimit(`fail:${ip}`, 9, 15);
+  if (!stillAllowed) await audit(ip, null, "signin-lockout", ">=10 failures in 15m");
+}
+
+async function failLockActive(ip: string) {
+  const rows = await db()`SELECT 1 FROM artify_rate_limits WHERE rate_key = ${`fail:${ip}`} AND window_started_at > now() - interval '15 minutes' AND attempts >= 10 LIMIT 1`;
+  return rows.length > 0;
+}
+
+function suspensionMessage(reason: string | null) {
+  return reason ? `Your account has been suspended. Reason: ${reason}` : "Your account has been suspended.";
+}
+
+// Admin principal: either the ADMIN_TOKEN secret (external tools) or a
+// signed-in user whose email is on the ADMIN_EMAILS allowlist (the in-app
+// panel — no secrets ever live in the app binary).
+function adminEmails(): string[] {
+  return (process.env.ADMIN_EMAILS ?? "")
+    .split(",")
+    .map((value) => value.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+async function requireAdmin(req: VercelRequest): Promise<{ kind: "token" | "user"; email: string | null }> {
+  const header = req.headers.authorization ?? "";
+  const token = header.startsWith("Bearer ") ? header.slice(7) : "";
+  const expected = process.env.ADMIN_TOKEN ?? "";
+  if (expected && token.length === expected.length && token === expected)
+    return { kind: "token", email: null };
+  if (token) {
+    try {
+      const { payload } = await jwtVerify(token, secret(), { issuer: "artify-auth", audience: "artify-app" });
+      const email = typeof payload.email === "string" ? payload.email : null;
+      if (email && adminEmails().includes(email.trim().toLowerCase()))
+        return { kind: "user", email };
+    } catch { /* fall through */ }
+  }
+  throw new Error("FORBIDDEN");
+}
+
 type UserRow = {
   id: string;
   email: string;
@@ -46,6 +139,8 @@ type UserRow = {
   password_hash: string | null;
   discord_id: string | null;
   google_id: string | null;
+  banned_at: string | Date | null;
+  ban_reason: string | null;
   created_at: string | Date;
 };
 
@@ -69,7 +164,10 @@ function shapeUser(row: UserRow) {
 
 function ipOf(req: VercelRequest) {
   const forwarded = req.headers["x-forwarded-for"];
-  return (Array.isArray(forwarded) ? forwarded[0] : forwarded?.split(",")[0])?.trim() || "unknown";
+  const ip = (Array.isArray(forwarded) ? forwarded[0] : forwarded?.split(",")[0])?.trim();
+  if (ip) return ip;
+  const real = req.headers["x-real-ip"];
+  return (Array.isArray(real) ? real[0] : real)?.trim() || "unknown";
 }
 
 async function rateLimit(key: string, max: number, windowMinutes: number) {
@@ -111,9 +209,11 @@ async function authenticatedUser(req: VercelRequest): Promise<UserRow> {
     audience: "artify-app",
   });
   if (!payload.sub) throw new Error("UNAUTHORIZED");
-  const rows = await db()`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, created_at FROM artify_users WHERE id = ${payload.sub} LIMIT 1`;
+  const rows = await db()`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE id = ${payload.sub} LIMIT 1`;
   if (!rows[0]) throw new Error("UNAUTHORIZED");
-  return rows[0] as UserRow;
+  const user = rows[0] as UserRow;
+  if (user.banned_at) throw new Error("BANNED:" + (user.ban_reason ?? ""));
+  return user;
 }
 
 async function sendVerification(email: string, code: string) {
@@ -122,8 +222,8 @@ async function sendVerification(email: string, code: string) {
   const result = await resend.emails.send({
     from,
     to: email,
-    subject: "Your Artify verification code",
-    html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#171717"><h2>Verify your Artify account</h2><p>Enter this code in Artify to finish creating your account:</p><div style="font-size:32px;font-weight:700;letter-spacing:8px;padding:18px 0">${code}</div><p>This code expires in 10 minutes and can only be used once.</p><p>If you did not request this, you can ignore this email.</p></div>`,
+    subject: "Your Aaravune verification code",
+    html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#171717"><h2>Verify your Aaravune account</h2><p>Enter this code in Aaravune to finish creating your account:</p><div style="font-size:32px;font-weight:700;letter-spacing:8px;padding:18px 0">${code}</div><p>This code expires in 10 minutes and can only be used once.</p><p>If you did not request this, you can ignore this email.</p></div>`,
   });
   if (result.error) {
     // Surface Resend's own reason (test-mode restrictions, unverified domain,
@@ -131,6 +231,156 @@ async function sendVerification(email: string, code: string) {
     // "Something went wrong".
     throw new Error("RESEND_SEND_FAILED: " + (result.error.message ?? "unknown Resend error"));
   }
+}
+
+async function adminBan(req: VercelRequest, res: VercelResponse) {
+  await requireAdmin(req);
+  await ensureSecurityColumns();
+  const body = (req.body ?? {}) as { email?: unknown; user_id?: unknown; reason?: unknown };
+  const email = normalEmail(body.email);
+  const userId = typeof body.user_id === "string" ? body.user_id.trim() : "";
+  if (!validEmail(email) && !userId)
+    return json(res, 400, { error: "Provide an email or user_id to ban." });
+  const reason = (typeof body.reason === "string" ? body.reason.trim() : "").slice(0, 300) || "No reason given";
+  const rows = userId
+    ? await db()`UPDATE artify_users SET banned_at = now(), ban_reason = ${reason} WHERE id = ${userId} RETURNING id, email, display_name`
+    : await db()`UPDATE artify_users SET banned_at = now(), ban_reason = ${reason} WHERE email = ${email} RETURNING id, email, display_name`;
+  if (!rows.length) return json(res, 404, { error: "No such user." });
+  await audit(ipOf(req), (rows[0] as { id: string }).id, "ban", reason);
+  return json(res, 200, { message: "Account banned.", user: rows[0] });
+}
+
+async function adminUnban(req: VercelRequest, res: VercelResponse) {
+  await requireAdmin(req);
+  await ensureSecurityColumns();
+  const body = (req.body ?? {}) as { email?: unknown; user_id?: unknown };
+  const email = normalEmail(body.email);
+  const userId = typeof body.user_id === "string" ? body.user_id.trim() : "";
+  if (!validEmail(email) && !userId)
+    return json(res, 400, { error: "Provide an email or user_id to unban." });
+  const rows = userId
+    ? await db()`UPDATE artify_users SET banned_at = null, ban_reason = null WHERE id = ${userId} RETURNING id, email, display_name`
+    : await db()`UPDATE artify_users SET banned_at = null, ban_reason = null WHERE email = ${email} RETURNING id, email, display_name`;
+  if (!rows.length) return json(res, 404, { error: "No such user." });
+  await audit(ipOf(req), (rows[0] as { id: string }).id, "unban", null);
+  return json(res, 200, { message: "Account unbanned.", user: rows[0] });
+}
+
+async function adminUser(req: VercelRequest, res: VercelResponse) {
+  await requireAdmin(req);
+  await ensureSecurityColumns();
+  const email = normalEmail(req.query.email);
+  const userId = typeof req.query.user_id === "string" ? req.query.user_id.trim() : "";
+  if (!validEmail(email) && !userId)
+    return json(res, 400, { error: "Provide ?email= or ?user_id=." });
+  const rows = userId
+    ? await db()`SELECT id, email, display_name, banned_at, ban_reason, discord_id, google_id, password_hash IS NOT NULL AS has_password, created_at FROM artify_users WHERE id = ${userId} LIMIT 1`
+    : await db()`SELECT id, email, display_name, banned_at, ban_reason, discord_id, google_id, password_hash IS NOT NULL AS has_password, created_at FROM artify_users WHERE email = ${email} LIMIT 1`;
+  if (!rows.length) return json(res, 404, { error: "No such user." });
+  return json(res, 200, { user: rows[0] });
+}
+
+async function adminStats(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  await requireAdmin(req);
+  const sql = db();
+  const [totals] = await sql`SELECT
+      COUNT(*)::int AS total_users,
+      COUNT(*) FILTER (WHERE banned_at IS NOT NULL)::int AS banned,
+      COUNT(*) FILTER (WHERE discord_id IS NOT NULL)::int AS via_discord,
+      COUNT(*) FILTER (WHERE google_id IS NOT NULL)::int AS via_google,
+      COUNT(*) FILTER (WHERE password_hash IS NOT NULL)::int AS via_email,
+      COUNT(*) FILTER (WHERE created_at > now() - interval '24 hours')::int AS created_24h,
+      COUNT(*) FILTER (WHERE created_at > now() - interval '7 days')::int AS created_7d
+    FROM artify_users`;
+  const [hb] = await sql`SELECT
+      COUNT(*) FILTER (WHERE seen_at > now() - interval '15 minutes')::int AS active_15m,
+      COUNT(*) FILTER (WHERE seen_at > now() - interval '5 minutes')::int AS active_5m,
+      COUNT(*) FILTER (WHERE playing AND seen_at > now() - interval '5 minutes')::int AS playing_5m
+    FROM artify_heartbeats`;
+  const [auditRow] = await sql`SELECT
+      COUNT(*) FILTER (WHERE action = 'signin-lockout' AND created_at > now() - interval '24 hours')::int AS lockouts_24h,
+      COUNT(*) FILTER (WHERE action = 'blocked-agent' AND created_at > now() - interval '24 hours')::int AS blocked_agents_24h,
+      COUNT(*) FILTER (WHERE action = 'signup' AND created_at > now() - interval '24 hours')::int AS signups_24h
+    FROM artify_audit_log`;
+  return json(res, 200, { users: totals, sessions: hb, security: auditRow });
+}
+
+async function adminUsers(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  await requireAdmin(req);
+  const query = typeof req.query.query === "string" ? req.query.query.trim() : "";
+  const limitRaw = Number(req.query.limit ?? 50);
+  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.trunc(limitRaw), 1), 100) : 50;
+  const pattern = `%${query}%`;
+  const rows = query
+    ? await db()`SELECT id, email, display_name, bio, picture_url, banned_at, ban_reason, discord_id, google_id, password_hash IS NOT NULL AS has_password, created_at FROM artify_users WHERE email ILIKE ${pattern} OR display_name ILIKE ${pattern} ORDER BY created_at DESC LIMIT ${limit}`
+    : await db()`SELECT id, email, display_name, bio, picture_url, banned_at, ban_reason, discord_id, google_id, password_hash IS NOT NULL AS has_password, created_at FROM artify_users ORDER BY created_at DESC LIMIT ${limit}`;
+  return json(res, 200, { users: rows });
+}
+
+async function adminConfigGet(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  await requireAdmin(req);
+  const rows = await db()`SELECT key, value, updated_at, updated_by FROM artify_admin_config ORDER BY key`;
+  return json(res, 200, { config: rows });
+}
+
+const CONFIG_KEYS = new Set(["theme_overrides", "announcement", "update_override"]);
+
+async function adminConfigSet(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  const principal = await requireAdmin(req);
+  const body = (req.body ?? {}) as { key?: unknown; value?: unknown };
+  const key = typeof body.key === "string" ? body.key.trim() : "";
+  if (!CONFIG_KEYS.has(key))
+    return json(res, 400, { error: "Unknown config key. Allowed: " + [...CONFIG_KEYS].join(", ") });
+  const value = body.value;
+  if (typeof value !== "object" || value === null || Array.isArray(value))
+    return json(res, 400, { error: "Config value must be a JSON object." });
+  await db()`
+    INSERT INTO artify_admin_config (key, value, updated_at, updated_by)
+    VALUES (${key}, ${JSON.stringify(value)}, now(), ${principal.email ?? "admin-token"})
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now(), updated_by = EXCLUDED.updated_by
+  `;
+  await audit(ipOf(req), null, "config-set", key);
+  return json(res, 200, { message: "Config published. Every app picks it up on the next launch/config refresh." });
+}
+
+// Public, read-only: the app fetches this on launch to apply admin-published
+// configuration (theme colors, announcement, update override). Returns only
+// the three published keys, never admin metadata.
+async function publicAppConfig(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  const rows = await db()`SELECT key, value FROM artify_admin_config WHERE key = ANY(${["theme_overrides", "announcement", "update_override"]})`;
+  const config: Record<string, unknown> = {};
+  for (const row of rows as unknown as Array<{ key: string; value: unknown }>) config[row.key] = row.value;
+  return json(res, 200, config);
+}
+
+async function analyticsHeartbeat(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  const body = (req.body ?? {}) as { session_id?: unknown; playing?: unknown; version?: unknown };
+  const sessionId = typeof body.session_id === "string" ? body.session_id.trim() : "";
+  if (sessionId.length < 8 || sessionId.length > 64)
+    return json(res, 400, { error: "Invalid session id." });
+  const playing = body.playing === true;
+  const version = typeof body.version === "string" ? body.version.slice(0, 40) : null;
+  await db()`
+    INSERT INTO artify_heartbeats (session_id, playing, version, ip, seen_at)
+    VALUES (${sessionId}, ${playing}, ${version}, ${ipOf(req)}, now())
+    ON CONFLICT (session_id) DO UPDATE SET playing = EXCLUDED.playing, version = EXCLUDED.version, seen_at = now()
+  `;
+  return json(res, 200, { ok: true });
+}
+
+async function adminAudit(req: VercelRequest, res: VercelResponse) {
+  await requireAdmin(req);
+  await ensureSecurityColumns();
+  const limitRaw = Number(req.query.limit ?? 50);
+  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.trunc(limitRaw), 1), 100) : 50;
+  const rows = await db()`SELECT id, created_at, ip, user_id, action, details FROM artify_audit_log ORDER BY created_at DESC LIMIT ${limit}`;
+  return json(res, 200, { events: rows });
 }
 
 async function emailRegister(req: VercelRequest, res: VercelResponse) {
@@ -142,7 +392,7 @@ async function emailRegister(req: VercelRequest, res: VercelResponse) {
     return json(res, 429, { error: "Too many attempts. Please try again later." });
   const sql = db();
   const existing = await sql`SELECT id FROM artify_users WHERE email = ${email} LIMIT 1`;
-  if (existing.length) return json(res, 409, { error: "An Artify account already exists for this email. Please log in." });
+  if (existing.length) return json(res, 409, { error: "An Aaravune account already exists for this email. Please log in." });
   const passwordHash = await bcrypt.hash(password, 12);
   const code = String(randomInt(100000, 1000000));
   await sql`
@@ -193,12 +443,17 @@ async function emailVerify(req: VercelRequest, res: VercelResponse) {
   const pending = rows[0] as { password_hash: string; code_hash: string } | undefined;
   if (!pending || pending.code_hash !== codeHash(code))
     return json(res, 400, { error: "The code is invalid or expired. Request a new code." });
+  if (!(await rateLimit(`reg:${ipOf(req)}`, 3, 1440))) {
+    await audit(ipOf(req), null, "signup-cap-hit", "email");
+    return json(res, 429, { error: "Too many accounts created from this network. Try again later." });
+  }
   const inserted = await sql`
     INSERT INTO artify_users (email, password_hash, email_verified, display_name)
     VALUES (${email}, ${pending.password_hash}, true, ${email.split("@")[0].slice(0, 80)})
     ON CONFLICT (email) DO NOTHING
-    RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, created_at
+    RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at
   `;
+  if (inserted.length) await audit(ipOf(req), (inserted[0] as { id: string }).id, "signup", "email");
   await sql`DELETE FROM artify_email_verifications WHERE email = ${email}`;
   const user = inserted[0] as UserRow | undefined;
   if (!user) return json(res, 409, { error: "An account already exists. Please log in." });
@@ -213,10 +468,15 @@ async function emailLogin(req: VercelRequest, res: VercelResponse) {
   if (!(await rateLimit(`login:${sha(email)}:${ipOf(req)}`, 8, 15)))
     return json(res, 429, { error: "Too many login attempts. Try again later." });
   await ensureProfileColumns();
-  const rows = await db()`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, created_at FROM artify_users WHERE email = ${email} AND email_verified = true LIMIT 1`;
+  if (await failLockActive(ipOf(req)))
+    return json(res, 429, { error: "Too many failed sign-in attempts. Try again in 15 minutes." });
+  const rows = await db()`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE email = ${email} AND email_verified = true LIMIT 1`;
   const user = rows[0] as UserRow | undefined;
-  if (!user?.password_hash || !(await bcrypt.compare(password, user.password_hash)))
+  if (!user?.password_hash || !(await bcrypt.compare(password, user.password_hash))) {
+    await registerAuthFailure(ipOf(req));
     return json(res, 401, { error: "Incorrect email or password." });
+  }
+  if (user.banned_at) return json(res, 403, { error: suspensionMessage(user.ban_reason) });
   return json(res, 200, { token: await issueSession(user), user: shapeUser(user) });
 }
 
@@ -251,7 +511,10 @@ async function googleCallback(req: VercelRequest, res: VercelResponse) {
   await ensureProfileColumns();
   const sql = db();
   const states = await sql`DELETE FROM artify_oauth_states WHERE state_hash = ${sha(state)} AND expires_at > now() RETURNING state_hash`;
-  if (!states.length) return json(res, 400, { error: "Google sign-in expired. Please try again." });
+  if (!states.length) {
+    await registerAuthFailure(ipOf(req));
+    return json(res, 400, { error: "Google sign-in expired. Please try again." });
+  }
 
   const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
@@ -264,9 +527,12 @@ async function googleCallback(req: VercelRequest, res: VercelResponse) {
       grant_type: "authorization_code",
     }),
   });
-  if (!tokenResponse.ok) throw new Error("Google token exchange failed");
+  if (!tokenResponse.ok) {
+    const detail = await tokenResponse.text().catch(() => "");
+    throw new Error("UPSTREAM: Google rejected the token exchange (" + tokenResponse.status + "). " + detail.slice(0, 200));
+  }
   const tokenData = await tokenResponse.json() as { id_token?: string };
-  if (!tokenData.id_token) throw new Error("Google did not return an identity token");
+  if (!tokenData.id_token) throw new Error("UPSTREAM: Google did not return an identity token for this account.");
   // The id_token comes straight from Google's token endpoint over TLS, so the
   // recommended validation for this flow is audience/issuer/expiry.
   const claims = JSON.parse(Buffer.from(tokenData.id_token.split(".")[1] ?? "", "base64url").toString("utf8")) as {
@@ -294,7 +560,9 @@ async function googleCallback(req: VercelRequest, res: VercelResponse) {
   // Every Google sign-in re-syncs name and picture so the Account tab always
   // reflects the connected Google profile. A matching email links to an
   // existing account (e.g. one previously created through Discord).
-  let users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at FROM artify_users WHERE google_id = ${claims.sub} LIMIT 1`;
+  let users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE google_id = ${claims.sub} LIMIT 1`;
+  if (users.length && (users[0] as UserRow).banned_at)
+    return json(res, 403, { error: suspensionMessage((users[0] as UserRow).ban_reason) });
   if (users.length) {
     users = await sql`
       UPDATE artify_users SET display_name = ${displayName}, picture_url = ${pictureUrl}, updated_at = now()
@@ -302,7 +570,9 @@ async function googleCallback(req: VercelRequest, res: VercelResponse) {
       RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at
     `;
   } else {
-    const byEmail = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at FROM artify_users WHERE email = ${email} LIMIT 1`;
+    const byEmail = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE email = ${email} LIMIT 1`;
+    if (byEmail.length && (byEmail[0] as UserRow).banned_at)
+      return json(res, 403, { error: suspensionMessage((byEmail[0] as UserRow).ban_reason) });
     if (byEmail.length) {
       if ((byEmail[0] as UserRow).google_id)
         return json(res, 409, { error: "This email is already linked to another Google account." });
@@ -313,6 +583,11 @@ async function googleCallback(req: VercelRequest, res: VercelResponse) {
         RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at
       `;
     } else {
+      if (!(await rateLimit(`reg:${ipOf(req)}`, 3, 1440))) {
+        await audit(ipOf(req), null, "signup-cap-hit", "google");
+        return json(res, 429, { error: "Too many accounts created from this network. Try again later." });
+      }
+      await audit(ipOf(req), null, "signup", "google");
       users = await sql`
         INSERT INTO artify_users (email, google_id, display_name, picture_url, email_verified)
         VALUES (${email}, ${claims.sub}, ${displayName}, ${pictureUrl}, true)
@@ -338,10 +613,14 @@ async function googleExchange(req: VercelRequest, res: VercelResponse) {
     DELETE FROM artify_oauth_codes WHERE code_hash = ${sha(code)} AND expires_at > now()
     RETURNING user_id
   `;
-  if (!rows.length) return json(res, 401, { error: "Google sign-in code expired or already used." });
-  const users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at FROM artify_users WHERE id = ${rows[0].user_id} LIMIT 1`;
-  if (!users.length) return json(res, 401, { error: "Artify account not found." });
+  if (!rows.length) {
+    await registerAuthFailure(ipOf(req));
+    return json(res, 401, { error: "Google sign-in code expired or already used." });
+  }
+  const users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE id = ${rows[0].user_id} LIMIT 1`;
+  if (!users.length) return json(res, 401, { error: "Aaravune account not found." });
   const user = users[0] as UserRow;
+  if (user.banned_at) return json(res, 403, { error: suspensionMessage(user.ban_reason) });
   return json(res, 200, { token: await issueSession(user), user: shapeUser(user) });
 }
 
@@ -368,7 +647,10 @@ async function discordCallback(req: VercelRequest, res: VercelResponse) {
   await ensureProfileColumns();
   const sql = db();
   const states = await sql`DELETE FROM artify_oauth_states WHERE state_hash = ${sha(state)} AND expires_at > now() RETURNING state_hash`;
-  if (!states.length) return json(res, 400, { error: "Discord sign-in expired. Please try again." });
+  if (!states.length) {
+    await registerAuthFailure(ipOf(req));
+    return json(res, 400, { error: "Discord sign-in expired. Please try again." });
+  }
 
   const tokenResponse = await fetch("https://discord.com/api/oauth2/token", {
     method: "POST",
@@ -381,14 +663,17 @@ async function discordCallback(req: VercelRequest, res: VercelResponse) {
       redirect_uri: required("DISCORD_REDIRECT_URI"),
     }),
   });
-  if (!tokenResponse.ok) throw new Error("Discord token exchange failed");
+  if (!tokenResponse.ok) {
+    const detail = await tokenResponse.text().catch(() => "");
+    throw new Error("UPSTREAM: Discord rejected the token exchange (" + tokenResponse.status + "). " + detail.slice(0, 200));
+  }
   const tokenData = await tokenResponse.json() as { access_token: string };
   // /users/@me for the authorized user includes bio and avatar alongside
   // identity and email, so name, bio and profile picture all come from Discord.
   const profileResponse = await fetch("https://discord.com/api/users/@me", {
     headers: { Authorization: `Bearer ${tokenData.access_token}` },
   });
-  if (!profileResponse.ok) throw new Error("Could not retrieve Discord account");
+  if (!profileResponse.ok) throw new Error("UPSTREAM: Could not retrieve the Discord account (" + profileResponse.status + ").");
   const profile = await profileResponse.json() as {
     id: string;
     username: string;
@@ -410,7 +695,9 @@ async function discordCallback(req: VercelRequest, res: VercelResponse) {
 
   // Every Discord sign-in re-syncs name, bio and picture from the provider so
   // the Account tab always reflects the connected Discord profile.
-  let users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, created_at FROM artify_users WHERE discord_id = ${profile.id} LIMIT 1`;
+  let users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE discord_id = ${profile.id} LIMIT 1`;
+  if (users.length && (users[0] as UserRow).banned_at)
+    return json(res, 403, { error: suspensionMessage((users[0] as UserRow).ban_reason) });
   if (users.length) {
     users = await sql`
       UPDATE artify_users SET display_name = ${displayName}, bio = ${bio}, picture_url = ${pictureUrl}, updated_at = now()
@@ -418,7 +705,9 @@ async function discordCallback(req: VercelRequest, res: VercelResponse) {
       RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, created_at
     `;
   } else {
-    const byEmail = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, created_at FROM artify_users WHERE email = ${email} LIMIT 1`;
+    const byEmail = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE email = ${email} LIMIT 1`;
+    if (byEmail.length && (byEmail[0] as UserRow).banned_at)
+      return json(res, 403, { error: suspensionMessage((byEmail[0] as UserRow).ban_reason) });
     if (byEmail.length) {
       if ((byEmail[0] as UserRow).discord_id)
         return json(res, 409, { error: "This email is already linked to another Discord account." });
@@ -429,6 +718,11 @@ async function discordCallback(req: VercelRequest, res: VercelResponse) {
         RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, created_at
       `;
     } else {
+      if (!(await rateLimit(`reg:${ipOf(req)}`, 3, 1440))) {
+        await audit(ipOf(req), null, "signup-cap-hit", "discord");
+        return json(res, 429, { error: "Too many accounts created from this network. Try again later." });
+      }
+      await audit(ipOf(req), null, "signup", "discord");
       users = await sql`
         INSERT INTO artify_users (email, discord_id, display_name, bio, picture_url, email_verified)
         VALUES (${email}, ${profile.id}, ${displayName}, ${bio}, ${pictureUrl}, true)
@@ -454,10 +748,14 @@ async function discordExchange(req: VercelRequest, res: VercelResponse) {
     DELETE FROM artify_oauth_codes WHERE code_hash = ${sha(code)} AND expires_at > now()
     RETURNING user_id
   `;
-  if (!rows.length) return json(res, 401, { error: "Discord sign-in code expired or already used." });
-  const users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, created_at FROM artify_users WHERE id = ${rows[0].user_id} LIMIT 1`;
-  if (!users.length) return json(res, 401, { error: "Artify account not found." });
+  if (!rows.length) {
+    await registerAuthFailure(ipOf(req));
+    return json(res, 401, { error: "Discord sign-in code expired or already used." });
+  }
+  const users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE id = ${rows[0].user_id} LIMIT 1`;
+  if (!users.length) return json(res, 401, { error: "Aaravune account not found." });
   const user = users[0] as UserRow;
+  if (user.banned_at) return json(res, 403, { error: suspensionMessage(user.ban_reason) });
   return json(res, 200, { token: await issueSession(user), user: shapeUser(user) });
 }
 
@@ -525,9 +823,30 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const route = (req.url ?? "").split("?")[0].replace(/^\/api\/?/, "");
   try {
+    // ---- Anti-abuse guard: runs before every route ----
+    if (route !== "health") {
+      await ensureSecurityColumns();
+      const ip = ipOf(req);
+      const userAgent = String(req.headers["user-agent"] ?? "");
+      if (BLOCKED_AGENTS.test(userAgent)) {
+        await audit(ip, null, "blocked-agent", userAgent.slice(0, 120));
+        return json(res, 403, { error: "Automated attack tools are not allowed." });
+      }
+      const bodySize = req.body ? JSON.stringify(req.body).length : 0;
+      if (bodySize > 500_000) {
+        await audit(ip, null, "oversized-payload", String(bodySize));
+        return json(res, 413, { error: "Payload too large." });
+      }
+      if (!(await rateLimit(`ip:${ip}`, 120, 5))) {
+        await audit(ip, null, "ip-rate-limited", route);
+        return json(res, 429, { error: "Too many requests from this network. Slow down." });
+      }
+      if (await failLockActive(ip))
+        return json(res, 429, { error: "Too many failed sign-in attempts. Try again in 15 minutes." });
+    }
     if (route === "health" && req.method === "GET") {
       await db()`SELECT 1`;
-      return json(res, 200, { ok: true, service: "artify-auth-api" });
+      return json(res, 200, { ok: true, service: "aaravune-auth-api" });
     }
     if (route === "auth/email/register" && req.method === "POST") return await emailRegister(req, res);
     if (route === "auth/email/verify" && req.method === "POST") return await emailVerify(req, res);
@@ -539,6 +858,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (route === "auth/google/callback" && req.method === "GET") return await googleCallback(req, res);
     if (route === "auth/google/exchange" && req.method === "POST") return await googleExchange(req, res);
     if (route === "auth/password/change" && req.method === "POST") return await changePassword(req, res);
+    if (route === "config/app" && req.method === "GET") return await publicAppConfig(req, res);
+    if (route === "analytics/heartbeat" && req.method === "POST") return await analyticsHeartbeat(req, res);
+    if (route === "auth/admin/stats" && req.method === "GET") return await adminStats(req, res);
+    if (route === "auth/admin/users" && req.method === "GET") return await adminUsers(req, res);
+    if (route === "auth/admin/config" && req.method === "GET") return await adminConfigGet(req, res);
+    if (route === "auth/admin/config/set" && req.method === "POST") return await adminConfigSet(req, res);
+    if (route === "auth/admin/ban" && req.method === "POST") return await adminBan(req, res);
+    if (route === "auth/admin/unban" && req.method === "POST") return await adminUnban(req, res);
+    if (route === "auth/admin/user" && req.method === "GET") return await adminUser(req, res);
+    if (route === "auth/admin/audit" && req.method === "GET") return await adminAudit(req, res);
     if (route === "auth/profile/update" && req.method === "POST") return await updateProfile(req, res);
     if (route === "auth/me" && req.method === "GET") {
       await ensureProfileColumns();
@@ -549,7 +878,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   } catch (error) {
     if (error instanceof Error && error.message === "UNAUTHORIZED")
       return json(res, 401, { error: "Please sign in again." });
-    console.error("Artify auth API error:", error instanceof Error ? error.message : "unknown");
+    if (error instanceof Error && error.message === "FORBIDDEN")
+      return json(res, 403, { error: "Admin token missing or wrong." });
+    if (error instanceof Error && error.message.startsWith("BANNED:"))
+      return json(res, 403, { error: suspensionMessage(error.message.slice(7) || null) });
+    if (error instanceof Error && error.message.startsWith("UPSTREAM: ")) {
+      console.error("Aaravune auth API upstream error:", error.message);
+      return json(res, 502, { error: error.message.slice("UPSTREAM: ".length) || "The sign-in provider could not be reached. Please try again." });
+    }
+    console.error("Aaravune auth API error:", error instanceof Error ? error.message : "unknown");
     return json(res, 500, { error: "Something went wrong. Please try again." });
   }
 }

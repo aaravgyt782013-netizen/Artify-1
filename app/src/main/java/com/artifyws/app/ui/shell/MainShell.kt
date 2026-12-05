@@ -186,6 +186,7 @@ class MainShellViewModel @Inject constructor(
     val appUpdateManager: com.artifyws.app.data.update.AppUpdateManager,
     val ytAuthManager: com.artifyws.app.data.ytmusic.YtMusicAuthManager,
     val settingsPreferences: com.artifyws.app.data.local.SettingsPreferences,
+    val remoteConfigRepository: com.artifyws.app.data.admin.RemoteConfigRepository,
 ) : ViewModel() {
     val updateInfo = appUpdateManager.updateInfo
     val ytConnection = ytAuthManager.connection
@@ -196,6 +197,12 @@ class MainShellViewModel @Inject constructor(
         // re-check the latest release so the About tab always shows a fresh
         // latest-version state (and outdated builds raise the caution banner).
         appUpdateManager.checkForUpdate(isSilent = true)
+        // Pull admin-published config (colors, announcement, update override)
+        // and send an anonymous heartbeat for live usage stats.
+        viewModelScope.launch {
+            remoteConfigRepository.refresh()
+        }
+        remoteConfigRepository.heartbeat(playing = false, version = appUpdateManager.getCurrentVersion())
     }
 
     fun dismissUpdate(version: String) {
@@ -1378,7 +1385,7 @@ private fun JoinSupportDialog(
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Artify Discord",
+                                text = "Aaravune Discord",
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,

@@ -110,6 +110,7 @@ import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.CloudSync
+import androidx.compose.material.icons.rounded.Campaign
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.Colorize
 import androidx.compose.material.icons.rounded.Contrast
@@ -449,6 +450,7 @@ fun SettingsScreen(
     onOpenSpotifyLogin: () -> Unit = {},
     onOpenSpotifyTokenImport: () -> Unit = {},
     onOpenJam: () -> Unit = {},
+    onOpenAdminPanel: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
     jamViewModel: ArtifyJamViewModel = hiltViewModel(),
     accountViewModel: com.artifyws.app.ui.auth.ArtifyAccountViewModel = hiltViewModel(),
@@ -915,7 +917,11 @@ fun SettingsScreen(
 
                     SettingsTab.ACCOUNT -> {
                         item {
-                            ArtifyAccountSection(accountViewModel = accountViewModel)
+                            ArtifyAccountSection(
+                                accountViewModel = accountViewModel,
+                                onOpenAdminPanel = onOpenAdminPanel,
+                                onSignedOut = onLoggedOut,
+                            )
                         }
                     }
 
@@ -1930,7 +1936,7 @@ fun SettingsScreen(
                         else ->
                             if (!ytConnected) "Connect an account first"
                             else if (ytSyncEnabled) "Selected playlists mirror to your account, 24/7" + lastSyncSuffix(ytLastSyncAt)
-                            else "Keep your YT Music library in sync with Artify"
+                            else "Keep your YT Music library in sync with Aaravune"
                     }
                     // Display name of the active channel: the picked entry when
                     // the channel list was loaded, otherwise the stored name.
@@ -2600,6 +2606,57 @@ fun SettingsScreen(
                         }
                     }
                     Spacer(Modifier.height(4.dp))
+
+                    // Admin-published announcement, fetched from the auth API.
+                    val remoteConfigViewModel: com.artifyws.app.ui.admin.RemoteConfigViewModel = hiltViewModel()
+                    val announcement by remoteConfigViewModel.config.collectAsStateWithLifecycle()
+                    val liveAnnouncement = announcement.announcement
+                    if (liveAnnouncement != null && liveAnnouncement.enabled) {
+                        Surface(
+                            shape = CardOuterShape,
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            shadowElevation = 3.dp,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(CardOuterShape),
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(46.dp)
+                                        .background(MaterialTheme.colorScheme.primary, CircleShape),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Campaign,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onPrimary,
+                                        modifier = Modifier.size(24.dp),
+                                    )
+                                }
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "Announcement",
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    )
+                                    Text(
+                                        text = liveAnnouncement.message,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    )
+                                }
+                            }
+                        }
+                        Spacer(Modifier.height(4.dp))
+                    }
 
                     // Caution banner: this build is older than the latest GitHub release.
                     if (updateInfo.isUpdateAvailable) {

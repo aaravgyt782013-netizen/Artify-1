@@ -229,3 +229,18 @@ Artify is an open-source, non-commercial application developed strictly for educ
 
 <!-- [![GitGem](https://gitgem.org/api/badge/github/Clash-Projects/LastWave-Native.svg)](https://gitgem.org/github/Clash-Projects/LastWave-Native) -->
 <a href="https://gitgem.org/github/Clash-Projects/LastWave-Native"><img src="https://gitgem.org/api/badge/github/Clash-Projects/LastWave-Native.svg" width="0" height="0" alt="" /></a>
+
+## Protection & Anti-Abuse
+
+Artify's backend (`auth-api/`) runs a layered anti-abuse stack:
+
+- **DDoS & abuse guard** — every request passes a per-IP rate limit (120 req / 5 min), oversized-payload rejection (413), and known attack-tool user agents (sqlmap, nikto, nuclei, etc.) are refused with 403 and logged.
+- **Sign-in brute-force lockout** — 10 failed sign-in attempts (wrong password, invalid OAuth codes) from one IP within 15 minutes locks that IP out of all sign-in endpoints for the window.
+- **Signup caps** — max 3 new accounts per IP per day across email, Google and Discord.
+- **Antinuke / account protection** — accounts can be suspended (`banned_at`) and every suspension, lockout, scrape attempt and signup is written to a server-side audit log.
+- **Admin tools** (need the `ADMIN_TOKEN` secret): `POST /api/auth/admin/ban` `{email|user_id, reason}`, `POST /api/auth/admin/unban`, `GET /api/auth/admin/user?email=`, `GET /api/auth/admin/audit?limit=50` — all `Authorization: Bearer <ADMIN_TOKEN>`.
+- **Suspension is instant** — banned users fail every authenticated call immediately, including with existing session tokens.
+
+### Clones & reuploads
+
+The source is licensed **GPL-3.0**: forks must keep the same license and credits — closed-source reuploads violate the license and will be reported via GitHub's [DMCA takedown process](https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy). Copy-cat apps using the Artify name, logo or branding are impersonation — report them in an issue or to the project owner. Download **only** from this repository's official Releases; the app update checker only ever points here.

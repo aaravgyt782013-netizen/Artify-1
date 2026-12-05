@@ -859,7 +859,7 @@ class LosslessMusicApi @Inject constructor(
         val raceAttempt = raceAttemptIds.incrementAndGet()
         val raceStartedAt = SystemClock.elapsedRealtime()
         var winnerSelectedAt = 0L
-        Log.i("ArtifyAddonRace", "event=race_start attempt=$raceAttempt providers=${allCreds.size}")
+        Log.i("AaravuneAddonRace", "event=race_start attempt=$raceAttempt providers=${allCreds.size}")
         val winner = coroutineScope {
             val results = Channel<Pair<Int, LosslessAudioStream?>>(allCreds.size)
             val jobs = allCreds.mapIndexed { providerIndex, creds ->
@@ -879,7 +879,7 @@ class LosslessMusicApi @Inject constructor(
                     } catch (c: CancellationException) {
                         throw c
                     } catch (e: Throwable) {
-                        Log.w("ArtifyAddonRace", "event=provider_failed attempt=$raceAttempt providerIndex=$providerIndex error=${e.javaClass.simpleName}")
+                        Log.w("AaravuneAddonRace", "event=provider_failed attempt=$raceAttempt providerIndex=$providerIndex error=${e.javaClass.simpleName}")
                         null
                     }
                     results.trySend(providerIndex to resolved)
@@ -892,7 +892,7 @@ class LosslessMusicApi @Inject constructor(
                     first = resolved
                     if (resolved != null) {
                         winnerSelectedAt = SystemClock.elapsedRealtime()
-                        Log.i("ArtifyAddonRace", "event=winner_selected attempt=$raceAttempt providerIndex=$providerIndex elapsedMs=${winnerSelectedAt - raceStartedAt}")
+                        Log.i("AaravuneAddonRace", "event=winner_selected attempt=$raceAttempt providerIndex=$providerIndex elapsedMs=${winnerSelectedAt - raceStartedAt}")
                     }
                 }
             }
@@ -900,7 +900,7 @@ class LosslessMusicApi @Inject constructor(
             first
         }
         val raceReturnedAt = SystemClock.elapsedRealtime()
-        Log.i("ArtifyAddonRace", "event=race_returned attempt=$raceAttempt elapsedMs=${raceReturnedAt - raceStartedAt} winnerToReturnMs=${if (winnerSelectedAt > 0L) raceReturnedAt - winnerSelectedAt else -1L} outcome=${if (winner != null) "winner" else "no_match"}")
+        Log.i("AaravuneAddonRace", "event=race_returned attempt=$raceAttempt elapsedMs=${raceReturnedAt - raceStartedAt} winnerToReturnMs=${if (winnerSelectedAt > 0L) raceReturnedAt - winnerSelectedAt else -1L} outcome=${if (winner != null) "winner" else "no_match"}")
         if (winner != null) {
             consecutiveFailures = 0
             failureCooldownUntilMs = 0L
@@ -1413,7 +1413,7 @@ class LosslessMusicApi @Inject constructor(
                     continue
                 }
 
-                Log.i("ArtifyAddonChoice", "searchCandidateIndex=${candidatePositions[trackId] ?: -1} requestedQuality=$q formatId=$formatId hybrid=${hybridUrl != null}")
+                Log.i("AaravuneAddonChoice", "searchCandidateIndex=${candidatePositions[trackId] ?: -1} requestedQuality=$q formatId=$formatId hybrid=${hybridUrl != null}")
                 Log.i(TAG, "resolveFromAddon: Acquired stream for track $trackId: formatId=$formatId, bitDepth=${effectiveBitDepth ?: "unknown"}, sampleRate=${effectiveSampleRate}Hz, codec=$streamCodec")
                 consecutiveFailures = 0
                 failureCooldownUntilMs = 0L

@@ -330,7 +330,7 @@ class DownloadsViewModel @Inject constructor(
             downloadTreeUri.value,
         )
 
-    /** Human-readable label ("SD card › Music/Artify"), or null when the
+    /** Human-readable label ("SD card › Music/Aaravune"), or null when the
      *  default location is active or the grant was lost. */
     fun describeCustomLocation(): String? =
         com.artifyws.app.data.download.SafTreeFiles.describeLocation(

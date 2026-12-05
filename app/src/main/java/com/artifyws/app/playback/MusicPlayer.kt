@@ -232,7 +232,7 @@ class MusicPlayer @Inject constructor(
     private val streamResolutionWakeLock by lazy {
         (appContext.getSystemService(Context.POWER_SERVICE) as? PowerManager)?.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
-            "Artify:StreamResolutionWakeLock",
+            "Aaravune:StreamResolutionWakeLock",
         )?.apply { setReferenceCounted(false) }
     }
     internal val extractorsFactory: ExtractorsFactory by lazy {
@@ -1058,7 +1058,7 @@ class MusicPlayer @Inject constructor(
                     }
                 }
             android.util.Log.i(
-                "ArtifyDecode",
+                "AaravuneDecode",
                 "track='${_state.value.current?.title}' audioFormats=${audioFormats.joinToString().ifBlank { "none" }}",
             )
         }
@@ -2768,7 +2768,7 @@ class MusicPlayer @Inject constructor(
 
     fun play(
         track: PlayableTrack,
-        sourceLabel: String = "Artify",
+        sourceLabel: String = "Aaravune",
         startRadio: Boolean = true,
         startPositionMs: Long = 0L,
         playWhenReady: Boolean = true,
@@ -2805,7 +2805,7 @@ class MusicPlayer @Inject constructor(
     fun playQueue(
         tracks: List<PlayableTrack>,
         startIndex: Int = 0,
-        sourceLabel: String = "Artify",
+        sourceLabel: String = "Aaravune",
         startShuffled: Boolean = false,
         enableRadioContinuation: Boolean = false,
     ) {
@@ -2862,7 +2862,7 @@ class MusicPlayer @Inject constructor(
         tracks: List<PlayableTrack>,
         startIndex: Int,
         endlessDiscover: Boolean,
-        sourceLabel: String = if (endlessDiscover) "Discover" else "Artify",
+        sourceLabel: String = if (endlessDiscover) "Discover" else "Aaravune",
         startShuffled: Boolean = false,
         enableRadioContinuation: Boolean = false,
     ) {
@@ -8082,7 +8082,7 @@ class MusicPlayer @Inject constructor(
             } finally {
                 trace.finish(switchOutcome)?.let { report ->
                     val line = report.logLine()
-                    android.util.Log.i("ArtifySwitch", line)
+                    android.util.Log.i("AaravuneSwitch", line)
                     PlaybackDiagnostics.event("QualitySwitch", line)
                 }
                 // Only its own: a newer switch may already be showing.
@@ -8520,7 +8520,7 @@ class MusicPlayer @Inject constructor(
                     live.clearMediaItems()
                     hotSwapActive = false
                     android.util.Log.i(
-                        "ArtifySwitch",
+                        "AaravuneSwitch",
                         "fadeMs=${SystemClock.elapsedRealtime() - fadeStartedAtMs} track='${track.title.take(48)}'",
                     )
                 }
