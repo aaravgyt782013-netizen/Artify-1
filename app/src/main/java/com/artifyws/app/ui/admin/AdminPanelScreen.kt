@@ -1,9 +1,12 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 
 package com.artifyws.app.ui.admin
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,6 +16,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -81,7 +85,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.artifyws.app.data.admin.RemoteConfigRepository
@@ -642,13 +650,34 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
     }
 }
 
-private val PRESETS: List<Pair<String, Pair<String, String>>> = listOf(
-    "Aaravune signature" to ("#FF5449" to "#4ADE80"),
-    "Crimson & mint" to ("#E23B3B" to "#34D399"),
-    "Sunset & forest" to ("#F97316" to "#16A34A"),
-    "Rose & teal" to ("#F43F5E" to "#14B8A6"),
-    "Violet & lime" to ("#A78BFA" to "#A3E635"),
+private data class ThemeTemplate(
+    val name: String,
+    val primary: String,
+    val secondary: String,
+    val tertiary: String,
+    val resetSurfaces: Boolean = false,
 )
+
+/** Accent templates shown as gradient swatches. Signature resets the whole
+ *  theme to the Aaravune brand (red/green on black); the others re-accent
+ *  while keeping whatever background/surface the admin already set. */
+private val TEMPLATES: List<ThemeTemplate> = listOf(
+    ThemeTemplate("Signature", "#FF5449", "#4ADE80", "#2E9E5B", resetSurfaces = true),
+    ThemeTemplate("Crimson Mint", "#E23B3B", "#34D399", "#0EA5A0"),
+    ThemeTemplate("Sunset Forest", "#F97316", "#16A34A", "#EAB308"),
+    ThemeTemplate("Rose Teal", "#F43F5E", "#14B8A6", "#FB7185"),
+    ThemeTemplate("Violet Lime", "#A78BFA", "#A3E635", "#C084FC"),
+    ThemeTemplate("Deep Ocean", "#38BDF8", "#0EA5E9", "#818CF8"),
+    ThemeTemplate("Royal Amethyst", "#8B5CF6", "#D946EF", "#A78BFA"),
+    ThemeTemplate("Golden Hour", "#F59E0B", "#EF4444", "#FBBF24"),
+    ThemeTemplate("Arctic Mint", "#22D3EE", "#6EE7B7", "#67E8F9"),
+    ThemeTemplate("Cyber Lime", "#84CC16", "#22C55E", "#BEF264"),
+)
+
+private fun toHex(color: Color): String {
+    val argb = color.value.toLong() and 0xFFFFFFL
+    return String.format("#%06X", argb)
+}
 
 @Composable
 private fun ColorsTab(viewModel: ArtifyAdminViewModel) {
@@ -657,32 +686,51 @@ private fun ColorsTab(viewModel: ArtifyAdminViewModel) {
     var tertiary by remember { mutableStateOf("#2E9E5B") }
     var background by remember { mutableStateOf("#050505") }
     var surface by remember { mutableStateOf("#050505") }
+    var picking by remember { mutableStateOf<Int?>(null) } // 0..4 slot
+
+    val slots = listOf(
+        Triple("Primary", ::primary, primary),
+        Triple("Secondary", ::secondary, secondary),
+        Triple("Tertiary", ::tertiary, tertiary),
+        Triple("Background", ::background, background),
+        Triple("Surface", ::surface, surface),
+    )
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Color changer", style = MaterialTheme.typography.titleMedium)
+        Text("Templates", style = MaterialTheme.typography.titleMedium)
         Text(
-            "Changes show in the preview instantly. Publish pushes them to every Aaravune app.",
+            "One tap applies a full accent set — Signature restores the Aaravune brand.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            PRESETS.forEach { (name, colors) ->
-                OutlinedButton(onClick = {
-                    primary = colors.first
-                    secondary = colors.second
-                }) { Text(name, style = MaterialTheme.typography.labelSmall) }
+        TEMPLATES.chunked(2).forEach { pair ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                pair.forEach { template ->
+                    ThemeTemplateCard(template, Modifier.weight(1f)) {
+                        primary = template.primary
+                        secondary = template.secondary
+                        tertiary = template.tertiary
+                        if (template.resetSurfaces) {
+                            background = "#050505"
+                            surface = "#050505"
+                        }
+                    }
+                }
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
             }
         }
 
-        AdminColorField("Primary / accents", primary) { primary = it }
-        AdminColorField("Secondary / accents", secondary) { secondary = it }
-        AdminColorField("Tertiary / accents", tertiary) { tertiary = it }
-        AdminColorField("Background", background) { background = it }
-        AdminColorField("Surface", surface) { surface = it }
+        Text("Colors", style = MaterialTheme.typography.titleMedium)
+        slots.forEachIndexed { index, (label, _, current) ->
+            ColorSlotRow(
+                label = label,
+                hex = current,
+                onPick = { picking = index },
+            )
+        }
 
         Text("Live preview", style = MaterialTheme.typography.titleMedium)
         val previewBackground = parseOrNull(background) ?: Color(0xFF050505)
@@ -697,7 +745,24 @@ private fun ColorsTab(viewModel: ArtifyAdminViewModel) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Aaravune", color = previewPrimary, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            // Gradient hero strip: shows how the accent pair reads as one.
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+                    .background(
+                        Brush.horizontalGradient(listOf(previewPrimary, previewSecondary)),
+                        RoundedCornerShape(14.dp),
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    "Aaravune",
+                    color = Color.White,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
             Box(Modifier.fillMaxWidth().height(44.dp).background(previewSurface, RoundedCornerShape(12.dp))) {
                 Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(24.dp).background(previewPrimary, RoundedCornerShape(8.dp)))
@@ -722,24 +787,208 @@ private fun ColorsTab(viewModel: ArtifyAdminViewModel) {
             Text("Publish to all users")
         }
     }
+
+    picking?.let { slot ->
+        val initialHex = when (slot) {
+            0 -> primary; 1 -> secondary; 2 -> tertiary; 3 -> background; else -> surface
+        }
+        HsvColorPickerSheet(
+            title = slots[slot].first,
+            initialHex = initialHex,
+            onDismiss = { picking = null },
+            onConfirm = { hex ->
+                when (slot) {
+                    0 -> primary = hex
+                    1 -> secondary = hex
+                    2 -> tertiary = hex
+                    3 -> background = hex
+                    else -> surface = hex
+                }
+                picking = null
+            },
+        )
+    }
 }
 
 @Composable
-private fun AdminColorField(label: String, value: String, onChange: (String) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+private fun ThemeTemplateCard(template: ThemeTemplate, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val p = parseOrNull(template.primary) ?: Color(0xFFFF5449)
+    val s = parseOrNull(template.secondary) ?: Color(0xFF4ADE80)
+    val t = parseOrNull(template.tertiary) ?: p
+    Column(modifier.clip(RoundedCornerShape(14.dp)).combinedClickable(onClick = onClick)) {
         Box(
             Modifier
-                .size(40.dp)
-                .background(parseOrNull(value) ?: Color.Transparent, RoundedCornerShape(10.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(10.dp)),
-        )
-        OutlinedTextField(
-            value = value,
-            onValueChange = onChange,
-            label = { Text(label) },
-            singleLine = true,
-            modifier = Modifier.weight(1f),
-        )
+                .fillMaxWidth()
+                .height(40.dp)
+                .background(Brush.horizontalGradient(listOf(p, t, s)), RoundedCornerShape(14.dp))
+                .border(0.5.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                template.name,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = Color.White,
+                modifier = Modifier
+                    .background(Color.Black.copy(alpha = 0.30f), RoundedCornerShape(8.dp))
+                    .padding(horizontal = 8.dp, vertical = 3.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ColorSlotRow(label: String, hex: String, onPick: () -> Unit) {
+    val color = parseOrNull(hex) ?: Color(0xFF050505)
+    Card(
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        modifier = Modifier.fillMaxWidth().combinedClickable(onClick = onPick),
+    ) {
+        Row(
+            Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(
+                Modifier
+                    .size(38.dp)
+                    .background(color, CircleShape)
+                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(Icons.Rounded.Colorize, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+            }
+            Column(Modifier.weight(1f)) {
+                Text(label, style = MaterialTheme.typography.titleSmall)
+                Text(hex, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Text(
+                "Pick",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}
+
+@Composable
+private fun HsvColorPickerSheet(
+    title: String,
+    initialHex: String,
+    onDismiss: () -> Unit,
+    onConfirm: (String) -> Unit,
+) {
+    val initHsv = FloatArray(3).also { android.graphics.Color.colorToHSV(
+        if (initialHex.startsWith("#") && initialHex.length == 7)
+            android.graphics.Color.parseColor(initialHex)
+        else android.graphics.Color.RED,
+        it,
+    ) }
+    var hue by remember { mutableStateOf(initHsv[0]) }
+    var sat by remember { mutableStateOf(initHsv[1]) }
+    var value by remember { mutableStateOf(initHsv[2]) }
+    var padSize by remember { mutableStateOf(IntSize.Zero) }
+    var barSize by remember { mutableStateOf(IntSize.Zero) }
+
+    fun currentColor(): Color = Color(android.graphics.Color.HSVToColor(floatArrayOf(hue, sat, value)))
+
+    fun updateFromPad(x: Float, y: Float) {
+        if (padSize == IntSize.Zero) return
+        sat = (x / padSize.width.toFloat()).coerceIn(0f, 1f)
+        value = 1f - (y / padSize.height.toFloat()).coerceIn(0f, 1f)
+    }
+
+    fun updateFromBar(x: Float) {
+        if (barSize == IntSize.Zero) return
+        hue = ((x / barSize.width.toFloat()).coerceIn(0f, 1f)) * 360f
+    }
+
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Text(
+                title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            // Saturation/value gradient pad: hue base, white fade, black fade.
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(190.dp)
+                    .onSizeChanged { padSize = it }
+                    .background(Color(android.graphics.Color.HSVToColor(floatArrayOf(hue, 1f, 1f))), RoundedCornerShape(16.dp))
+                    .background(Brush.horizontalGradient(listOf(Color.White, Color.Transparent)), RoundedCornerShape(16.dp))
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black)), RoundedCornerShape(16.dp))
+                    .border(0.5.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
+                    .pointerInput(Unit) {
+                        detectTapGestures { offset -> updateFromPad(offset.x, offset.y) }
+                    }
+                    .pointerInput(Unit) {
+                        detectDragGestures { change, _ ->
+                            updateFromPad(change.position.x, change.position.y)
+                        }
+                    },
+            ) {
+                Box(
+                    Modifier
+                        .offset { IntOffset((sat * padSize.width).toInt() - 11, ((1f - value) * padSize.height).toInt() - 11) }
+                        .size(22.dp)
+                        .background(currentColor(), CircleShape)
+                        .border(2.dp, Color.White, CircleShape),
+                )
+            }
+            // Hue slider: the full rainbow gradient.
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(34.dp)
+                    .onSizeChanged { barSize = it }
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(
+                                Color(0xFFFF0000), Color(0xFFFFFF00), Color(0xFF00FF00),
+                                Color(0xFF00FFFF), Color(0xFF0000FF), Color(0xFFFF00FF), Color(0xFFFF0000),
+                            )
+                        ),
+                        RoundedCornerShape(17.dp),
+                    )
+                    .pointerInput(Unit) {
+                        detectTapGestures { offset -> updateFromBar(offset.x) }
+                    }
+                    .pointerInput(Unit) {
+                        detectDragGestures { change, _ ->
+                            updateFromBar(change.position.x)
+                        }
+                    },
+            ) {
+                Box(
+                    Modifier
+                        .offset { IntOffset((hue / 360f * barSize.width).toInt() - 13, 4) }
+                        .size(26.dp)
+                        .background(Color(android.graphics.Color.HSVToColor(floatArrayOf(hue, 1f, 1f))), CircleShape)
+                        .border(2.dp, Color.White, CircleShape),
+                )
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Box(
+                    Modifier
+                        .size(40.dp)
+                        .background(currentColor(), CircleShape)
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+                )
+                Text(toHex(currentColor()), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.weight(1f))
+                TextButton(onClick = onDismiss) { Text("Cancel") }
+                Button(onClick = { onConfirm(toHex(currentColor())) }) {
+                    Text("Done")
+                }
+            }
+        }
     }
 }
 
