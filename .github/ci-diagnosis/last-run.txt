@@ -1,0 +1,10 @@
+Artify CI diagnosis — run 47555964705 on arena/0f0df093-artify-1 at 2026-12-05T18:49:37Z
+inputs: tests=false login=false signing=false test_apk=true
+
+=== debug test APK ===
+version: 5.3.3
+release url: https://github.com/aaravgyt782013-netizen/Artify-1/releases/tag/apk-test-43
+(download from the Assets section of that release page)
+total 38M
+-rw-r--r-- 1 runner runner 38M Dec  5 18:56 Artify-v5.3.3-release-test.apk
+-rw-r--r-- 1 runner runner  97 Dec  5 18:56 SHA256SUMS.txt
