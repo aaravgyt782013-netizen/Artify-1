@@ -103,8 +103,8 @@ fun LoginScreen(
                             Text("Continue with Google")
                         }
                         if (accountState.busy) {
-                            Spacer(Modifier.height(12.dp))
-                            androidx.compose.material3.CircularProgressIndicator()
+                            Spacer(Modifier.height(16.dp))
+                            com.artifyws.app.ui.common.ArtifyLoader(size = 46.dp)
                         }
                         accountState.message?.let {
                             Spacer(Modifier.height(10.dp))
