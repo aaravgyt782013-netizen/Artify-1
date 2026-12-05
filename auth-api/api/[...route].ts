@@ -46,6 +46,19 @@ function ensureSecurityColumns(): Promise<void> {
       const sql = db();
       await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS banned_at timestamptz`;
       await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS ban_reason text`;
+      await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS sessions_revoked_at timestamptz`;
+      await sql`CREATE TABLE IF NOT EXISTS artify_devices (
+        session_id text PRIMARY KEY,
+        user_email text,
+        device text,
+        os_version text,
+        app_version text,
+        country text,
+        region text,
+        city text,
+        last_seen timestamptz NOT NULL DEFAULT now()
+      )`;
+      await sql`CREATE INDEX IF NOT EXISTS artify_devices_email_idx ON artify_devices (user_email, last_seen DESC)`;
       await sql`CREATE TABLE IF NOT EXISTS artify_audit_log (
         id bigserial PRIMARY KEY,
         created_at timestamptz NOT NULL DEFAULT now(),
@@ -141,6 +154,7 @@ type UserRow = {
   google_id: string | null;
   banned_at: string | Date | null;
   ban_reason: string | null;
+  sessions_revoked_at: string | Date | null;
   created_at: string | Date;
 };
 
@@ -209,10 +223,17 @@ async function authenticatedUser(req: VercelRequest): Promise<UserRow> {
     audience: "artify-app",
   });
   if (!payload.sub) throw new Error("UNAUTHORIZED");
-  const rows = await db()`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE id = ${payload.sub} LIMIT 1`;
+  const rows = await db()`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, sessions_revoked_at, created_at FROM artify_users WHERE id = ${payload.sub} LIMIT 1`;
   if (!rows[0]) throw new Error("UNAUTHORIZED");
   const user = rows[0] as UserRow;
   if (user.banned_at) throw new Error("BANNED:" + (user.ban_reason ?? ""));
+  // Remote logout: an admin revocation newer than the token's issue time
+  // invalidates every session issued before it.
+  if (user.sessions_revoked_at) {
+    const revokedMs = new Date(user.sessions_revoked_at).getTime();
+    const issuedMs = typeof payload.iat === "number" ? payload.iat * 1000 : 0;
+    if (issuedMs < revokedMs) throw new Error("UNAUTHORIZED");
+  }
   return user;
 }
 
@@ -326,7 +347,7 @@ async function adminConfigGet(req: VercelRequest, res: VercelResponse) {
   return json(res, 200, { config: rows });
 }
 
-const CONFIG_KEYS = new Set(["theme_overrides", "announcement", "update_override"]);
+const CONFIG_KEYS = new Set(["theme_overrides", "announcement", "update_override", "user_themes", "text_overrides", "custom_texts"]);
 
 async function adminConfigSet(req: VercelRequest, res: VercelResponse) {
   await ensureSecurityColumns();
@@ -347,6 +368,55 @@ async function adminConfigSet(req: VercelRequest, res: VercelResponse) {
   return json(res, 200, { message: "Config published. Every app picks it up on the next launch/config refresh." });
 }
 
+const ALL_CONFIG_KEYS = ["theme_overrides", "announcement", "update_override", "user_themes", "text_overrides", "custom_texts"];
+
+// Authenticated variant: the app fetches this when signed in so a per-user
+// theme (user_themes[email]) can override the global one for that account.
+async function configForMe(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  const user = await authenticatedUser(req);
+  const rows = await db()`SELECT key, value FROM artify_admin_config WHERE key = ANY(${ALL_CONFIG_KEYS})`;
+  const config: Record<string, unknown> = {};
+  for (const row of rows as unknown as Array<{ key: string; value: Record<string, unknown> }>) {
+    if (row.key === "user_themes") {
+      const personal = row.value[(user.email ?? "").toLowerCase()];
+      if (personal && typeof personal === "object") config.user_theme = personal;
+    } else {
+      config[row.key] = row.value;
+    }
+  }
+  return json(res, 200, config);
+}
+
+// Admin: every known device for an account, with coarse location (country +
+// region/city from Vercel geo headers) and last-seen time. Never exact coords.
+async function adminDevices(req: VercelRequest, res: VercelResponse) {
+  await requireAdmin(req);
+  await ensureSecurityColumns();
+  const email = normalEmail(req.query.email);
+  if (!validEmail(email)) return json(res, 400, { error: "Provide ?email=." });
+  const rows = await db()`SELECT session_id, device, os_version, app_version, country, region, city, last_seen FROM artify_devices WHERE user_email = ${email} ORDER BY last_seen DESC LIMIT 12`;
+  return json(res, 200, { devices: rows });
+}
+
+// Admin: sign an account out of every phone immediately. Existing session
+// tokens fail on the very next authenticated call.
+async function adminRevokeSessions(req: VercelRequest, res: VercelResponse) {
+  await requireAdmin(req);
+  await ensureSecurityColumns();
+  const body = (req.body ?? {}) as { email?: unknown; user_id?: unknown };
+  const email = normalEmail(body.email);
+  const userId = typeof body.user_id === "string" ? body.user_id.trim() : "";
+  if (!validEmail(email) && !userId)
+    return json(res, 400, { error: "Provide an email or user_id." });
+  const rows = userId
+    ? await db()`UPDATE artify_users SET sessions_revoked_at = now() WHERE id = ${userId} RETURNING id, email`
+    : await db()`UPDATE artify_users SET sessions_revoked_at = now() WHERE email = ${email} RETURNING id, email`;
+  if (!rows.length) return json(res, 404, { error: "No such user." });
+  await audit(ipOf(req), (rows[0] as { id: string }).id, "sessions-revoked", null);
+  return json(res, 200, { message: "All sessions signed out. The app signs out on its next check." });
+}
+
 // Public, read-only: the app fetches this on launch to apply admin-published
 // configuration (theme colors, announcement, update override). Returns only
 // the three published keys, never admin metadata.
@@ -360,16 +430,45 @@ async function publicAppConfig(req: VercelRequest, res: VercelResponse) {
 
 async function analyticsHeartbeat(req: VercelRequest, res: VercelResponse) {
   await ensureSecurityColumns();
-  const body = (req.body ?? {}) as { session_id?: unknown; playing?: unknown; version?: unknown };
+  const body = (req.body ?? {}) as {
+    session_id?: unknown;
+    playing?: unknown;
+    version?: unknown;
+    user_email?: unknown;
+    device?: unknown;
+    os_version?: unknown;
+  };
   const sessionId = typeof body.session_id === "string" ? body.session_id.trim() : "";
   if (sessionId.length < 8 || sessionId.length > 64)
     return json(res, 400, { error: "Invalid session id." });
   const playing = body.playing === true;
   const version = typeof body.version === "string" ? body.version.slice(0, 40) : null;
+  const email = normalEmail(body.user_email);
+  const userEmail = validEmail(email) ? email : null;
+  const device = typeof body.device === "string" ? body.device.slice(0, 80) : null;
+  const osVersion = typeof body.os_version === "string" ? body.os_version.slice(0, 30) : null;
+  // Coarse location only: country + region/city codes from Vercel geo headers.
+  const geo = (name: string, max: number) => {
+    const value = req.headers[name];
+    const raw = Array.isArray(value) ? value[0] : value;
+    if (!raw) return null;
+    try { return decodeURIComponent(String(raw)).slice(0, max); } catch { return String(raw).slice(0, max); }
+  };
+  const country = geo("x-vercel-ip-country", 8);
+  const region = geo("x-vercel-ip-country-region", 16);
+  const city = geo("x-vercel-ip-city", 60);
   await db()`
     INSERT INTO artify_heartbeats (session_id, playing, version, ip, seen_at)
     VALUES (${sessionId}, ${playing}, ${version}, ${ipOf(req)}, now())
     ON CONFLICT (session_id) DO UPDATE SET playing = EXCLUDED.playing, version = EXCLUDED.version, seen_at = now()
+  `;
+  await db()`
+    INSERT INTO artify_devices (session_id, user_email, device, os_version, app_version, country, region, city, last_seen)
+    VALUES (${sessionId}, ${userEmail}, ${device}, ${osVersion}, ${version}, ${country}, ${region}, ${city}, now())
+    ON CONFLICT (session_id) DO UPDATE SET
+      user_email = EXCLUDED.user_email, device = EXCLUDED.device, os_version = EXCLUDED.os_version,
+      app_version = EXCLUDED.app_version, country = EXCLUDED.country, region = EXCLUDED.region,
+      city = EXCLUDED.city, last_seen = now()
   `;
   return json(res, 200, { ok: true });
 }
@@ -535,7 +634,7 @@ async function googleCallback(req: VercelRequest, res: VercelResponse) {
   if (!tokenData.id_token) throw new Error("UPSTREAM: Google did not return an identity token for this account.");
   // The id_token comes straight from Google's token endpoint over TLS, so the
   // recommended validation for this flow is audience/issuer/expiry.
-  const claims = JSON.parse(Buffer.from(tokenData.id_token.split(".")[1] ?? "", "base64url").toString("utf8")) as {
+  let claims: {
     aud?: string;
     iss?: string;
     exp?: number;
@@ -545,6 +644,20 @@ async function googleCallback(req: VercelRequest, res: VercelResponse) {
     name?: string;
     picture?: string;
   };
+  try {
+    claims = JSON.parse(Buffer.from(tokenData.id_token.split(".")[1] ?? "", "base64url").toString("utf8")) as {
+    aud?: string;
+    iss?: string;
+    exp?: number;
+    sub?: string;
+    email?: string;
+    email_verified?: boolean;
+    name?: string;
+    picture?: string;
+  };
+  } catch {
+    throw new Error("UPSTREAM: Google returned an identity token that could not be read. Please try signing in again.");
+  }
   const issuerOk = claims.iss === "accounts.google.com" || claims.iss === "https://accounts.google.com";
   if (claims.aud !== required("GOOGLE_CLIENT_ID") || !issuerOk)
     return json(res, 401, { error: "Google identity token is not for this app." });
@@ -859,6 +972,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (route === "auth/google/exchange" && req.method === "POST") return await googleExchange(req, res);
     if (route === "auth/password/change" && req.method === "POST") return await changePassword(req, res);
     if (route === "config/app" && req.method === "GET") return await publicAppConfig(req, res);
+    if (route === "config/me" && req.method === "GET") return await configForMe(req, res);
+    if (route === "auth/admin/devices" && req.method === "GET") return await adminDevices(req, res);
+    if (route === "auth/admin/sessions/revoke" && req.method === "POST") return await adminRevokeSessions(req, res);
     if (route === "analytics/heartbeat" && req.method === "POST") return await analyticsHeartbeat(req, res);
     if (route === "auth/admin/stats" && req.method === "GET") return await adminStats(req, res);
     if (route === "auth/admin/users" && req.method === "GET") return await adminUsers(req, res);
@@ -886,7 +1002,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       console.error("Aaravune auth API upstream error:", error.message);
       return json(res, 502, { error: error.message.slice("UPSTREAM: ".length) || "The sign-in provider could not be reached. Please try again." });
     }
-    console.error("Aaravune auth API error:", error instanceof Error ? error.message : "unknown");
-    return json(res, 500, { error: "Something went wrong. Please try again." });
+    const ref = Math.random().toString(36).slice(2, 8).toUpperCase();
+    console.error("Aaravune auth API error [" + ref + "]:", error instanceof Error ? error.message : "unknown",
+      error instanceof Error && error.stack ? error.stack.split("\n").slice(0, 4).join(" | ") : "");
+    return json(res, 500, { error: "Sign-in hit an unexpected error (ref " + ref + "). Try again, and share ref " + ref + " with support if it repeats." , ref });
   }
 }

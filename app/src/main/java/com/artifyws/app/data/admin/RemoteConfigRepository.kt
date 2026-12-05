@@ -42,6 +42,9 @@ data class Announcement(val message: String, val enabled: Boolean) {
     }
 }
 
+/** One admin-authored text shown in the app's About & Info section. */
+data class CustomText(val id: String, val text: String, val enabled: Boolean)
+
 /** Admin-published APK for the About → Update section. */
 data class UpdateOverride(
     val version: String,
@@ -62,15 +65,43 @@ data class UpdateOverride(
 
 data class AppRemoteConfig(
     val themeOverrides: ThemeOverrides? = null,
+    val userTheme: ThemeOverrides? = null,
     val announcement: Announcement? = null,
     val updateOverride: UpdateOverride? = null,
+    val textOverrides: Map<String, String> = emptyMap(),
+    val customTexts: List<CustomText> = emptyList(),
 ) {
+    val effectiveTheme: ThemeOverrides? get() = userTheme ?: themeOverrides
+
     companion object {
-        fun fromJson(json: JSONObject): AppRemoteConfig = AppRemoteConfig(
-            themeOverrides = ThemeOverrides.fromJson(json.optJSONObject("theme_overrides")),
-            announcement = Announcement.fromJson(json.optJSONObject("announcement")),
-            updateOverride = UpdateOverride.fromJson(json.optJSONObject("update_override")),
-        )
+        fun fromJson(json: JSONObject): AppRemoteConfig {
+            val texts = mutableMapOf<String, String>()
+            json.optJSONObject("text_overrides")?.let { overrides ->
+                val keys = overrides.keys()
+                while (keys.hasNext()) {
+                    val key = keys.next()
+                    val value = overrides.optString(key, "")
+                    if (value.isNotBlank()) texts[key] = value
+                }
+            }
+            val customs = buildList {
+                json.optJSONObject("custom_texts")?.optJSONArray("items")?.let { items ->
+                    for (i in 0 until items.length()) {
+                        val item = items.optJSONObject(i) ?: continue
+                        val text = item.optString("text", "").trim()
+                        if (text.isNotEmpty()) add(CustomText(item.optString("id"), text, item.optBoolean("enabled", true)))
+                    }
+                }
+            }
+            return AppRemoteConfig(
+                themeOverrides = ThemeOverrides.fromJson(json.optJSONObject("theme_overrides")),
+                userTheme = ThemeOverrides.fromJson(json.optJSONObject("user_theme")),
+                announcement = Announcement.fromJson(json.optJSONObject("announcement")),
+                updateOverride = UpdateOverride.fromJson(json.optJSONObject("update_override")),
+                textOverrides = texts,
+                customTexts = customs,
+            )
+        }
     }
 }
 
@@ -113,6 +144,22 @@ object RemoteThemeState {
     }
 }
 
+/** Observable text overrides the login screen and About section render. */
+object RemoteTextState {
+    var loginTitle = mutableStateOf<String?>(null)
+        private set
+    var loginSubtitle = mutableStateOf<String?>(null)
+        private set
+    var customTexts = mutableStateOf<List<CustomText>>(emptyList())
+        private set
+
+    fun apply(config: AppRemoteConfig) {
+        loginTitle.value = config.textOverrides["login_title"]
+        loginSubtitle.value = config.textOverrides["login_subtitle"]
+        customTexts.value = config.customTexts.filter { it.enabled }
+    }
+}
+
 @Singleton
 class RemoteConfigRepository @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -128,19 +175,26 @@ class RemoteConfigRepository @Inject constructor(
         RemoteThemeState.apply(null) // publish the revision seed
     }
 
-    suspend fun refresh() {
+    suspend fun refresh(token: String? = null) {
         runCatching {
-            val json = api.fetchAppConfig()
+            // Signed in -> the personalized endpoint (per-user theme); the
+            // public endpoint is the fallback when that call fails.
+            val json = if (token.isNullOrBlank()) {
+                api.fetchAppConfig()
+            } else {
+                runCatching { api.configForMe(token) }.getOrElse { api.fetchAppConfig() }
+            }
             val parsed = AppRemoteConfig.fromJson(json)
             _config.value = parsed
-            RemoteThemeState.apply(parsed.themeOverrides)
+            RemoteThemeState.apply(parsed.effectiveTheme)
+            RemoteTextState.apply(parsed)
         }
     }
 
-    /** Anonymous live-usage ping; never throws. */
-    fun heartbeat(playing: Boolean, version: String) {
+    /** Live-usage ping; never throws. */
+    fun heartbeat(playing: Boolean, version: String, userEmail: String? = null, device: String? = null, osVersion: String? = null) {
         kotlinx.coroutines.CoroutineScope(Dispatchers.IO).launch {
-            runCatching { api.heartbeat(sessionId(), playing, version) }
+            runCatching { api.heartbeat(sessionId(), playing, version, userEmail, device, osVersion) }
         }
     }
 

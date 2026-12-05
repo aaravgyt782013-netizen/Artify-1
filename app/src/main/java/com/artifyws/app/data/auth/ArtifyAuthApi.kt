@@ -46,15 +46,36 @@ class ArtifyAuthApi @Inject constructor(
     suspend fun adminUnban(token: String, email: String) =
         post("auth/admin/unban", JSONObject().put("email", email.trim()), token)
 
+    suspend fun adminRevokeSessions(token: String, email: String) =
+        post("auth/admin/sessions/revoke", JSONObject().put("email", email.trim()), token)
+
+    suspend fun adminDevices(token: String, email: String): JSONObject =
+        request("GET", "auth/admin/devices?email=" + android.net.Uri.encode(email.trim()), token)
+
+    /** Personalized remote config: global overrides + this account's theme. */
+    suspend fun configForMe(token: String) = request("GET", "config/me", token)
+
     /** Public remote config every app fetches on launch (theme, announcement, update override). */
     suspend fun fetchAppConfig(): JSONObject = request("GET", "config/app")
 
-    /** Anonymous live-usage ping (random per-install session id, no account data). */
-    suspend fun heartbeat(sessionId: String, playing: Boolean, version: String) =
-        post(
-            "analytics/heartbeat",
-            JSONObject().put("session_id", sessionId).put("playing", playing).put("version", version),
-        )
+    /** Live-usage ping; identity is optional and only feeds the admin devices list. */
+    suspend fun heartbeat(
+        sessionId: String,
+        playing: Boolean,
+        version: String,
+        userEmail: String? = null,
+        device: String? = null,
+        osVersion: String? = null,
+    ) {
+        val body = JSONObject()
+            .put("session_id", sessionId)
+            .put("playing", playing)
+            .put("version", version)
+        if (userEmail != null) body.put("user_email", userEmail)
+        if (device != null) body.put("device", device)
+        if (osVersion != null) body.put("os_version", osVersion)
+        post("analytics/heartbeat", body)
+    }
 
     /** Edits the account profile. Absent fields keep their value; [clearPicture] removes the picture. */
     suspend fun updateProfile(

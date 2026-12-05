@@ -187,6 +187,7 @@ class MainShellViewModel @Inject constructor(
     val ytAuthManager: com.artifyws.app.data.ytmusic.YtMusicAuthManager,
     val settingsPreferences: com.artifyws.app.data.local.SettingsPreferences,
     val remoteConfigRepository: com.artifyws.app.data.admin.RemoteConfigRepository,
+    val sessionStore: com.artifyws.app.data.auth.ArtifySessionStore,
 ) : ViewModel() {
     val updateInfo = appUpdateManager.updateInfo
     val ytConnection = ytAuthManager.connection
@@ -200,9 +201,16 @@ class MainShellViewModel @Inject constructor(
         // Pull admin-published config (colors, announcement, update override)
         // and send an anonymous heartbeat for live usage stats.
         viewModelScope.launch {
-            remoteConfigRepository.refresh()
+            remoteConfigRepository.refresh(sessionStore.token())
         }
-        remoteConfigRepository.heartbeat(playing = false, version = appUpdateManager.getCurrentVersion())
+        val signedIn = sessionStore.token() != null
+        remoteConfigRepository.heartbeat(
+            playing = false,
+            version = appUpdateManager.getCurrentVersion(),
+            userEmail = if (signedIn) sessionStore.email() else null,
+            device = android.os.Build.MANUFACTURER.replaceFirstChar { it.uppercase() } + " " + android.os.Build.MODEL,
+            osVersion = "Android " + android.os.Build.VERSION.RELEASE,
+        )
     }
 
     fun dismissUpdate(version: String) {

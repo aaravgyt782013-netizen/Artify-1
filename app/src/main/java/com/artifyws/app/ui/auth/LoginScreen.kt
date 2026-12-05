@@ -70,7 +70,12 @@ fun LoginScreen(
                     Image(painter = painterResource(R.drawable.ic_launcher_logo), contentDescription = "Aaravune", modifier = Modifier.padding(16.dp).size(64.dp))
                 }
                 Spacer(Modifier.height(22.dp))
-                Text("Welcome to Aaravune", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text(
+                    com.artifyws.app.data.admin.RemoteTextState.loginTitle.value ?: "Welcome to Aaravune",
+                    style = MaterialTheme.typography.headlineLarge,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                )
                 Spacer(Modifier.height(8.dp))
                 Text("Your music. Your mood. Your world.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(28.dp))
@@ -78,7 +83,12 @@ fun LoginScreen(
                     Column(Modifier.fillMaxWidth().padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("Start listening", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(6.dp))
-                        Text("Sign in to your Aaravune account or connect YouTube Music.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                        Text(
+                            com.artifyws.app.data.admin.RemoteTextState.loginSubtitle.value ?: "Sign in to your Aaravune account or connect YouTube Music.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                        )
                         Spacer(Modifier.height(20.dp))
                         Button(onClick = onLoginWithYouTube, enabled = !isBusy && !accountState.busy, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().height(54.dp)) {
                             Icon(Icons.Rounded.Headphones, contentDescription = null, modifier = Modifier.padding(end = 9.dp))
