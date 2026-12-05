@@ -55,6 +55,20 @@ function ensureSecurityColumns(): Promise<void> {
         details text
       )`;
       await sql`CREATE INDEX IF NOT EXISTS artify_audit_log_created_idx ON artify_audit_log (created_at DESC)`;
+      await sql`CREATE TABLE IF NOT EXISTS artify_admin_config (
+        key text PRIMARY KEY,
+        value jsonb NOT NULL,
+        updated_at timestamptz NOT NULL DEFAULT now(),
+        updated_by text
+      )`;
+      await sql`CREATE TABLE IF NOT EXISTS artify_heartbeats (
+        session_id text PRIMARY KEY,
+        playing boolean NOT NULL DEFAULT false,
+        version text,
+        ip text,
+        seen_at timestamptz NOT NULL DEFAULT now()
+      )`;
+      await sql`CREATE INDEX IF NOT EXISTS artify_heartbeats_seen_idx ON artify_heartbeats (seen_at DESC)`;
     })();
     securityTablesReady.catch(() => { securityTablesReady = null; });
   }
@@ -89,12 +103,31 @@ function suspensionMessage(reason: string | null) {
   return reason ? `Your account has been suspended. Reason: ${reason}` : "Your account has been suspended.";
 }
 
-function requireAdmin(req: VercelRequest) {
+// Admin principal: either the ADMIN_TOKEN secret (external tools) or a
+// signed-in user whose email is on the ADMIN_EMAILS allowlist (the in-app
+// panel — no secrets ever live in the app binary).
+function adminEmails(): string[] {
+  return (process.env.ADMIN_EMAILS ?? "")
+    .split(",")
+    .map((value) => value.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+async function requireAdmin(req: VercelRequest): Promise<{ kind: "token" | "user"; email: string | null }> {
   const header = req.headers.authorization ?? "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
   const expected = process.env.ADMIN_TOKEN ?? "";
-  if (!expected || token.length !== expected.length || token !== expected)
-    throw new Error("FORBIDDEN");
+  if (expected && token.length === expected.length && token === expected)
+    return { kind: "token", email: null };
+  if (token) {
+    try {
+      const { payload } = await jwtVerify(token, secret(), { issuer: "artify-auth", audience: "artify-app" });
+      const email = typeof payload.email === "string" ? payload.email : null;
+      if (email && adminEmails().includes(email.trim().toLowerCase()))
+        return { kind: "user", email };
+    } catch { /* fall through */ }
+  }
+  throw new Error("FORBIDDEN");
 }
 
 type UserRow = {
@@ -201,7 +234,7 @@ async function sendVerification(email: string, code: string) {
 }
 
 async function adminBan(req: VercelRequest, res: VercelResponse) {
-  requireAdmin(req);
+  await requireAdmin(req);
   await ensureSecurityColumns();
   const body = (req.body ?? {}) as { email?: unknown; user_id?: unknown; reason?: unknown };
   const email = normalEmail(body.email);
@@ -218,7 +251,7 @@ async function adminBan(req: VercelRequest, res: VercelResponse) {
 }
 
 async function adminUnban(req: VercelRequest, res: VercelResponse) {
-  requireAdmin(req);
+  await requireAdmin(req);
   await ensureSecurityColumns();
   const body = (req.body ?? {}) as { email?: unknown; user_id?: unknown };
   const email = normalEmail(body.email);
@@ -234,7 +267,7 @@ async function adminUnban(req: VercelRequest, res: VercelResponse) {
 }
 
 async function adminUser(req: VercelRequest, res: VercelResponse) {
-  requireAdmin(req);
+  await requireAdmin(req);
   await ensureSecurityColumns();
   const email = normalEmail(req.query.email);
   const userId = typeof req.query.user_id === "string" ? req.query.user_id.trim() : "";
@@ -247,8 +280,102 @@ async function adminUser(req: VercelRequest, res: VercelResponse) {
   return json(res, 200, { user: rows[0] });
 }
 
+async function adminStats(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  await requireAdmin(req);
+  const sql = db();
+  const [totals] = await sql`SELECT
+      COUNT(*)::int AS total_users,
+      COUNT(*) FILTER (WHERE banned_at IS NOT NULL)::int AS banned,
+      COUNT(*) FILTER (WHERE discord_id IS NOT NULL)::int AS via_discord,
+      COUNT(*) FILTER (WHERE google_id IS NOT NULL)::int AS via_google,
+      COUNT(*) FILTER (WHERE password_hash IS NOT NULL)::int AS via_email,
+      COUNT(*) FILTER (WHERE created_at > now() - interval '24 hours')::int AS created_24h,
+      COUNT(*) FILTER (WHERE created_at > now() - interval '7 days')::int AS created_7d
+    FROM artify_users`;
+  const [hb] = await sql`SELECT
+      COUNT(*) FILTER (WHERE seen_at > now() - interval '15 minutes')::int AS active_15m,
+      COUNT(*) FILTER (WHERE seen_at > now() - interval '5 minutes')::int AS active_5m,
+      COUNT(*) FILTER (WHERE playing AND seen_at > now() - interval '5 minutes')::int AS playing_5m
+    FROM artify_heartbeats`;
+  const [auditRow] = await sql`SELECT
+      COUNT(*) FILTER (WHERE action = 'signin-lockout' AND created_at > now() - interval '24 hours')::int AS lockouts_24h,
+      COUNT(*) FILTER (WHERE action = 'blocked-agent' AND created_at > now() - interval '24 hours')::int AS blocked_agents_24h,
+      COUNT(*) FILTER (WHERE action = 'signup' AND created_at > now() - interval '24 hours')::int AS signups_24h
+    FROM artify_audit_log`;
+  return json(res, 200, { users: totals, sessions: hb, security: auditRow });
+}
+
+async function adminUsers(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  await requireAdmin(req);
+  const query = typeof req.query.query === "string" ? req.query.query.trim() : "";
+  const limitRaw = Number(req.query.limit ?? 50);
+  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.trunc(limitRaw), 1), 100) : 50;
+  const pattern = `%${query}%`;
+  const rows = query
+    ? await db()`SELECT id, email, display_name, bio, picture_url, banned_at, ban_reason, discord_id, google_id, password_hash IS NOT NULL AS has_password, created_at FROM artify_users WHERE email ILIKE ${pattern} OR display_name ILIKE ${pattern} ORDER BY created_at DESC LIMIT ${limit}`
+    : await db()`SELECT id, email, display_name, bio, picture_url, banned_at, ban_reason, discord_id, google_id, password_hash IS NOT NULL AS has_password, created_at FROM artify_users ORDER BY created_at DESC LIMIT ${limit}`;
+  return json(res, 200, { users: rows });
+}
+
+async function adminConfigGet(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  await requireAdmin(req);
+  const rows = await db()`SELECT key, value, updated_at, updated_by FROM artify_admin_config ORDER BY key`;
+  return json(res, 200, { config: rows });
+}
+
+const CONFIG_KEYS = new Set(["theme_overrides", "announcement", "update_override"]);
+
+async function adminConfigSet(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  const principal = await requireAdmin(req);
+  const body = (req.body ?? {}) as { key?: unknown; value?: unknown };
+  const key = typeof body.key === "string" ? body.key.trim() : "";
+  if (!CONFIG_KEYS.has(key))
+    return json(res, 400, { error: "Unknown config key. Allowed: " + [...CONFIG_KEYS].join(", ") });
+  const value = body.value;
+  if (typeof value !== "object" || value === null || Array.isArray(value))
+    return json(res, 400, { error: "Config value must be a JSON object." });
+  await db()`
+    INSERT INTO artify_admin_config (key, value, updated_at, updated_by)
+    VALUES (${key}, ${JSON.stringify(value)}, now(), ${principal.email ?? "admin-token"})
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now(), updated_by = EXCLUDED.updated_by
+  `;
+  await audit(ipOf(req), null, "config-set", key);
+  return json(res, 200, { message: "Config published. Every app picks it up on the next launch/config refresh." });
+}
+
+// Public, read-only: the app fetches this on launch to apply admin-published
+// configuration (theme colors, announcement, update override). Returns only
+// the three published keys, never admin metadata.
+async function publicAppConfig(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  const rows = await db()`SELECT key, value FROM artify_admin_config WHERE key = ANY(${["theme_overrides", "announcement", "update_override"]})`;
+  const config: Record<string, unknown> = {};
+  for (const row of rows as unknown as Array<{ key: string; value: unknown }>) config[row.key] = row.value;
+  return json(res, 200, config);
+}
+
+async function analyticsHeartbeat(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  const body = (req.body ?? {}) as { session_id?: unknown; playing?: unknown; version?: unknown };
+  const sessionId = typeof body.session_id === "string" ? body.session_id.trim() : "";
+  if (sessionId.length < 8 || sessionId.length > 64)
+    return json(res, 400, { error: "Invalid session id." });
+  const playing = body.playing === true;
+  const version = typeof body.version === "string" ? body.version.slice(0, 40) : null;
+  await db()`
+    INSERT INTO artify_heartbeats (session_id, playing, version, ip, seen_at)
+    VALUES (${sessionId}, ${playing}, ${version}, ${ipOf(req)}, now())
+    ON CONFLICT (session_id) DO UPDATE SET playing = EXCLUDED.playing, version = EXCLUDED.version, seen_at = now()
+  `;
+  return json(res, 200, { ok: true });
+}
+
 async function adminAudit(req: VercelRequest, res: VercelResponse) {
-  requireAdmin(req);
+  await requireAdmin(req);
   await ensureSecurityColumns();
   const limitRaw = Number(req.query.limit ?? 50);
   const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.trunc(limitRaw), 1), 100) : 50;
@@ -725,6 +852,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (route === "auth/google/callback" && req.method === "GET") return await googleCallback(req, res);
     if (route === "auth/google/exchange" && req.method === "POST") return await googleExchange(req, res);
     if (route === "auth/password/change" && req.method === "POST") return await changePassword(req, res);
+    if (route === "config/app" && req.method === "GET") return await publicAppConfig(req, res);
+    if (route === "analytics/heartbeat" && req.method === "POST") return await analyticsHeartbeat(req, res);
+    if (route === "auth/admin/stats" && req.method === "GET") return await adminStats(req, res);
+    if (route === "auth/admin/users" && req.method === "GET") return await adminUsers(req, res);
+    if (route === "auth/admin/config" && req.method === "GET") return await adminConfigGet(req, res);
+    if (route === "auth/admin/config/set" && req.method === "POST") return await adminConfigSet(req, res);
     if (route === "auth/admin/ban" && req.method === "POST") return await adminBan(req, res);
     if (route === "auth/admin/unban" && req.method === "POST") return await adminUnban(req, res);
     if (route === "auth/admin/user" && req.method === "GET") return await adminUser(req, res);

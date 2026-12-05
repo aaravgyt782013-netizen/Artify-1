@@ -71,6 +71,7 @@ enum class ApkVariant {
 class AppUpdateManager @Inject constructor(
     @ApplicationContext private val context: Context,
     private val okHttpClient: OkHttpClient,
+    private val remoteConfigRepository: com.artifyws.app.data.admin.RemoteConfigRepository,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val prefs = context.getSharedPreferences("lastwave_updates", Context.MODE_PRIVATE)
@@ -125,6 +126,32 @@ class AppUpdateManager @Inject constructor(
                 )
             }
             try {
+                // Admin-published update (About & Info -> Update section) wins
+                // over the GitHub release so the team can ship hotfix APKs.
+                remoteConfigRepository.refresh()
+                val override = remoteConfigRepository.config.value.updateOverride
+                if (override != null) {
+                    val currentVersion = getCurrentVersion()
+                    val hasNewer = isNewerVersion(override.version, currentVersion)
+                    val dismissed = prefs.getString("dismissed_version", null) == override.version.removePrefix("v").removePrefix("V")
+                    _updateInfo.update {
+                        it.copy(
+                            isChecking = false,
+                            isUpdateAvailable = hasNewer,
+                            latestVersion = override.version,
+                            currentVersion = currentVersion,
+                            releaseNotes = override.notes,
+                            releaseUrl = override.url,
+                            releaseTitle = "Artify " + override.version,
+                            publishedAt = "",
+                            downloadUrl = override.url,
+                            downloadFileName = override.url.substringAfterLast('/'),
+                            isDismissed = dismissed,
+                            message = if (hasNewer) "New version " + override.version + " available!" else "You're on the latest version (" + currentVersion + ")",
+                        )
+                    }
+                    return@launch
+                }
                 val request = Request.Builder()
                     .url("https://api.github.com/repos/aaravgyt782013-netizen/Artify-1/releases/latest")
                     .header("Accept", "application/vnd.github.v3+json")

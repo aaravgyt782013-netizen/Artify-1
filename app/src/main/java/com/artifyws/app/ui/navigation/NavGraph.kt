@@ -541,9 +541,18 @@ private fun RootNavHost(navController: NavHostController) {
                     onOpenSpotifyTokenImport = { navController.navigate(Screen.SpotifyTokenImport.route) },
                     onOpenExternalImport = { navController.navigate(Screen.ExternalPlaylistImport.route) },
                     onOpenJam = { navController.navigate(Screen.Jam.createRoute()) },
+                    onOpenAdminPanel = { navController.navigate(Screen.AdminPanel.route) },
                 )
             }
         }
+
+      composable(Screen.AdminPanel.route) { backStackEntry ->
+      PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+      com.artifyws.app.ui.admin.AdminPanelScreen(
+      onBack = { navController.safePopBackStack(backStackEntry) },
+      )
+      }
+      }
 
       composable(Screen.SpotifyLogin.route) { backStackEntry ->
       PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {

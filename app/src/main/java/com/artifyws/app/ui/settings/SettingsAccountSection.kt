@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.AlternateEmail
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
@@ -69,7 +70,10 @@ import java.util.Locale
  * sign-in (Discord / email); the YouTube Music connection lives under Connectors.
  */
 @Composable
-internal fun ArtifyAccountSection(accountViewModel: ArtifyAccountViewModel) {
+internal fun ArtifyAccountSection(
+    accountViewModel: ArtifyAccountViewModel,
+    onOpenAdminPanel: () -> Unit = {},
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val accountState by accountViewModel.state.collectAsStateWithLifecycle()
@@ -135,6 +139,23 @@ internal fun ArtifyAccountSection(accountViewModel: ArtifyAccountViewModel) {
                 }
             }
         } else {
+            if (com.artifyws.app.data.admin.AdminGate.isAllowed(current.email)) {
+                SettingsGroup(rowCount = 1) { _, position ->
+                    SettingsActionCard(
+                        icon = Icons.Rounded.AdminPanelSettings,
+                        iconContainer = MaterialTheme.colorScheme.errorContainer,
+                        iconTint = MaterialTheme.colorScheme.onErrorContainer,
+                        title = "Admin Panel",
+                        subtitle = "Live stats, users, colors, updates — full app management",
+                        onClick = {
+                            localError = null
+                            onOpenAdminPanel()
+                        },
+                        position = position,
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+            }
             AccountProfileCard(
                 profile = current,
                 busy = accountState.busy,

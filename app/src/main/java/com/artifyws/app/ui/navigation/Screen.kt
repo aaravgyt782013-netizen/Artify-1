@@ -33,6 +33,7 @@ sealed class Screen(val route: String) {
     data object YouTubeImport : Screen("youtube_import")
     data object YouTubeLogin : Screen("youtube_login")
     data object SpotifyLogin : Screen("spotify_login")
+    data object AdminPanel : Screen("admin_panel")
 
     /** The session cookie pasted in by hand, without the browser sign-in. */
     data object SpotifyTokenImport : Screen("spotify_token_import")

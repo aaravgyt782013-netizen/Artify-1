@@ -295,15 +295,17 @@ object Md3SchemeBuilder {
         @Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false,
         useLegacyColors: Boolean = false,
     ): ColorScheme {
-        val brandRed = Color(0xFFFF5449)
+        val brandRed = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.primary.value) ?: Color(0xFFFF5449)
         val deepRed = Color(0xFF3B0000)
-        val brandGreen = Color(0xFF4ADE80)
+        val brandGreen = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.secondary.value) ?: Color(0xFF4ADE80)
         val deepGreen = Color(0xFF00390D)
 
         // Signature theme is always black; the AMOLED switch only shifts the
         // elevation containers from near-black to pure black.
-        val backgroundCol = if (amoled) Color.Black else Color(0xFF050505)
-        val surfaceCol = if (amoled) Color.Black else Color(0xFF050505)
+        val backgroundCol = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.background.value)
+            ?: if (amoled) Color.Black else Color(0xFF050505)
+        val surfaceCol = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.surface.value)
+            ?: if (amoled) Color.Black else Color(0xFF050505)
         val surfaceLowCol = if (amoled) Color.Black else Color(0xFF0B0B0B)
         val surfaceLowestCol = if (amoled) Color.Black else Color(0xFF030303)
 
