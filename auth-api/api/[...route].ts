@@ -563,10 +563,6 @@ async function emailVerify(req: VercelRequest, res: VercelResponse) {
   const pending = rows[0] as { password_hash: string; code_hash: string } | undefined;
   if (!pending || pending.code_hash !== codeHash(code))
     return json(res, 400, { error: "The code is invalid or expired. Request a new code." });
-  if (!(await rateLimit(`reg:${ipOf(req)}`, 3, 1440))) {
-    await audit(ipOf(req), null, "signup-cap-hit", "email");
-    return json(res, 429, { error: "Too many accounts created from this network. Try again later." });
-  }
   const inserted = await sql`
     INSERT INTO artify_users (email, password_hash, email_verified, display_name)
     VALUES (${email}, ${pending.password_hash}, true, ${email.split("@")[0].slice(0, 80)})
@@ -731,10 +727,6 @@ async function googleCallback(req: VercelRequest, res: VercelResponse) {
         RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at
       `;
     } else {
-      if (!(await rateLimit(`reg:${ipOf(req)}`, 3, 1440))) {
-        await audit(ipOf(req), null, "signup-cap-hit", "google");
-        return json(res, 429, { error: "Too many accounts created from this network. Try again later." });
-      }
       await audit(ipOf(req), null, "signup", "google");
       // ON CONFLICT: a double-tap or duplicate redirect can create the same
       // email twice milliseconds apart — link the winner instead of crashing.
@@ -874,10 +866,6 @@ async function discordCallback(req: VercelRequest, res: VercelResponse) {
         RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, created_at
       `;
     } else {
-      if (!(await rateLimit(`reg:${ipOf(req)}`, 3, 1440))) {
-        await audit(ipOf(req), null, "signup-cap-hit", "discord");
-        return json(res, 429, { error: "Too many accounts created from this network. Try again later." });
-      }
       await audit(ipOf(req), null, "signup", "discord");
       users = await sql`
         INSERT INTO artify_users (email, discord_id, display_name, bio, picture_url, email_verified)
