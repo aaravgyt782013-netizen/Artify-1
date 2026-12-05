@@ -14,12 +14,41 @@ object CacheStoragePolicy {
     private val artworkBytes = AtomicLong(0L)
     private val streamLimitListener = AtomicReference<((Long) -> Unit)?>(null)
 
+    // Mirrors the DataStore limit in a plain SharedPreferences file so startup
+    // readers get the previous launch's value with zero disk I/O on the main
+    // thread (DataStore's first read would otherwise runBlocking the loader).
+    private const val MIRROR_PREFS = "artify_cache_policy"
+    private const val MIRROR_KEY = "image_cache_limit_mb"
+
     fun setLimitMb(limitMb: Int) {
         val safeLimit = limitMb.coerceIn(MIN_LIMIT_MB, MAX_LIMIT_MB)
+        mirrorLimit(safeLimit)
         if (configuredLimitMb.getAndSet(safeLimit) != safeLimit) notifyStreamLimitChanged()
     }
 
     fun totalLimitBytes(): Long = configuredLimitMb.get().toLong() * MEGABYTE_BYTES
+
+    /** Startup path: instant mirror read (SharedPreferences), never DataStore. */
+    fun lastKnownLimitMb(): Int =
+        runCatching {
+            val prefs = appContext?.getSharedPreferences(MIRROR_PREFS, android.content.Context.MODE_PRIVATE)
+            prefs?.getInt(MIRROR_KEY, DEFAULT_LIMIT_MB) ?: DEFAULT_LIMIT_MB
+        }.getOrDefault(DEFAULT_LIMIT_MB)
+
+    private fun mirrorLimit(limitMb: Int) {
+        runCatching {
+            appContext?.getSharedPreferences(MIRROR_PREFS, android.content.Context.MODE_PRIVATE)
+                ?.edit()?.putInt(MIRROR_KEY, limitMb)?.apply()
+        }
+    }
+
+    /** Set once from Application.onCreate so mirrors resolve without Hilt. */
+    @Volatile
+    private var appContext: android.content.Context? = null
+
+    fun attachContext(context: android.content.Context) {
+        appContext = context.applicationContext
+    }
 
     /** The image cache may use the full pool, subject to a tighter low-RAM cap. */
     fun imageCacheBytes(lowRamDevice: Boolean): Long {
