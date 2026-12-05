@@ -134,7 +134,10 @@ fun ArtworkImage(
                 val builder = ImageRequest.Builder(context)
                     .data(requestUrl)
                     .diskCacheKey(requestUrl)
-                    .crossfade(300)
+                    // Snappier fades: 300 ms made fast scrolls feel like the
+                    // artwork was chasing the list; 150 ms reads smooth but
+                    // lands in step with the finger.
+                    .crossfade(150)
                 if (decodeSizePx != null) builder.size(decodeSizePx)
                 if (transformations.isNotEmpty()) builder.transformations(transformations)
                 builder.build()

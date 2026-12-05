@@ -84,6 +84,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
@@ -689,11 +690,11 @@ private fun ColorsTab(viewModel: ArtifyAdminViewModel) {
     var picking by remember { mutableStateOf<Int?>(null) } // 0..4 slot
 
     val slots = listOf(
-        Triple("Primary", ::primary, primary),
-        Triple("Secondary", ::secondary, secondary),
-        Triple("Tertiary", ::tertiary, tertiary),
-        Triple("Background", ::background, background),
-        Triple("Surface", ::surface, surface),
+        ColorSlot("Primary", primary) { primary = it },
+        ColorSlot("Secondary", secondary) { secondary = it },
+        ColorSlot("Tertiary", tertiary) { tertiary = it },
+        ColorSlot("Background", background) { background = it },
+        ColorSlot("Surface", surface) { surface = it },
     )
 
     Column(
@@ -724,10 +725,10 @@ private fun ColorsTab(viewModel: ArtifyAdminViewModel) {
         }
 
         Text("Colors", style = MaterialTheme.typography.titleMedium)
-        slots.forEachIndexed { index, (label, _, current) ->
+        slots.forEachIndexed { index, slot ->
             ColorSlotRow(
-                label = label,
-                hex = current,
+                label = slot.label,
+                hex = slot.hex,
                 onPick = { picking = index },
             )
         }
@@ -789,26 +790,19 @@ private fun ColorsTab(viewModel: ArtifyAdminViewModel) {
     }
 
     picking?.let { slot ->
-        val initialHex = when (slot) {
-            0 -> primary; 1 -> secondary; 2 -> tertiary; 3 -> background; else -> surface
-        }
         HsvColorPickerSheet(
-            title = slots[slot].first,
-            initialHex = initialHex,
+            title = slots[slot].label,
+            initialHex = slots[slot].hex,
             onDismiss = { picking = null },
             onConfirm = { hex ->
-                when (slot) {
-                    0 -> primary = hex
-                    1 -> secondary = hex
-                    2 -> tertiary = hex
-                    3 -> background = hex
-                    else -> surface = hex
-                }
+                slots[slot].set(hex)
                 picking = null
             },
         )
     }
 }
+
+private data class ColorSlot(val label: String, val hex: String, val set: (String) -> Unit)
 
 @Composable
 private fun ThemeTemplateCard(template: ThemeTemplate, modifier: Modifier = Modifier, onClick: () -> Unit) {
@@ -857,7 +851,7 @@ private fun ColorSlotRow(label: String, hex: String, onPick: () -> Unit) {
                     .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Rounded.Colorize, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+                Icon(Icons.Rounded.Palette, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
             }
             Column(Modifier.weight(1f)) {
                 Text(label, style = MaterialTheme.typography.titleSmall)
