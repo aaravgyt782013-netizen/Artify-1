@@ -209,6 +209,35 @@ class ArtifyAdminViewModel @Inject constructor(
         saveConfigKey("user_themes", rawUserThemes, "Personal theme removed — $email sees the global theme again.")
     }
 
+    /** Global theme (every user) — per-user overrides take precedence. */
+    fun publishTheme(primary: String, secondary: String, background: String, surface: String) = adminAction {
+        val value = JSONObject()
+        if (primary.isNotBlank()) value.put("primary", primary)
+        if (secondary.isNotBlank()) value.put("secondary", secondary)
+        if (background.isNotBlank()) value.put("background", background)
+        if (surface.isNotBlank()) value.put("surface", surface)
+        api.adminSetConfig(token(), "theme_overrides", value)
+        "Colors published — every app applies them on the next launch or config refresh."
+    }
+
+    fun publishUpdate(version: String, url: String, notes: String, force: Boolean) = adminAction {
+        api.adminSetConfig(
+            token(),
+            "update_override",
+            JSONObject().put("version", version.trim()).put("url", url.trim()).put("notes", notes).put("force", force),
+        )
+        "Update published — it now appears in every app's About → Update section."
+    }
+
+    fun publishAnnouncement(message: String) = adminAction {
+        api.adminSetConfig(
+            token(),
+            "announcement",
+            JSONObject().put("message", message.trim()).put("enabled", message.isNotBlank()),
+        )
+        if (message.isBlank()) "Announcement cleared." else "Announcement published."
+    }
+
     fun publishTexts(loginTitle: String, loginSubtitle: String) {
         if (loginTitle.isNotBlank()) rawTextOverrides.put("login_title", loginTitle.trim()) else rawTextOverrides.remove("login_title")
         if (loginSubtitle.isNotBlank()) rawTextOverrides.put("login_subtitle", loginSubtitle.trim()) else rawTextOverrides.remove("login_subtitle")
