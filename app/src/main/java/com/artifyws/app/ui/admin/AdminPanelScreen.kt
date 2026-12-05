@@ -72,7 +72,7 @@ fun AdminPanelScreen(
 ) {
     val state by viewModel.state.collectAsState()
     var tab by remember { mutableStateOf(0) }
-    val tabs = listOf("Overview", "Users", "Themes", "Texts", "Update", "Announce")
+    val tabs = listOf("Overview", "Users", "Colors", "Texts", "Update", "Security")
 
     Scaffold(
         topBar = {
@@ -111,7 +111,7 @@ fun AdminPanelScreen(
                 2 -> ColorsTab(viewModel)
                 3 -> TextsTab(state, viewModel)
                 4 -> UpdateTab(viewModel)
-                5 -> AnnounceTab(viewModel)
+                5 -> SecurityTab(state, viewModel)
             }
         }
     }
@@ -292,6 +292,7 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
         val current = state.userThemes[user.email].orEmpty()
         var p by remember(user.email) { mutableStateOf(current["primary"] ?: "") }
         var sec by remember(user.email) { mutableStateOf(current["secondary"] ?: "") }
+        var ter by remember(user.email) { mutableStateOf(current["tertiary"] ?: "") }
         var bg by remember(user.email) { mutableStateOf(current["background"] ?: "") }
         var sf by remember(user.email) { mutableStateOf(current["surface"] ?: "") }
         AlertDialog(
@@ -305,6 +306,7 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                     )
                     OutlinedTextField(value = p, onValueChange = { p = it }, label = { Text("Primary (#RRGGBB)") }, singleLine = true)
                     OutlinedTextField(value = sec, onValueChange = { sec = it }, label = { Text("Secondary (#RRGGBB)") }, singleLine = true)
+                    OutlinedTextField(value = ter, onValueChange = { ter = it }, label = { Text("Tertiary (#RRGGBB)") }, singleLine = true)
                     OutlinedTextField(value = bg, onValueChange = { bg = it }, label = { Text("Background (#RRGGBB)") }, singleLine = true)
                     OutlinedTextField(value = sf, onValueChange = { sf = it }, label = { Text("Surface (#RRGGBB)") }, singleLine = true)
                 }
@@ -313,7 +315,7 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                 Button(onClick = {
                     viewModel.publishUserTheme(
                         user.email,
-                        mapOf("primary" to p, "secondary" to sec, "background" to bg, "surface" to sf),
+                        mapOf("primary" to p, "secondary" to sec, "tertiary" to ter, "background" to bg, "surface" to sf),
                     )
                     theming = null
                 }) { Text("Publish") }
@@ -414,6 +416,7 @@ private val PRESETS: List<Pair<String, Pair<String, String>>> = listOf(
 private fun ColorsTab(viewModel: ArtifyAdminViewModel) {
     var primary by remember { mutableStateOf("#FF5449") }
     var secondary by remember { mutableStateOf("#4ADE80") }
+    var tertiary by remember { mutableStateOf("#2E9E5B") }
     var background by remember { mutableStateOf("#050505") }
     var surface by remember { mutableStateOf("#050505") }
 
@@ -439,6 +442,7 @@ private fun ColorsTab(viewModel: ArtifyAdminViewModel) {
 
         AdminColorField("Primary / accents", primary) { primary = it }
         AdminColorField("Secondary / accents", secondary) { secondary = it }
+        AdminColorField("Tertiary / accents", tertiary) { tertiary = it }
         AdminColorField("Background", background) { background = it }
         AdminColorField("Surface", surface) { surface = it }
 
@@ -473,7 +477,7 @@ private fun ColorsTab(viewModel: ArtifyAdminViewModel) {
         }
 
         Button(
-            onClick = { viewModel.publishTheme(primary, secondary, background, surface) },
+            onClick = { viewModel.publishTheme(primary, secondary, tertiary, background, surface) },
             enabled = primary.isNotBlank() && secondary.isNotBlank(),
             modifier = Modifier.fillMaxWidth(),
         ) {
@@ -552,6 +556,57 @@ private fun TextsTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                 }
             }
         }
+
+        Spacer(Modifier.height(8.dp))
+        Text("Announcement banner", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "A highlighted banner shown in every app's About & Info. Clear it by publishing an empty message.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        var announcement by remember { mutableStateOf("") }
+        OutlinedTextField(value = announcement, onValueChange = { announcement = it }, label = { Text("Announcement") }, minLines = 2, modifier = Modifier.fillMaxWidth())
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { viewModel.publishAnnouncement(announcement) }, enabled = announcement.isNotBlank()) { Text("Publish banner") }
+            OutlinedButton(onClick = { announcement = ""; viewModel.publishAnnouncement("") }) { Text("Clear banner") }
+        }
+    }
+}
+
+@Composable
+private fun SecurityTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
+    androidx.compose.runtime.LaunchedEffect(Unit) { viewModel.loadAudit() }
+    Column(
+        Modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text("Security & management log", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "Latest events from the server audit log: bans, remote sign-outs, brute-force lockouts, scanner blocks, signups, config changes.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (state.auditLoading) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                CircularProgressIndicator(Modifier.size(16.dp))
+                Text("Loading events…", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxSize()) {
+            items(state.audit, key = { it.createdAt + it.action + (it.details ?: "") }) { event ->
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(event.action, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                        event.details?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                        Text(
+                            listOfNotNull(event.ip, event.createdAt).joinToString("  ·  "),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -588,25 +643,3 @@ private fun UpdateTab(viewModel: ArtifyAdminViewModel) {
     }
 }
 
-@Composable
-private fun AnnounceTab(viewModel: ArtifyAdminViewModel) {
-    var message by remember { mutableStateOf("") }
-
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text("Announcement", style = MaterialTheme.typography.titleMedium)
-        Text(
-            "Shown inside every Aaravune app (About & Info). Clear it by publishing an empty message.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        OutlinedTextField(value = message, onValueChange = { message = it }, label = { Text("Message") }, minLines = 3, modifier = Modifier.fillMaxWidth())
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { viewModel.publishAnnouncement(message) }, enabled = message.isNotBlank()) { Text("Publish") }
-            OutlinedButton(onClick = { message = ""; viewModel.publishAnnouncement("") }) { Text("Clear") }
-        }
-        Icon(Icons.Rounded.Group, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}

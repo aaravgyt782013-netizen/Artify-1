@@ -18,6 +18,7 @@ import javax.inject.Singleton
 data class ThemeOverrides(
     val primary: String? = null,
     val secondary: String? = null,
+    val tertiary: String? = null,
     val background: String? = null,
     val surface: String? = null,
 ) {
@@ -26,8 +27,8 @@ data class ThemeOverrides(
             if (json == null) return null
             fun pick(key: String): String? =
                 json.optString(key, "").takeIf { it.startsWith("#") || it.startsWith("0x") }
-            val o = ThemeOverrides(pick("primary"), pick("secondary"), pick("background"), pick("surface"))
-            return if (o.primary == null && o.secondary == null && o.background == null && o.surface == null) null else o
+            val o = ThemeOverrides(pick("primary"), pick("secondary"), pick("tertiary"), pick("background"), pick("surface"))
+            return if (o.primary == null && o.secondary == null && o.tertiary == null && o.background == null && o.surface == null) null else o
         }
     }
 }
@@ -114,6 +115,9 @@ object RemoteThemeState {
     private val _revision = kotlinx.coroutines.flow.MutableStateFlow(0)
     val revision: kotlinx.coroutines.flow.StateFlow<Int> = _revision.asStateFlow()
 
+    var tertiary = mutableStateOf<String?>(null)
+        private set
+
     /** Parses a published hex color ("#RRGGBB" or "0xAARRGGBB"); null keeps the built-in brand color. */
     fun color(hex: String?): androidx.compose.ui.graphics.Color? = runCatching {
         when {
@@ -138,6 +142,7 @@ object RemoteThemeState {
     fun apply(overrides: ThemeOverrides?) {
         primary.value = overrides?.primary
         secondary.value = overrides?.secondary
+        tertiary.value = overrides?.tertiary
         background.value = overrides?.background
         surface.value = overrides?.surface
         _revision.value += 1

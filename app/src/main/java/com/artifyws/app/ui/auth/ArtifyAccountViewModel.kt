@@ -18,10 +18,23 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 import javax.inject.Inject
 
+data class ArtifyDeviceRow(
+    val sessionId: String,
+    val device: String,
+    val osVersion: String,
+    val appVersion: String,
+    val country: String,
+    val region: String,
+    val city: String,
+    val lastSeen: String,
+)
+
 data class ArtifyAccountUiState(
     val busy: Boolean = false,
     val message: String? = null,
     val signedIn: Boolean = false,
+    val devices: List<ArtifyDeviceRow> = emptyList(),
+    val devicesLoading: Boolean = false,
 )
 
 /** The signed-in Artify account profile, exactly what GET /auth/me returns. */
@@ -134,6 +147,58 @@ class ArtifyAccountViewModel @Inject constructor(
 
     fun dismissMessage() {
         _state.value = _state.value.copy(message = null)
+    }
+
+    /** Devices this account has been used on recently (coarse location). */
+    fun loadDevices() {
+        val token = sessionStore.token() ?: return
+        viewModelScope.launch {
+            _state.value = _state.value.copy(devicesLoading = true)
+            runCatching { api.myDevices(token) }
+                .onSuccess { json ->
+                    val rows = json.optJSONArray("devices") ?: org.json.JSONArray()
+                    val list = buildList {
+                        for (i in 0 until rows.length()) {
+                            val row = rows.optJSONObject(i) ?: continue
+                            add(
+                                ArtifyDeviceRow(
+                                    sessionId = row.optString("session_id").take(8),
+                                    device = row.optString("device").ifBlank { "Unknown device" },
+                                    osVersion = row.optString("os_version").ifBlank { "—" },
+                                    appVersion = row.optString("app_version").ifBlank { "—" },
+                                    country = row.optString("country").ifBlank { "—" },
+                                    region = row.optString("region").ifBlank { "" },
+                                    city = row.optString("city").ifBlank { "" },
+                                    lastSeen = row.optString("last_seen").replace("T", " ").take(19),
+                                ),
+                            )
+                        }
+                    }
+                    _state.value = _state.value.copy(devicesLoading = false, devices = list)
+                }
+                .onFailure {
+                    _state.value = _state.value.copy(devicesLoading = false, message = it.message ?: "Could not load devices.")
+                }
+        }
+    }
+
+    /**
+     * Sign this account out of EVERY phone. The remote session boundary is
+     * bumped on the server; this device clears immediately and the caller
+     * navigates to login. Other phones clear on their next app check.
+     */
+    fun signOutAllDevices(onSignedOut: () -> Unit) {
+        val token = sessionStore.token() ?: return
+        viewModelScope.launch {
+            runCatching { api.revokeMySessions(token) }
+                .onSuccess {
+                    sessionStore.clear()
+                    _profile.value = null
+                    _state.value = ArtifyAccountUiState()
+                    onSignedOut()
+                }
+                .onFailure { showError(it) }
+        }
     }
 
     private fun loadCachedProfile() {

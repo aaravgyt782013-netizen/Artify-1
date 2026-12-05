@@ -370,6 +370,27 @@ async function adminConfigSet(req: VercelRequest, res: VercelResponse) {
 
 const ALL_CONFIG_KEYS = ["theme_overrides", "announcement", "update_override", "user_themes", "text_overrides", "custom_texts"];
 
+// Self-service: the signed-in user sees the devices their account is used on
+// (device model, OS, app version, coarse city/state/country, last seen).
+async function myDevices(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  const user = await authenticatedUser(req);
+  const rows = await db()`SELECT session_id, device, os_version, app_version, country, region, city, last_seen FROM artify_devices WHERE user_email = ${user.email} ORDER BY last_seen DESC LIMIT 12`;
+  return json(res, 200, { devices: rows });
+}
+
+// Self-service "sign out everywhere": bumps sessions_revoked_at so every
+// phone holding this account's token signs out on its next check. The
+// current device clears locally at once; the response is the new token
+// session boundary.
+async function revokeOwnSessions(req: VercelRequest, res: VercelResponse) {
+  await ensureSecurityColumns();
+  const user = await authenticatedUser(req);
+  await db()`UPDATE artify_users SET sessions_revoked_at = now() WHERE id = ${user.id}`;
+  await audit(ipOf(req), user.id, "sessions-revoked", "self-service");
+  return json(res, 200, { message: "Signed out everywhere." });
+}
+
 // Authenticated variant: the app fetches this when signed in so a per-user
 // theme (user_themes[email]) can override the global one for that account.
 async function configForMe(req: VercelRequest, res: VercelResponse) {
@@ -985,6 +1006,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (route === "auth/admin/user" && req.method === "GET") return await adminUser(req, res);
     if (route === "auth/admin/audit" && req.method === "GET") return await adminAudit(req, res);
     if (route === "auth/profile/update" && req.method === "POST") return await updateProfile(req, res);
+    if (route === "auth/me/devices" && req.method === "GET") return await myDevices(req, res);
+    if (route === "auth/sessions/revoke" && req.method === "POST") return await revokeOwnSessions(req, res);
     if (route === "auth/me" && req.method === "GET") {
       await ensureProfileColumns();
       const user = await authenticatedUser(req);
