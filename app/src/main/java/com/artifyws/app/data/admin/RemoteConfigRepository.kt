@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import com.artifyws.app.data.auth.ArtifyAuthApi
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -119,6 +120,9 @@ class RemoteConfigRepository @Inject constructor(
 ) {
     private val _config = MutableStateFlow(AppRemoteConfig())
     val config = _config.asStateFlow()
+
+    /** Theme-revision counter ThemeRepository combines on to rebuild schemes. */
+    val revision: StateFlow<Int> get() = RemoteThemeState.revision
 
     init {
         RemoteThemeState.apply(null) // publish the revision seed

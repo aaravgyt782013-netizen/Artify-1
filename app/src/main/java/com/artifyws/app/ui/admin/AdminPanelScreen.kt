@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -141,7 +142,7 @@ private fun AdminNotice(message: String, isError: Boolean, onDismiss: () -> Unit
 }
 
 @Composable
-private fun StatCard(label: String, value: String, accent: Color) {
+private fun RowScope.StatCard(label: String, value: String, accent: Color) {
     Card(
         modifier = Modifier
             .weight(1f)
