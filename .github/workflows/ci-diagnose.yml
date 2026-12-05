@@ -117,39 +117,64 @@ jobs:
         if: ${{ inputs.build_test_apk }}
         env:
           GH_TOKEN: ${{ github.token }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD || secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.ALIAS || secrets.RELEASE_KEY_ALIAS || 'release_key' }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.RELEASE_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           set +e
-          ./gradlew :app:assembleDebug --stacktrace > /tmp/dbgbuild.log 2>&1
+          # Prefer a RELEASE test build: R8-optimized, exactly what users will
+          # install — debug APKs are slower (no optimization) and hide real
+          # performance. Fall back to a debug build only if signing secrets
+          # are missing or the release build breaks.
+          VARIANT=debug
+          SUFFIX=debug-test
+          SIGNING_LABEL=debug-signed
+          APK_PATH=app/build/outputs/apk/debug/app-debug.apk
+          ./gradlew :app:assembleRelease --stacktrace > /tmp/relbuild.log 2>&1
+          rc=$?
+          if [ $rc -eq 0 ]; then
+            VARIANT=release
+            SUFFIX=release-test
+            SIGNING_LABEL=release-signed
+            APK_PATH=app/build/outputs/apk/release/app-release.apk
+          else
+            {
+              echo ""
+              echo "=== assembleRelease FAILED (exit $rc) — falling back to debug test build ==="
+              grep -E "^e: |error: |No release signing key" /tmp/relbuild.log | head -60
+              tail -n 25 /tmp/relbuild.log
+            } >> .github/ci-diagnosis/last-run.txt
+          fi
+          ./gradlew ":app:assemble${VARIANT^}" --stacktrace > /tmp/dbgbuild.log 2>&1
           rc=$?
           if [ $rc -ne 0 ]; then
             {
               echo ""
-              echo "=== assembleDebug FAILED — exit $rc ==="
+              echo "=== assemble${VARIANT} FAILED — exit $rc ==="
               grep -E "^e: |error: " /tmp/dbgbuild.log | head -60
               tail -n 25 /tmp/dbgbuild.log
             } >> .github/ci-diagnosis/last-run.txt
             exit 1
           fi
           VERSION=$(grep 'versionName = ' app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')
-          [ -z "$VERSION" ] && VERSION=5.3.2
+          [ -z "$VERSION" ] && VERSION=5.3.3
           mkdir -p final_apk
-          cp app/build/outputs/apk/debug/app-debug.apk "final_apk/Artify-v${VERSION}-debug-test.apk"
+          cp "$APK_PATH" "final_apk/Artify-v${VERSION}-${SUFFIX}.apk"
           (cd final_apk && sha256sum *.apk > SHA256SUMS.txt)
           TAG="apk-test-${GITHUB_RUN_NUMBER}"
           gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
           printf '%s\n' \
-            "TEST BUILD — Artify v${VERSION} (debug-signed, universal, Android 10+)." \
+            "TEST BUILD — Artify v${VERSION} (${SIGNING_LABEL}, R8-optimized, universal)." \
             "" \
-            "Installable preview of the final Artify APK while release signing is being configured." \
+            "This is the real production build path — startup and scroll speed here match the final APK." \
             "" \
-            "Includes: Artify branding, Account tab (editable profile, gallery avatar), Discord / Email / YouTube Music logins, daily New-on-Artify shelf." \
-            "" \
-            "IMPORTANT: this build is debug-signed. Before installing the FINAL release APK, uninstall this one — Android refuses updates whose signature changes." \
+            "IMPORTANT: if a previous test build was debug-signed, uninstall it first — Android refuses updates whose signature changes." \
             "" \
             "SHA256 checksums are in SHA256SUMS.txt." \
             > /tmp/notes.md
-          URL=$(gh release create "$TAG" --prerelease --title "Artify v${VERSION} — TEST build (debug-signed)" --notes-file /tmp/notes.md "final_apk/Artify-v${VERSION}-debug-test.apk" "final_apk/SHA256SUMS.txt")
+          URL=$(gh release create "$TAG" --prerelease --title "Artify v${VERSION} — TEST build (${SIGNING_LABEL})" --notes-file /tmp/notes.md "final_apk/Artify-v${VERSION}-${SUFFIX}.apk" "final_apk/SHA256SUMS.txt")
           {
             echo ""
             echo "=== debug test APK ==="

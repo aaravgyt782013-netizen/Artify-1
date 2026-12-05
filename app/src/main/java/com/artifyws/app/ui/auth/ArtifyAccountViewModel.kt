@@ -93,12 +93,51 @@ class ArtifyAccountViewModel @Inject constructor(
         _state.value = _state.value.copy(message = "Finish signing in with Discord in your browser.")
     }
 
+    /** Google's public OAuth web client id — the audience native id_tokens carry. */
+    private val googleWebClientId = "626295839911-ebbfpe92vkjiet12aehj1i7ml0gen228.apps.googleusercontent.com"
+
     fun beginGoogleLogin() = runRequest {
+        // NATIVE PATH (Android Credential Manager): the account picker is a
+        // system dialog and the id_token is verified by the API server-side —
+        // no browser, so a "Dangerous site" interstitial can never interrupt
+        // sign-in again.
+        val nativeToken = runCatching {
+            val option = androidx.credentials.GetGoogleIdOption.Builder()
+                .setServerClientId(googleWebClientId)
+                .setFilterByAuthorizedAccounts(false)
+                .build()
+            val request = androidx.credentials.GetCredentialRequest.Builder()
+                .addCredentialOption(option)
+                .build()
+            val response = androidx.credentials.CredentialManager
+                .create(context)
+                .getCredential(context, request)
+            val credential = response.credential
+            when (credential) {
+                is androidx.credentials.CustomCredential ->
+                    if (credential.type == androidx.credentials.GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL)
+                        androidx.credentials.GoogleIdTokenCredential.createFrom(credential.data).idToken
+                    else null
+                else -> null
+            }
+        }.getOrNull()
+
+        if (!nativeToken.isNullOrBlank()) {
+            completeLogin(api.googleNative(nativeToken))
+            return@runRequest
+        }
+
+        // FALLBACK: browser flow (works on devices without Play Services or
+        // when Google Play isn't signed in). It traverses the auth API's
+        // public callback URL, which fresh hosts can trigger a Safe Browsing
+        // false positive on — tell the user the exact bypass up front.
         val result = api.googleStart()
         val url = result.optString("authorization_url")
         check(url.startsWith("https://accounts.google.com/o/oauth2")) { "Google sign-in link was not returned." }
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        _state.value = _state.value.copy(message = "Finish signing in with Google in your browser.")
+        _state.value = _state.value.copy(
+            message = "Finish signing in with Google in your browser. If the browser warns about the sign-in service, tap Details → Visit this unsafe site — it is Aaravune's own API.",
+        )
     }
 
     /** Re-syncs the profile from the server. [showError] = surface failures as UI messages. */

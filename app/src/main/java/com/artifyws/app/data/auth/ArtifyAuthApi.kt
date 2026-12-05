@@ -21,6 +21,10 @@ class ArtifyAuthApi @Inject constructor(
 
     suspend fun googleStart(): JSONObject = request("GET", "auth/google/start")
 
+    /** Native Credential Manager sign-in: id_token verified server-side. */
+    suspend fun googleNative(idToken: String): JSONObject =
+        request("POST", "auth/google/native", body = JSONObject().put("id_token", idToken))
+
     suspend fun googleExchange(code: String) =
         post("auth/google/exchange", JSONObject().put("code", code))
 
