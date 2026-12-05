@@ -2658,6 +2658,47 @@ fun SettingsScreen(
                         Spacer(Modifier.height(4.dp))
                     }
 
+                    // Admin-authored custom texts (app editor).
+                    val customTexts = remoteConfigViewModel.config.collectAsStateWithLifecycle().value.customTexts
+                    customTexts.forEach { custom ->
+                        Surface(
+                            shape = CardOuterShape,
+                            color = MaterialTheme.colorScheme.secondaryContainer,
+                            shadowElevation = 3.dp,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(CardOuterShape),
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(46.dp)
+                                        .background(MaterialTheme.colorScheme.secondary, CircleShape),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Info,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSecondary,
+                                        modifier = Modifier.size(24.dp),
+                                    )
+                                }
+                                Text(
+                                    text = custom.text,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(4.dp))
+                    }
+
                     // Caution banner: this build is older than the latest GitHub release.
                     if (updateInfo.isUpdateAvailable) {
                         Surface(

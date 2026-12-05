@@ -24,6 +24,17 @@ data class AdminUserRow(
     val createdAt: String,
 )
 
+data class AdminDeviceRow(
+    val sessionId: String,
+    val device: String,
+    val osVersion: String,
+    val appVersion: String,
+    val country: String,
+    val region: String,
+    val city: String,
+    val lastSeen: String,
+)
+
 data class AdminUiState(
     val loading: Boolean = true,
     val error: String? = null,
@@ -42,6 +53,14 @@ data class AdminUiState(
     val blockedAgents24h: Int = 0,
     val users: List<AdminUserRow> = emptyList(),
     val usersLoading: Boolean = false,
+    /** email -> that user's personal theme override ("primary" etc. hex). */
+    val userThemes: Map<String, Map<String, String>> = emptyMap(),
+    val loginTitle: String = "",
+    val loginSubtitle: String = "",
+    val customTexts: List<Triple<String, String, Boolean>> = emptyList(),
+    val devices: List<AdminDeviceRow> = emptyList(),
+    val devicesLoading: Boolean = false,
+    val devicesEmail: String? = null,
 )
 
 @HiltViewModel
@@ -53,9 +72,14 @@ class ArtifyAdminViewModel @Inject constructor(
     private val _state = MutableStateFlow(AdminUiState())
     val state = _state.asStateFlow()
 
+    private var rawUserThemes = JSONObject()
+    private var rawTextOverrides = JSONObject()
+    private var rawCustomTexts = JSONArray()
+
     init {
         refreshStats()
         searchUsers("")
+        loadConfig()
     }
 
     private fun token(): String = sessionStore.token() ?: ""
@@ -118,42 +142,150 @@ class ArtifyAdminViewModel @Inject constructor(
         }
     }
 
+    // ---------- Config (user themes, texts, custom texts) ----------
+
+    private fun loadConfig() {
+        viewModelScope.launch {
+            runCatching { api.adminGetConfig(token()) }
+                .onSuccess { json ->
+                    val config = json.optJSONArray("config") ?: JSONArray()
+                    for (i in 0 until config.length()) {
+                        val entry = config.optJSONObject(i) ?: continue
+                        when (entry.optString("key")) {
+                            "user_themes" -> rawUserThemes = entry.optJSONObject("value") ?: JSONObject()
+                            "text_overrides" -> rawTextOverrides = entry.optJSONObject("value") ?: JSONObject()
+                            "custom_texts" -> rawCustomTexts = (entry.optJSONObject("value") ?: JSONObject()).optJSONArray("items") ?: JSONArray()
+                        }
+                    }
+                    publishConfigState()
+                }
+        }
+    }
+
+    private fun publishConfigState() {
+        val themes = buildMap {
+            val keys = rawUserThemes.keys()
+            while (keys.hasNext()) {
+                val email = keys.next()
+                val theme = rawUserThemes.optJSONObject(email) ?: continue
+                put(email, buildMap {
+                    val tkeys = theme.keys()
+                    while (tkeys.hasNext()) {
+                        val key = tkeys.next()
+                        val value = theme.optString(key, "")
+                        if (value.isNotBlank()) put(key, value)
+                    }
+                })
+            }
+        }
+        val customs = buildList {
+            for (i in 0 until rawCustomTexts.length()) {
+                val item = rawCustomTexts.optJSONObject(i) ?: continue
+                add(Triple(item.optString("id"), item.optString("text"), item.optBoolean("enabled", true)))
+            }
+        }
+        _state.value = _state.value.copy(
+            userThemes = themes,
+            loginTitle = rawTextOverrides.optString("login_title", ""),
+            loginSubtitle = rawTextOverrides.optString("login_subtitle", ""),
+            customTexts = customs,
+        )
+    }
+
+    /** Publishes a personal theme for one account; blank color = keep global. */
+    fun publishUserTheme(email: String, colors: Map<String, String>) {
+        val value = JSONObject()
+        for ((key, hex) in colors) if (hex.isNotBlank()) value.put(key, hex)
+        if (value.length() == 0) {
+            rawUserThemes.remove(email)
+        } else {
+            rawUserThemes.put(email, value)
+        }
+        saveConfigKey("user_themes", rawUserThemes, "Theme published for $email." )
+    }
+
+    fun removeUserTheme(email: String) {
+        rawUserThemes.remove(email)
+        saveConfigKey("user_themes", rawUserThemes, "Personal theme removed — $email sees the global theme again.")
+    }
+
+    fun publishTexts(loginTitle: String, loginSubtitle: String) {
+        if (loginTitle.isNotBlank()) rawTextOverrides.put("login_title", loginTitle.trim()) else rawTextOverrides.remove("login_title")
+        if (loginSubtitle.isNotBlank()) rawTextOverrides.put("login_subtitle", loginSubtitle.trim()) else rawTextOverrides.remove("login_subtitle")
+        saveConfigKey("text_overrides", rawTextOverrides, "Texts published — apps show them on next launch.")
+    }
+
+    fun addCustomText(text: String) {
+        val trimmed = text.trim()
+        if (trimmed.isEmpty()) return
+        val item = JSONObject().put("id", "text_" + System.currentTimeMillis()).put("text", trimmed).put("enabled", true)
+        rawCustomTexts.put(item)
+        saveConfigKey("custom_texts", JSONObject().put("items", rawCustomTexts), "Text added.")
+    }
+
+    fun removeCustomText(id: String) {
+        val kept = JSONArray()
+        for (i in 0 until rawCustomTexts.length()) {
+            val item = rawCustomTexts.optJSONObject(i) ?: continue
+            if (item.optString("id") != id) kept.put(item)
+        }
+        rawCustomTexts = kept
+        saveConfigKey("custom_texts", JSONObject().put("items", rawCustomTexts), "Text removed.")
+    }
+
+    private fun saveConfigKey(key: String, value: JSONObject, notice: String) = adminAction {
+        api.adminSetConfig(token(), key, value)
+        notice
+    }
+
+    // ---------- Per-user actions ----------
+
     fun ban(user: AdminUserRow, reason: String) = adminAction {
         api.adminBan(token(), user.email, reason)
-        "Banned ${user.email}"
+        "Suspended ${user.email}"
     }
 
     fun unban(user: AdminUserRow) = adminAction {
         api.adminUnban(token(), user.email)
-        "Unbanned ${user.email}"
+        "Resumed ${user.email}"
     }
 
-    fun publishTheme(primary: String, secondary: String, background: String, surface: String) = adminAction {
-        val value = JSONObject()
-        if (primary.isNotBlank()) value.put("primary", primary)
-        if (secondary.isNotBlank()) value.put("secondary", secondary)
-        if (background.isNotBlank()) value.put("background", background)
-        if (surface.isNotBlank()) value.put("surface", surface)
-        api.adminSetConfig(token(), "theme_overrides", value)
-        "Colors published — every app applies them on the next launch or config refresh."
+    fun revokeSessions(user: AdminUserRow) = adminAction {
+        api.adminRevokeSessions(token(), user.email)
+        "Signed ${user.email} out of every device."
     }
 
-    fun publishUpdate(version: String, url: String, notes: String, force: Boolean) = adminAction {
-        api.adminSetConfig(
-            token(),
-            "update_override",
-            JSONObject().put("version", version.trim()).put("url", url.trim()).put("notes", notes).put("force", force),
-        )
-        "Update published — it now appears in every app's About → Update section."
+    fun loadDevices(email: String) {
+        viewModelScope.launch {
+            _state.value = _state.value.copy(devicesLoading = true, devicesEmail = email, devices = emptyList())
+            runCatching { api.adminDevices(token(), email) }
+                .onSuccess { json ->
+                    val rows = json.optJSONArray("devices") ?: JSONArray()
+                    val list = buildList {
+                        for (i in 0 until rows.length()) {
+                            val row = rows.optJSONObject(i) ?: continue
+                            add(
+                                AdminDeviceRow(
+                                    sessionId = row.optString("session_id").take(8),
+                                    device = row.optString("device").ifBlank { "Unknown device" },
+                                    osVersion = row.optString("os_version").ifBlank { "—" },
+                                    appVersion = row.optString("app_version").ifBlank { "—" },
+                                    country = row.optString("country").ifBlank { "—" },
+                                    region = row.optString("region").ifBlank { "" },
+                                    city = row.optString("city").ifBlank { "" },
+                                    lastSeen = row.optString("last_seen").replace("T", " ").take(19),
+                                ),
+                            )
+                        }
+                    }
+                    _state.value = _state.value.copy(devicesLoading = false, devices = list)
+                }
+                .onFailure { _state.value = _state.value.copy(devicesLoading = false, error = it.message ?: "Could not load devices.") }
+        }
     }
 
-    fun publishAnnouncement(message: String) = adminAction {
-        api.adminSetConfig(
-            token(),
-            "announcement",
-            JSONObject().put("message", message.trim()).put("enabled", message.isNotBlank()),
-        )
-        if (message.isBlank()) "Announcement cleared." else "Announcement published."
+    fun clearDevices() {
+        _state.value = _state.value.copy(devices = emptyList(), devicesEmail = null)
     }
 
     fun clearError() {
@@ -167,6 +299,7 @@ class ArtifyAdminViewModel @Inject constructor(
                 .onSuccess { message ->
                     _state.value = _state.value.copy(loading = false, notice = message)
                     refreshStats()
+                    publishConfigState()
                 }
                 .onFailure { _state.value = _state.value.copy(loading = false, error = it.message ?: "Action failed.") }
         }

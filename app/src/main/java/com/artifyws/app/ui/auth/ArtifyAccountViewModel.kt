@@ -98,7 +98,17 @@ class ArtifyAccountViewModel @Inject constructor(
                         sessionStore.saveProfile(user.toString())
                     }
                 }
-                .onFailure { if (showError) showError(it) }
+                .onFailure { failure ->
+                    // "Please sign in again." = session revoked remotely (admin
+                    // sign-out-all) or expired: clear locally so the auth gate
+                    // immediately flips this device back to the login page.
+                    if (failure.message == "Please sign in again.") {
+                        sessionStore.clear()
+                        _profile.value = null
+                    } else if (showError) {
+                        showError(failure)
+                    }
+                }
         }
     }
 

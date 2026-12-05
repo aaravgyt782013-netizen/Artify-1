@@ -72,7 +72,7 @@ fun AdminPanelScreen(
 ) {
     val state by viewModel.state.collectAsState()
     var tab by remember { mutableStateOf(0) }
-    val tabs = listOf("Overview", "Users", "Colors", "Update", "Announce")
+    val tabs = listOf("Overview", "Users", "Themes", "Texts", "Update", "Announce")
 
     Scaffold(
         topBar = {
@@ -109,8 +109,9 @@ fun AdminPanelScreen(
                 0 -> OverviewTab(state)
                 1 -> UsersTab(state, viewModel)
                 2 -> ColorsTab(viewModel)
-                3 -> UpdateTab(viewModel)
-                4 -> AnnounceTab(viewModel)
+                3 -> TextsTab(state, viewModel)
+                4 -> UpdateTab(viewModel)
+                5 -> AnnounceTab(viewModel)
             }
         }
     }
@@ -208,6 +209,9 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
     var query by remember { mutableStateOf("") }
     var banning by remember { mutableStateOf<AdminUserRow?>(null) }
     var unbanning by remember { mutableStateOf<AdminUserRow?>(null) }
+    var theming by remember { mutableStateOf<AdminUserRow?>(null) }
+    var revoking by remember { mutableStateOf<AdminUserRow?>(null) }
+    var devicesFor by remember { mutableStateOf<AdminUserRow?>(null) }
 
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         OutlinedTextField(
@@ -256,21 +260,118 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             if (user.banned) {
-                                OutlinedButton(onClick = { unbanning = user }) { Text("Unban") }
+                                OutlinedButton(onClick = { unbanning = user }) { Text("Resume", style = MaterialTheme.typography.labelSmall) }
                             } else {
-                                OutlinedButton(onClick = { banning = user }) {
-                                    Icon(Icons.Rounded.Block, contentDescription = null, modifier = Modifier.size(16.dp))
-                                    Spacer(Modifier.width(4.dp))
-                                    Text("Suspend")
-                                }
+                                OutlinedButton(onClick = { banning = user }) { Text("Suspend", style = MaterialTheme.typography.labelSmall) }
                             }
+                            OutlinedButton(onClick = { theming = user }) { Text("Theme", style = MaterialTheme.typography.labelSmall) }
+                            OutlinedButton(onClick = { viewModel.loadDevices(user.email); devicesFor = user }) { Text("Devices", style = MaterialTheme.typography.labelSmall) }
+                            OutlinedButton(onClick = { revoking = user }) { Text("Sign out all", style = MaterialTheme.typography.labelSmall) }
+                        }
+                        state.userThemes[user.email]?.let { theme ->
+                            Text(
+                                "Personal theme: " + listOfNotNull(
+                                    theme["primary"]?.let { "primary $it" },
+                                    theme["secondary"]?.let { "secondary $it" },
+                                    theme["background"]?.let { "bg $it" },
+                                    theme["surface"]?.let { "surface $it" },
+                                ).joinToString(", "),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.tertiary,
+                            )
                         }
                     }
                 }
             }
         }
+    }
+
+    theming?.let { user ->
+        val current = state.userThemes[user.email].orEmpty()
+        var p by remember(user.email) { mutableStateOf(current["primary"] ?: "") }
+        var sec by remember(user.email) { mutableStateOf(current["secondary"] ?: "") }
+        var bg by remember(user.email) { mutableStateOf(current["background"] ?: "") }
+        var sf by remember(user.email) { mutableStateOf(current["surface"] ?: "") }
+        AlertDialog(
+            onDismissRequest = { theming = null },
+            title = { Text("Theme for " + user.email) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        "Only this account's app gets these colors. Leave a field empty to keep the global color.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    OutlinedTextField(value = p, onValueChange = { p = it }, label = { Text("Primary (#RRGGBB)") }, singleLine = true)
+                    OutlinedTextField(value = sec, onValueChange = { sec = it }, label = { Text("Secondary (#RRGGBB)") }, singleLine = true)
+                    OutlinedTextField(value = bg, onValueChange = { bg = it }, label = { Text("Background (#RRGGBB)") }, singleLine = true)
+                    OutlinedTextField(value = sf, onValueChange = { sf = it }, label = { Text("Surface (#RRGGBB)") }, singleLine = true)
+                }
+            },
+            confirmButton = {
+                Button(onClick = {
+                    viewModel.publishUserTheme(
+                        user.email,
+                        mapOf("primary" to p, "secondary" to sec, "background" to bg, "surface" to sf),
+                    )
+                    theming = null
+                }) { Text("Publish") }
+            },
+            dismissButton = {
+                TextButton(onClick = { viewModel.removeUserTheme(user.email); theming = null }) { Text("Remove override") }
+            },
+        )
+    }
+
+    revoking?.let { user ->
+        AlertDialog(
+            onDismissRequest = { revoking = null },
+            title = { Text("Sign out " + user.email + " everywhere?") },
+            text = { Text("Every phone signed into this account is logged out of the app on its next check — usually seconds.") },
+            confirmButton = {
+                Button(onClick = { viewModel.revokeSessions(user); revoking = null }) { Text("Sign out all") }
+            },
+            dismissButton = { TextButton(onClick = { revoking = null }) { Text("Cancel") } },
+        )
+    }
+
+    devicesFor?.let { user ->
+        AlertDialog(
+            onDismissRequest = { devicesFor = null; viewModel.clearDevices() },
+            title = { Text("Devices — " + user.email) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (state.devicesLoading) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            CircularProgressIndicator(Modifier.size(16.dp))
+                            Text("Loading devices…", style = MaterialTheme.typography.bodySmall)
+                        }
+                    } else if (state.devices.isEmpty()) {
+                        Text("No devices seen yet. Devices appear once the app pings from that phone.", style = MaterialTheme.typography.bodySmall)
+                    }
+                    state.devices.forEach { device ->
+                        Column {
+                            Text(device.device, style = MaterialTheme.typography.titleSmall)
+                            val place = listOf(device.city, device.region, device.country)
+                                .filter { it.isNotBlank() && it != "—" }
+                                .joinToString(", ")
+                            Text(
+                                buildString {
+                                    append(device.osVersion + " · app " + device.appVersion)
+                                    if (place.isNotBlank()) append(" · " + place)
+                                    append(" · seen " + device.lastSeen)
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    Text("Location is approximate (country/state/city level), never exact coordinates.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            },
+            confirmButton = { TextButton(onClick = { devicesFor = null; viewModel.clearDevices() }) { Text("Close") } },
+        )
     }
 
     banning?.let { user ->
@@ -403,6 +504,56 @@ private fun AdminColorField(label: String, value: String, onChange: (String) -> 
 private fun parseOrNull(hex: String): Color? = runCatching {
     if (hex.startsWith("#") && hex.length == 7) Color(android.graphics.Color.parseColor(hex)) else null
 }.getOrNull()
+
+@Composable
+private fun TextsTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
+    var loginTitle by remember(state.loginTitle) { mutableStateOf(state.loginTitle) }
+    var loginSubtitle by remember(state.loginSubtitle) { mutableStateOf(state.loginSubtitle) }
+    var newText by remember { mutableStateOf("") }
+
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text("App editor — texts", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "Override what the app says. Empty field = keep the built-in text. Saved globally for every user.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedTextField(value = loginTitle, onValueChange = { loginTitle = it }, label = { Text("Login screen title") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = loginSubtitle, onValueChange = { loginSubtitle = it }, label = { Text("Login screen subtitle") }, minLines = 2, modifier = Modifier.fillMaxWidth())
+        Button(onClick = { viewModel.publishTexts(loginTitle, loginSubtitle) }, modifier = Modifier.fillMaxWidth()) {
+            Text("Publish texts")
+        }
+
+        Spacer(Modifier.height(8.dp))
+        Text("Custom texts (About & Info)", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "Add your own notes/announcements that show in every app's About & Info section. Remove them any time.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(
+                value = newText,
+                onValueChange = { newText = it },
+                label = { Text("New text") },
+                singleLine = true,
+                modifier = Modifier.weight(1f),
+            )
+            Button(onClick = { viewModel.addCustomText(newText); newText = "" }, enabled = newText.isNotBlank()) { Text("Add") }
+        }
+        state.customTexts.forEach { (id, text, _) ->
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+                Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                    TextButton(onClick = { viewModel.removeCustomText(id) }) { Text("Remove") }
+                }
+            }
+        }
+    }
+}
 
 @Composable
 private fun UpdateTab(viewModel: ArtifyAdminViewModel) {
