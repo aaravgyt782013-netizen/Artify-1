@@ -162,6 +162,34 @@ def main() -> int:
     status, body = request("POST", "auth/password/change", {"current_password": "a", "new_password": "b"})
     check("password/change (no token)", "401", status == 401, f"{status} {body[:80]}")
 
+    # H1b. Anti-abuse: known attack-tool UA must be refused (403)
+    cmd = ["curl", "-sS", "-m", "20", "-A", "sqlmap/1.8", "-w", "\n__HTTP__%{http_code}", BASE_URL + "health"]
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+    out = proc.stdout
+    code = out.rsplit("__HTTP__", 1)[-1].strip() if "__HTTP__" in out else "???"
+    check(
+        "scanner UA blocked",
+        "403",
+        code == "403",
+        f"{code} {out[:60]}",
+    )
+
+    # H1c. Admin endpoints require the admin token (403 without one)
+    status, body = request("GET", "auth/admin/audit")
+    check(
+        "admin audit requires token",
+        "403",
+        status == 403,
+        f"{status} {body[:90]}",
+    )
+    status, body = request("POST", "auth/admin/ban", {"email": "probe@example.com"})
+    check(
+        "admin ban requires token",
+        "403",
+        status == 403,
+        f"{status} {body[:90]}",
+    )
+
     # H2. Google sign-in start (may be 503 while GOOGLE_* env vars are unset)
     status, body = request("GET", "auth/google/start")
     g_url = ""
