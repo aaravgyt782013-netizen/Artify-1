@@ -299,6 +299,7 @@ object Md3SchemeBuilder {
         val deepRed = Color(0xFF3B0000)
         val brandGreen = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.secondary.value) ?: Color(0xFF4ADE80)
         val deepGreen = Color(0xFF00390D)
+        val remoteTertiary = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.tertiary.value)
 
         // Signature theme is always black; the AMOLED switch only shifts the
         // elevation containers from near-black to pure black.
@@ -320,7 +321,7 @@ object Md3SchemeBuilder {
             secondaryContainer = Color(0xFF0B5227),
             onSecondaryContainer = Color(0xFF9CF6B7),
 
-            tertiary = Color(0xFF2E9E5B),
+            tertiary = remoteTertiary ?: Color(0xFF2E9E5B),
             onTertiary = Color(0xFF00240F),
             tertiaryContainer = Color(0xFF0A4D29),
             onTertiaryContainer = Color(0xFFA9F2C3),

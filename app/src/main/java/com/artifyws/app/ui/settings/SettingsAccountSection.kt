@@ -23,9 +23,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.AlternateEmail
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.DevicesOther
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Logout
 import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.PhonelinkErase
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -81,6 +83,7 @@ internal fun ArtifyAccountSection(
     val profile by accountViewModel.profile.collectAsStateWithLifecycle()
 
     var showEditDialog by remember { mutableStateOf(false) }
+    var showDevicesDialog by remember { mutableStateOf(false) }
     var showSignOutConfirm by remember { mutableStateOf(false) }
     var localError by remember { mutableStateOf<String?>(null) }
 
@@ -157,6 +160,37 @@ internal fun ArtifyAccountSection(
                 }
                 Spacer(Modifier.height(8.dp))
             }
+            SettingsGroup(rowCount = 2) { index, position ->
+                when (index) {
+                    0 -> SettingsActionCard(
+                        icon = Icons.Rounded.DevicesOther,
+                        iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
+                        iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
+                        title = "Devices & sessions",
+                        subtitle = "Phones signed into this account — see them or sign out everywhere",
+                        onClick = {
+                            localError = null
+                            showDevicesDialog = true
+                            accountViewModel.loadDevices()
+                        },
+                        position = position,
+                    )
+                    1 -> SettingsActionCard(
+                        icon = Icons.Rounded.PhonelinkErase,
+                        iconContainer = MaterialTheme.colorScheme.errorContainer,
+                        iconTint = MaterialTheme.colorScheme.onErrorContainer,
+                        title = "Sign out of all devices",
+                        subtitle = "Logs this account out of every phone, including this one",
+                        danger = true,
+                        onClick = {
+                            localError = null
+                            accountViewModel.signOutAllDevices(onSignedOut)
+                        },
+                        position = position,
+                    )
+                }
+            }
+            Spacer(Modifier.height(8.dp))
             AccountProfileCard(
                 profile = current,
                 busy = accountState.busy,
@@ -197,6 +231,54 @@ internal fun ArtifyAccountSection(
                 },
             )
         }
+    }
+    if (showDevicesDialog) {
+        val accountStateCurrent by accountViewModel.state.collectAsStateWithLifecycle()
+        AlertDialog(
+            onDismissRequest = { showDevicesDialog = false },
+            title = { Text("Devices & sessions") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (accountStateCurrent.devicesLoading) {
+                        Text("Loading devices…", style = MaterialTheme.typography.bodySmall)
+                    } else if (accountStateCurrent.devices.isEmpty()) {
+                        Text(
+                            "No devices seen yet. This phone shows up within a minute of using the app.",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                    accountStateCurrent.devices.forEach { device ->
+                        Column {
+                            Text(device.device, style = MaterialTheme.typography.titleSmall)
+                            val place = listOf(device.city, device.region, device.country)
+                                .filter { it.isNotBlank() && it != "—" }
+                                .joinToString(", ")
+                            Text(
+                                buildString {
+                                    append(device.osVersion + " · app " + device.appVersion)
+                                    if (place.isNotBlank()) append(" · " + place)
+                                    append(" · seen " + device.lastSeen)
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    Text(
+                        "Location is approximate (city/state/country level). Use \"Sign out of all devices\" to log out everywhere.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showDevicesDialog = false
+                    accountViewModel.signOutAllDevices(onSignedOut)
+                }) { Text("Sign out everywhere") }
+            },
+            dismissButton = { TextButton(onClick = { showDevicesDialog = false }) { Text("Close") } },
+        )
     }
     if (showSignOutConfirm) {
         AlertDialog(

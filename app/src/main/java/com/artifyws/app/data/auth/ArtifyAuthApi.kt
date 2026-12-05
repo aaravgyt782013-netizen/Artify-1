@@ -37,6 +37,9 @@ class ArtifyAuthApi @Inject constructor(
 
     suspend fun adminGetConfig(token: String) = request("GET", "auth/admin/config", token)
 
+    suspend fun adminAuditFeed(token: String, limit: Int = 60): JSONObject =
+        request("GET", "auth/admin/audit?limit=$limit", token)
+
     suspend fun adminSetConfig(token: String, key: String, value: JSONObject) =
         post("auth/admin/config/set", JSONObject().put("key", key).put("value", value), token)
 
@@ -54,6 +57,13 @@ class ArtifyAuthApi @Inject constructor(
 
     /** Personalized remote config: global overrides + this account's theme. */
     suspend fun configForMe(token: String) = request("GET", "config/me", token)
+
+    /** Devices this account is signed in on (coarse location, last seen). */
+    suspend fun myDevices(token: String) = request("GET", "auth/me/devices", token)
+
+    /** Self-service "sign out everywhere": revokes every issued session. */
+    suspend fun revokeMySessions(token: String) =
+        post("auth/sessions/revoke", JSONObject(), token)
 
     /** Public remote config every app fetches on launch (theme, announcement, update override). */
     suspend fun fetchAppConfig(): JSONObject = request("GET", "config/app")

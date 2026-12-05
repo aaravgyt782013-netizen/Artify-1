@@ -35,6 +35,13 @@ data class AdminDeviceRow(
     val lastSeen: String,
 )
 
+data class AdminAuditRow(
+    val action: String,
+    val details: String?,
+    val ip: String?,
+    val createdAt: String,
+)
+
 data class AdminUiState(
     val loading: Boolean = true,
     val error: String? = null,
@@ -61,6 +68,8 @@ data class AdminUiState(
     val devices: List<AdminDeviceRow> = emptyList(),
     val devicesLoading: Boolean = false,
     val devicesEmail: String? = null,
+    val audit: List<AdminAuditRow> = emptyList(),
+    val auditLoading: Boolean = false,
 )
 
 @HiltViewModel
@@ -210,14 +219,41 @@ class ArtifyAdminViewModel @Inject constructor(
     }
 
     /** Global theme (every user) — per-user overrides take precedence. */
-    fun publishTheme(primary: String, secondary: String, background: String, surface: String) = adminAction {
+    fun publishTheme(primary: String, secondary: String, tertiary: String, background: String, surface: String) = adminAction {
         val value = JSONObject()
         if (primary.isNotBlank()) value.put("primary", primary)
         if (secondary.isNotBlank()) value.put("secondary", secondary)
+        if (tertiary.isNotBlank()) value.put("tertiary", tertiary)
         if (background.isNotBlank()) value.put("background", background)
         if (surface.isNotBlank()) value.put("surface", surface)
         api.adminSetConfig(token(), "theme_overrides", value)
         "Colors published — every app applies them on the next launch or config refresh."
+    }
+
+    /** Recent security/management events from the server audit log. */
+    fun loadAudit() {
+        viewModelScope.launch {
+            _state.value = _state.value.copy(auditLoading = true)
+            runCatching { api.adminAuditFeed(token()) }
+                .onSuccess { json ->
+                    val events = json.optJSONArray("events") ?: org.json.JSONArray()
+                    val list = buildList {
+                        for (i in 0 until events.length()) {
+                            val row = events.optJSONObject(i) ?: continue
+                            add(
+                                AdminAuditRow(
+                                    action = row.optString("action"),
+                                    details = row.optString("details").takeIf { it.isNotBlank() },
+                                    ip = row.optString("ip").takeIf { it.isNotBlank() && it != "unknown" },
+                                    createdAt = row.optString("created_at").replace("T", " ").take(19),
+                                ),
+                            )
+                        }
+                    }
+                    _state.value = _state.value.copy(auditLoading = false, audit = list)
+                }
+                .onFailure { _state.value = _state.value.copy(auditLoading = false) }
+        }
     }
 
     fun publishUpdate(version: String, url: String, notes: String, force: Boolean) = adminAction {
