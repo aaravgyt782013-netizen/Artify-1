@@ -19,22 +19,44 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.AdminPanelSettings
+import androidx.compose.material.icons.rounded.AlternateEmail
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Block
+import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.Campaign
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.Group
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Logout
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.PersonAdd
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material.icons.rounded.Smartphone
+import androidx.compose.material.icons.rounded.Sync
+import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material.icons.rounded.TextFields
+import androidx.compose.material.icons.rounded.TrendingUp
+import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +64,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -55,7 +78,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -94,9 +119,29 @@ fun AdminPanelScreen(
         },
     ) { padding ->
         Column(Modifier.padding(padding)) {
+            AdminHero(state)
             ScrollableTabRow(selectedTabIndex = tab, edgePadding = 16.dp) {
+                val tabIcons = listOf(
+                    Icons.Rounded.Dashboard,
+                    Icons.Rounded.Group,
+                    Icons.Rounded.Palette,
+                    Icons.Rounded.TextFields,
+                    Icons.Rounded.SystemUpdate,
+                    Icons.Rounded.Key,
+                )
                 tabs.forEachIndexed { index, label ->
-                    Tab(selected = tab == index, onClick = { tab = index }, text = { Text(label) })
+                    Tab(selected = tab == index, onClick = { tab = index }) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(
+                                tabIcons[index],
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                                tint = if (tab == index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            Text(label)
+                        }
+                    }
                 }
             }
 
@@ -114,6 +159,82 @@ fun AdminPanelScreen(
                 3 -> TextsTab(state, viewModel)
                 4 -> UpdateTab(viewModel)
                 5 -> SecurityTab(state, viewModel)
+            }
+        }
+    }
+}
+
+@Composable
+private fun AdminHero(state: AdminUiState) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .background(
+                Brush.horizontalGradient(
+                    listOf(
+                        MaterialTheme.colorScheme.primaryContainer,
+                        MaterialTheme.colorScheme.tertiaryContainer,
+                    )
+                ),
+                RoundedCornerShape(24.dp),
+            )
+            .padding(18.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .size(46.dp)
+                    .background(
+                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.12f),
+                        CircleShape,
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    Icons.Rounded.AdminPanelSettings,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(26.dp),
+                )
+            }
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    "Aaravune Command Center",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+                Text(
+                    "Users · themes · announcements · security",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f),
+                )
+            }
+            Spacer(Modifier.width(10.dp))
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.12f),
+            ) {
+                Row(
+                    Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    Icon(
+                        if (state.loading) Icons.Rounded.Sync else Icons.Rounded.CheckCircle,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.size(13.dp),
+                    )
+                    Text(
+                        if (state.loading) "SYNCING" else "LIVE",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                }
             }
         }
     }
@@ -145,20 +266,34 @@ private fun AdminNotice(message: String, isError: Boolean, onDismiss: () -> Unit
 }
 
 @Composable
-private fun RowScope.StatCard(label: String, value: String, accent: Color) {
+private fun RowScope.StatCard(label: String, value: String, accent: Color, icon: ImageVector) {
     Card(
-        modifier = Modifier
-            .weight(1f)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp)),
+        modifier = Modifier.weight(1f),
+        shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
-        Column(Modifier.padding(14.dp)) {
-            Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = accent)
-            Spacer(Modifier.height(2.dp))
-            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(
+            Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .background(accent.copy(alpha = 0.15f), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(21.dp))
+            }
+            Column {
+                Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = accent)
+                Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
     }
 }
+
+private data class AdminStat(val label: String, val value: String, val accent: Color, val icon: ImageVector)
 
 @Composable
 private fun OverviewTab(state: AdminUiState) {
@@ -166,6 +301,20 @@ private fun OverviewTab(state: AdminUiState) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         return
     }
+    val stats = listOf(
+        AdminStat("Accounts", state.totalUsers.toString(), MaterialTheme.colorScheme.primary, Icons.Rounded.Group),
+        AdminStat("Signed-in (15m)", state.active15m.toString(), MaterialTheme.colorScheme.secondary, Icons.Rounded.Visibility),
+        AdminStat("Active (5m)", state.active5m.toString(), MaterialTheme.colorScheme.tertiary, Icons.Rounded.Bolt),
+        AdminStat("Playing (5m)", state.playing5m.toString(), MaterialTheme.colorScheme.primary, Icons.Rounded.PlayArrow),
+        AdminStat("New (24h)", state.created24h.toString(), MaterialTheme.colorScheme.secondary, Icons.Rounded.PersonAdd),
+        AdminStat("New (7d)", state.created7d.toString(), MaterialTheme.colorScheme.tertiary, Icons.Rounded.TrendingUp),
+        AdminStat("Discord", state.viaDiscord.toString(), MaterialTheme.colorScheme.primary, Icons.Rounded.Campaign),
+        AdminStat("Google", state.viaGoogle.toString(), MaterialTheme.colorScheme.secondary, Icons.Rounded.AutoAwesome),
+        AdminStat("Email", state.viaEmail.toString(), MaterialTheme.colorScheme.tertiary, Icons.Rounded.AlternateEmail),
+        AdminStat("Suspended", state.banned.toString(), MaterialTheme.colorScheme.error, Icons.Rounded.Block),
+        AdminStat("Lockouts (24h)", state.lockouts24h.toString(), MaterialTheme.colorScheme.error, Icons.Rounded.Lock),
+        AdminStat("Scanners blocked", state.blockedAgents24h.toString(), MaterialTheme.colorScheme.primary, Icons.Rounded.SearchOff),
+    )
     Column(
         Modifier
             .fillMaxSize()
@@ -173,36 +322,32 @@ private fun OverviewTab(state: AdminUiState) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatCard("Accounts", state.totalUsers.toString(), MaterialTheme.colorScheme.primary)
-            StatCard("Signed-in (15m)", state.active15m.toString(), MaterialTheme.colorScheme.secondary)
+        stats.chunked(2).forEach { pair ->
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                pair.forEach { stat -> StatCard(stat.label, stat.value, stat.accent, stat.icon) }
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
+            }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatCard("Active (5m)", state.active5m.toString(), MaterialTheme.colorScheme.tertiary)
-            StatCard("Playing (5m)", state.playing5m.toString(), MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.height(4.dp))
+        Card(
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        ) {
+            Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    Icons.Rounded.Info,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    "Live numbers come from anonymous app heartbeats and the account database. They refresh on pull-to-refresh or the ↻ button.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatCard("New (24h)", state.created24h.toString(), MaterialTheme.colorScheme.secondary)
-            StatCard("New (7d)", state.created7d.toString(), MaterialTheme.colorScheme.tertiary)
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatCard("Discord", state.viaDiscord.toString(), MaterialTheme.colorScheme.primary)
-            StatCard("Google", state.viaGoogle.toString(), MaterialTheme.colorScheme.secondary)
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatCard("Email", state.viaEmail.toString(), MaterialTheme.colorScheme.tertiary)
-            StatCard("Suspended", state.banned.toString(), MaterialTheme.colorScheme.error)
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatCard("Lockouts (24h)", state.lockouts24h.toString(), MaterialTheme.colorScheme.error)
-            StatCard("Scanners blocked (24h)", state.blockedAgents24h.toString(), MaterialTheme.colorScheme.primary)
-        }
-        Spacer(Modifier.height(8.dp))
-        Text(
-            "Live numbers come from anonymous app heartbeats and the account database. They refresh on pull-to-refresh or the ↻ button.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 
@@ -237,41 +382,115 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Column(Modifier.weight(1f)) {
-                                Text(user.displayName, style = MaterialTheme.typography.titleSmall)
-                                Text(user.email, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                            if (user.banned) {
-                                Text(
-                                    "SUSPENDED",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.error,
-                                )
-                            }
-                        }
+                    Box(
+                        modifier = Modifier
+                            .size(44.dp)
+                            .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
                         Text(
-                            buildString {
-                                append(listOfNotNull(
-                                    "Discord".takeIf { user.viaDiscord },
-                                    "Google".takeIf { user.viaGoogle },
-                                    "Email".takeIf { user.viaEmail },
-                                ).joinToString(" · "))
-                                append("  ·  joined ${user.createdAt}")
-                                user.banReason?.let { append("  ·  reason: $it") }
-                            },
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            user.displayName.trim().take(1).uppercase().ifBlank { "?" },
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            if (user.banned) {
-                                OutlinedButton(onClick = { unbanning = user }) { Text("Resume", style = MaterialTheme.typography.labelSmall) }
-                            } else {
-                                OutlinedButton(onClick = { banning = user }) { Text("Suspend", style = MaterialTheme.typography.labelSmall) }
-                            }
-                            OutlinedButton(onClick = { theming = user }) { Text("Theme", style = MaterialTheme.typography.labelSmall) }
-                            OutlinedButton(onClick = { viewModel.loadDevices(user.email); devicesFor = user }) { Text("Devices", style = MaterialTheme.typography.labelSmall) }
-                            OutlinedButton(onClick = { revoking = user }) { Text("Sign out all", style = MaterialTheme.typography.labelSmall) }
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(user.displayName, style = MaterialTheme.typography.titleSmall)
+                        Text(user.email, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (user.banned) {
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.errorContainer,
+                        ) {
+                            Text(
+                                "SUSPENDED",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onErrorContainer,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                            )
                         }
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOfNotNull(
+                        "Discord".takeIf { user.viaDiscord },
+                        "Google".takeIf { user.viaGoogle },
+                        "Email".takeIf { user.viaEmail },
+                    ).forEach { provider ->
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.secondaryContainer,
+                        ) {
+                            Text(
+                                provider,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                            )
+                        }
+                    }
+                    Text(
+                        "· joined ${user.createdAt}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.align(Alignment.CenterVertically),
+                    )
+                }
+                user.banReason?.let {
+                    Text(
+                        "reason: $it",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (user.banned) {
+                        FilledTonalButton(
+                            onClick = { unbanning = user },
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            ),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                        ) {
+                            Icon(Icons.Rounded.CheckCircle, contentDescription = null, modifier = Modifier.size(14.dp))
+                            Spacer(Modifier.width(5.dp))
+                            Text("Resume", style = MaterialTheme.typography.labelSmall)
+                        }
+                    } else {
+                        FilledTonalButton(
+                            onClick = { banning = user },
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = MaterialTheme.colorScheme.errorContainer,
+                                contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                            ),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                        ) {
+                            Icon(Icons.Rounded.Block, contentDescription = null, modifier = Modifier.size(14.dp))
+                            Spacer(Modifier.width(5.dp))
+                            Text("Suspend", style = MaterialTheme.typography.labelSmall)
+                        }
+                    }
+                    OutlinedButton(onClick = { theming = user }) {
+                        Icon(Icons.Rounded.Palette, contentDescription = null, modifier = Modifier.size(14.dp))
+                        Spacer(Modifier.width(5.dp))
+                        Text("Theme", style = MaterialTheme.typography.labelSmall)
+                    }
+                    OutlinedButton(onClick = { viewModel.loadDevices(user.email); devicesFor = user }) {
+                        Icon(Icons.Rounded.Smartphone, contentDescription = null, modifier = Modifier.size(14.dp))
+                        Spacer(Modifier.width(5.dp))
+                        Text("Devices", style = MaterialTheme.typography.labelSmall)
+                    }
+                    OutlinedButton(onClick = { revoking = user }) {
+                        Icon(Icons.Rounded.Logout, contentDescription = null, modifier = Modifier.size(14.dp))
+                        Spacer(Modifier.width(5.dp))
+                        Text("Sign out all", style = MaterialTheme.typography.labelSmall)
+                    }
+                }
                         state.userThemes[user.email]?.let { theme ->
                             Text(
                                 "Personal theme: " + listOfNotNull(

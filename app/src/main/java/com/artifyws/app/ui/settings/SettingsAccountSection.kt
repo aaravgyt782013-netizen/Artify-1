@@ -155,7 +155,6 @@ internal fun ArtifyAccountSection(
                 onEdit = { showEditDialog = true },
                 onChangePhoto = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                 onRemovePhoto = { accountViewModel.savePicture(null) },
-                onSignOut = { showSignOutConfirm = true },
             )
             Spacer(Modifier.height(8.dp))
             // Account & security: every session control in one labelled group.
@@ -330,7 +329,6 @@ private fun AccountProfileCard(
     onEdit: () -> Unit,
     onChangePhoto: () -> Unit,
     onRemovePhoto: () -> Unit,
-    onSignOut: () -> Unit,
 ) {
     Column {
         SettingsGroup(rowCount = 1) { _, _ ->
@@ -401,19 +399,6 @@ private fun AccountProfileCard(
                     Icon(Icons.Rounded.DeleteOutline, contentDescription = null, modifier = Modifier.size(16.dp))
                 }
             }
-        }
-        Spacer(Modifier.height(8.dp))
-        SettingsGroup(rowCount = 1) { _, position ->
-            SettingsActionCard(
-                icon = Icons.Rounded.Logout,
-                iconContainer = MaterialTheme.colorScheme.errorContainer,
-                iconTint = MaterialTheme.colorScheme.onErrorContainer,
-                title = "Sign out",
-                subtitle = "End this Aaravune session on the device",
-                danger = true,
-                onClick = onSignOut,
-                position = position,
-            )
         }
     }
 }
