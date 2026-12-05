@@ -370,6 +370,16 @@ android {
     nativeVaultCertPrefix = effectiveCertPrefix
     nativeVaultSecret = addonClientSecret
 
+    androidResources {
+        // Keep every language the app actually ships (all 16) and drop the
+        // ~80 library-only locales AndroidX/Media3 bundle — smaller APK and
+        // faster resource init, zero user-facing change.
+        localeFilters += listOf(
+            "en", "ar", "de", "es", "fr", "hi", "in", "it", "ja", "ko",
+            "pt-rBR", "ru", "tr", "vi", "zh", "zh-rCN",
+        )
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
