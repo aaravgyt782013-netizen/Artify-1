@@ -701,7 +701,14 @@ async function googleCallback(req: VercelRequest, res: VercelResponse) {
   // Every Google sign-in re-syncs name and picture so the Account tab always
   // reflects the connected Google profile. A matching email links to an
   // existing account (e.g. one previously created through Discord).
-  let users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE google_id = ${claims.sub} LIMIT 1`;
+  let users: Array<Record<string, any>> = [];
+  try {
+    users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE google_id = ${claims.sub} LIMIT 1`;
+  } catch (dbError) {
+    // Transient pool/DDL hiccup: one clean retry before giving up.
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE google_id = ${claims.sub} LIMIT 1`;
+  }
   if (users.length && (users[0] as UserRow).banned_at)
     return json(res, 403, { error: suspensionMessage((users[0] as UserRow).ban_reason) });
   if (users.length) {
@@ -729,11 +736,19 @@ async function googleCallback(req: VercelRequest, res: VercelResponse) {
         return json(res, 429, { error: "Too many accounts created from this network. Try again later." });
       }
       await audit(ipOf(req), null, "signup", "google");
+      // ON CONFLICT: a double-tap or duplicate redirect can create the same
+      // email twice milliseconds apart — link the winner instead of crashing.
       users = await sql`
         INSERT INTO artify_users (email, google_id, display_name, picture_url, email_verified)
         VALUES (${email}, ${claims.sub}, ${displayName}, ${pictureUrl}, true)
-        RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at
+        ON CONFLICT (email) DO UPDATE SET
+          google_id = EXCLUDED.google_id, display_name = EXCLUDED.display_name,
+          picture_url = EXCLUDED.picture_url, email_verified = true, updated_at = now()
+        WHERE artify_users.google_id IS NULL OR artify_users.google_id = EXCLUDED.google_id
+        RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, sessions_revoked_at, created_at
       `;
+      if (!(users[0] as UserRow))
+        return json(res, 409, { error: "This email already belongs to a different Google account on Aaravune. Sign in with the original Google account." });
     }
   }
   const user = users[0] as UserRow;
@@ -1035,6 +1050,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const ref = Math.random().toString(36).slice(2, 8).toUpperCase();
     console.error("Aaravune auth API error [" + ref + "]:", error instanceof Error ? error.message : "unknown",
       error instanceof Error && error.stack ? error.stack.split("\n").slice(0, 4).join(" | ") : "");
-    return json(res, 500, { error: "Sign-in hit an unexpected error (ref " + ref + "). Try again, and share ref " + ref + " with support if it repeats." , ref });
+    const reason = error instanceof Error ? error.message : String(error);
+    console.error("Aaravune auth API error [" + ref + "]:", reason);
+    return json(res, 500, {
+      error: "Sign-in failed (ref " + ref + "). Reason: " + (reason || "unknown") + " — share this whole message with support.",
+      ref,
+    });
   }
 }
