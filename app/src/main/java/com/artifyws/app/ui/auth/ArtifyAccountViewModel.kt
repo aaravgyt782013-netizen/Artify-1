@@ -46,6 +46,7 @@ data class ArtifyProfile(
     val pictureUrl: String?,
     val emailProvider: Boolean,
     val discordProvider: Boolean,
+    val googleProvider: Boolean,
     val memberSince: String?,
 )
 
@@ -277,6 +278,7 @@ private fun JSONObject.toProfile(): ArtifyProfile {
         pictureUrl = optString("picture_url").takeIf { it.isNotBlank() },
         emailProvider = providers.optBoolean("email"),
         discordProvider = providers.optBoolean("discord"),
+        googleProvider = providers.optBoolean("google"),
         memberSince = optString("member_since").takeIf { it.isNotBlank() },
     )
 }

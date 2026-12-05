@@ -649,9 +649,16 @@ async function googleCallback(req: VercelRequest, res: VercelResponse) {
   });
   if (!tokenResponse.ok) {
     const detail = await tokenResponse.text().catch(() => "");
+    if (detail.includes("invalid_grant"))
+      return json(res, 400, { error: "This Google sign-in link was already used or has expired. Go back to Aaravune and tap Continue with Google again." });
     throw new Error("UPSTREAM: Google rejected the token exchange (" + tokenResponse.status + "). " + detail.slice(0, 200));
   }
-  const tokenData = await tokenResponse.json() as { id_token?: string };
+  let tokenData: { id_token?: string };
+  try {
+    tokenData = await tokenResponse.json() as { id_token?: string };
+  } catch {
+    throw new Error("UPSTREAM: Google returned an unreadable token response (" + tokenResponse.status + "). Please try again.");
+  }
   if (!tokenData.id_token) throw new Error("UPSTREAM: Google did not return an identity token for this account.");
   // The id_token comes straight from Google's token endpoint over TLS, so the
   // recommended validation for this flow is audience/issuer/expiry.

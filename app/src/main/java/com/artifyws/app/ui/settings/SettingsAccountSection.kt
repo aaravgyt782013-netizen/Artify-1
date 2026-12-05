@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.settings
 
 import android.graphics.Bitmap
@@ -29,13 +31,13 @@ import androidx.compose.material.icons.rounded.Logout
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PhonelinkErase
 import androidx.compose.material.icons.rounded.PhotoLibrary
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -55,6 +57,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.material3.ExperimentalMaterial3Api
 import coil.compose.AsyncImage
 import com.artifyws.app.ui.auth.ArtifyAccountViewModel
 import com.artifyws.app.ui.auth.ArtifyProfile
@@ -72,6 +75,7 @@ import java.util.Locale
  * sign-in (Discord / email); the YouTube Music connection lives under Connectors.
  */
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
 internal fun ArtifyAccountSection(
     accountViewModel: ArtifyAccountViewModel,
     onOpenAdminPanel: () -> Unit = {},
@@ -234,10 +238,12 @@ internal fun ArtifyAccountSection(
     }
     if (showDevicesDialog) {
         val accountStateCurrent by accountViewModel.state.collectAsStateWithLifecycle()
-        AlertDialog(
-            onDismissRequest = { showDevicesDialog = false },
-            title = { Text("Devices & sessions") },
-            text = {
+        ModalBottomSheet(onDismissRequest = { showDevicesDialog = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Devices & sessions")
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (accountStateCurrent.devicesLoading) {
                         Text("Loading devices…", style = MaterialTheme.typography.bodySmall)
@@ -270,30 +276,34 @@ internal fun ArtifyAccountSection(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-            },
-            confirmButton = {
-                TextButton(onClick = {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = {
                     showDevicesDialog = false
                     accountViewModel.signOutAllDevices(onSignedOut)
                 }) { Text("Sign out everywhere") }
-            },
-            dismissButton = { TextButton(onClick = { showDevicesDialog = false }) { Text("Close") } },
-        )
+                    TextButton(onClick = { showDevicesDialog = false }) { Text("Close") }
+                }
+            }
+        }
     }
     if (showSignOutConfirm) {
-        AlertDialog(
-            onDismissRequest = { showSignOutConfirm = false },
-            title = { Text("Sign out?") },
-            text = { Text("You will be signed out of Aaravune on this device. Your YouTube Music connection stays untouched.") },
-            confirmButton = {
-                TextButton(onClick = {
+        ModalBottomSheet(onDismissRequest = { showSignOutConfirm = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Sign out?")
+                Text("You will be signed out of Aaravune on this device. Your YouTube Music connection stays untouched.")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = {
                     showSignOutConfirm = false
                     accountViewModel.signOut()
                     onSignedOut()
                 }) { Text("Sign out") }
-            },
-            dismissButton = { TextButton(onClick = { showSignOutConfirm = false }) { Text("Cancel") } },
-        )
+                    TextButton(onClick = { showSignOutConfirm = false }) { Text("Cancel") }
+                }
+            }
+        }
     }
 }
 
@@ -330,8 +340,9 @@ private fun AccountProfileCard(
                         )
                         Spacer(Modifier.height(6.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            if (profile.emailProvider) ProviderChip("Email")
+                            if (profile.googleProvider) ProviderChip("Google")
                             if (profile.discordProvider) ProviderChip("Discord")
+                            if (profile.emailProvider) ProviderChip("Email")
                         }
                     }
                 }
@@ -455,10 +466,12 @@ private fun AccountEditDialog(
     var bio by remember { mutableStateOf(profile.bio) }
     var localError by remember { mutableStateOf<String?>(null) }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("Edit profile") },
-        text = {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text("Edit profile")
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = name,
@@ -477,18 +490,18 @@ private fun AccountEditDialog(
                 )
                 localError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
             }
-        },
-        confirmButton = {
-            TextButton(
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(
                 enabled = !busy,
                 onClick = {
                     if (name.isBlank()) localError = "Name cannot be empty."
                     else onSave(name, bio)
                 },
             ) { Text("Save") }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
-    )
+                TextButton(onClick = onDismiss) { Text("Cancel") }
+            }
+        }
+    }
 }
 
 /** Down-scales and JPEG-compresses the picked photo into a base64 data URI (~<=300KB). */
