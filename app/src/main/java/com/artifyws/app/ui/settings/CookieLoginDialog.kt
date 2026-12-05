@@ -1,5 +1,8 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.settings
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,6 +20,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -45,24 +49,15 @@ fun CookieLoginDialog(
     var errorText by remember { mutableStateOf<String?>(null) }
     val clipboardManager = LocalClipboardManager.current
 
-    AlertDialog(
-        onDismissRequest = { if (!isConnecting) onDismiss() },
-        shape = RoundedCornerShape(28.dp),
-        icon = {
-            Icon(
-                Icons.Rounded.Key,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(28.dp),
-            )
-        },
-        title = {
+    ModalBottomSheet(onDismissRequest = { if (!isConnecting) onDismiss() }) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             Text(
                 stringResource(R.string.settings_cookie_login),
                 style = MaterialTheme.typography.headlineSmall,
             )
-        },
-        text = {
             Column(Modifier.fillMaxWidth()) {
                 Text(
                     stringResource(R.string.cookie_login_instructions),
@@ -126,9 +121,8 @@ fun CookieLoginDialog(
                     )
                 }
             }
-        },
-        confirmButton = {
-            Button(
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
                 onClick = {
                     val text = rawText.trim()
                     if (text.isEmpty()) {
@@ -157,14 +151,13 @@ fun CookieLoginDialog(
                     Text(stringResource(R.string.cookie_login_connect))
                 }
             }
-        },
-        dismissButton = {
-            TextButton(
+                TextButton(
                 onClick = onDismiss,
                 enabled = !isConnecting,
             ) {
                 Text(stringResource(R.string.common_cancel))
             }
-        },
-    )
+            }
+        }
+    }
 }

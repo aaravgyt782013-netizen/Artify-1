@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.player
 
 import androidx.compose.foundation.background
@@ -22,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -72,7 +75,7 @@ fun SignalPathDialog(
     internalUnderruns: Long? = null,
     usbDiagnostic: (() -> String)? = null,
 ) {
-    Dialog(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
         val glass = LocalLiquidGlass.current
         Surface(
             shape = RoundedCornerShape(24.dp),

@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.settings
 
 import androidx.compose.material3.HorizontalDivider
@@ -832,10 +834,12 @@ internal fun UsbBufferDurationDialog(bufferMs: Int, onSave: (Int) -> Unit, onDis
     val step = UsbExclusivePrefs.BUFFER_STEP_MS
     val intervals = (max - min) / step
     val middle = min + (intervals / 2) * step
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.set_usb_buffer_title)) },
-        text = {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(stringResource(R.string.set_usb_buffer_title))
             Column {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     DurationValueBadge(stringResource(R.string.set_usb_buffer_ms, selectedMs))
@@ -865,14 +869,12 @@ internal fun UsbBufferDurationDialog(bufferMs: Int, onSave: (Int) -> Unit, onDis
                     Text(stringResource(R.string.set_usb_buffer_reset))
                 }
             }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
-        },
-        confirmButton = {
-            TextButton(onClick = { onSave(selectedMs) }) { Text(stringResource(R.string.common_done)) }
-        },
-    )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(onClick = { onSave(selectedMs) }) { Text(stringResource(R.string.common_done)) }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) }
+            }
+        }
+    }
 }
 
 @Composable
@@ -881,10 +883,12 @@ internal fun LoudnessModeDialog(
     onSelect: (LoudnessMode) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.set_loud_title)) },
-        text = {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(stringResource(R.string.set_loud_title))
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -922,11 +926,11 @@ internal fun LoudnessModeDialog(
                     }
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_done)) }
-        },
-    )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_done)) }
+            }
+        }
+    }
 }
 
 @Composable
@@ -935,10 +939,12 @@ internal fun DsdOutputModeDialog(
     onSelect: (DsdOutputMode) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("DSD Output Mode") },
-        text = {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text("DSD Output Mode")
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -976,11 +982,11 @@ internal fun DsdOutputModeDialog(
                     }
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_done)) }
-        },
-    )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_done)) }
+            }
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -990,10 +996,12 @@ internal fun ClarityPresetDialog(
     onSelect: (Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.set_clarity_title)) },
-        text = {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(stringResource(R.string.set_clarity_title))
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -1031,11 +1039,11 @@ internal fun ClarityPresetDialog(
                     }
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_done)) }
-        },
-    )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_done)) }
+            }
+        }
+    }
 }
 
 @Composable
@@ -1044,10 +1052,12 @@ internal fun UsbVolumeModeDialog(
     onSelect: (com.artifyws.app.playback.usb.UsbVolumeMode) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("USB DAC Volume Mode") },
-        text = {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text("USB DAC Volume Mode")
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -1085,9 +1095,9 @@ internal fun UsbVolumeModeDialog(
                     }
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_done)) }
-        },
-    )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_done)) }
+            }
+        }
+    }
 }

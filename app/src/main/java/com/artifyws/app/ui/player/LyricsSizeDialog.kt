@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.player
 
 import androidx.compose.foundation.background
@@ -20,6 +22,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
@@ -49,9 +52,11 @@ fun LyricsSizeDialog(
 ) {
     var draftScale by remember(currentScale) { mutableFloatStateOf(currentScale) }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -63,8 +68,6 @@ fun LyricsSizeDialog(
                 )
                 Text(stringResource(R.string.ly_size_title))
             }
-        },
-        text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
                     "Adjust the scale of lyrics in both modern karaoke and classic lyrics views.",
@@ -185,14 +188,11 @@ fun LyricsSizeDialog(
                     }
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.common_done))
             }
-        },
-        dismissButton = {
-            if (draftScale != 1.0f) {
+                if (draftScale != 1.0f) {
                 TextButton(
                     onClick = {
                         draftScale = 1.0f
@@ -208,6 +208,7 @@ fun LyricsSizeDialog(
                     Text(stringResource(R.string.common_reset))
                 }
             }
-        },
-    )
+            }
+        }
+    }
 }

@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.common
 
 import android.widget.Toast
@@ -566,10 +568,12 @@ fun TrackContextMenuSheet(
         var showCustomDialog by remember { mutableStateOf(false) }
 
         if (showCustomDialog) {
-            AlertDialog(
-                onDismissRequest = { showCustomDialog = false },
-                title = { Text(stringResource(R.string.menu_custom_sleep_timer)) },
-                text = {
+            ModalBottomSheet(onDismissRequest = { showCustomDialog = false }) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(stringResource(R.string.menu_custom_sleep_timer))
                     OutlinedTextField(
                         value = customMinutes,
                         onValueChange = { customMinutes = it },
@@ -584,20 +588,18 @@ fun TrackContextMenuSheet(
                         },
                         modifier = Modifier.fillMaxWidth(),
                     )
-                },
-                confirmButton = {
-                    TextButton(
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(
                         enabled = customDuration != null,
                         onClick = {
                             customDuration?.let { musicPlayer.setSleepTimerMinutes(it) }
                             onDismiss()
                         },
                     ) { Text(stringResource(R.string.menu_set_timer)) }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showCustomDialog = false }) { Text(stringResource(R.string.common_cancel)) }
+                        TextButton(onClick = { showCustomDialog = false }) { Text(stringResource(R.string.common_cancel)) }
+                    }
                 }
-            )
+            }
         }
 
         androidx.compose.ui.window.Dialog(onDismissRequest = { showTimerDialog = false }) {

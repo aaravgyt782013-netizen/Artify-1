@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.settings
 
 import androidx.compose.material3.HorizontalDivider
@@ -2834,31 +2836,39 @@ fun SettingsScreen(
 
     // -- Clear-all-data confirm --
     if (state.showClearAllConfirm) {
-        AlertDialog(
-            onDismissRequest = viewModel::dismissClearAllConfirm,
-            title = { Text(stringResource(R.string.dialog_clear_all_title)) },
-            text = { Text(stringResource(R.string.dialog_clear_all_text)) },
-            confirmButton = { TextButton(onClick = { viewModel.confirmClearAllData(onLoggedOut) }) { Text(stringResource(R.string.dialog_clear_all_confirm)) } },
-            dismissButton = { TextButton(onClick = viewModel::dismissClearAllConfirm) { Text(stringResource(R.string.common_cancel)) } },
-        )
+        ModalBottomSheet(onDismissRequest = viewModel::dismissClearAllConfirm) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.dialog_clear_all_title))
+                Text(stringResource(R.string.dialog_clear_all_text))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { viewModel.confirmClearAllData(onLoggedOut) }) { Text(stringResource(R.string.dialog_clear_all_confirm)) }
+                    TextButton(onClick = viewModel::dismissClearAllConfirm) { Text(stringResource(R.string.common_cancel)) }
+                }
+            }
+        }
     }
 
     // -- YouTube Music disconnect confirm --
     if (showYtDisconnectConfirm) {
-        AlertDialog(
-            onDismissRequest = { showYtDisconnectConfirm = false },
-            title = { Text(stringResource(R.string.dialog_disconnect_yt_title)) },
-            text = { Text(stringResource(R.string.dialog_disconnect_yt_text)) },
-            confirmButton = {
-                TextButton(onClick = {
+        ModalBottomSheet(onDismissRequest = { showYtDisconnectConfirm = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.dialog_disconnect_yt_title))
+                Text(stringResource(R.string.dialog_disconnect_yt_text))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = {
                     showYtDisconnectConfirm = false
                     viewModel.disconnectYouTube()
                 }) { Text(stringResource(R.string.common_disconnect)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showYtDisconnectConfirm = false }) { Text(stringResource(R.string.common_cancel)) }
-            },
-        )
+                    TextButton(onClick = { showYtDisconnectConfirm = false }) { Text(stringResource(R.string.common_cancel)) }
+                }
+            }
+        }
     }
 
     if (showRecommendationSourceDialog) {
@@ -2892,12 +2902,15 @@ fun SettingsScreen(
 
     // -- Spotify disconnect confirm --
     if (showSpotifyDisconnectConfirm) {
-        AlertDialog(
-            onDismissRequest = { showSpotifyDisconnectConfirm = false },
-            title = { Text("Disconnect Spotify?") },
-            text = { Text("This will remove your Spotify session and log you out. Spotify Canvas loops and synced playlists will be disabled until you reconnect.") },
-            confirmButton = {
-                TextButton(onClick = {
+        ModalBottomSheet(onDismissRequest = { showSpotifyDisconnectConfirm = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Disconnect Spotify?")
+                Text("This will remove your Spotify session and log you out. Spotify Canvas loops and synced playlists will be disabled until you reconnect.")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = {
                     showSpotifyDisconnectConfirm = false
                     viewModel.disconnectSpotify()
                     runCatching {
@@ -2914,11 +2927,10 @@ fun SettingsScreen(
                         cm.flush()
                     }
                 }) { Text(stringResource(R.string.common_disconnect)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showSpotifyDisconnectConfirm = false }) { Text(stringResource(R.string.common_cancel)) }
-            },
-        )
+                    TextButton(onClick = { showSpotifyDisconnectConfirm = false }) { Text(stringResource(R.string.common_cancel)) }
+                }
+            }
+        }
     }
 
     if (showCookieLoginDialog) {
@@ -2934,10 +2946,12 @@ fun SettingsScreen(
 
     // -- Restore confirm --
     if (state.showRestoreConfirm) {        val isPlaylistMirror = state.pendingRestoreKind == PendingRestoreKind.PLAYLIST_MIRROR
-        AlertDialog(
-            onDismissRequest = viewModel::dismissRestoreConfirm,
-            title = { Text(if (isPlaylistMirror) "Sync playlist JSON?" else "Restore backup?") },
-            text = {
+        ModalBottomSheet(onDismissRequest = viewModel::dismissRestoreConfirm) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(if (isPlaylistMirror) "Sync playlist JSON?" else "Restore backup?")
                 Text(
                     if (isPlaylistMirror) {
                         "This will merge ${state.pendingRestorePlaylistCount ?: 0} playlist(s) from the local JSON file and reconnect automatic syncing."
@@ -2945,10 +2959,12 @@ fun SettingsScreen(
                         "This will replace your current data with ${state.pendingRestorePlaylistCount ?: 0} playlist(s) and all settings from the backup file."
                     },
                 )
-            },
-            confirmButton = { TextButton(onClick = { viewModel.confirmRestore(onBack) }) { Text(if (isPlaylistMirror) stringResource(R.string.common_sync) else stringResource(R.string.common_restore)) } },
-            dismissButton = { TextButton(onClick = viewModel::dismissRestoreConfirm) { Text(stringResource(R.string.common_cancel)) } },
-        )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { viewModel.confirmRestore(onBack) }) { Text(if (isPlaylistMirror) stringResource(R.string.common_sync) else stringResource(R.string.common_restore)) }
+                    TextButton(onClick = viewModel::dismissRestoreConfirm) { Text(stringResource(R.string.common_cancel)) }
+                }
+            }
+        }
     }
 
     // -- App language picker (Settings -> Language) styled like reference screenshot --
@@ -3101,10 +3117,12 @@ fun SettingsScreen(
     // -- Enable Scrobbling password dialog --
     if (state.showSessionKeyDialog) {
         var password by remember { mutableStateOf("") }
-        AlertDialog(
-            onDismissRequest = viewModel::dismissSessionKeyDialog,
-            title = { Text(stringResource(R.string.set_scrobble_title)) },
-            text = {
+        ModalBottomSheet(onDismissRequest = viewModel::dismissSessionKeyDialog) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.set_scrobble_title))
                 Column {
                     Text(
                         "Last.fm only allows scrobbling through a signed session, and the only way to get one without a browser is with your password. It's sent once, directly to Last.fm over HTTPS, and never stored.",
@@ -3122,9 +3140,8 @@ fun SettingsScreen(
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
-            },
-            confirmButton = {
-                TextButton(
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
                     onClick = { viewModel.submitPassword(password) },
                     enabled = !state.sessionKeyLoading,
                 ) {
@@ -3134,9 +3151,10 @@ fun SettingsScreen(
                         Text(stringResource(R.string.set_scrobble_enable))
                     }
                 }
-            },
-            dismissButton = { TextButton(onClick = viewModel::dismissSessionKeyDialog) { Text(stringResource(R.string.common_cancel)) } },
-        )
+                    TextButton(onClick = viewModel::dismissSessionKeyDialog) { Text(stringResource(R.string.common_cancel)) }
+                }
+            }
+        }
     }
 
     if (showJamSheet) {
@@ -3502,10 +3520,12 @@ fun SettingsScreen(
     }
 
     if (showHiResStartDialog) {
-        AlertDialog(
-            onDismissRequest = { showHiResStartDialog = false },
-            title = { Text("Playback start") },
-            text = {
+        ModalBottomSheet(onDismissRequest = { showHiResStartDialog = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Playback start")
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     com.artifyws.app.data.local.HiResStart.entries.forEach { mode ->
                         SettingsRadioOption(
@@ -3519,11 +3539,11 @@ fun SettingsScreen(
                         )
                     }
                 }
-            },
-            confirmButton = {
-                TextButton(onClick = { showHiResStartDialog = false }) { Text(stringResource(R.string.common_done)) }
-            },
-        )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { showHiResStartDialog = false }) { Text(stringResource(R.string.common_done)) }
+                }
+            }
+        }
     }
 
     if (showDownloadQualityDialog) {

@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.player
 
 import android.app.Activity
@@ -23,7 +25,7 @@ import androidx.compose.runtime.mutableDoubleStateOf
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.activity.compose.BackHandler
-import androidx.annotation.OptIn
+import androidx.annotation.OptIn as AnnotationOptIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -70,6 +72,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -162,10 +165,12 @@ internal fun VideoCandidatePickerDialog(
     var videoLink by remember(track.title, track.artist) { mutableStateOf("") }
     when (val picker = state) {
         VideoPickerUiState.Hidden -> Unit
-        VideoPickerUiState.Loading -> AlertDialog(
-            onDismissRequest = viewModel::dismissVideoPicker,
-            title = { Text("Find the right video") },
-            text = {
+        VideoPickerUiState.Loading -> ModalBottomSheet(onDismissRequest = viewModel::dismissVideoPicker) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Find the right video")
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
@@ -179,19 +184,29 @@ internal fun VideoCandidatePickerDialog(
                         onUseLink = { viewModel.selectVideoUrl(videoLink) },
                     )
                 }
-            },
-            confirmButton = { TextButton(onClick = viewModel::dismissVideoPicker) { Text("Cancel") } },
-        )
-        is VideoPickerUiState.Error -> AlertDialog(
-            onDismissRequest = viewModel::dismissVideoPicker,
-            title = { Text("Video search failed") },
-            text = { Text(picker.message) },
-            confirmButton = { TextButton(onClick = viewModel::dismissVideoPicker) { Text("OK") } },
-        )
-        is VideoPickerUiState.Results -> AlertDialog(
-            onDismissRequest = viewModel::dismissVideoPicker,
-            title = { Text("Choose a video") },
-            text = {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = viewModel::dismissVideoPicker) { Text("Cancel") }
+                }
+            }
+        }
+        is VideoPickerUiState.Error -> ModalBottomSheet(onDismissRequest = viewModel::dismissVideoPicker) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Video search failed")
+                Text(picker.message)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = viewModel::dismissVideoPicker) { Text("OK") }
+                }
+            }
+        }
+        is VideoPickerUiState.Results -> ModalBottomSheet(onDismissRequest = viewModel::dismissVideoPicker) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Choose a video")
                 Column {
                     Text(
                         "Pick the correct upload for ${track.title}. Your choice is saved for this song.",
@@ -246,14 +261,14 @@ internal fun VideoCandidatePickerDialog(
                         }
                     }
                 }
-            },
-            confirmButton = {
-                Row {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row {
                     TextButton(onClick = viewModel::clearVideoOverride) { Text("Use automatic") }
                     TextButton(onClick = viewModel::dismissVideoPicker) { Text("Close") }
                 }
-            },
-        )
+                }
+            }
+        }
     }
 }
 

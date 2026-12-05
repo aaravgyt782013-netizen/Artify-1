@@ -456,17 +456,18 @@ internal fun AddToPlaylistDialog(
         val duplicatePlaylists = sanitizedPlaylists.filter { it.id in duplicates }
         if (duplicatePlaylists.size == 1) {
             val playlist = duplicatePlaylists.first()
-            AlertDialog(
-                onDismissRequest = { duplicateConfirmation = null },
-                title = { Text(stringResource(com.artifyws.app.R.string.add_dup_single_title)) },
-                text = {
+            ModalBottomSheet(onDismissRequest = { duplicateConfirmation = null }) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(stringResource(com.artifyws.app.R.string.add_dup_single_title))
                     Text(
                         stringResource(com.artifyws.app.R.string.add_dup_single_text, track.title, track.artist, playlist.title),
                         style = MaterialTheme.typography.bodyMedium,
                     )
-                },
-                confirmButton = {
-                    TextButton(
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(
                         onClick = {
                             onAdd(selectedPlaylistIds, setOf(playlist.id))
                             duplicateConfirmation = null
@@ -474,23 +475,22 @@ internal fun AddToPlaylistDialog(
                     ) {
                         Text(stringResource(com.artifyws.app.R.string.add_dup_add_anyway))
                     }
-                },
-                dismissButton = {
-                    TextButton(onClick = { duplicateConfirmation = null }) {
+                        TextButton(onClick = { duplicateConfirmation = null }) {
                         Text(stringResource(com.artifyws.app.R.string.add_dup_leave))
                     }
-                },
-            )
+                    }
+                }
+            }
             return
         }
 
         val missingCount = selectedPlaylistIds.size - duplicates.size
-        AlertDialog(
-            onDismissRequest = { duplicateConfirmation = null },
-            title = {
+        ModalBottomSheet(onDismissRequest = { duplicateConfirmation = null }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
                 Text(stringResource(com.artifyws.app.R.string.add_dup_multi_title, duplicates.size))
-            },
-            text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
                         stringResource(com.artifyws.app.R.string.add_dup_multi_text),
@@ -547,9 +547,8 @@ internal fun AddToPlaylistDialog(
                         }
                     }
                 }
-            },
-            confirmButton = {
-                TextButton(
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
                     onClick = {
                         onAdd(selectedPlaylistIds, duplicatePlaylistIds)
                         duplicateConfirmation = null
@@ -563,13 +562,12 @@ internal fun AddToPlaylistDialog(
                         },
                     )
                 }
-            },
-            dismissButton = {
-                TextButton(onClick = { duplicateConfirmation = null }) {
+                    TextButton(onClick = { duplicateConfirmation = null }) {
                     Text(stringResource(com.artifyws.app.R.string.add_dup_leave))
                 }
-            },
-        )
+                }
+            }
+        }
         return
     }
 
@@ -594,10 +592,12 @@ internal fun AddToPlaylistDialog(
         var showCreateDialog by remember { mutableStateOf(false) }
         
         if (showCreateDialog) {
-            AlertDialog(
-                onDismissRequest = { showCreateDialog = false },
-                title = { Text(stringResource(com.artifyws.app.R.string.add_create_title)) },
-                text = {
+            ModalBottomSheet(onDismissRequest = { showCreateDialog = false }) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(stringResource(com.artifyws.app.R.string.add_create_title))
                     OutlinedTextField(
                         value = newPlaylistName,
                         onValueChange = { newPlaylistName = it },
@@ -605,9 +605,8 @@ internal fun AddToPlaylistDialog(
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
-                },
-                confirmButton = {
-                    TextButton(
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(
                         enabled = newPlaylistName.isNotBlank(),
                         onClick = {
                             val cleanName = newPlaylistName.trim()
@@ -625,11 +624,10 @@ internal fun AddToPlaylistDialog(
                     ) {
                         Text(stringResource(com.artifyws.app.R.string.add_create_and_add))
                     }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showCreateDialog = false }) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) }
-                },
-            )
+                        TextButton(onClick = { showCreateDialog = false }) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) }
+                    }
+                }
+            }
         }
 
         com.artifyws.app.ui.common.EdgeToEdgeDialogWindow()
@@ -844,10 +842,12 @@ private fun AddToOfflinePlaylistDialog(
         .coerceIn(180.dp, 410.dp)
 
     if (showCreateDialog) {
-        AlertDialog(
-            onDismissRequest = { showCreateDialog = false },
-            title = { Text(stringResource(com.artifyws.app.R.string.local_new_playlist)) },
-            text = {
+        ModalBottomSheet(onDismissRequest = { showCreateDialog = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(com.artifyws.app.R.string.local_new_playlist))
                 OutlinedTextField(
                     value = newName,
                     onValueChange = { newName = it },
@@ -855,9 +855,8 @@ private fun AddToOfflinePlaylistDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-            },
-            confirmButton = {
-                TextButton(
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
                     enabled = newName.isNotBlank(),
                     onClick = {
                         onCreate(newName.trim())
@@ -866,13 +865,12 @@ private fun AddToOfflinePlaylistDialog(
                 ) {
                     Text(stringResource(com.artifyws.app.R.string.add_create_and_add))
                 }
-            },
-            dismissButton = {
-                TextButton(onClick = { showCreateDialog = false }) {
+                    TextButton(onClick = { showCreateDialog = false }) {
                     Text(stringResource(com.artifyws.app.R.string.common_cancel))
                 }
-            },
-        )
+                }
+            }
+        }
     }
 
     ModalBottomSheet(

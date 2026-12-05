@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.playlist
 
 import android.content.Intent
@@ -670,12 +672,15 @@ fun PlaylistScreen(
         }
 
         if (showMultipleDeleteConfirm) {
-            AlertDialog(
-                onDismissRequest = { showMultipleDeleteConfirm = false },
-                title = { Text(stringResource(R.string.pl_delete_multi_title)) },
-                text = { Text(stringResource(R.string.pl_delete_multi_text, selectedPlaylists.size)) },
-                confirmButton = {
-                    TextButton(
+            ModalBottomSheet(onDismissRequest = { showMultipleDeleteConfirm = false }) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(stringResource(R.string.pl_delete_multi_title))
+                    Text(stringResource(R.string.pl_delete_multi_text, selectedPlaylists.size))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(
                         onClick = {
                             viewModel.deleteMultiple(selectedPlaylists)
                             selectedPlaylists = setOf()
@@ -684,11 +689,10 @@ fun PlaylistScreen(
                     ) {
                         Text(stringResource(R.string.common_delete), color = MaterialTheme.colorScheme.error)
                     }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showMultipleDeleteConfirm = false }) { Text(stringResource(R.string.common_cancel)) }
-                },
-            )
+                        TextButton(onClick = { showMultipleDeleteConfirm = false }) { Text(stringResource(R.string.common_cancel)) }
+                    }
+                }
+            }
         }
 
         state.toastMessage?.let { msg ->
@@ -720,63 +724,75 @@ fun PlaylistScreen(
 
     // ── Delete confirm dialog ──
     if (state.deleteConfirmForPlaylistId != null) {
-        AlertDialog(
-            onDismissRequest = viewModel::dismissDeleteConfirm,
-            title = { Text(stringResource(R.string.pl_delete_single_title)) },
-            text = { Text(stringResource(R.string.pl_delete_undone)) },
-            confirmButton = { TextButton(onClick = viewModel::confirmDelete) { Text(stringResource(R.string.common_delete)) } },
-            dismissButton = { TextButton(onClick = viewModel::dismissDeleteConfirm) { Text(stringResource(R.string.common_cancel)) } },
-        )
+        ModalBottomSheet(onDismissRequest = viewModel::dismissDeleteConfirm) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.pl_delete_single_title))
+                Text(stringResource(R.string.pl_delete_undone))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = viewModel::confirmDelete) { Text(stringResource(R.string.common_delete)) }
+                    TextButton(onClick = viewModel::dismissDeleteConfirm) { Text(stringResource(R.string.common_cancel)) }
+                }
+            }
+        }
     }
 
     // ── Delete-scrobble authorization-required dialog ──
     if (state.createDialogVisible) {
         var title by remember(state.createDialogVisible) { mutableStateOf("") }
-        AlertDialog(
-            onDismissRequest = viewModel::dismissCreateDialog,
-            title = { Text(stringResource(R.string.pl_create_title)) },
-            text = {
+        ModalBottomSheet(onDismissRequest = viewModel::dismissCreateDialog) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.pl_create_title))
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
                     label = { Text(stringResource(R.string.pl_name_label)) },
                     singleLine = true,
                 )
-            },
-            confirmButton = {
-                TextButton(onClick = { viewModel.createCustomPlaylist(title) }, enabled = title.isNotBlank()) { Text(stringResource(R.string.common_create)) }
-            },
-            dismissButton = { TextButton(onClick = viewModel::dismissCreateDialog) { Text(stringResource(R.string.common_cancel)) } },
-        )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { viewModel.createCustomPlaylist(title) }, enabled = title.isNotBlank()) { Text(stringResource(R.string.common_create)) }
+                    TextButton(onClick = viewModel::dismissCreateDialog) { Text(stringResource(R.string.common_cancel)) }
+                }
+            }
+        }
     }
 
     state.renamePlaylistId?.let { playlistId ->
         val playlist = state.playlists.firstOrNull { it.id == playlistId }
         var title by remember(playlistId) { mutableStateOf(playlist?.title.orEmpty()) }
-        AlertDialog(
-            onDismissRequest = viewModel::dismissRename,
-            title = { Text(stringResource(R.string.pl_rename_title)) },
-            text = {
+        ModalBottomSheet(onDismissRequest = viewModel::dismissRename) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.pl_rename_title))
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
                     label = { Text(stringResource(R.string.pl_name_label)) },
                     singleLine = true,
                 )
-            },
-            confirmButton = {
-                TextButton(onClick = { viewModel.renamePlaylist(title) }, enabled = title.isNotBlank()) { Text(stringResource(R.string.common_rename)) }
-            },
-            dismissButton = { TextButton(onClick = viewModel::dismissRename) { Text(stringResource(R.string.common_cancel)) } },
-        )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { viewModel.renamePlaylist(title) }, enabled = title.isNotBlank()) { Text(stringResource(R.string.common_rename)) }
+                    TextButton(onClick = viewModel::dismissRename) { Text(stringResource(R.string.common_cancel)) }
+                }
+            }
+        }
     }
 
     coverEditorPlaylistId?.let { playlistId ->
         state.playlists.firstOrNull { it.id == playlistId }?.let { playlist ->
-            AlertDialog(
-                onDismissRequest = { coverEditorPlaylistId = null },
-                title = { Text(stringResource(R.string.pl_cover_title)) },
-                text = {
+            ModalBottomSheet(onDismissRequest = { coverEditorPlaylistId = null }) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(stringResource(R.string.pl_cover_title))
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -794,9 +810,8 @@ fun PlaylistScreen(
                             textAlign = TextAlign.Center,
                         )
                     }
-                },
-                confirmButton = {
-                    TextButton(
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(
                         onClick = {
                             coverPickerPlaylistId = playlist.id
                             coverEditorPlaylistId = null
@@ -805,9 +820,7 @@ fun PlaylistScreen(
                     ) {
                         Text(if (playlist.customCoverUri.isNullOrBlank()) stringResource(R.string.pl_choose_image) else stringResource(R.string.pl_change_image))
                     }
-                },
-                dismissButton = {
-                    Row {
+                        Row {
                         if (!playlist.customCoverUri.isNullOrBlank()) {
                             TextButton(
                                 onClick = {
@@ -818,18 +831,25 @@ fun PlaylistScreen(
                         }
                         TextButton(onClick = { coverEditorPlaylistId = null }) { Text(stringResource(R.string.common_done)) }
                     }
-                },
-            )
+                    }
+                }
+            }
         }
     }
 
     if (state.deleteScrobbleAuthRequired) {
-        AlertDialog(
-            onDismissRequest = viewModel::dismissDeleteScrobbleAuthRequired,
-            title = { Text(stringResource(R.string.pl_scrobble_auth_title)) },
-            text = { Text(stringResource(R.string.pl_scrobble_auth_text)) },
-            confirmButton = { TextButton(onClick = viewModel::dismissDeleteScrobbleAuthRequired) { Text(stringResource(R.string.pl_scrobble_auth_ok)) } },
-        )
+        ModalBottomSheet(onDismissRequest = viewModel::dismissDeleteScrobbleAuthRequired) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(R.string.pl_scrobble_auth_title))
+                Text(stringResource(R.string.pl_scrobble_auth_text))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = viewModel::dismissDeleteScrobbleAuthRequired) { Text(stringResource(R.string.pl_scrobble_auth_ok)) }
+                }
+            }
+        }
     }
 
     // ── Shared track context menu (§1.7) ──

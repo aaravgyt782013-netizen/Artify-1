@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.artifyws.app.ui.feed
 
 import androidx.activity.compose.BackHandler
@@ -1796,18 +1798,16 @@ fun FeedScreen(
 
     sectionMenuTarget?.let { (key, name) ->
         val isPinned = key in pinnedHomeSections
-        AlertDialog(
-            onDismissRequest = { sectionMenuTarget = null },
-            shape = RoundedCornerShape(24.dp),
-            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            title = {
+        ModalBottomSheet(onDismissRequest = { sectionMenuTarget = null }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
                 Text(
                     text = name,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
-            },
-            text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Surface(
                         onClick = {
@@ -1863,12 +1863,12 @@ fun FeedScreen(
                         }
                     }
                 }
-            },
-            confirmButton = {
-                TextButton(onClick = { sectionMenuTarget = null }) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { sectionMenuTarget = null }) {
                     Text("Cancel")
                 }
-            },
-        )
+                }
+            }
+        }
     }
 }

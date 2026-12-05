@@ -71,6 +71,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
@@ -694,17 +695,18 @@ fun DownloadsScreen(
 
     // Delete single track dialog
     trackToDelete?.let { track ->
-        AlertDialog(
-            onDismissRequest = { trackToDelete = null },
-            title = { Text(stringResource(com.artifyws.app.R.string.dl_delete_title, track.title)) },
-            text = {
+        ModalBottomSheet(onDismissRequest = { trackToDelete = null }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(com.artifyws.app.R.string.dl_delete_title, track.title))
                 Text(
                     stringResource(com.artifyws.app.R.string.dl_delete_text),
                     style = MaterialTheme.typography.bodyMedium,
                 )
-            },
-            confirmButton = {
-                TextButton(
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
                     onClick = {
                         viewModel.deleteTrack(track)
                         trackToDelete = null
@@ -712,9 +714,7 @@ fun DownloadsScreen(
                 ) {
                     Text(stringResource(com.artifyws.app.R.string.dl_delete_file), color = MaterialTheme.colorScheme.error)
                 }
-            },
-            dismissButton = {
-                Row {
+                    Row {
                     TextButton(
                         onClick = {
                             viewModel.deleteHistoryRecordOnly(track)
@@ -725,18 +725,22 @@ fun DownloadsScreen(
                     }
                     TextButton(onClick = { trackToDelete = null }) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) }
                 }
-            },
-        )
+                }
+            }
+        }
     }
 
     // Clear history only confirm
     if (showClearHistoryConfirm) {
-        AlertDialog(
-            onDismissRequest = { showClearHistoryConfirm = false },
-            title = { Text(stringResource(com.artifyws.app.R.string.dl_clear_history_title)) },
-            text = { Text(stringResource(com.artifyws.app.R.string.dl_clear_history, storageNoun)) },
-            confirmButton = {
-                TextButton(
+        ModalBottomSheet(onDismissRequest = { showClearHistoryConfirm = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(com.artifyws.app.R.string.dl_clear_history_title))
+                Text(stringResource(com.artifyws.app.R.string.dl_clear_history, storageNoun))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
                     onClick = {
                         viewModel.clearHistoryOnly()
                         showClearHistoryConfirm = false
@@ -744,21 +748,23 @@ fun DownloadsScreen(
                 ) {
                     Text(stringResource(com.artifyws.app.R.string.dl_clear_history_confirm))
                 }
-            },
-            dismissButton = {
-                TextButton(onClick = { showClearHistoryConfirm = false }) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) }
-            },
-        )
+                    TextButton(onClick = { showClearHistoryConfirm = false }) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) }
+                }
+            }
+        }
     }
 
     // Clear all files confirm
     if (showClearAllConfirm) {
-        AlertDialog(
-            onDismissRequest = { showClearAllConfirm = false },
-            title = { Text(stringResource(com.artifyws.app.R.string.dl_delete_all_title)) },
-            text = { Text(stringResource(com.artifyws.app.R.string.dl_delete_all, tracks.size, storageNoun, totalSizeText)) },
-            confirmButton = {
-                TextButton(
+        ModalBottomSheet(onDismissRequest = { showClearAllConfirm = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(stringResource(com.artifyws.app.R.string.dl_delete_all_title))
+                Text(stringResource(com.artifyws.app.R.string.dl_delete_all, tracks.size, storageNoun, totalSizeText))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(
                     onClick = {
                         viewModel.clearAll()
                         showClearAllConfirm = false
@@ -766,11 +772,10 @@ fun DownloadsScreen(
                 ) {
                     Text(stringResource(com.artifyws.app.R.string.dl_delete_all_confirm), color = MaterialTheme.colorScheme.error)
                 }
-            },
-            dismissButton = {
-                TextButton(onClick = { showClearAllConfirm = false }) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) }
-            },
-        )
+                    TextButton(onClick = { showClearAllConfirm = false }) { Text(stringResource(com.artifyws.app.R.string.common_cancel)) }
+                }
+            }
+        }
     }
 
     if (showFolderDialog) {
