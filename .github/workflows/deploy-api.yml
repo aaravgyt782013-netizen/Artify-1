@@ -1,0 +1,35 @@
+# Deploys the auth API to Render via deploy hook.
+# - auto: whenever auth-api files change on main
+# - manual: workflow_dispatch (Deploy now button)
+# Requires the RENDER_DEPLOY_HOOK secret (repo Settings → Secrets → Actions).
+# The hook URL comes from Render: Service → Settings → Deploy Hooks.
+name: Deploy auth API to Render
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "auth-api/**"
+      - "render.yaml"
+      - ".github/workflows/deploy-api.yml"
+
+concurrency:
+  group: deploy-auth-api
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render deploy hook
+        run: |
+          if [ -z "${{ secrets.RENDER_DEPLOY_HOOK }}" ]; then
+            echo "RENDER_DEPLOY_HOOK secret is not set yet."
+            echo "Add it: GitHub repo → Settings → Secrets and variables → Actions → New repository secret"
+            echo "Value = the deploy-hook URL from Render (Service → Settings → Deploy Hooks)."
+            exit 1
+          fi
+          code=$(curl -sS -o /tmp/hook-response.txt -w "%{http_code}" -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}")
+          echo "Render responded $code: $(cat /tmp/hook-response.txt)"
+          exit $([ "$code" = "200" ] || [ "$code" = "201" ] && echo 0 || echo 1)
