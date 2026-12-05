@@ -634,7 +634,7 @@ async function googleCallback(req: VercelRequest, res: VercelResponse) {
   if (!tokenData.id_token) throw new Error("UPSTREAM: Google did not return an identity token for this account.");
   // The id_token comes straight from Google's token endpoint over TLS, so the
   // recommended validation for this flow is audience/issuer/expiry.
-  const claims = JSON.parse(Buffer.from(tokenData.id_token.split(".")[1] ?? "", "base64url").toString("utf8")) as {
+  let claims: {
     aud?: string;
     iss?: string;
     exp?: number;
@@ -644,6 +644,20 @@ async function googleCallback(req: VercelRequest, res: VercelResponse) {
     name?: string;
     picture?: string;
   };
+  try {
+    claims = JSON.parse(Buffer.from(tokenData.id_token.split(".")[1] ?? "", "base64url").toString("utf8")) as {
+    aud?: string;
+    iss?: string;
+    exp?: number;
+    sub?: string;
+    email?: string;
+    email_verified?: boolean;
+    name?: string;
+    picture?: string;
+  };
+  } catch {
+    throw new Error("UPSTREAM: Google returned an identity token that could not be read. Please try signing in again.");
+  }
   const issuerOk = claims.iss === "accounts.google.com" || claims.iss === "https://accounts.google.com";
   if (claims.aud !== required("GOOGLE_CLIENT_ID") || !issuerOk)
     return json(res, 401, { error: "Google identity token is not for this app." });
@@ -988,7 +1002,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       console.error("Aaravune auth API upstream error:", error.message);
       return json(res, 502, { error: error.message.slice("UPSTREAM: ".length) || "The sign-in provider could not be reached. Please try again." });
     }
-    console.error("Aaravune auth API error:", error instanceof Error ? error.message : "unknown");
-    return json(res, 500, { error: "Something went wrong. Please try again." });
+    const ref = Math.random().toString(36).slice(2, 8).toUpperCase();
+    console.error("Aaravune auth API error [" + ref + "]:", error instanceof Error ? error.message : "unknown",
+      error instanceof Error && error.stack ? error.stack.split("\n").slice(0, 4).join(" | ") : "");
+    return json(res, 500, { error: "Sign-in hit an unexpected error (ref " + ref + "). Try again, and share ref " + ref + " with support if it repeats." , ref });
   }
 }
