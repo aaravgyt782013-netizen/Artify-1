@@ -37,6 +37,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -147,24 +148,18 @@ internal fun ArtifyAccountSection(
                 }
             }
         } else {
-            if (com.artifyws.app.data.admin.AdminGate.isAllowed(current.email)) {
-                SettingsGroup(rowCount = 1) { _, position ->
-                    SettingsActionCard(
-                        icon = Icons.Rounded.AdminPanelSettings,
-                        iconContainer = MaterialTheme.colorScheme.errorContainer,
-                        iconTint = MaterialTheme.colorScheme.onErrorContainer,
-                        title = "Admin Panel",
-                        subtitle = "Live stats, users, colors, updates — full app management",
-                        onClick = {
-                            localError = null
-                            onOpenAdminPanel()
-                        },
-                        position = position,
-                    )
-                }
-                Spacer(Modifier.height(8.dp))
-            }
-            SettingsGroup(rowCount = 2) { index, position ->
+            // Identity first: photo, name, email, login method, member since.
+            AccountProfileCard(
+                profile = current,
+                busy = accountState.busy,
+                onEdit = { showEditDialog = true },
+                onChangePhoto = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                onRemovePhoto = { accountViewModel.savePicture(null) },
+                onSignOut = { showSignOutConfirm = true },
+            )
+            Spacer(Modifier.height(8.dp))
+            // Account & security: every session control in one labelled group.
+            SettingsGroup(rowCount = 3) { index, position ->
                 when (index) {
                     0 -> SettingsActionCard(
                         icon = Icons.Rounded.DevicesOther,
@@ -192,17 +187,38 @@ internal fun ArtifyAccountSection(
                         },
                         position = position,
                     )
+                    2 -> SettingsActionCard(
+                        icon = Icons.Rounded.Logout,
+                        iconContainer = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        iconTint = MaterialTheme.colorScheme.onSurface,
+                        title = "Sign out",
+                        subtitle = "End this Aaravune session on this device only",
+                        onClick = {
+                            localError = null
+                            showSignOutConfirm = true
+                        },
+                        position = position,
+                    )
                 }
             }
             Spacer(Modifier.height(8.dp))
-            AccountProfileCard(
-                profile = current,
-                busy = accountState.busy,
-                onEdit = { showEditDialog = true },
-                onChangePhoto = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                onRemovePhoto = { accountViewModel.savePicture(null) },
-                onSignOut = { showSignOutConfirm = true },
-            )
+            // Management: only for the admin account.
+            if (com.artifyws.app.data.admin.AdminGate.isAllowed(current.email)) {
+                SettingsGroup(rowCount = 1) { _, position ->
+                    SettingsActionCard(
+                        icon = Icons.Rounded.AdminPanelSettings,
+                        iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                        iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                        title = "Admin Panel",
+                        subtitle = "Live stats, users, themes, texts, updates — full app management",
+                        onClick = {
+                            localError = null
+                            onOpenAdminPanel()
+                        },
+                        position = position,
+                    )
+                }
+            }
         }
 
         accountState.message?.let { message ->
@@ -243,7 +259,7 @@ internal fun ArtifyAccountSection(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("Devices & sessions")
+                Text("Devices & sessions", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (accountStateCurrent.devicesLoading) {
                         Text("Loading devices…", style = MaterialTheme.typography.bodySmall)
@@ -277,7 +293,7 @@ internal fun ArtifyAccountSection(
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = {
+                    Button(onClick = {
                     showDevicesDialog = false
                     accountViewModel.signOutAllDevices(onSignedOut)
                 }) { Text("Sign out everywhere") }
@@ -292,10 +308,10 @@ internal fun ArtifyAccountSection(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("Sign out?")
+                Text("Sign out?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text("You will be signed out of Aaravune on this device. Your YouTube Music connection stays untouched.")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = {
+                    Button(onClick = {
                     showSignOutConfirm = false
                     accountViewModel.signOut()
                     onSignedOut()
@@ -471,7 +487,7 @@ private fun AccountEditDialog(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text("Edit profile")
+            Text("Edit profile", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = name,
