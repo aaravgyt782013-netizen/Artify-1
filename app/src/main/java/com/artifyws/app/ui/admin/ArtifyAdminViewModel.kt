@@ -215,7 +215,7 @@ class ArtifyAdminViewModel @Inject constructor(
 
     fun removeUserTheme(email: String) {
         rawUserThemes.remove(email)
-        saveConfigKey("user_themes", rawUserThemes, "Personal theme removed — $email sees the global theme again.")
+        saveConfigKey("user_themes", rawUserThemes, "Personal theme removed — $email sees the default black & yellow theme again.")
     }
 
     /** Global theme (every user) — per-user overrides take precedence. */
@@ -227,21 +227,7 @@ class ArtifyAdminViewModel @Inject constructor(
         if (background.isNotBlank()) value.put("background", background)
         if (surface.isNotBlank()) value.put("surface", surface)
         api.adminSetConfig(token(), "theme_overrides", value)
-        // Optimistic apply: recolor THIS app the instant the publish succeeds
-        // (RemoteThemeState bumps its revision, the scheme builder recomposes
-        // live). Other devices pick the colors up on their next config refresh.
-        runCatching {
-            com.artifyws.app.data.admin.RemoteThemeState.apply(
-                com.artifyws.app.data.admin.ThemeOverrides(
-                    primary = primary.ifBlank { null },
-                    secondary = secondary.ifBlank { null },
-                    tertiary = tertiary.ifBlank { null },
-                    background = background.ifBlank { null },
-                    surface = surface.ifBlank { null },
-                ),
-            )
-        }
-        "Colors published — this app is already recolored; other devices apply them on their next config refresh."
+        "Colors published — every app applies them on the next launch or config refresh."
     }
 
     /** Recent security/management events from the server audit log. */

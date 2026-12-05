@@ -288,17 +288,17 @@ object Md3SchemeBuilder {
 
     /**
      * Artify Signature Dark Scheme — the default Artify brand palette:
-     * pure black surfaces, red primary accents, green secondary accents.
+     * pure black surfaces, yellow primary accents, amber secondary accents.
      */
     fun buildArtifyDarkScheme(
         amoled: Boolean,
         @Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false,
         useLegacyColors: Boolean = false,
     ): ColorScheme {
-        val brandRed = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.primary.value) ?: Color(0xFFFF5449)
-        val deepRed = Color(0xFF3B0000)
-        val brandGreen = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.secondary.value) ?: Color(0xFF4ADE80)
-        val deepGreen = Color(0xFF00390D)
+        val brandRed = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.primary.value) ?: Color(0xFFFFD34D)
+        val deepRed = Color(0xFF3A2B00)
+        val brandGreen = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.secondary.value) ?: Color(0xFFFFB74D)
+        val deepGreen = Color(0xFF3D2600)
         val remoteTertiary = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.tertiary.value)
 
         // Signature theme is always black; the AMOLED switch only shifts the
@@ -372,12 +372,12 @@ object Md3SchemeBuilder {
         fun readableOnLight(c: Color): Color =
             if (c.luminance() > 0.55f) lerp(c, Color.Black, 0.45f) else c
 
-        val brandPrimary = readableOnLight(remotePrimary ?: Color(0xFFB3261E))
-        val brandSecondary = readableOnLight(remoteSecondary ?: Color(0xFF176D3A))
-        val brandTertiary = readableOnLight(remoteTertiary ?: Color(0xFF226E33))
-        val inkBlack = Color(0xFF1C1414)
-        val backgroundCol = remoteBackground ?: Color(0xFFFFF8F6)
-        val surfaceCol = remoteSurface ?: Color(0xFFFFF8F6)
+        val brandPrimary = readableOnLight(remotePrimary ?: Color(0xFF3D9BE9))
+        val brandSecondary = readableOnLight(remoteSecondary ?: Color(0xFF2C7FB8))
+        val brandTertiary = readableOnLight(remoteTertiary ?: Color(0xFF5FC9F3))
+        val inkBlack = Color(0xFF14202B)
+        val backgroundCol = remoteBackground ?: Color(0xFFF7FAFF)
+        val surfaceCol = remoteSurface ?: Color(0xFFF7FAFF)
 
         return lightColorScheme(
             primary = brandPrimary,

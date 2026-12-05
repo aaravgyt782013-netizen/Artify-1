@@ -72,7 +72,10 @@ data class AppRemoteConfig(
     val textOverrides: Map<String, String> = emptyMap(),
     val customTexts: List<CustomText> = emptyList(),
 ) {
-    val effectiveTheme: ThemeOverrides? get() = userTheme ?: themeOverrides
+    // The global theme system is retired: the brand theme (black & yellow
+    // dark / light blue light) is built in. Only a per-user override (admin
+    // panel → user → Theme) changes an account's colors now.
+    val effectiveTheme: ThemeOverrides? get() = userTheme
 
     companion object {
         fun fromJson(json: JSONObject): AppRemoteConfig {

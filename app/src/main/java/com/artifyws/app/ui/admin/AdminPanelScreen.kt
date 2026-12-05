@@ -5,8 +5,8 @@ package com.artifyws.app.ui.admin
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,18 +20,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateIntAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -71,8 +60,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -121,7 +108,7 @@ fun AdminPanelScreen(
 ) {
     val state by viewModel.state.collectAsState()
     var tab by remember { mutableStateOf(0) }
-    val tabs = listOf("Overview", "Users", "Colors", "Texts", "Update", "Security")
+    val tabs = listOf("Overview", "Users", "Texts", "Update", "Security")
 
     Scaffold(
         topBar = {
@@ -146,7 +133,6 @@ fun AdminPanelScreen(
                 val tabIcons = listOf(
                     Icons.Rounded.Dashboard,
                     Icons.Rounded.Group,
-                    Icons.Rounded.Palette,
                     Icons.Rounded.TextFields,
                     Icons.Rounded.SystemUpdate,
                     Icons.Rounded.Key,
@@ -174,19 +160,12 @@ fun AdminPanelScreen(
                 AdminNotice(message = notice, isError = false, onDismiss = viewModel::clearError)
             }
 
-            Crossfade(
-                targetState = tab,
-                animationSpec = tween(220),
-                label = "adminTab",
-            ) { activeTab ->
-                when (activeTab) {
-                    0 -> OverviewTab(state, onGoToTab = { tab = it })
-                    1 -> UsersTab(state, viewModel)
-                    2 -> ColorsTab(viewModel)
-                    3 -> TextsTab(state, viewModel)
-                    4 -> UpdateTab(viewModel)
-                    5 -> SecurityTab(state, viewModel)
-                }
+            when (tab) {
+                0 -> OverviewTab(state)
+                1 -> UsersTab(state, viewModel)
+                2 -> TextsTab(state, viewModel)
+                3 -> UpdateTab(viewModel)
+                4 -> SecurityTab(state, viewModel)
             }
         }
     }
@@ -250,16 +229,10 @@ private fun AdminHero(state: AdminUiState) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
-                    val pulse = rememberInfiniteTransition(label = "livePulse").animateFloat(
-                        initialValue = 0.45f,
-                        targetValue = 1f,
-                        animationSpec = infiniteRepeatable(tween(900, easing = LinearEasing), RepeatMode.Reverse),
-                        label = "livePulseAlpha",
-                    ).value
                     Icon(
                         if (state.loading) Icons.Rounded.Sync else Icons.Rounded.CheckCircle,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = if (state.loading) 1f else pulse),
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(13.dp),
                     )
                     Text(
@@ -300,14 +273,7 @@ private fun AdminNotice(message: String, isError: Boolean, onDismiss: () -> Unit
 }
 
 @Composable
-private fun RowScope.StatCard(label: String, value: Int, accent: Color, icon: ImageVector) {
-    // Count-up animation: numbers roll from their previous value instead of
-    // snapping — the dashboard feels alive on every refresh.
-    val shown by animateIntAsState(
-        targetValue = value,
-        animationSpec = spring(stiffness = Spring.StiffnessLow),
-        label = "statValue",
-    )
+private fun RowScope.StatCard(label: String, value: String, accent: Color, icon: ImageVector) {
     Card(
         modifier = Modifier.weight(1f),
         shape = RoundedCornerShape(18.dp),
@@ -327,43 +293,34 @@ private fun RowScope.StatCard(label: String, value: Int, accent: Color, icon: Im
                 Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(21.dp))
             }
             Column {
-                Text(shown.toString(), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = accent)
+                Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = accent)
                 Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
 }
 
-private data class AdminStat(val label: String, val value: Int, val accent: Color, val icon: ImageVector)
-
-private data class QuickAction(val label: String, val icon: ImageVector, val tab: Int)
+private data class AdminStat(val label: String, val value: String, val accent: Color, val icon: ImageVector)
 
 @Composable
-private fun OverviewTab(state: AdminUiState, onGoToTab: (Int) -> Unit) {
+private fun OverviewTab(state: AdminUiState) {
     if (state.loading && state.totalUsers == 0) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         return
     }
     val stats = listOf(
-        AdminStat("Accounts", state.totalUsers, MaterialTheme.colorScheme.primary, Icons.Rounded.Group),
-        AdminStat("Signed-in (15m)", state.active15m, MaterialTheme.colorScheme.secondary, Icons.Rounded.Visibility),
-        AdminStat("Active (5m)", state.active5m, MaterialTheme.colorScheme.tertiary, Icons.Rounded.Bolt),
-        AdminStat("Playing (5m)", state.playing5m, MaterialTheme.colorScheme.primary, Icons.Rounded.PlayArrow),
-        AdminStat("New (24h)", state.created24h, MaterialTheme.colorScheme.secondary, Icons.Rounded.PersonAdd),
-        AdminStat("New (7d)", state.created7d, MaterialTheme.colorScheme.tertiary, Icons.Rounded.TrendingUp),
-        AdminStat("Discord", state.viaDiscord, MaterialTheme.colorScheme.primary, Icons.Rounded.Campaign),
-        AdminStat("Google", state.viaGoogle, MaterialTheme.colorScheme.secondary, Icons.Rounded.AutoAwesome),
-        AdminStat("Email", state.viaEmail, MaterialTheme.colorScheme.tertiary, Icons.Rounded.AlternateEmail),
-        AdminStat("Suspended", state.banned, MaterialTheme.colorScheme.error, Icons.Rounded.Block),
-        AdminStat("Lockouts (24h)", state.lockouts24h, MaterialTheme.colorScheme.error, Icons.Rounded.Lock),
-        AdminStat("Scanners blocked", state.blockedAgents24h, MaterialTheme.colorScheme.primary, Icons.Rounded.SearchOff),
-    )
-    val quickActions = listOf(
-        QuickAction("Manage users", Icons.Rounded.Group, 1),
-        QuickAction("Recolor app", Icons.Rounded.Palette, 2),
-        QuickAction("Edit texts", Icons.Rounded.TextFields, 3),
-        QuickAction("Push update", Icons.Rounded.SystemUpdate, 4),
-        QuickAction("Security log", Icons.Rounded.Key, 5),
+        AdminStat("Accounts", state.totalUsers.toString(), MaterialTheme.colorScheme.primary, Icons.Rounded.Group),
+        AdminStat("Signed-in (15m)", state.active15m.toString(), MaterialTheme.colorScheme.secondary, Icons.Rounded.Visibility),
+        AdminStat("Active (5m)", state.active5m.toString(), MaterialTheme.colorScheme.tertiary, Icons.Rounded.Bolt),
+        AdminStat("Playing (5m)", state.playing5m.toString(), MaterialTheme.colorScheme.primary, Icons.Rounded.PlayArrow),
+        AdminStat("New (24h)", state.created24h.toString(), MaterialTheme.colorScheme.secondary, Icons.Rounded.PersonAdd),
+        AdminStat("New (7d)", state.created7d.toString(), MaterialTheme.colorScheme.tertiary, Icons.Rounded.TrendingUp),
+        AdminStat("Discord", state.viaDiscord.toString(), MaterialTheme.colorScheme.primary, Icons.Rounded.Campaign),
+        AdminStat("Google", state.viaGoogle.toString(), MaterialTheme.colorScheme.secondary, Icons.Rounded.AutoAwesome),
+        AdminStat("Email", state.viaEmail.toString(), MaterialTheme.colorScheme.tertiary, Icons.Rounded.AlternateEmail),
+        AdminStat("Suspended", state.banned.toString(), MaterialTheme.colorScheme.error, Icons.Rounded.Block),
+        AdminStat("Lockouts (24h)", state.lockouts24h.toString(), MaterialTheme.colorScheme.error, Icons.Rounded.Lock),
+        AdminStat("Scanners blocked", state.blockedAgents24h.toString(), MaterialTheme.colorScheme.primary, Icons.Rounded.SearchOff),
     )
     Column(
         Modifier
@@ -372,30 +329,6 @@ private fun OverviewTab(state: AdminUiState, onGoToTab: (Int) -> Unit) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Quick actions", style = MaterialTheme.typography.titleMedium)
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(quickActions) { action ->
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    modifier = Modifier.clip(RoundedCornerShape(14.dp)).combinedClickable(onClick = { onGoToTab(action.tab) }),
-                ) {
-                    Row(
-                        Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(7.dp),
-                    ) {
-                        Icon(
-                            action.icon,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(16.dp),
-                        )
-                        Text(action.label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
-                    }
-                }
-            }
-        }
         stats.chunked(2).forEach { pair ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 pair.forEach { stat -> StatCard(stat.label, stat.value, stat.accent, stat.icon) }
@@ -428,23 +361,11 @@ private fun OverviewTab(state: AdminUiState, onGoToTab: (Int) -> Unit) {
 @Composable
 private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
     var query by remember { mutableStateOf("") }
-    var filter by remember { mutableStateOf("ALL") }
     var banning by remember { mutableStateOf<AdminUserRow?>(null) }
     var unbanning by remember { mutableStateOf<AdminUserRow?>(null) }
     var theming by remember { mutableStateOf<AdminUserRow?>(null) }
     var revoking by remember { mutableStateOf<AdminUserRow?>(null) }
     var devicesFor by remember { mutableStateOf<AdminUserRow?>(null) }
-
-    val filterOptions = listOf("ALL", "SUSPENDED", "GOOGLE", "DISCORD", "EMAIL")
-    val shownUsers = state.users.filter { user ->
-        when (filter) {
-            "SUSPENDED" -> user.banned
-            "GOOGLE" -> user.viaGoogle
-            "DISCORD" -> user.viaDiscord
-            "EMAIL" -> user.viaEmail
-            else -> true
-        }
-    }
 
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         OutlinedTextField(
@@ -457,28 +378,6 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(filterOptions) { option ->
-                FilterChip(
-                    selected = filter == option,
-                    onClick = { filter = option },
-                    label = {
-                        Text(
-                            option.lowercase().replaceFirstChar { it.uppercase() },
-                            style = MaterialTheme.typography.labelMedium,
-                        )
-                    },
-                    shape = RoundedCornerShape(12.dp),
-                )
-            }
-        }
-        if (filter != "ALL") {
-            Text(
-                "${shownUsers.size} of ${state.users.size} users",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
         if (state.usersLoading) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 CircularProgressIndicator(Modifier.size(16.dp))
@@ -486,7 +385,7 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
             }
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxSize()) {
-            items(shownUsers, key = { it.id }) { user ->
+            items(state.users, key = { it.id }) { user ->
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -624,6 +523,17 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
         var ter by remember(user.email) { mutableStateOf(current["tertiary"] ?: "") }
         var bg by remember(user.email) { mutableStateOf(current["background"] ?: "") }
         var sf by remember(user.email) { mutableStateOf(current["surface"] ?: "") }
+        var pickingSlot by remember(user.email) { mutableStateOf<Int?>(null) }
+
+        data class UserSlot(val label: String, val hex: String, val fallback: Color, val set: (String) -> Unit)
+        val slots = listOf(
+            UserSlot("Primary", p, Color(0xFFFFD34D)) { p = it },
+            UserSlot("Secondary", sec, Color(0xFFFFB74D)) { sec = it },
+            UserSlot("Tertiary", ter, Color(0xFF5FC9F3)) { ter = it },
+            UserSlot("Background", bg, Color(0xFF050505)) { bg = it },
+            UserSlot("Surface", sf, Color(0xFF050505)) { sf = it },
+        )
+
         ModalBottomSheet(onDismissRequest = { theming = null }) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
@@ -632,14 +542,16 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                 Text("Theme for " + user.email)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        "Only this account's app gets these colors. Leave a field empty to keep the global color.",
+                        "Only this account's app gets these colors. Tap a row to pick a color; leave it untouched to keep the default black & yellow theme.",
                         style = MaterialTheme.typography.bodySmall,
                     )
-                    OutlinedTextField(value = p, onValueChange = { p = it }, label = { Text("Primary (#RRGGBB)") }, singleLine = true)
-                    OutlinedTextField(value = sec, onValueChange = { sec = it }, label = { Text("Secondary (#RRGGBB)") }, singleLine = true)
-                    OutlinedTextField(value = ter, onValueChange = { ter = it }, label = { Text("Tertiary (#RRGGBB)") }, singleLine = true)
-                    OutlinedTextField(value = bg, onValueChange = { bg = it }, label = { Text("Background (#RRGGBB)") }, singleLine = true)
-                    OutlinedTextField(value = sf, onValueChange = { sf = it }, label = { Text("Surface (#RRGGBB)") }, singleLine = true)
+                    slots.forEachIndexed { index, slot ->
+                        ColorSlotRow(
+                            label = slot.label + if (slot.hex.isBlank()) "  ·  default" else "",
+                            hex = slot.hex.ifBlank { toHex(slot.fallback) },
+                            onPick = { pickingSlot = index },
+                        )
+                    }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = {
@@ -652,6 +564,19 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                     TextButton(onClick = { viewModel.removeUserTheme(user.email); theming = null }) { Text("Remove override") }
                 }
             }
+        }
+
+        pickingSlot?.let { slotIndex ->
+            val slot = slots[slotIndex]
+            HsvColorPickerSheet(
+                title = slot.label,
+                initialHex = slot.hex.ifBlank { toHex(slot.fallback) },
+                onDismiss = { pickingSlot = null },
+                onConfirm = { hex ->
+                    slot.set(hex)
+                    pickingSlot = null
+                },
+            )
         }
     }
 
@@ -750,30 +675,6 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
     }
 }
 
-private data class ThemeTemplate(
-    val name: String,
-    val primary: String,
-    val secondary: String,
-    val tertiary: String,
-    val resetSurfaces: Boolean = false,
-)
-
-/** Accent templates shown as gradient swatches. Signature resets the whole
- *  theme to the Aaravune brand (red/green on black); the others re-accent
- *  while keeping whatever background/surface the admin already set. */
-private val TEMPLATES: List<ThemeTemplate> = listOf(
-    ThemeTemplate("Signature", "#FF5449", "#4ADE80", "#2E9E5B", resetSurfaces = true),
-    ThemeTemplate("Crimson Mint", "#E23B3B", "#34D399", "#0EA5A0"),
-    ThemeTemplate("Sunset Forest", "#F97316", "#16A34A", "#EAB308"),
-    ThemeTemplate("Rose Teal", "#F43F5E", "#14B8A6", "#FB7185"),
-    ThemeTemplate("Violet Lime", "#A78BFA", "#A3E635", "#C084FC"),
-    ThemeTemplate("Deep Ocean", "#38BDF8", "#0EA5E9", "#818CF8"),
-    ThemeTemplate("Royal Amethyst", "#8B5CF6", "#D946EF", "#A78BFA"),
-    ThemeTemplate("Golden Hour", "#F59E0B", "#EF4444", "#FBBF24"),
-    ThemeTemplate("Arctic Mint", "#22D3EE", "#6EE7B7", "#67E8F9"),
-    ThemeTemplate("Cyber Lime", "#84CC16", "#22C55E", "#BEF264"),
-)
-
 private fun toHex(color: Color): String {
     // Compose packs the ARGB int in the UPPER 32 bits of Color.value; the low
     // bits hold colorspace metadata. Masking the low 24 bits always yielded
@@ -782,156 +683,6 @@ private fun toHex(color: Color): String {
     return String.format("#%06X", argb)
 }
 
-@Composable
-private fun ColorsTab(viewModel: ArtifyAdminViewModel) {
-    var primary by remember { mutableStateOf("#FF5449") }
-    var secondary by remember { mutableStateOf("#4ADE80") }
-    var tertiary by remember { mutableStateOf("#2E9E5B") }
-    var background by remember { mutableStateOf("#050505") }
-    var surface by remember { mutableStateOf("#050505") }
-    var picking by remember { mutableStateOf<Int?>(null) } // 0..4 slot
-
-    val slots = listOf(
-        ColorSlot("Primary", primary) { primary = it },
-        ColorSlot("Secondary", secondary) { secondary = it },
-        ColorSlot("Tertiary", tertiary) { tertiary = it },
-        ColorSlot("Background", background) { background = it },
-        ColorSlot("Surface", surface) { surface = it },
-    )
-
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text("Templates", style = MaterialTheme.typography.titleMedium)
-        Text(
-            "One tap applies a full accent set — Signature restores the Aaravune brand.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        TEMPLATES.chunked(2).forEach { pair ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                pair.forEach { template ->
-                    ThemeTemplateCard(template, Modifier.weight(1f)) {
-                        primary = template.primary
-                        secondary = template.secondary
-                        tertiary = template.tertiary
-                        if (template.resetSurfaces) {
-                            background = "#050505"
-                            surface = "#050505"
-                        }
-                    }
-                }
-                if (pair.size == 1) Spacer(Modifier.weight(1f))
-            }
-        }
-
-        Text("Colors", style = MaterialTheme.typography.titleMedium)
-        slots.forEachIndexed { index, slot ->
-            ColorSlotRow(
-                label = slot.label,
-                hex = slot.hex,
-                onPick = { picking = index },
-            )
-        }
-
-        Text("Live preview", style = MaterialTheme.typography.titleMedium)
-        val previewBackground = parseOrNull(background) ?: Color(0xFF050505)
-        val previewSurface = parseOrNull(surface) ?: previewBackground
-        val previewPrimary = parseOrNull(primary) ?: Color(0xFFFF5449)
-        val previewSecondary = parseOrNull(secondary) ?: Color(0xFF4ADE80)
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .background(previewBackground, RoundedCornerShape(18.dp))
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(18.dp))
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            // Gradient hero strip: shows how the accent pair reads as one.
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .height(52.dp)
-                    .background(
-                        Brush.horizontalGradient(listOf(previewPrimary, previewSecondary)),
-                        RoundedCornerShape(14.dp),
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    "Aaravune",
-                    color = Color.White,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-            Box(Modifier.fillMaxWidth().height(44.dp).background(previewSurface, RoundedCornerShape(12.dp))) {
-                Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(24.dp).background(previewPrimary, RoundedCornerShape(8.dp)))
-                    Spacer(Modifier.width(10.dp))
-                    Text("Play a song", color = Color.White, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                    Box(Modifier.size(20.dp).background(previewSecondary, RoundedCornerShape(6.dp)))
-                }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = {}, colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = previewPrimary)) {
-                    Text("Primary button")
-                }
-                OutlinedButton(onClick = {}) { Text("Outlined", color = previewSecondary) }
-            }
-        }
-
-        Button(
-            onClick = { viewModel.publishTheme(primary, secondary, tertiary, background, surface) },
-            enabled = primary.isNotBlank() && secondary.isNotBlank(),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text("Publish to all users")
-        }
-    }
-
-    picking?.let { slot ->
-        HsvColorPickerSheet(
-            title = slots[slot].label,
-            initialHex = slots[slot].hex,
-            onDismiss = { picking = null },
-            onConfirm = { hex ->
-                slots[slot].set(hex)
-                picking = null
-            },
-        )
-    }
-}
-
-private data class ColorSlot(val label: String, val hex: String, val set: (String) -> Unit)
-
-@Composable
-private fun ThemeTemplateCard(template: ThemeTemplate, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val p = parseOrNull(template.primary) ?: Color(0xFFFF5449)
-    val s = parseOrNull(template.secondary) ?: Color(0xFF4ADE80)
-    val t = parseOrNull(template.tertiary) ?: p
-    Column(modifier.clip(RoundedCornerShape(14.dp)).combinedClickable(onClick = onClick)) {
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(40.dp)
-                .background(Brush.horizontalGradient(listOf(p, t, s)), RoundedCornerShape(14.dp))
-                .border(0.5.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                template.name,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = Color.White,
-                modifier = Modifier
-                    .background(Color.Black.copy(alpha = 0.30f), RoundedCornerShape(8.dp))
-                    .padding(horizontal = 8.dp, vertical = 3.dp),
-            )
-        }
-    }
-}
 
 @Composable
 private fun ColorSlotRow(label: String, hex: String, onPick: () -> Unit) {
@@ -990,15 +741,15 @@ private fun HsvColorPickerSheet(
 
     fun currentColor(): Color = Color(android.graphics.Color.HSVToColor(floatArrayOf(hue, sat, value)))
 
-    fun updateFromPad(x: Float, y: Float, w: Float, h: Float) {
-        if (w <= 0f || h <= 0f) return
-        sat = (x / w).coerceIn(0f, 1f)
-        value = 1f - (y / h).coerceIn(0f, 1f)
+    fun updateFromPad(x: Float, y: Float) {
+        if (padSize == IntSize.Zero) return
+        sat = (x / padSize.width.toFloat()).coerceIn(0f, 1f)
+        value = 1f - (y / padSize.height.toFloat()).coerceIn(0f, 1f)
     }
 
-    fun updateFromBar(x: Float, w: Float) {
-        if (w <= 0f) return
-        hue = ((x / w).coerceIn(0f, 1f)) * 360f
+    fun updateFromBar(x: Float) {
+        if (barSize == IntSize.Zero) return
+        hue = ((x / barSize.width.toFloat()).coerceIn(0f, 1f)) * 360f
     }
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
@@ -1022,19 +773,11 @@ private fun HsvColorPickerSheet(
                     .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black)), RoundedCornerShape(16.dp))
                     .border(0.5.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
                     .pointerInput(Unit) {
-                        // Gestures read PointerInputScope.size at the moment
-                        // of the touch — immune to the first-tap race where
-                        // onSizeChanged state was still zero (read as black).
-                        awaitEachGesture {
-                            val down = awaitFirstDown()
-                            updateFromPad(down.position.x, down.position.y, size.width.toFloat(), size.height.toFloat())
-                            while (true) {
-                                val event = awaitPointerEvent()
-                                val change = event.changes.firstOrNull() ?: break
-                                if (!change.pressed) break
-                                updateFromPad(change.position.x, change.position.y, size.width.toFloat(), size.height.toFloat())
-                                change.consume()
-                            }
+                        detectTapGestures { offset -> updateFromPad(offset.x, offset.y) }
+                    }
+                    .pointerInput(Unit) {
+                        detectDragGestures { change, _ ->
+                            updateFromPad(change.position.x, change.position.y)
                         }
                     },
             ) {
@@ -1062,16 +805,11 @@ private fun HsvColorPickerSheet(
                         RoundedCornerShape(17.dp),
                     )
                     .pointerInput(Unit) {
-                        awaitEachGesture {
-                            val down = awaitFirstDown()
-                            updateFromBar(down.position.x, size.width.toFloat())
-                            while (true) {
-                                val event = awaitPointerEvent()
-                                val change = event.changes.firstOrNull() ?: break
-                                if (!change.pressed) break
-                                updateFromBar(change.position.x, size.width.toFloat())
-                                change.consume()
-                            }
+                        detectTapGestures { offset -> updateFromBar(offset.x) }
+                    }
+                    .pointerInput(Unit) {
+                        detectDragGestures { change, _ ->
+                            updateFromBar(change.position.x)
                         }
                     },
             ) {
