@@ -206,6 +206,8 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import com.artifyws.app.ui.theme.LocalIsDarkTheme
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
@@ -342,11 +344,12 @@ internal fun rememberPressScale(interactionSource: MutableInteractionSource): Fl
 @Composable
 internal fun SectionLabel(text: String) {
     Text(
-        text = text,
-        style = MaterialTheme.typography.titleSmall,
-        fontWeight = FontWeight.Bold,
+        text = text.uppercase(),
+        style = MaterialTheme.typography.labelMedium,
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = 1.2.sp,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 4.dp, bottom = 2.dp),
+        modifier = Modifier.padding(start = 6.dp, bottom = 2.dp),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
     )
@@ -358,7 +361,21 @@ internal fun IconBadge(icon: ImageVector, container: Color, tint: Color, modifie
         modifier
             .size(44.dp)
             .clip(IconBadgeShape)
-            .background(container),
+            .background(
+                // Subtle vertical gradation gives the badge quiet depth
+                // (a flat tint reads cheaper); same hue, so it stays calm.
+                Brush.verticalGradient(
+                    listOf(
+                        container,
+                        lerp(container, Color.Black, 0.10f),
+                    )
+                ),
+            )
+            .border(
+                0.5.dp,
+                Color.White.copy(alpha = if (LocalIsDarkTheme.current) 0.07f else 0.35f),
+                IconBadgeShape,
+            ),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
@@ -661,7 +678,11 @@ internal fun SettingsActionCard(
             Icon(
                 Icons.Rounded.ChevronRight,
                 contentDescription = null,
-                tint = if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(20.dp),
+                tint = if (danger)
+                    MaterialTheme.colorScheme.error.copy(alpha = 0.75f)
+                else
+                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
             )
         }
     }

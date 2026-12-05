@@ -356,35 +356,53 @@ object Md3SchemeBuilder {
     /**
      * Artify Signature Light Scheme — red and green accents on warm paper
      * surfaces for users who override the default dark theme.
+     * Reads the same admin theme overrides as the dark scheme so a published
+     * palette propagates to every user in both modes (Step 14), with a
+     * contrast guard: very light accents are darkened before being used as
+     * `primary` so text/icons stay readable on white surfaces.
      */
     fun buildArtifyLightScheme(@Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false): ColorScheme {
-        val brandRed = Color(0xFFFF5449)
+        val remotePrimary = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.primary.value)
+        val remoteSecondary = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.secondary.value)
+        val remoteTertiary = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.tertiary.value)
+        val remoteBackground = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.background.value)
+        val remoteSurface = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.surface.value)
+
+        // Light surfaces need dark accents; lift any too-light published color.
+        fun readableOnLight(c: Color): Color =
+            if (c.luminance() > 0.55f) lerp(c, Color.Black, 0.45f) else c
+
+        val brandPrimary = readableOnLight(remotePrimary ?: Color(0xFFB3261E))
+        val brandSecondary = readableOnLight(remoteSecondary ?: Color(0xFF176D3A))
+        val brandTertiary = readableOnLight(remoteTertiary ?: Color(0xFF226E33))
         val inkBlack = Color(0xFF1C1414)
+        val backgroundCol = remoteBackground ?: Color(0xFFFFF8F6)
+        val surfaceCol = remoteSurface ?: Color(0xFFFFF8F6)
 
         return lightColorScheme(
-            primary = Color(0xFFB3261E),
+            primary = brandPrimary,
             onPrimary = Color.White,
-            primaryContainer = Color(0xFFFFDAD3),
-            onPrimaryContainer = Color(0xFF410001),
+            primaryContainer = lerp(brandPrimary, Color.White, 0.86f),
+            onPrimaryContainer = lerp(brandPrimary, Color.Black, 0.78f),
 
-            secondary = Color(0xFF176D3A),
+            secondary = brandSecondary,
             onSecondary = Color.White,
-            secondaryContainer = Color(0xFFA6F4BC),
-            onSecondaryContainer = Color(0xFF00210D),
+            secondaryContainer = lerp(brandSecondary, Color.White, 0.86f),
+            onSecondaryContainer = lerp(brandSecondary, Color.Black, 0.78f),
 
-            tertiary = Color(0xFF226E33),
+            tertiary = brandTertiary,
             onTertiary = Color.White,
-            tertiaryContainer = Color(0xFFA9F2C0),
-            onTertiaryContainer = Color(0xFF00210C),
+            tertiaryContainer = lerp(brandTertiary, Color.White, 0.86f),
+            onTertiaryContainer = lerp(brandTertiary, Color.Black, 0.78f),
 
             error = Color(0xFFBA1A1A),
             errorContainer = Color(0xFFFFDAD6),
             onErrorContainer = Color(0xFF410002),
             onError = Color.White,
 
-            background = Color(0xFFFFF8F6),
+            background = backgroundCol,
             onBackground = inkBlack,
-            surface = Color(0xFFFFF8F6),
+            surface = surfaceCol,
             onSurface = inkBlack,
             surfaceContainer = Color(0xFFF2E9E6),
             surfaceContainerHigh = Color(0xFFECE3E0),
@@ -399,7 +417,7 @@ object Md3SchemeBuilder {
 
             inverseSurface = inkBlack,
             inverseOnSurface = Color(0xFFF1EDEB),
-            inversePrimary = brandRed,
+            inversePrimary = brandPrimary,
             scrim = Color.Black,
         )
     }
