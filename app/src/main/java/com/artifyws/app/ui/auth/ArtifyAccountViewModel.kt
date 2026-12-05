@@ -102,7 +102,7 @@ class ArtifyAccountViewModel @Inject constructor(
         // no browser, so a "Dangerous site" interstitial can never interrupt
         // sign-in again.
         val nativeToken = runCatching {
-            val option = androidx.credentials.GetGoogleIdOption.Builder()
+            val option = com.google.android.libraries.identity.googleid.GetGoogleIdOption.Builder()
                 .setServerClientId(googleWebClientId)
                 .setFilterByAuthorizedAccounts(false)
                 .build()
@@ -115,8 +115,8 @@ class ArtifyAccountViewModel @Inject constructor(
             val credential = response.credential
             when (credential) {
                 is androidx.credentials.CustomCredential ->
-                    if (credential.type == androidx.credentials.GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL)
-                        androidx.credentials.GoogleIdTokenCredential.createFrom(credential.data).idToken
+                    if (credential.type == com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL)
+                        com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.createFrom(credential.data).idToken
                     else null
                 else -> null
             }

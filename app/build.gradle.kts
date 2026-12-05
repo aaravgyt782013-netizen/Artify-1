@@ -517,6 +517,7 @@ dependencies {
     // dialog, id_token verified server-side — no browser redirect involved.
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.googleid)
 
     // Native in-app audio playback, background service, system media
     // controls, Bluetooth/headset controls and a MediaController-backed UI.

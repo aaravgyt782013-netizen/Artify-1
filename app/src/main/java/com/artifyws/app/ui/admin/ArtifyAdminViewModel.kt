@@ -231,8 +231,8 @@ class ArtifyAdminViewModel @Inject constructor(
         // (RemoteThemeState bumps its revision, the scheme builder recomposes
         // live). Other devices pick the colors up on their next config refresh.
         runCatching {
-            com.artifyws.app.data.admin.RemoteConfigRepository.RemoteThemeState.apply(
-                com.artifyws.app.data.admin.RemoteConfigRepository.ThemeOverrides(
+            com.artifyws.app.data.admin.RemoteThemeState.apply(
+                com.artifyws.app.data.admin.ThemeOverrides(
                     primary = primary.ifBlank { null },
                     secondary = secondary.ifBlank { null },
                     tertiary = tertiary.ifBlank { null },
