@@ -304,11 +304,11 @@ class ArtifyJamViewModel @Inject constructor(
         val inviteLink = jamRepository.inviteLink(roomCode)
         val shareIntent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, "Join my Artify Jam session")
-            putExtra(Intent.EXTRA_TEXT, "Join my Artify Jam session! Room code: $roomCode\n$inviteLink")
+            putExtra(Intent.EXTRA_SUBJECT, "Join my Aaravune Jam session")
+            putExtra(Intent.EXTRA_TEXT, "Join my Aaravune Jam session! Room code: $roomCode\n$inviteLink")
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
-        val chooser = Intent.createChooser(shareIntent, "Share Artify Jam Invite").apply {
+        val chooser = Intent.createChooser(shareIntent, "Share Aaravune Jam Invite").apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         context.startActivity(chooser)

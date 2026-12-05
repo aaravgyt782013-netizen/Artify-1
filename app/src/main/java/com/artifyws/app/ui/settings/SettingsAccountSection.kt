@@ -73,6 +73,7 @@ import java.util.Locale
 internal fun ArtifyAccountSection(
     accountViewModel: ArtifyAccountViewModel,
     onOpenAdminPanel: () -> Unit = {},
+    onSignedOut: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -96,7 +97,7 @@ internal fun ArtifyAccountSection(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        SectionLabel("Artify account")
+        SectionLabel("Aaravune account")
 
         val current = profile
         if (current == null) {
@@ -201,11 +202,12 @@ internal fun ArtifyAccountSection(
         AlertDialog(
             onDismissRequest = { showSignOutConfirm = false },
             title = { Text("Sign out?") },
-            text = { Text("You will be signed out of Artify on this device. Your YouTube Music connection stays untouched.") },
+            text = { Text("You will be signed out of Aaravune on this device. Your YouTube Music connection stays untouched.") },
             confirmButton = {
                 TextButton(onClick = {
                     showSignOutConfirm = false
                     accountViewModel.signOut()
+                    onSignedOut()
                 }) { Text("Sign out") }
             },
             dismissButton = { TextButton(onClick = { showSignOutConfirm = false }) { Text("Cancel") } },
@@ -298,7 +300,7 @@ private fun AccountProfileCard(
                 iconContainer = MaterialTheme.colorScheme.errorContainer,
                 iconTint = MaterialTheme.colorScheme.onErrorContainer,
                 title = "Sign out",
-                subtitle = "End this Artify session on the device",
+                subtitle = "End this Aaravune session on the device",
                 danger = true,
                 onClick = onSignOut,
                 position = position,

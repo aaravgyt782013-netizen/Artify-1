@@ -132,7 +132,7 @@ class ArtifyLyricsApi @Inject constructor(
                     isWordSynced = hasWordTiming,
                     plainLyrics = ttmlLines.joinToString("\n") { it.text },
                     isInstrumental = false,
-                    source = if (hasWordTiming) "Artify (Word-Sync)" else "Artify (Line-Sync)",
+                    source = if (hasWordTiming) "Aaravune (Word-Sync)" else "Aaravune (Line-Sync)",
                 )
             }
         }
@@ -155,7 +155,7 @@ class ArtifyLyricsApi @Inject constructor(
                 isWordSynced = false,
                 plainLyrics = lrcLines.joinToString("\n") { it.text },
                 isInstrumental = false,
-                source = "Artify (Line-Sync)",
+                source = "Aaravune (Line-Sync)",
             )
         }
 
@@ -167,7 +167,7 @@ class ArtifyLyricsApi @Inject constructor(
                 isWordSynced = false,
                 plainLyrics = content.trim(),
                 isInstrumental = false,
-                source = "Artify (Plain)",
+                source = "Aaravune (Plain)",
             )
         }
 
@@ -199,6 +199,6 @@ class ArtifyLyricsApi @Inject constructor(
     }
 
     companion object {
-        private const val USER_AGENT = "Artify-Android/1.0"
+        private const val USER_AGENT = "Aaravune-Android/1.0"
     }
 }

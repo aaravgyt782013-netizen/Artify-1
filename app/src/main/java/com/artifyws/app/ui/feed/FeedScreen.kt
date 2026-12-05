@@ -1204,8 +1204,8 @@ fun FeedScreen(
                                             FeedSectionHeader(
                                                 title = stringResource(R.string.feed_new_on_artify),
                                                 subtitle = stringResource(R.string.feed_new_on_artify_sub),
-                                                onShuffleClick = { viewModel.shuffleTracksQueue(state.feedData.newOnArtify, "New on Artify") },
-                                                onLongClick = { sectionMenuTarget = "new_on_artify" to "New on Artify" },
+                                                onShuffleClick = { viewModel.shuffleTracksQueue(state.feedData.newOnArtify, "New on Aaravune") },
+                                                onLongClick = { sectionMenuTarget = "new_on_artify" to "New on Aaravune" },
                                             )
                                             FeedMediaRow(
                                                 content = {
@@ -1224,11 +1224,11 @@ fun FeedScreen(
                                                                     artworkUrl = track.artworkUrl,
                                                                     videoId = track.videoId.takeIf(String::isNotBlank),
                                                                     sourceLabel = "Home",
-                                                                    onPlay = { viewModel.playTrack(track, "New on Artify") },
+                                                                    onPlay = { viewModel.playTrack(track, "New on Aaravune") },
                                                                 )
                                                             },
-                                                            onClick = { viewModel.playTrack(track, "New on Artify") },
-                                                            onPlayClick = { viewModel.playTrack(track, "New on Artify") },
+                                                            onClick = { viewModel.playTrack(track, "New on Aaravune") },
+                                                            onPlayClick = { viewModel.playTrack(track, "New on Aaravune") },
                                                         )
                                                     }
                                                 },

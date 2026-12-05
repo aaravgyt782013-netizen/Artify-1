@@ -302,7 +302,7 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
 }
 
 private val PRESETS: List<Pair<String, Pair<String, String>>> = listOf(
-    "Artify signature" to ("#FF5449" to "#4ADE80"),
+    "Aaravune signature" to ("#FF5449" to "#4ADE80"),
     "Crimson & mint" to ("#E23B3B" to "#34D399"),
     "Sunset & forest" to ("#F97316" to "#16A34A"),
     "Rose & teal" to ("#F43F5E" to "#14B8A6"),
@@ -322,7 +322,7 @@ private fun ColorsTab(viewModel: ArtifyAdminViewModel) {
     ) {
         Text("Color changer", style = MaterialTheme.typography.titleMedium)
         Text(
-            "Changes show in the preview instantly. Publish pushes them to every Artify app.",
+            "Changes show in the preview instantly. Publish pushes them to every Aaravune app.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -354,7 +354,7 @@ private fun ColorsTab(viewModel: ArtifyAdminViewModel) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("Artify", color = previewPrimary, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("Aaravune", color = previewPrimary, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Box(Modifier.fillMaxWidth().height(44.dp).background(previewSurface, RoundedCornerShape(12.dp))) {
                 Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(24.dp).background(previewPrimary, RoundedCornerShape(8.dp)))
@@ -447,7 +447,7 @@ private fun AnnounceTab(viewModel: ArtifyAdminViewModel) {
     ) {
         Text("Announcement", style = MaterialTheme.typography.titleMedium)
         Text(
-            "Shown inside every Artify app (About & Info). Clear it by publishing an empty message.",
+            "Shown inside every Aaravune app (About & Info). Clear it by publishing an empty message.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

@@ -149,7 +149,7 @@ class BetterLyricsApi @Inject constructor(
         }
         val request = Request.Builder()
             .url(builder.build())
-            .header("User-Agent", "Artify-Android/1.0 (https://github.com/clash-projects/lastwave)")
+            .header("User-Agent", "Aaravune-Android/1.0 (https://github.com/clash-projects/lastwave)")
             .header("Accept", "application/json")
             .get()
             .build()

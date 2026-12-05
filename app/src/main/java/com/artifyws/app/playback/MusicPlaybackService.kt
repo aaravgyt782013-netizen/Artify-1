@@ -258,12 +258,12 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
         val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
         playbackWakeLock = powerManager?.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
-            "Artify:PlaybackWakeLock",
+            "Aaravune:PlaybackWakeLock",
         )?.apply { setReferenceCounted(false) }
 
         createNotificationChannel()
         runCatching {
-            val session = MediaSessionCompat(this, "ArtifyPlayer").apply {
+            val session = MediaSessionCompat(this, "AaravunePlayer").apply {
                 setFlags(
                     MediaSessionCompat.FLAG_HANDLES_MEDIA_BUTTONS or
                         MediaSessionCompat.FLAG_HANDLES_TRANSPORT_CONTROLS,
@@ -580,7 +580,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
                                 .build(),
                             MediaBrowserCompat.MediaItem.FLAG_PLAYABLE,
                         )
-                    }.let { OriginOsMusicCard.singlePage(it, "Nothing playing", "Play something in Artify") }
+                    }.let { OriginOsMusicCard.singlePage(it, "Nothing playing", "Play something in Aaravune") }
                     OriginOsMusicCard.LIST_FAVORITE -> OriginOsMusicCard.singlePage(
                         withContext(Dispatchers.IO) {
                             androidAutoLibrary.loadChildren(AndroidAutoMediaLibrary.PLAYLISTS_ID, state)
@@ -593,7 +593,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
                             androidAutoLibrary.loadChildren(AndroidAutoMediaLibrary.DOWNLOADS_ID, state)
                         },
                         "No downloads",
-                        "Music downloaded in Artify shows here",
+                        "Music downloaded in Aaravune shows here",
                     )
                 }
             }.onFailure { error ->
@@ -724,7 +724,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
             } else {
                 @Suppress("DEPRECATION") Notification.Builder(this)
             }.setSmallIcon(R.drawable.ic_launcher_logo)
-             .setContentTitle(musicPlayer.state.value.current?.title ?: "Artify")
+             .setContentTitle(musicPlayer.state.value.current?.title ?: "Aaravune")
              .setContentText(musicPlayer.state.value.current?.artist ?: "Music player")
              .setOnlyAlertOnce(true)
              .build()
@@ -757,7 +757,7 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
             WaveWidgetActionReceiver.EXTRA_WAVE_WIDGET,
             false,
         ) == true
-        // Voice search (Google Assistant / Gemini "play X on Artify") and
+        // Voice search (Google Assistant / Gemini "play X on Aaravune") and
         // media buttons arrive through startForegroundService while nothing
         // plays yet. Not promoting them crashed the app ~5s later with
         // ForegroundServiceDidNotStartInTimeException; if nothing ends up

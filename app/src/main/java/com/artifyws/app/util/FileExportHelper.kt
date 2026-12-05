@@ -36,9 +36,9 @@ class FileExportHelper @Inject constructor(
     @ApplicationContext private val context: Context,
 ) {
     companion object {
-        private const val PUBLIC_EXPORT_SUBDIR = "Artify"
-        private const val PUBLIC_BACKUP_SUBDIR = "Artify/Backups"
-        private const val PUBLIC_PLAYLIST_SUBDIR = "Artify/Playlists"
+        private const val PUBLIC_EXPORT_SUBDIR = "Aaravune"
+        private const val PUBLIC_BACKUP_SUBDIR = "Aaravune/Backups"
+        private const val PUBLIC_PLAYLIST_SUBDIR = "Aaravune/Playlists"
         private const val PLAYLIST_MIRROR_FILENAME = "lastwave-playlists.json"
         private const val PLAYLIST_RECOVERY_FILENAME = "lastwave-playlists-recovery.json"
         private const val MIRROR_PREFS = "playlist_file_mirror"
@@ -272,7 +272,7 @@ class FileExportHelper @Inject constructor(
             val resolver = context.contentResolver
             val sanitized = sanitizeFilename(title)
             val filename = "lyrics_${sanitized}_${System.currentTimeMillis()}.png"
-            val relativePath = "${Environment.DIRECTORY_PICTURES}/Artify"
+            val relativePath = "${Environment.DIRECTORY_PICTURES}/Aaravune"
 
             val values = ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, filename)

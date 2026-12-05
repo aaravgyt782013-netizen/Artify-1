@@ -222,8 +222,8 @@ async function sendVerification(email: string, code: string) {
   const result = await resend.emails.send({
     from,
     to: email,
-    subject: "Your Artify verification code",
-    html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#171717"><h2>Verify your Artify account</h2><p>Enter this code in Artify to finish creating your account:</p><div style="font-size:32px;font-weight:700;letter-spacing:8px;padding:18px 0">${code}</div><p>This code expires in 10 minutes and can only be used once.</p><p>If you did not request this, you can ignore this email.</p></div>`,
+    subject: "Your Aaravune verification code",
+    html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#171717"><h2>Verify your Aaravune account</h2><p>Enter this code in Aaravune to finish creating your account:</p><div style="font-size:32px;font-weight:700;letter-spacing:8px;padding:18px 0">${code}</div><p>This code expires in 10 minutes and can only be used once.</p><p>If you did not request this, you can ignore this email.</p></div>`,
   });
   if (result.error) {
     // Surface Resend's own reason (test-mode restrictions, unverified domain,
@@ -392,7 +392,7 @@ async function emailRegister(req: VercelRequest, res: VercelResponse) {
     return json(res, 429, { error: "Too many attempts. Please try again later." });
   const sql = db();
   const existing = await sql`SELECT id FROM artify_users WHERE email = ${email} LIMIT 1`;
-  if (existing.length) return json(res, 409, { error: "An Artify account already exists for this email. Please log in." });
+  if (existing.length) return json(res, 409, { error: "An Aaravune account already exists for this email. Please log in." });
   const passwordHash = await bcrypt.hash(password, 12);
   const code = String(randomInt(100000, 1000000));
   await sql`
@@ -527,9 +527,12 @@ async function googleCallback(req: VercelRequest, res: VercelResponse) {
       grant_type: "authorization_code",
     }),
   });
-  if (!tokenResponse.ok) throw new Error("Google token exchange failed");
+  if (!tokenResponse.ok) {
+    const detail = await tokenResponse.text().catch(() => "");
+    throw new Error("UPSTREAM: Google rejected the token exchange (" + tokenResponse.status + "). " + detail.slice(0, 200));
+  }
   const tokenData = await tokenResponse.json() as { id_token?: string };
-  if (!tokenData.id_token) throw new Error("Google did not return an identity token");
+  if (!tokenData.id_token) throw new Error("UPSTREAM: Google did not return an identity token for this account.");
   // The id_token comes straight from Google's token endpoint over TLS, so the
   // recommended validation for this flow is audience/issuer/expiry.
   const claims = JSON.parse(Buffer.from(tokenData.id_token.split(".")[1] ?? "", "base64url").toString("utf8")) as {
@@ -615,7 +618,7 @@ async function googleExchange(req: VercelRequest, res: VercelResponse) {
     return json(res, 401, { error: "Google sign-in code expired or already used." });
   }
   const users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE id = ${rows[0].user_id} LIMIT 1`;
-  if (!users.length) return json(res, 401, { error: "Artify account not found." });
+  if (!users.length) return json(res, 401, { error: "Aaravune account not found." });
   const user = users[0] as UserRow;
   if (user.banned_at) return json(res, 403, { error: suspensionMessage(user.ban_reason) });
   return json(res, 200, { token: await issueSession(user), user: shapeUser(user) });
@@ -660,14 +663,17 @@ async function discordCallback(req: VercelRequest, res: VercelResponse) {
       redirect_uri: required("DISCORD_REDIRECT_URI"),
     }),
   });
-  if (!tokenResponse.ok) throw new Error("Discord token exchange failed");
+  if (!tokenResponse.ok) {
+    const detail = await tokenResponse.text().catch(() => "");
+    throw new Error("UPSTREAM: Discord rejected the token exchange (" + tokenResponse.status + "). " + detail.slice(0, 200));
+  }
   const tokenData = await tokenResponse.json() as { access_token: string };
   // /users/@me for the authorized user includes bio and avatar alongside
   // identity and email, so name, bio and profile picture all come from Discord.
   const profileResponse = await fetch("https://discord.com/api/users/@me", {
     headers: { Authorization: `Bearer ${tokenData.access_token}` },
   });
-  if (!profileResponse.ok) throw new Error("Could not retrieve Discord account");
+  if (!profileResponse.ok) throw new Error("UPSTREAM: Could not retrieve the Discord account (" + profileResponse.status + ").");
   const profile = await profileResponse.json() as {
     id: string;
     username: string;
@@ -747,7 +753,7 @@ async function discordExchange(req: VercelRequest, res: VercelResponse) {
     return json(res, 401, { error: "Discord sign-in code expired or already used." });
   }
   const users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE id = ${rows[0].user_id} LIMIT 1`;
-  if (!users.length) return json(res, 401, { error: "Artify account not found." });
+  if (!users.length) return json(res, 401, { error: "Aaravune account not found." });
   const user = users[0] as UserRow;
   if (user.banned_at) return json(res, 403, { error: suspensionMessage(user.ban_reason) });
   return json(res, 200, { token: await issueSession(user), user: shapeUser(user) });
@@ -840,7 +846,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
     if (route === "health" && req.method === "GET") {
       await db()`SELECT 1`;
-      return json(res, 200, { ok: true, service: "artify-auth-api" });
+      return json(res, 200, { ok: true, service: "aaravune-auth-api" });
     }
     if (route === "auth/email/register" && req.method === "POST") return await emailRegister(req, res);
     if (route === "auth/email/verify" && req.method === "POST") return await emailVerify(req, res);
@@ -876,7 +882,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return json(res, 403, { error: "Admin token missing or wrong." });
     if (error instanceof Error && error.message.startsWith("BANNED:"))
       return json(res, 403, { error: suspensionMessage(error.message.slice(7) || null) });
-    console.error("Artify auth API error:", error instanceof Error ? error.message : "unknown");
+    if (error instanceof Error && error.message.startsWith("UPSTREAM: ")) {
+      console.error("Aaravune auth API upstream error:", error.message);
+      return json(res, 502, { error: error.message.slice("UPSTREAM: ".length) || "The sign-in provider could not be reached. Please try again." });
+    }
+    console.error("Aaravune auth API error:", error instanceof Error ? error.message : "unknown");
     return json(res, 500, { error: "Something went wrong. Please try again." });
   }
 }

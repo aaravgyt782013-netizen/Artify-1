@@ -122,7 +122,7 @@ class PaxsenixLyricsApi @Inject constructor(okHttpClient: OkHttpClient) {
         val url = "https://lyrics.paxsenix.org/apple-music/search".toHttpUrlOrNull()?.newBuilder()
             ?.addQueryParameter("q", query)
             ?.build() ?: return emptyList()
-        val request = Request.Builder().url(url).header("User-Agent", "Artify-Android/1.0").get().build()
+        val request = Request.Builder().url(url).header("User-Agent", "Aaravune-Android/1.0").get().build()
         return try {
             val body = http.newCall(request).awaitSuccessfulBodyOrNull() ?: return emptyList()
             json.decodeFromString<List<PaxsenixSearchResult>>(body)
@@ -179,7 +179,7 @@ class PaxsenixLyricsApi @Inject constructor(okHttpClient: OkHttpClient) {
         val url = "https://lyrics.paxsenix.org/apple-music/lyrics".toHttpUrlOrNull()?.newBuilder()
             ?.addQueryParameter("id", id)
             ?.build() ?: return null
-        val request = Request.Builder().url(url).header("User-Agent", "Artify-Android/1.0").get().build()
+        val request = Request.Builder().url(url).header("User-Agent", "Aaravune-Android/1.0").get().build()
         val body = http.newCall(request).awaitSuccessfulBodyOrNull() ?: return null
         val response = json.decodeFromString<PaxsenixLyricsResponse>(body)
         response.ttmlContent?.takeIf { it.isNotBlank() }?.let { ttml ->

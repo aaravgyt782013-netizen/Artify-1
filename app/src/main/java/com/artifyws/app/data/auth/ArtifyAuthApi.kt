@@ -89,7 +89,7 @@ class ArtifyAuthApi @Inject constructor(
                 val raw = response.body?.string().orEmpty()
                 val payload = runCatching { JSONObject(raw) }.getOrElse { JSONObject() }
                 if (!response.isSuccessful) {
-                    throw IllegalStateException(payload.optString("error").ifBlank { "Artify sign-in failed (${response.code})." })
+                    throw IllegalStateException(payload.optString("error").ifBlank { "Aaravune sign-in failed (${response.code})." })
                 }
                 payload
             }

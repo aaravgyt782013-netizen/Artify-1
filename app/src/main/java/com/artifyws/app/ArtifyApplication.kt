@@ -116,14 +116,14 @@ class ArtifyApplication : Application(), ImageLoaderFactory {
                 }?.forEach { file -> runCatching { file.delete() } }
             }
             runCatching { likedSongsManager.get().start() }
-                .onFailure { com.artifyws.app.diagnostics.AppLog.e("ArtifyStartup", "Liked Songs startup disabled", it) }
+                .onFailure { com.artifyws.app.diagnostics.AppLog.e("AaravuneStartup", "Liked Songs startup disabled", it) }
         }
         // YouTube Music playlist sync heartbeat (no-ops until an account is
         // connected AND sync is enabled in Settings).
         applicationScope.launch {
             delay(OPTIONAL_STARTUP_DELAY_MS)
             runCatching { ytMusicSyncManager.get().start() }
-                .onFailure { com.artifyws.app.diagnostics.AppLog.e("ArtifyStartup", "YT sync startup disabled", it) }
+                .onFailure { com.artifyws.app.diagnostics.AppLog.e("AaravuneStartup", "YT sync startup disabled", it) }
         }
         // YouTube Music playback-history sync (no-ops until an account is
         // connected AND history sync is enabled in Settings — on by default).
@@ -131,7 +131,7 @@ class ArtifyApplication : Application(), ImageLoaderFactory {
         applicationScope.launch {
             delay(OPTIONAL_STARTUP_DELAY_MS)
             runCatching { ytMusicHistorySyncManager.get().start() }
-                .onFailure { com.artifyws.app.diagnostics.AppLog.e("ArtifyStartup", "YT history sync startup disabled", it) }
+                .onFailure { com.artifyws.app.diagnostics.AppLog.e("AaravuneStartup", "YT history sync startup disabled", it) }
         }
         // Reconcile public download directory & MediaStore with local database
         // asynchronously on startup so offline playback works immediately.
@@ -139,7 +139,7 @@ class ArtifyApplication : Application(), ImageLoaderFactory {
             delay(OPTIONAL_STARTUP_DELAY_MS)
             runCatching { trackDownloadManager.get().restoreDownloadsAfterReinstall() }
             runCatching { trackDownloadManager.get().syncDownloadsFromStorage() }
-                .onFailure { com.artifyws.app.diagnostics.AppLog.e("ArtifyStartup", "Download sync startup failed", it) }
+                .onFailure { com.artifyws.app.diagnostics.AppLog.e("AaravuneStartup", "Download sync startup failed", it) }
         }
         // Discord Rich Presence (no-ops unless the switch is on AND the Discord
         // app is installed and signed in). Observes playback state only; it can
@@ -148,7 +148,7 @@ class ArtifyApplication : Application(), ImageLoaderFactory {
         applicationScope.launch {
             delay(OPTIONAL_STARTUP_DELAY_MS)
             runCatching { discordPresenceManager.get().start() }
-                .onFailure { com.artifyws.app.diagnostics.AppLog.e("ArtifyStartup", "Discord presence startup disabled", it) }
+                .onFailure { com.artifyws.app.diagnostics.AppLog.e("AaravuneStartup", "Discord presence startup disabled", it) }
         }
         // A widget is a separate RemoteViews surface, so it needs an explicit
         // refresh whenever Artify's live theme changes. The widget's palette
@@ -167,7 +167,7 @@ class ArtifyApplication : Application(), ImageLoaderFactory {
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (error: Throwable) {
-                com.artifyws.app.diagnostics.AppLog.e("ArtifyStartup", "Widget theme observer disabled", error)
+                com.artifyws.app.diagnostics.AppLog.e("AaravuneStartup", "Widget theme observer disabled", error)
             }
         }
         StartupTrail.mark("app.onCreate.end")
@@ -221,10 +221,10 @@ class ArtifyApplication : Application(), ImageLoaderFactory {
             .readTimeout(10, java.util.concurrent.TimeUnit.SECONDS)
             .build()
         } catch (error: Exception) {
-            com.artifyws.app.diagnostics.AppLog.e("ArtifyStartup", "Shared artwork client unavailable; using isolated client", error)
+            com.artifyws.app.diagnostics.AppLog.e("AaravuneStartup", "Shared artwork client unavailable; using isolated client", error)
             okhttp3.OkHttpClient.Builder().build()
         } catch (error: LinkageError) {
-            com.artifyws.app.diagnostics.AppLog.e("ArtifyStartup", "Shared artwork client unsupported; using isolated client", error)
+            com.artifyws.app.diagnostics.AppLog.e("AaravuneStartup", "Shared artwork client unsupported; using isolated client", error)
             okhttp3.OkHttpClient.Builder().build()
         }
 

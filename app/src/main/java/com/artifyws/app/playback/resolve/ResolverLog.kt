@@ -47,7 +47,7 @@ object AndroidResolverLogger : ResolverLogger {
         )
     }
 
-    private const val TAG = "ArtifyResolver"
+    private const val TAG = "AaravuneResolver"
 }
 
 internal fun elapsedSince(startedNanos: Long): Long =
@@ -68,5 +68,5 @@ internal object MetadataLog {
         android.util.Log.i(TAG, "[METADATA_SKIPPED] source=$source videoId=${videoId.orEmpty()} priority=low")
     }
 
-    private const val TAG = "ArtifyMetadata"
+    private const val TAG = "AaravuneMetadata"
 }

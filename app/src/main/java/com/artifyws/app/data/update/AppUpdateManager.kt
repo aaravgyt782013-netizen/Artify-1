@@ -142,7 +142,7 @@ class AppUpdateManager @Inject constructor(
                             currentVersion = currentVersion,
                             releaseNotes = override.notes,
                             releaseUrl = override.url,
-                            releaseTitle = "Artify " + override.version,
+                            releaseTitle = "Aaravune " + override.version,
                             publishedAt = "",
                             downloadUrl = override.url,
                             downloadFileName = override.url.substringAfterLast('/'),
@@ -153,9 +153,9 @@ class AppUpdateManager @Inject constructor(
                     return@launch
                 }
                 val request = Request.Builder()
-                    .url("https://api.github.com/repos/aaravgyt782013-netizen/Artify-1/releases/latest")
+                    .url("https://api.github.com/repos/aaravgyt782013-netizen/Aaravune-1/releases/latest")
                     .header("Accept", "application/vnd.github.v3+json")
-                    .header("User-Agent", "Artify-Android")
+                    .header("User-Agent", "Aaravune-Android")
                     .build()
 
                 val response = withContext(Dispatchers.IO) {
@@ -176,7 +176,7 @@ class AppUpdateManager @Inject constructor(
                 val body = response.body?.string().orEmpty()
                 val json = JSONObject(body)
                 val tagName = json.optString("tag_name", "")
-                val releaseUrl = json.optString("html_url", "https://github.com/aaravgyt782013-netizen/Artify-1/releases")
+                val releaseUrl = json.optString("html_url", "https://github.com/aaravgyt782013-netizen/Aaravune-1/releases")
                 val releaseNotes = json.optString("body", "")
                 val releaseTitle = json.optString("name", "")
                 val publishedAt = json.optString("published_at", "")
@@ -271,7 +271,7 @@ class AppUpdateManager @Inject constructor(
     /** The release page, for the dialog's GitHub button. */
     fun openReleasePage(context: Context) {
         val targetUrl = _updateInfo.value.releaseUrl.ifBlank {
-            "https://github.com/Clash-Projects/Artify-native/releases"
+            "https://github.com/Clash-Projects/Aaravune-native/releases"
         }
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(targetUrl)).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -298,7 +298,7 @@ class AppUpdateManager @Inject constructor(
         if (fileName == null || url.isNullOrBlank() || digest == null) return openDownload(context)
         // Before Android 8 unknown sources is a global setting the installer prompt checks itself.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !context.packageManager.canRequestPackageInstalls()) {
-            _updateInfo.update { it.copy(installError = "Allow Artify to install apps, then tap Update again") }
+            _updateInfo.update { it.copy(installError = "Allow Aaravune to install apps, then tap Update again") }
             runCatching {
                 context.startActivity(
                     Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))
@@ -340,7 +340,7 @@ class AppUpdateManager @Inject constructor(
         dir.listFiles()?.forEach(File::delete)
         val partial = File(dir, "$fileName.part")
         val output = File(dir, fileName)
-        val request = Request.Builder().url(url).header("User-Agent", "Artify-Android").build()
+        val request = Request.Builder().url(url).header("User-Agent", "Aaravune-Android").build()
         val call = okHttpClient.newCall(request).also { activeDownload = it }
         call.execute().use { response ->
             check(response.isSuccessful) { "HTTP ${response.code}" }

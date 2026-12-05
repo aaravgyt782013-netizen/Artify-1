@@ -416,7 +416,7 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
     }
 
     private companion object {
-        const val STARTUP_TAG = "ArtifyStartup"
+        const val STARTUP_TAG = "AaravuneStartup"
         @Volatile
         var hasPromptedAudioThisSession = false
     }
