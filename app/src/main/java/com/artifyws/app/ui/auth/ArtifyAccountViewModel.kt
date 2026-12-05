@@ -46,6 +46,7 @@ data class ArtifyProfile(
     val pictureUrl: String?,
     val emailProvider: Boolean,
     val discordProvider: Boolean,
+    val googleProvider: Boolean,
     val memberSince: String?,
 )
 
