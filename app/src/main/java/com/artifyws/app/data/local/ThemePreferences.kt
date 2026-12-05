@@ -33,9 +33,9 @@ enum class ThemeMode(val storageValue: String) {
 }
 
 data class ThemePrefs(
-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
-    val accentColor: String = "#006B58",
-    val accentLight: String = "#5ADBBC",
+    val themeMode: ThemeMode = ThemeMode.DARK,
+    val accentColor: String = "#E03030",
+    val accentLight: String = "#FF6659",
     val accentMode: AccentMode = AccentMode.DYNAMIC,
     val amoled: Boolean = false,
     /** Optional translucent glass chrome. Off by default for clean Material You Expressive surfaces. */
@@ -46,8 +46,8 @@ data class ThemePrefs(
     val hideNavTabs: Boolean = false,
     /** Haptic feedback on taps, buttons, toggles and gestures across the app. */
     val uiHaptics: Boolean = true,
-    /** Dedicated Artify Signature Theme inspired by the app logo icon (#C9FB00 & #012226). */
-    val lastWaveTheme: Boolean = false,
+    /** Dedicated Artify Signature Theme: black surfaces with red and green accents. On by default. */
+    val lastWaveTheme: Boolean = true,
     val useLegacyColors: Boolean = true,
     val appIcon: AppIcon = AppIcon.DEFAULT,
 )
@@ -76,15 +76,15 @@ class ThemePreferences @Inject constructor(
         .map { p ->
             ThemePrefs(
                 themeMode = ThemeMode.fromStorage(p.readSafely(Keys.THEME_MODE)),
-                accentColor = p.readSafely(Keys.ACCENT_COLOR) ?: "#006B58",
-                accentLight = p.readSafely(Keys.ACCENT_LIGHT) ?: "#5ADBBC",
+                accentColor = p.readSafely(Keys.ACCENT_COLOR) ?: "#E03030",
+                accentLight = p.readSafely(Keys.ACCENT_LIGHT) ?: "#FF6659",
                 accentMode = AccentMode.fromStorage(p.readSafely(Keys.ACCENT_MODE)),
                 amoled = p.readSafely(Keys.AMOLED) ?: false,
                 liquidGlass = p.readSafely(Keys.LIQUID_GLASS) ?: false,
                 md3NavBar = p.readSafely(Keys.MD3_NAV_BAR) ?: false,
                 hideNavTabs = p.readSafely(Keys.HIDE_NAV_TABS) ?: false,
                 uiHaptics = p.readSafely(Keys.UI_HAPTICS) ?: true,
-                lastWaveTheme = p.readSafely(Keys.LASTWAVE_THEME) ?: false,
+                lastWaveTheme = p.readSafely(Keys.LASTWAVE_THEME) ?: true,
                 useLegacyColors = true,
                 appIcon = AppIcon.fromId(p.readSafely(Keys.APP_ICON)),
             )
@@ -140,8 +140,8 @@ class ThemePreferences @Inject constructor(
         dataStore.edit {
             it[Keys.LASTWAVE_THEME] = enabled
             if (enabled) {
-                it[Keys.ACCENT_COLOR] = "#C9FB00"
-                it[Keys.ACCENT_LIGHT] = "#C9FB00"
+                it[Keys.ACCENT_COLOR] = "#E03030"
+                it[Keys.ACCENT_LIGHT] = "#FF6659"
                 it[Keys.ACCENT_MODE] = AccentMode.MANUAL.storageValue
             }
         }

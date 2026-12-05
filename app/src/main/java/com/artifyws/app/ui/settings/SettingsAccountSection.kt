@@ -20,9 +20,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AlternateEmail
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Logout
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PhotoLibrary
@@ -75,9 +75,7 @@ internal fun ArtifyAccountSection(accountViewModel: ArtifyAccountViewModel) {
     val accountState by accountViewModel.state.collectAsStateWithLifecycle()
     val profile by accountViewModel.profile.collectAsStateWithLifecycle()
 
-    var showEmailDialog by remember { mutableStateOf(false) }
     var showEditDialog by remember { mutableStateOf(false) }
-    var showPasswordDialog by remember { mutableStateOf(false) }
     var showSignOutConfirm by remember { mutableStateOf(false) }
     var localError by remember { mutableStateOf<String?>(null) }
 
@@ -114,14 +112,14 @@ internal fun ArtifyAccountSection(accountViewModel: ArtifyAccountViewModel) {
                         position = position,
                     )
                     1 -> SettingsActionCard(
-                        icon = Icons.Rounded.Lock,
+                        icon = Icons.Rounded.AlternateEmail,
                         iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                         iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                        title = "Continue with Email",
-                        subtitle = "Create an account or sign in with email and password",
+                        title = "Continue with Google",
+                        subtitle = "Sign in with your Google account",
                         onClick = {
                             localError = null
-                            showEmailDialog = true
+                            accountViewModel.beginGoogleLogin()
                         },
                         position = position,
                     )
@@ -143,7 +141,6 @@ internal fun ArtifyAccountSection(accountViewModel: ArtifyAccountViewModel) {
                 onEdit = { showEditDialog = true },
                 onChangePhoto = { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                 onRemovePhoto = { accountViewModel.savePicture(null) },
-                onChangePassword = { showPasswordDialog = true },
                 onSignOut = { showSignOutConfirm = true },
             )
         }
@@ -166,20 +163,6 @@ internal fun ArtifyAccountSection(accountViewModel: ArtifyAccountViewModel) {
         }
     }
 
-    if (showEmailDialog) {
-        AccountEmailDialog(
-            state = accountState,
-            onDismiss = {
-                if (!accountState.busy) {
-                    showEmailDialog = false
-                    accountViewModel.dismissMessage()
-                }
-            },
-            onRegister = accountViewModel::register,
-            onLogin = accountViewModel::login,
-            onVerify = accountViewModel::verify,
-        )
-    }
     if (showEditDialog) {
         profile?.let { current ->
             AccountEditDialog(
@@ -192,16 +175,6 @@ internal fun ArtifyAccountSection(accountViewModel: ArtifyAccountViewModel) {
                 },
             )
         }
-    }
-    if (showPasswordDialog) {
-        AccountPasswordDialog(
-            busy = accountState.busy,
-            onDismiss = { showPasswordDialog = false },
-            onSave = { currentPassword, newPassword ->
-                accountViewModel.changePassword(currentPassword, newPassword)
-                showPasswordDialog = false
-            },
-        )
     }
     if (showSignOutConfirm) {
         AlertDialog(
@@ -226,7 +199,6 @@ private fun AccountProfileCard(
     onEdit: () -> Unit,
     onChangePhoto: () -> Unit,
     onRemovePhoto: () -> Unit,
-    onChangePassword: () -> Unit,
     onSignOut: () -> Unit,
 ) {
     Column {
@@ -296,20 +268,6 @@ private fun AccountProfileCard(
                 OutlinedButton(onClick = onRemovePhoto, enabled = !busy) {
                     Icon(Icons.Rounded.DeleteOutline, contentDescription = null, modifier = Modifier.size(16.dp))
                 }
-            }
-        }
-        if (profile.hasPasswordLogin) {
-            Spacer(Modifier.height(8.dp))
-            SettingsGroup(rowCount = 1) { _, position ->
-                SettingsActionCard(
-                    icon = Icons.Rounded.Lock,
-                    iconContainer = MaterialTheme.colorScheme.secondaryContainer,
-                    iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
-                    title = "Change password",
-                    subtitle = "For your email sign-in",
-                    onClick = onChangePassword,
-                    position = position,
-                )
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -382,91 +340,6 @@ private fun ProviderChip(label: String) {
 }
 
 @Composable
-private fun AccountEmailDialog(
-    state: com.artifyws.app.ui.auth.ArtifyAccountUiState,
-    onDismiss: () -> Unit,
-    onRegister: (String, String) -> Unit,
-    onLogin: (String, String) -> Unit,
-    onVerify: (String, String) -> Unit,
-) {
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var code by remember { mutableStateOf("") }
-    var isSignup by remember { mutableStateOf(false) }
-    var localError by remember { mutableStateOf<String?>(null) }
-    val verifying = state.needsVerification
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                when {
-                    verifying -> "Verify your email"
-                    isSignup -> "Create Artify account"
-                    else -> "Sign in with email"
-                }
-            )
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedTextField(
-                    value = email,
-                    onValueChange = { email = it },
-                    label = { Text("Email address") },
-                    singleLine = true,
-                    enabled = !verifying && !state.busy,
-                )
-                if (!verifying) {
-                    OutlinedTextField(
-                        value = password,
-                        onValueChange = { password = it },
-                        label = { Text(if (isSignup) "Password (at least 10 characters)" else "Password") },
-                        singleLine = true,
-                        visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
-                        enabled = !state.busy,
-                    )
-                } else {
-                    OutlinedTextField(
-                        value = code,
-                        onValueChange = { code = it },
-                        label = { Text("6-digit code from your email") },
-                        singleLine = true,
-                        enabled = !state.busy,
-                    )
-                }
-                localError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
-                TextButton(onClick = { isSignup = !isSignup; localError = null }, enabled = !verifying && !state.busy) {
-                    Text(if (isSignup) "I already have an account" else "Create a new account")
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                enabled = !state.busy,
-                onClick = {
-                    localError = when {
-                        !verifying && (email.isBlank() || password.isBlank()) -> "Enter your email and password."
-                        verifying && code.isBlank() -> "Enter the 6-digit code."
-                        else -> null
-                    }
-                    if (localError == null) {
-                        when {
-                            verifying -> onVerify(email, code)
-                            isSignup -> onRegister(email, password)
-                            else -> onLogin(email, password)
-                        }
-                    }
-                },
-            ) {
-                if (state.busy) CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
-                else Text(if (verifying) "Verify" else if (isSignup) "Create account" else "Sign in")
-            }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Close") } },
-    )
-}
-
-@Composable
 private fun AccountEditDialog(
     profile: ArtifyProfile,
     busy: Boolean,
@@ -506,67 +379,6 @@ private fun AccountEditDialog(
                 onClick = {
                     if (name.isBlank()) localError = "Name cannot be empty."
                     else onSave(name, bio)
-                },
-            ) { Text("Save") }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
-    )
-}
-
-@Composable
-private fun AccountPasswordDialog(
-    busy: Boolean,
-    onDismiss: () -> Unit,
-    onSave: (String, String) -> Unit,
-) {
-    var current by remember { mutableStateOf("") }
-    var next by remember { mutableStateOf("") }
-    var confirm by remember { mutableStateOf("") }
-    var localError by remember { mutableStateOf<String?>(null) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("Change password") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedTextField(
-                    value = current,
-                    onValueChange = { current = it },
-                    label = { Text("Current password") },
-                    singleLine = true,
-                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
-                    enabled = !busy,
-                )
-                OutlinedTextField(
-                    value = next,
-                    onValueChange = { next = it },
-                    label = { Text("New password (at least 10 characters)") },
-                    singleLine = true,
-                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
-                    enabled = !busy,
-                )
-                OutlinedTextField(
-                    value = confirm,
-                    onValueChange = { confirm = it },
-                    label = { Text("Repeat new password") },
-                    singleLine = true,
-                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
-                    enabled = !busy,
-                )
-                localError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                enabled = !busy,
-                onClick = {
-                    localError = when {
-                        current.isBlank() || next.isBlank() -> "Enter your current and new password."
-                        next.length < 10 -> "New password must be at least 10 characters."
-                        next != confirm -> "The new passwords do not match."
-                        else -> null
-                    }
-                    if (localError == null) onSave(current, next)
                 },
             ) { Text("Save") }
         },

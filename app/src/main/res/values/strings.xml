@@ -110,7 +110,7 @@
     <string name="settings_section_app_icon">App Icon</string>
     <string name="settings_app_icon_sub">Choose your home screen &amp; in-app logo</string>
     <string name="app_icon_default">Default</string>
-    <string name="app_icon_default_sub">Original Electric Lime &amp; Obsidian Teal</string>
+    <string name="app_icon_default_sub">Red &amp; green on obsidian black</string>
     <string name="app_icon_desktop">Desktop</string>
     <string name="app_icon_desktop_sub">Artify Desktop Player edition</string>
     <string name="app_icon_white">Pure White</string>
@@ -118,7 +118,7 @@
     <string name="app_icon_black">Obsidian Black</string>
     <string name="app_icon_black_sub">Black logo with white strip lines</string>
     <string name="settings_lastwave_theme">Artify Signature Theme</string>
-    <string name="settings_lastwave_theme_sub">Bespoke logo palette • Electric Lime &amp; Obsidian Teal</string>
+    <string name="settings_lastwave_theme_sub">Signature palette • Black, Red &amp; Green</string>
     <string name="settings_amoled">AMOLED Mode</string>
     <string name="settings_amoled_sub">Pure black background (Dark mode only)</string>
     <string name="settings_legacy_colors">Use legacy colours</string>
@@ -277,8 +277,6 @@
     <string name="settings_diagnostics">Export diagnostics</string>
     <string name="settings_diagnostics_sub">Share logs for troubleshooting</string>
     <string name="settings_check_updates">Check for Updates</string>
-    <string name="settings_source_code">Source Code</string>
-    <string name="settings_desktop_app">Download Desktop App</string>
     <string name="about_made_by">Made by Artify Team</string>
 
     <!-- Common dialog buttons -->
@@ -1110,11 +1108,10 @@
     <string name="set_discord_title">Discord Rich Presence</string>
     <string name="set_discord_on">On • your track, quality and cover show on your Discord profile</string>
     <string name="set_discord_off">Off • Artify stays off your Discord profile</string>
-    <string name="set_tg_sub">Join @clashprojects on Telegram</string>
+    <string name="set_tg_sub">Follow @aaravg782013.exe on Instagram for updates &amp; support</string>
     <string name="set_discord_support">Discord Support</string>
-    <string name="set_discord_support_sub">Join our Discord community</string>
-    <string name="set_more_apps_sub">Join @MaterialYouApp on Telegram</string>
-    <string name="toast_no_browser_tg">No compatible browser or Telegram app is available</string>
+    <string name="set_discord_support_sub">Join the Artify Discord community</string>
+    <string name="set_more_apps_sub">More creations from us — coming soon</string>
     <string name="toast_no_browser">No compatible browser is available</string>
     <string name="toast_no_browser_plain">No browser is available</string>
     <string name="toast_no_browser_lfm">No browser available to connect Last.fm</string>
@@ -1155,7 +1152,7 @@
     <string name="toast_import_fail">Import failed: %1$s</string>
     <string name="toast_excl_cleared">Exclusion history cleared</string>
     <string name="set_cat_account">Account</string>
-    <string name="set_cat_account_sub">Your profile, sign-in and password</string>
+    <string name="set_cat_account_sub">Your profile and sign-in</string>
     <string name="set_cat_audio">Audio &amp; Playback</string>
     <string name="set_cat_audio_sub">Streaming quality, Audio engine, Output &amp; Loudness</string>
     <string name="set_cat_appear">Appearance &amp; Visuals</string>
@@ -1431,7 +1428,7 @@
     <string name="lyshare_color_white">White</string>
     <string name="lyshare_color_black">Black</string>
     <string name="lyshare_color_accent">Accent</string>
-    <string name="lyshare_color_brand">Artify Lime</string>
+    <string name="lyshare_color_brand">Artify Red</string>
     <string name="lyshare_accessibility_line_selected">Selected, line %1$d of %2$d</string>
     <string name="lyshare_accessibility_line_unselected">Line %1$d of %2$d</string>
     <!-- Remaining screen strings -->

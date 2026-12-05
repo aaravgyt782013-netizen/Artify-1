@@ -64,7 +64,7 @@ data class ThemeUiState(
      *  (wallpaper) only takes over when no now-playing color is active:
      *  now-playing wins, wallpaper-dynamic is next, manual/mono last. */
     val isNowPlayingThemed: Boolean = false,
-    /** Dedicated Artify Signature Theme inspired by the app logo icon (#C9FB00 & #012226). */
+    /** Dedicated Artify Signature Theme: black surfaces with red and green accents. */
     val isArtifyTheme: Boolean = false,
     val useLegacyColors: Boolean = true,
     val appIcon: AppIcon = AppIcon.DEFAULT,
@@ -297,7 +297,7 @@ class ThemeRepository @Inject constructor(
             colorScheme = darkScheme,
             amoled = isAmoled,
             mode = prefs.accentMode,
-            accentColorHex = if (isArtify) "#C9FB00" else prefs.accentColor,
+            accentColorHex = if (isArtify) "#E03030" else prefs.accentColor,
             useCustomFont = misc.useCustomFont,
             useBoldFont = misc.useBoldFont,
             liquidGlass = isGlass,
@@ -313,18 +313,18 @@ class ThemeRepository @Inject constructor(
         applicationScope,
         SharingStarted.Eagerly,
         ThemeUiState(
-            darkColorScheme = Md3SchemeBuilder.buildDarkScheme("#006B58", false, false, useLegacyColors = true),
-            lightColorScheme = Md3SchemeBuilder.buildLightScheme("#006B58", false),
-            themeMode = ThemeMode.SYSTEM,
-            colorScheme = Md3SchemeBuilder.buildDarkScheme("#006B58", false, false, useLegacyColors = true),
+            darkColorScheme = Md3SchemeBuilder.buildArtifyDarkScheme(false, false, useLegacyColors = true),
+            lightColorScheme = Md3SchemeBuilder.buildArtifyLightScheme(false),
+            themeMode = ThemeMode.DARK,
+            colorScheme = Md3SchemeBuilder.buildArtifyDarkScheme(false, false, useLegacyColors = true),
             amoled = false,
-            mode = AccentMode.DYNAMIC,
-            accentColorHex = "#006B58",
+            mode = AccentMode.MANUAL,
+            accentColorHex = "#E03030",
             useCustomFont = true,
             liquidGlass = false,
             md3NavBar = false,
             hideNavTabs = false,
-            isArtifyTheme = false,
+            isArtifyTheme = true,
             useLegacyColors = true,
             appIcon = AppIcon.DEFAULT,
         ),

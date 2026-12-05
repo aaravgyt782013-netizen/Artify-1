@@ -121,7 +121,7 @@ fun ArtifyJamSheet(
     val context = LocalContext.current
 
     val isDark = com.artifyws.app.ui.theme.LocalIsDarkTheme.current
-    val LimeAccent = if (isDark) Color(0xFFC9FB00) else Color(0xFF2E6B12)
+    val LimeAccent = if (isDark) Color(0xFFFF5449) else Color(0xFFB3261E)
     val DarkTeal = if (isDark) Color(0xFF012226) else Color.White
 
     var selectedTabIndex by remember { mutableIntStateOf(0) }

@@ -30,6 +30,7 @@ function ensureProfileColumns(): Promise<void> {
       const sql = db();
       await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS bio text`;
       await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS picture_url text`;
+      await sql`ALTER TABLE artify_users ADD COLUMN IF NOT EXISTS google_id text`;
     })();
     profileColumnsReady.catch(() => { profileColumnsReady = null; });
   }
@@ -44,6 +45,7 @@ type UserRow = {
   picture_url: string | null;
   password_hash: string | null;
   discord_id: string | null;
+  google_id: string | null;
   created_at: string | Date;
 };
 
@@ -59,6 +61,7 @@ function shapeUser(row: UserRow) {
     providers: {
       email: row.password_hash != null,
       discord: row.discord_id != null,
+      google: row.google_id != null,
     },
     member_since: row.created_at,
   };
@@ -122,7 +125,12 @@ async function sendVerification(email: string, code: string) {
     subject: "Your Artify verification code",
     html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#171717"><h2>Verify your Artify account</h2><p>Enter this code in Artify to finish creating your account:</p><div style="font-size:32px;font-weight:700;letter-spacing:8px;padding:18px 0">${code}</div><p>This code expires in 10 minutes and can only be used once.</p><p>If you did not request this, you can ignore this email.</p></div>`,
   });
-  if (result.error) throw new Error("Could not send verification email");
+  if (result.error) {
+    // Surface Resend's own reason (test-mode restrictions, unverified domain,
+    // invalid sender …) instead of a blind 500 the app can only show as
+    // "Something went wrong".
+    throw new Error("RESEND_SEND_FAILED: " + (result.error.message ?? "unknown Resend error"));
+  }
 }
 
 async function emailRegister(req: VercelRequest, res: VercelResponse) {
@@ -151,7 +159,19 @@ async function emailRegister(req: VercelRequest, res: VercelResponse) {
     await sendVerification(email, code);
   } catch (error) {
     await sql`DELETE FROM artify_email_verifications WHERE email = ${email}`;
-    throw error;
+    // Translate delivery failures into specific, actionable messages the app
+    // can show verbatim instead of the generic 500 text.
+    const raw = error instanceof Error ? error.message : "";
+    const prefix = "RESEND_SEND_FAILED: ";
+    const detail = raw.startsWith(prefix) ? raw.slice(prefix.length) : raw;
+    if (/Server configuration missing: (RESEND_API_KEY|EMAIL_FROM)/.test(raw))
+      return json(res, 503, { error: raw + " — add it in Vercel → artify-auth-api → Settings → Environment Variables, then redeploy." });
+    if (/only send testing emails|own email address|account owner|verify (a|your) domain|domain is not/i.test(detail))
+      return json(res, 502, {
+        error: "Verification email blocked by Resend: " + detail +
+          " Until a sending domain is verified (resend.com → Domains), Resend can only deliver to the email that owns the Resend account.",
+      });
+    return json(res, 502, { error: "Could not send the verification email." + (detail ? " Reason: " + detail : "") });
   }
   return json(res, 200, { message: "Verification code sent. It expires in 10 minutes." });
 }
@@ -197,6 +217,131 @@ async function emailLogin(req: VercelRequest, res: VercelResponse) {
   const user = rows[0] as UserRow | undefined;
   if (!user?.password_hash || !(await bcrypt.compare(password, user.password_hash)))
     return json(res, 401, { error: "Incorrect email or password." });
+  return json(res, 200, { token: await issueSession(user), user: shapeUser(user) });
+}
+
+async function googleStart(req: VercelRequest, res: VercelResponse) {
+  if (!(await rateLimit(`google:${ipOf(req)}`, 12, 15)))
+    return json(res, 429, { error: "Too many attempts. Try again later." });
+  if (!process.env.GOOGLE_CLIENT_ID)
+    return json(res, 503, {
+      error: "Google sign-in is not configured yet. Add GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and GOOGLE_REDIRECT_URI in Vercel \u2192 artify-auth-api \u2192 Settings \u2192 Environment Variables, then redeploy.",
+    });
+  const state = randomToken(32);
+  await db()`INSERT INTO artify_oauth_states (state_hash, expires_at) VALUES (${sha(state)}, now() + interval '10 minutes')`;
+  const params = new URLSearchParams({
+    client_id: required("GOOGLE_CLIENT_ID"),
+    redirect_uri: required("GOOGLE_REDIRECT_URI"),
+    response_type: "code",
+    scope: "openid email profile",
+    state,
+    prompt: "select_account",
+  });
+  return json(res, 200, { authorization_url: `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}` });
+}
+
+async function googleCallback(req: VercelRequest, res: VercelResponse) {
+  const oauthCode = typeof req.query.code === "string" ? req.query.code : "";
+  const state = typeof req.query.state === "string" ? req.query.state : "";
+  if (!oauthCode || !state) return json(res, 400, { error: "Missing Google authorization details." });
+  if (req.query.error) {
+    const reason = String(req.query.error_description ?? req.query.error ?? "authorization was cancelled");
+    return json(res, 400, { error: "Google sign-in failed: " + reason });
+  }
+  await ensureProfileColumns();
+  const sql = db();
+  const states = await sql`DELETE FROM artify_oauth_states WHERE state_hash = ${sha(state)} AND expires_at > now() RETURNING state_hash`;
+  if (!states.length) return json(res, 400, { error: "Google sign-in expired. Please try again." });
+
+  const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      code: oauthCode,
+      client_id: required("GOOGLE_CLIENT_ID"),
+      client_secret: required("GOOGLE_CLIENT_SECRET"),
+      redirect_uri: required("GOOGLE_REDIRECT_URI"),
+      grant_type: "authorization_code",
+    }),
+  });
+  if (!tokenResponse.ok) throw new Error("Google token exchange failed");
+  const tokenData = await tokenResponse.json() as { id_token?: string };
+  if (!tokenData.id_token) throw new Error("Google did not return an identity token");
+  // The id_token comes straight from Google's token endpoint over TLS, so the
+  // recommended validation for this flow is audience/issuer/expiry.
+  const claims = JSON.parse(Buffer.from(tokenData.id_token.split(".")[1] ?? "", "base64url").toString("utf8")) as {
+    aud?: string;
+    iss?: string;
+    exp?: number;
+    sub?: string;
+    email?: string;
+    email_verified?: boolean;
+    name?: string;
+    picture?: string;
+  };
+  const issuerOk = claims.iss === "accounts.google.com" || claims.iss === "https://accounts.google.com";
+  if (claims.aud !== required("GOOGLE_CLIENT_ID") || !issuerOk)
+    return json(res, 401, { error: "Google identity token is not for this app." });
+  if (!claims.exp || claims.exp < Date.now() / 1000)
+    return json(res, 401, { error: "Google identity token expired." });
+  const email = normalEmail(claims.email);
+  if (!claims.sub || !validEmail(email) || claims.email_verified !== true)
+    return json(res, 403, { error: "Your Google account must have a verified email address." });
+
+  const displayName = (claims.name ?? email.split("@")[0]).slice(0, 80);
+  const pictureUrl = typeof claims.picture === "string" && claims.picture.startsWith("https://") ? claims.picture : null;
+
+  // Every Google sign-in re-syncs name and picture so the Account tab always
+  // reflects the connected Google profile. A matching email links to an
+  // existing account (e.g. one previously created through Discord).
+  let users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at FROM artify_users WHERE google_id = ${claims.sub} LIMIT 1`;
+  if (users.length) {
+    users = await sql`
+      UPDATE artify_users SET display_name = ${displayName}, picture_url = ${pictureUrl}, updated_at = now()
+      WHERE id = ${(users[0] as UserRow).id}
+      RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at
+    `;
+  } else {
+    const byEmail = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at FROM artify_users WHERE email = ${email} LIMIT 1`;
+    if (byEmail.length) {
+      if ((byEmail[0] as UserRow).google_id)
+        return json(res, 409, { error: "This email is already linked to another Google account." });
+      users = await sql`
+        UPDATE artify_users SET google_id = ${claims.sub}, email_verified = true,
+          display_name = ${displayName}, picture_url = ${pictureUrl}, updated_at = now()
+        WHERE id = ${(byEmail[0] as UserRow).id}
+        RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at
+      `;
+    } else {
+      users = await sql`
+        INSERT INTO artify_users (email, google_id, display_name, picture_url, email_verified)
+        VALUES (${email}, ${claims.sub}, ${displayName}, ${pictureUrl}, true)
+        RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at
+      `;
+    }
+  }
+  const user = users[0] as UserRow;
+  const oneTimeCode = randomToken(32);
+  await sql`INSERT INTO artify_oauth_codes (code_hash, user_id, expires_at) VALUES (${sha(oneTimeCode)}, ${user.id}, now() + interval '3 minutes')`;
+  const deepLink = new URL(required("APP_DEEP_LINK"));
+  deepLink.searchParams.set("code", oneTimeCode);
+  deepLink.searchParams.set("provider", "google");
+  return res.status(302).setHeader("Cache-Control", "no-store").setHeader("Location", deepLink.toString()).end();
+}
+
+async function googleExchange(req: VercelRequest, res: VercelResponse) {
+  const code = typeof req.body?.code === "string" ? req.body.code : "";
+  if (code.length < 20 || code.length > 200) return json(res, 400, { error: "Invalid sign-in code." });
+  await ensureProfileColumns();
+  const sql = db();
+  const rows = await sql`
+    DELETE FROM artify_oauth_codes WHERE code_hash = ${sha(code)} AND expires_at > now()
+    RETURNING user_id
+  `;
+  if (!rows.length) return json(res, 401, { error: "Google sign-in code expired or already used." });
+  const users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at FROM artify_users WHERE id = ${rows[0].user_id} LIMIT 1`;
+  if (!users.length) return json(res, 401, { error: "Artify account not found." });
+  const user = users[0] as UserRow;
   return json(res, 200, { token: await issueSession(user), user: shapeUser(user) });
 }
 
@@ -296,6 +441,7 @@ async function discordCallback(req: VercelRequest, res: VercelResponse) {
   await sql`INSERT INTO artify_oauth_codes (code_hash, user_id, expires_at) VALUES (${sha(oneTimeCode)}, ${user.id}, now() + interval '3 minutes')`;
   const deepLink = new URL(required("APP_DEEP_LINK"));
   deepLink.searchParams.set("code", oneTimeCode);
+  deepLink.searchParams.set("provider", "discord");
   return res.status(302).setHeader("Cache-Control", "no-store").setHeader("Location", deepLink.toString()).end();
 }
 
@@ -389,6 +535,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (route === "auth/discord/start" && req.method === "GET") return await discordStart(req, res);
     if (route === "auth/discord/callback" && req.method === "GET") return await discordCallback(req, res);
     if (route === "auth/discord/exchange" && req.method === "POST") return await discordExchange(req, res);
+    if (route === "auth/google/start" && req.method === "GET") return await googleStart(req, res);
+    if (route === "auth/google/callback" && req.method === "GET") return await googleCallback(req, res);
+    if (route === "auth/google/exchange" && req.method === "POST") return await googleExchange(req, res);
     if (route === "auth/password/change" && req.method === "POST") return await changePassword(req, res);
     if (route === "auth/profile/update" && req.method === "POST") return await updateProfile(req, res);
     if (route === "auth/me" && req.method === "GET") {

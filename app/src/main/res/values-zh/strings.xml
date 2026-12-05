@@ -99,7 +99,6 @@
     <string name="settings_diagnostics">导出诊断日志</string>
     <string name="settings_diagnostics_sub">分享日志以排查问题</string>
     <string name="settings_check_updates">检查更新</string>
-    <string name="settings_source_code">源代码</string>
 
     <!-- 通用对话框按钮 -->
     <string name="common_cancel">取消</string>
@@ -817,11 +816,7 @@
     <string name="set_discord_title">不和谐丰富的存在</string>
     <string name="set_discord_on">• 您的曲目、质量和封面显示在您的 Discord 个人资料上</string>
     <string name="set_discord_off">关闭 • Artify 远离您的 Discord 个人资料</string>
-    <string name="set_tg_sub">在 Telegram 上加入 @clashprojects</string>
     <string name="set_discord_support">不和谐支持</string>
-    <string name="set_discord_support_sub">加入我们的 Discord 社区</string>
-    <string name="set_more_apps_sub">在 Telegram 上加入 @MaterialYouApp</string>
-    <string name="toast_no_browser_tg">没有可用的兼容浏览器或 Telegram 应用程序</string>
     <string name="toast_no_browser">没有可用的兼容浏览器</string>
     <string name="toast_no_browser_plain">没有可用的浏览器</string>
     <string name="toast_no_browser_lfm">没有可用于连接 Last.fm 的浏览器</string>
@@ -1136,7 +1131,6 @@
     <string name="settings_section_app_icon">应用图标</string>
     <string name="settings_app_icon_sub">选择主屏幕与应用内图标</string>
     <string name="app_icon_default">默认</string>
-    <string name="app_icon_default_sub">原版电光绿与曜石青</string>
     <string name="app_icon_desktop">桌面版</string>
     <string name="app_icon_desktop_sub">Artify 桌面播放器特别版</string>
     <string name="app_icon_white">纯白</string>
@@ -1207,7 +1201,6 @@
     <string name="storage_cache_cleared">缓存已清除</string>
     <string name="storage_downloads_deleted">已下载音乐已删除</string>
     <string name="storage_operation_failed">无法完成存储操作</string>
-    <string name="settings_desktop_app">下载桌面版应用</string>
     <string name="about_made_by">由 Artify 团队精心制作</string>
     <string name="home_section_greeting_title">问候语头部</string>
     <string name="home_section_greeting_sub">每日问候语与当前日期</string>

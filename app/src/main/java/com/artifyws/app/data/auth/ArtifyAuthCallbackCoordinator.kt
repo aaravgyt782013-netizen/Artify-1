@@ -7,18 +7,29 @@ import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/** Which Artify sign-in provider a pending deep-link OAuth code belongs to. */
+enum class ArtifyAuthProvider { DISCORD, GOOGLE }
+
+data class PendingAuthCode(val code: String, val provider: ArtifyAuthProvider)
+
 @Singleton
 class ArtifyAuthCallbackCoordinator @Inject constructor() {
-    private val _pendingCode = MutableStateFlow<String?>(null)
-    val pendingCode = _pendingCode.asStateFlow()
+    private val _pending = MutableStateFlow<PendingAuthCode?>(null)
+    val pending = _pending.asStateFlow()
 
     fun capture(intent: Intent?) {
         val uri: Uri = intent?.data ?: return
         if (uri.scheme != "artify" || uri.host != "auth-callback") return
-        uri.getQueryParameter("code")?.takeIf { it.length in 20..200 }?.let { _pendingCode.value = it }
+        val code = uri.getQueryParameter("code") ?: return
+        if (code.length !in 20..200) return
+        val provider = when (uri.getQueryParameter("provider")) {
+            "google" -> ArtifyAuthProvider.GOOGLE
+            else -> ArtifyAuthProvider.DISCORD
+        }
+        _pending.value = PendingAuthCode(code, provider)
     }
 
     fun consume(code: String) {
-        if (_pendingCode.value == code) _pendingCode.value = null
+        if (_pending.value?.code == code) _pending.value = null
     }
 }

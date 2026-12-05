@@ -17,14 +17,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Icon
@@ -40,7 +39,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.artifyws.app.R
 import com.artifyws.app.ui.common.adaptiveContentWidth
@@ -49,9 +47,7 @@ import com.artifyws.app.ui.common.adaptiveContentWidth
 fun LoginScreen(
     onLoginWithYouTube: () -> Unit,
     onDiscordLogin: () -> Unit,
-    onEmailLogin: (String, String) -> Unit,
-    onEmailRegister: (String, String) -> Unit,
-    onEmailVerify: (String, String) -> Unit,
+    onGoogleLogin: () -> Unit,
     accountState: ArtifyAccountUiState = ArtifyAccountUiState(),
     onDismissAccountMessage: () -> Unit = {},
     onDismissError: (() -> Unit)? = null,
@@ -59,12 +55,6 @@ fun LoginScreen(
     isBusy: Boolean = false,
     onOpenDownloads: (() -> Unit)? = null,
 ) {
-    var showEmailDialog by remember { mutableStateOf(false) }
-    var isSignup by remember { mutableStateOf(false) }
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var confirmPassword by remember { mutableStateOf("") }
-    var verificationCode by remember { mutableStateOf("") }
     var localError by remember { mutableStateOf<String?>(null) }
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
@@ -99,8 +89,8 @@ fun LoginScreen(
                             Text("Continue with Discord")
                         }
                         Spacer(Modifier.height(10.dp))
-                        OutlinedButton(onClick = { showEmailDialog = true; localError = null }, enabled = !isBusy && !accountState.busy, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().height(54.dp)) {
-                            Text("Continue with Email")
+                        OutlinedButton(onClick = { localError = null; onGoogleLogin() }, enabled = !isBusy && !accountState.busy, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().height(54.dp)) {
+                            Text("Continue with Google")
                         }
                         if (accountState.busy) {
                             Spacer(Modifier.height(12.dp))
@@ -129,49 +119,4 @@ fun LoginScreen(
         }
     }
 
-    if (showEmailDialog) {
-        AlertDialog(
-            onDismissRequest = { if (!accountState.busy) showEmailDialog = false },
-            title = { Text(if (accountState.needsVerification) "Verify your email" else if (isSignup) "Create Artify account" else "Sign in with email") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text("Email address") }, singleLine = true, enabled = !accountState.needsVerification)
-                    if (accountState.needsVerification) {
-                        OutlinedTextField(value = verificationCode, onValueChange = { verificationCode = it.filter(Char::isDigit).take(6) }, label = { Text("6-digit verification code") }, singleLine = true)
-                    } else {
-                        OutlinedTextField(value = password, onValueChange = { password = it }, label = { Text("Password (10+ characters)") }, visualTransformation = PasswordVisualTransformation(), singleLine = true)
-                        if (isSignup) OutlinedTextField(value = confirmPassword, onValueChange = { confirmPassword = it }, label = { Text("Confirm password") }, visualTransformation = PasswordVisualTransformation(), singleLine = true)
-                    }
-                    localError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
-                    accountState.message?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
-                }
-            },
-            confirmButton = {
-                TextButton(enabled = !accountState.busy, onClick = {
-                    localError = null
-                    when {
-                        accountState.needsVerification -> {
-                            if (verificationCode.length != 6) localError = "Enter the 6-digit code."
-                            else onEmailVerify(email, verificationCode)
-                        }
-                        email.isBlank() || password.isBlank() -> localError = "Enter your email and password."
-                        isSignup && password.length < 10 -> localError = "Password must be at least 10 characters."
-                        isSignup && password != confirmPassword -> localError = "Passwords do not match."
-                        isSignup -> onEmailRegister(email, password)
-                        else -> onEmailLogin(email, password)
-                    }
-                }) { Text(if (accountState.needsVerification) "Verify" else if (isSignup) "Send code" else "Sign in") }
-            },
-            dismissButton = {
-                TextButton(onClick = {
-                    if (accountState.needsVerification) {
-                        showEmailDialog = false
-                    } else {
-                        isSignup = !isSignup
-                        localError = null
-                    }
-                }) { Text(if (accountState.needsVerification) "Close" else if (isSignup) "Have an account? Sign in" else "Create account") }
-            },
-        )
-    }
 }
