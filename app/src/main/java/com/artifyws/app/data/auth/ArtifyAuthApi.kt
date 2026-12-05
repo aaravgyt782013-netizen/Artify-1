@@ -116,7 +116,7 @@ class ArtifyAuthApi @Inject constructor(
                 builder.post((body ?: JSONObject()).toString().toRequestBody(JSON_MEDIA_TYPE))
             } else builder.get()
 
-            client.newCall(builder.build()).execute().use { response ->
+            authClient.newCall(builder.build()).execute().use { response ->
                 val raw = response.body?.string().orEmpty()
                 val payload = runCatching { JSONObject(raw) }.getOrElse { JSONObject() }
                 if (!response.isSuccessful) {
@@ -127,9 +127,17 @@ class ArtifyAuthApi @Inject constructor(
         }
 
     companion object {
-        // Stable git-branch production alias: follows main, survives branch cleanup,
-        // unlike the original integration-branch preview URL.
-        const val BASE_URL = "https://artify-auth-api-git-main-chawal.vercel.app/api/"
+        // Render production service (migrated off Vercel to escape the free-tier
+        // daily deploy cap). Keep-warm cron keeps the free instance awake; the
+        // generous timeouts below also tolerate a cold start if it ever sleeps.
+        const val BASE_URL = "https://artify-auth-api.onrender.com/api/"
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
     }
+
+    // Auth endpoints go to Render's free tier: tolerate up to a ~75s cold start
+    // on the first call after idle without touching the shared client's timeouts.
+    private val authClient: OkHttpClient = client.newBuilder()
+        .connectTimeout(20, java.util.concurrent.TimeUnit.SECONDS)
+        .readTimeout(75, java.util.concurrent.TimeUnit.SECONDS)
+        .build()
 }
