@@ -630,6 +630,131 @@ async function googleStart(req: VercelRequest, res: VercelResponse) {
   return json(res, 200, { authorization_url: `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}` });
 }
 
+type GoogleClaims = {
+  aud?: string;
+  iss?: string;
+  exp?: number | string;
+  sub?: string;
+  email?: string;
+  email_verified?: boolean | string;
+  name?: string;
+  picture?: string;
+};
+
+/** Shared audience/issuer/expiry validation for any Google id_token payload. Responds + returns true on failure. */
+function googleClaimsError(res: VercelResponse, claims: GoogleClaims): boolean {
+  const issuerOk = claims.iss === "accounts.google.com" || claims.iss === "https://accounts.google.com";
+  if (claims.aud !== required("GOOGLE_CLIENT_ID") || !issuerOk) {
+    json(res, 401, { error: "Google identity token is not for this app." });
+    return true;
+  }
+  if (!claims.exp || Number(claims.exp) < Date.now() / 1000) {
+    json(res, 401, { error: "Google identity token expired." });
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Finds or creates the Aaravune account for a verified Google identity
+ * (shared by the browser callback flow and the native Credential Manager
+ * flow). Matching email links to an existing account (e.g. one previously
+ * created through Discord); every Google sign-in re-syncs name and picture.
+ */
+async function upsertGoogleUser(
+  claims: GoogleClaims,
+  ip: string,
+): Promise<{ user?: UserRow; error?: { status: number; body: Record<string, unknown> } }> {
+  const email = normalEmail(claims.email);
+  // tokeninfo (native flow) reports email_verified as the STRING "true";
+  // the decoded callback token carries a real boolean. Accept both.
+  const emailVerified = claims.email_verified === true || claims.email_verified === "true";
+  if (!claims.sub || !validEmail(email) || !emailVerified)
+    return { error: { status: 403, body: { error: "Your Google account must have a verified email address." } } };
+
+  const displayName = (claims.name ?? email.split("@")[0]).slice(0, 80);
+  const pictureUrl = typeof claims.picture === "string" && claims.picture.startsWith("https://") ? claims.picture : null;
+
+  const sql = db();
+  let users: Array<Record<string, any>> = [];
+  try {
+    users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE google_id = ${claims.sub} LIMIT 1`;
+  } catch (dbError) {
+    // Transient pool/DDL hiccup: one clean retry before giving up.
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    users = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE google_id = ${claims.sub} LIMIT 1`;
+  }
+  if (users.length && (users[0] as UserRow).banned_at)
+    return { error: { status: 403, body: { error: suspensionMessage((users[0] as UserRow).ban_reason) } } };
+  if (users.length) {
+    users = await sql`
+      UPDATE artify_users SET display_name = ${displayName}, picture_url = ${pictureUrl}, updated_at = now()
+      WHERE id = ${(users[0] as UserRow).id}
+      RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at
+    `;
+  } else {
+    const byEmail = await sql`SELECT id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, banned_at, ban_reason, created_at FROM artify_users WHERE email = ${email} LIMIT 1`;
+    if (byEmail.length && (byEmail[0] as UserRow).banned_at)
+      return { error: { status: 403, body: { error: suspensionMessage((byEmail[0] as UserRow).ban_reason) } } };
+    if (byEmail.length) {
+      if ((byEmail[0] as UserRow).google_id)
+        return { error: { status: 409, body: { error: "This email is already linked to another Google account." } } };
+      users = await sql`
+        UPDATE artify_users SET google_id = ${claims.sub}, email_verified = true,
+          display_name = ${displayName}, picture_url = ${pictureUrl}, updated_at = now()
+        WHERE id = ${(byEmail[0] as UserRow).id}
+        RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, created_at
+      `;
+    } else {
+      await audit(ip, null, "signup", "google");
+      // ON CONFLICT: a double-tap or duplicate redirect can create the same
+      // email twice milliseconds apart — link the winner instead of crashing.
+      users = await sql`
+        INSERT INTO artify_users (email, google_id, display_name, picture_url, email_verified)
+        VALUES (${email}, ${claims.sub}, ${displayName}, ${pictureUrl}, true)
+        ON CONFLICT (email) DO UPDATE SET
+          google_id = EXCLUDED.google_id, display_name = EXCLUDED.display_name,
+          picture_url = EXCLUDED.picture_url, email_verified = true, updated_at = now()
+        WHERE artify_users.google_id IS NULL OR artify_users.google_id = EXCLUDED.google_id
+        RETURNING id, email, display_name, bio, picture_url, password_hash, discord_id, google_id, sessions_revoked_at, created_at
+      `;
+      if (!(users[0] as UserRow))
+        return { error: { status: 409, body: { error: "This email already belongs to a different Google account on Aaravune. Sign in with the original Google account." } } };
+    }
+  }
+  return { user: users[0] as UserRow };
+}
+
+/**
+ * NATIVE Google sign-in (Android Credential Manager / Google ID SDK).
+ * The app obtains an id_token on-device and posts it here — NO browser, NO
+ * accounts.google.com web redirect, NO onrender.com callback, so browser
+ * "Dangerous site" interstitials can never interrupt sign-in again.
+ * Client-supplied tokens are verified server-side via Google's tokeninfo.
+ */
+async function googleNative(req: VercelRequest, res: VercelResponse) {
+  if (!(await rateLimit(`google-native:${ipOf(req)}`, 12, 15)))
+    return json(res, 429, { error: "Too many attempts. Try again later." });
+  const idToken = typeof req.body?.id_token === "string" ? req.body.id_token.trim() : "";
+  if (idToken.length < 40 || idToken.length > 4000 || idToken.split(".").length !== 3)
+    return json(res, 400, { error: "Invalid Google identity token." });
+  await ensureProfileColumns();
+  const verifyRes = await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(idToken));
+  if (!verifyRes.ok)
+    return json(res, 401, { error: "Google could not verify this sign-in. Please try again." });
+  let claims: GoogleClaims;
+  try {
+    claims = (await verifyRes.json()) as GoogleClaims;
+  } catch {
+    return json(res, 401, { error: "Google identity token could not be read. Please try again." });
+  }
+  if (googleClaimsError(res, claims)) return;
+  const upsert = await upsertGoogleUser(claims, ipOf(req));
+  if (upsert.error) return json(res, upsert.error.status, upsert.error.body);
+  const nativeUser = upsert.user as UserRow;
+  return json(res, 200, { token: await issueSession(nativeUser), user: shapeUser(nativeUser) });
+}
+
 async function googleCallback(req: VercelRequest, res: VercelResponse) {
   const oauthCode = typeof req.query.code === "string" ? req.query.code : "";
   const state = typeof req.query.state === "string" ? req.query.state : "";
@@ -1015,6 +1140,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (route === "auth/google/start" && req.method === "GET") return await googleStart(req, res);
     if (route === "auth/google/callback" && req.method === "GET") return await googleCallback(req, res);
     if (route === "auth/google/exchange" && req.method === "POST") return await googleExchange(req, res);
+    if (route === "auth/google/native" && req.method === "POST") return await googleNative(req, res);
     if (route === "auth/password/change" && req.method === "POST") return await changePassword(req, res);
     if (route === "config/app" && req.method === "GET") return await publicAppConfig(req, res);
     if (route === "config/me" && req.method === "GET") return await configForMe(req, res);

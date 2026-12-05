@@ -513,6 +513,10 @@ dependencies {
     // running through JIT on first use — a large, zero-code smoothness win
     // for scrolling and animations in release builds.
     implementation(libs.androidx.profileinstaller)
+    // Native Google sign-in (Credential Manager): account picker is a system
+    // dialog, id_token verified server-side — no browser redirect involved.
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
 
     // Native in-app audio playback, background service, system media
     // controls, Bluetooth/headset controls and a MediaController-backed UI.

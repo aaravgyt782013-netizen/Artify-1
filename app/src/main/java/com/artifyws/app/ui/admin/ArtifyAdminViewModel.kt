@@ -227,7 +227,21 @@ class ArtifyAdminViewModel @Inject constructor(
         if (background.isNotBlank()) value.put("background", background)
         if (surface.isNotBlank()) value.put("surface", surface)
         api.adminSetConfig(token(), "theme_overrides", value)
-        "Colors published — every app applies them on the next launch or config refresh."
+        // Optimistic apply: recolor THIS app the instant the publish succeeds
+        // (RemoteThemeState bumps its revision, the scheme builder recomposes
+        // live). Other devices pick the colors up on their next config refresh.
+        runCatching {
+            com.artifyws.app.data.admin.RemoteConfigRepository.RemoteThemeState.apply(
+                com.artifyws.app.data.admin.RemoteConfigRepository.ThemeOverrides(
+                    primary = primary.ifBlank { null },
+                    secondary = secondary.ifBlank { null },
+                    tertiary = tertiary.ifBlank { null },
+                    background = background.ifBlank { null },
+                    surface = surface.ifBlank { null },
+                ),
+            )
+        }
+        "Colors published — this app is already recolored; other devices apply them on their next config refresh."
     }
 
     /** Recent security/management events from the server audit log. */

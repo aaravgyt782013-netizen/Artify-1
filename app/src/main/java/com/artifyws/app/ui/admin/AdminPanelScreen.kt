@@ -5,8 +5,8 @@ package com.artifyws.app.ui.admin
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -775,7 +775,10 @@ private val TEMPLATES: List<ThemeTemplate> = listOf(
 )
 
 private fun toHex(color: Color): String {
-    val argb = color.value.toLong() and 0xFFFFFFL
+    // Compose packs the ARGB int in the UPPER 32 bits of Color.value; the low
+    // bits hold colorspace metadata. Masking the low 24 bits always yielded
+    // #000000 — the bug behind "picked colors turn black".
+    val argb = ((color.value shr 32).toLong() and 0xFFFFFFL).toInt()
     return String.format("#%06X", argb)
 }
 
@@ -987,15 +990,15 @@ private fun HsvColorPickerSheet(
 
     fun currentColor(): Color = Color(android.graphics.Color.HSVToColor(floatArrayOf(hue, sat, value)))
 
-    fun updateFromPad(x: Float, y: Float) {
-        if (padSize == IntSize.Zero) return
-        sat = (x / padSize.width.toFloat()).coerceIn(0f, 1f)
-        value = 1f - (y / padSize.height.toFloat()).coerceIn(0f, 1f)
+    fun updateFromPad(x: Float, y: Float, w: Float, h: Float) {
+        if (w <= 0f || h <= 0f) return
+        sat = (x / w).coerceIn(0f, 1f)
+        value = 1f - (y / h).coerceIn(0f, 1f)
     }
 
-    fun updateFromBar(x: Float) {
-        if (barSize == IntSize.Zero) return
-        hue = ((x / barSize.width.toFloat()).coerceIn(0f, 1f)) * 360f
+    fun updateFromBar(x: Float, w: Float) {
+        if (w <= 0f) return
+        hue = ((x / w).coerceIn(0f, 1f)) * 360f
     }
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
@@ -1019,11 +1022,19 @@ private fun HsvColorPickerSheet(
                     .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black)), RoundedCornerShape(16.dp))
                     .border(0.5.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
                     .pointerInput(Unit) {
-                        detectTapGestures { offset -> updateFromPad(offset.x, offset.y) }
-                    }
-                    .pointerInput(Unit) {
-                        detectDragGestures { change, _ ->
-                            updateFromPad(change.position.x, change.position.y)
+                        // Gestures read PointerInputScope.size at the moment
+                        // of the touch — immune to the first-tap race where
+                        // onSizeChanged state was still zero (read as black).
+                        awaitEachGesture {
+                            val down = awaitFirstDown()
+                            updateFromPad(down.position.x, down.position.y, size.width.toFloat(), size.height.toFloat())
+                            while (true) {
+                                val event = awaitPointerEvent()
+                                val change = event.changes.firstOrNull() ?: break
+                                if (!change.pressed) break
+                                updateFromPad(change.position.x, change.position.y, size.width.toFloat(), size.height.toFloat())
+                                change.consume()
+                            }
                         }
                     },
             ) {
@@ -1051,11 +1062,16 @@ private fun HsvColorPickerSheet(
                         RoundedCornerShape(17.dp),
                     )
                     .pointerInput(Unit) {
-                        detectTapGestures { offset -> updateFromBar(offset.x) }
-                    }
-                    .pointerInput(Unit) {
-                        detectDragGestures { change, _ ->
-                            updateFromBar(change.position.x)
+                        awaitEachGesture {
+                            val down = awaitFirstDown()
+                            updateFromBar(down.position.x, size.width.toFloat())
+                            while (true) {
+                                val event = awaitPointerEvent()
+                                val change = event.changes.firstOrNull() ?: break
+                                if (!change.pressed) break
+                                updateFromBar(change.position.x, size.width.toFloat())
+                                change.consume()
+                            }
                         }
                     },
             ) {
