@@ -21,11 +21,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.animateIntAsState
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
@@ -333,8 +333,6 @@ private fun RowScope.StatCard(label: String, value: Int, accent: Color, icon: Im
         }
     }
 }
-
-private data class AdminStat(val label: String, val value: String, val accent: Color, val icon: ImageVector)
 
 private data class AdminStat(val label: String, val value: Int, val accent: Color, val icon: ImageVector)
 
