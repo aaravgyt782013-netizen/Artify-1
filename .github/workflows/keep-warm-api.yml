@@ -1,0 +1,29 @@
+# Keeps the Render free-tier instance awake by pinging /api/health every 10
+# minutes (free instances sleep after 15 min idle). Public repo = free minutes.
+name: Keep auth API warm
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keep-warm-auth-api
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping health endpoint
+        run: |
+          code=$(curl -sS -o /tmp/h.txt -w "%{http_code}" --max-time 90 https://artify-auth-api.onrender.com/api/health || true)
+          echo "health -> $code $(cat /tmp/h.txt)"
+          if [ "$code" != "200" ]; then
+            echo "first ping failed (possible cold start) — retrying once"
+            sleep 25
+            code=$(curl -sS -o /tmp/h.txt -w "%{http_code}" --max-time 90 https://artify-auth-api.onrender.com/api/health || true)
+            echo "retry -> $code $(cat /tmp/h.txt)"
+          fi
