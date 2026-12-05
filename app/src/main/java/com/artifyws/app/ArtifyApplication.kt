@@ -87,6 +87,16 @@ class ArtifyApplication : Application(), ImageLoaderFactory {
             runCatching { themeRepository.get().reconcileAppIcon() }
         }
         applicationScope.launch(Dispatchers.IO) {
+            // Sync the real storage-limit setting into the policy (the image
+            // loader already started with the mirrored last-known value, so
+            // this launch never delays the first frame).
+            runCatching {
+                if (::settingsPreferences.isInitialized) {
+                    CacheStoragePolicy.setLimitMb(settingsPreferences.storageCacheLimitMb.first())
+                }
+            }
+        }
+        applicationScope.launch(Dispatchers.IO) {
             // NewPipe is optional fallback infrastructure. A broken extractor
             // install must not escape an application-scope coroutine.
             runCatching { streamExtractor.get().preWarm() }
@@ -236,13 +246,12 @@ class ArtifyApplication : Application(), ImageLoaderFactory {
                     .build()
             }
             .diskCache {
-                val cacheLimitMb = runCatching {
-                    if (::settingsPreferences.isInitialized) {
-                        runBlocking(Dispatchers.IO) { settingsPreferences.storageCacheLimitMb.first() }
-                    } else {
-                        CacheStoragePolicy.DEFAULT_LIMIT_MB
-                    }
-                }.getOrDefault(CacheStoragePolicy.DEFAULT_LIMIT_MB)
+                // Startup used to runBlocking on a DataStore read here (main
+                // thread). Now: instant SharedPreferences mirror of the last
+                // known limit, and the real setting lands asynchronously —
+                // updating the policy for every runtime consumer.
+                CacheStoragePolicy.attachContext(this)
+                val cacheLimitMb = CacheStoragePolicy.lastKnownLimitMb()
                 CacheStoragePolicy.setLimitMb(cacheLimitMb)
                 val imageCacheLimitBytes = CacheStoragePolicy.imageCacheBytes(lowRamDevice)
                 DiskCache.Builder()

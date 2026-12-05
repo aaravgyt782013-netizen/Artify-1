@@ -89,6 +89,15 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
         val splashScreen = runCatching { installSplashScreen() }
             .onFailure { android.util.Log.e(STARTUP_TAG, "Splash compatibility layer unavailable", it) }
             .getOrNull()
+        // Hold the splash until the first composed frame is ready: no white
+        // flash between splash dismissal and themed content. Belt-and-braces
+        // timeout releases it even if composition were interrupted.
+        var contentReady = false
+        splashScreen?.setKeepOnScreenCondition { !contentReady }
+        lifecycleScope.launch {
+            kotlinx.coroutines.delay(1_200L)
+            contentReady = true
+        }
         super.onCreate(savedInstanceState)
         volumeControlStream = android.media.AudioManager.STREAM_MUSIC
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -186,6 +195,13 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
         setContent {
             val themeViewModel: ThemeViewModel = hiltViewModel()
             val themeState by themeViewModel.uiState.collectAsStateWithLifecycle()
+
+            androidx.compose.runtime.SideEffect {
+                if (!contentReady) {
+                    contentReady = true
+                    runCatching { reportFullyDrawn() }
+                }
+            }
 
             ArtifyTheme(themeState = themeState) {
                 val currentConfig = androidx.compose.ui.platform.LocalViewConfiguration.current
