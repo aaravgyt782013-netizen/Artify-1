@@ -90,10 +90,13 @@ fun LoginScreen(
                             textAlign = TextAlign.Center,
                         )
                         Spacer(Modifier.height(20.dp))
-                        Button(onClick = onLoginWithYouTube, enabled = !isBusy && !accountState.busy, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().height(54.dp)) {
-                            Icon(Icons.Rounded.Headphones, contentDescription = null, modifier = Modifier.padding(end = 9.dp))
-                            Text("Connect YouTube Music")
-                        }
+                        com.artifyws.app.ui.common.GradientPrimaryButton(
+                            text = "Connect YouTube Music",
+                            onClick = onLoginWithYouTube,
+                            enabled = !isBusy && !accountState.busy,
+                            icon = Icons.Rounded.Headphones,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
                         Spacer(Modifier.height(10.dp))
                         OutlinedButton(onClick = onDiscordLogin, enabled = !isBusy && !accountState.busy, shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().height(54.dp)) {
                             Text("Continue with Discord")

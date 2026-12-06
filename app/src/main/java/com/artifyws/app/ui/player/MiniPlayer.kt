@@ -591,6 +591,11 @@ internal fun MiniPlayer(
                 modifier = Modifier
                     .fillMaxWidth()
                     .collapseHeight(72.dp, 56.dp, compactProgress)
+                    .border(
+                        0.5.dp,
+                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.08f),
+                        CircleShape,
+                    )
                     .clickable(interactionSource = barInteraction, indication = null, onClick = onExpand),
             ) {
                 Row(

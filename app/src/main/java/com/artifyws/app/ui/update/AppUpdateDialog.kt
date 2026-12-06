@@ -171,9 +171,10 @@ private fun AppUpdateDialog(
                     // Updates hand off to the browser (no in-app APK install —
                     // phone-market scanners flag that capability), so the only
                     // states here are "ready" and "opened in browser".
-                    Button(onClick = onUpdate, shapes = ButtonDefaults.shapes()) {
-                        Text("Download update")
-                    }
+                    com.artifyws.app.ui.common.GradientPrimaryButton(
+                        text = "Download update",
+                        onClick = onUpdate,
+                    )
                 }
             }
         }
