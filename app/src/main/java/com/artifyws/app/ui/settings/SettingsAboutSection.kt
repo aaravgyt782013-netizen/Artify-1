@@ -519,64 +519,17 @@ internal fun AboutCard(
     versionName: String,
     appIcon: AppIcon = AppIcon.DEFAULT,
     autoUpdated: Boolean = false,
+    onUnlockAdvancement: () -> Unit = {},
 ) {
     val context = LocalContext.current
-    // Minecraft advancement: tap the logo a few times to unlock it.
+    // Minecraft advancement: tap the logo a few times to unlock it — the
+    // screen-top toast itself is rendered by the Settings root overlay.
     var logoTaps by remember { mutableIntStateOf(0) }
-    var showAdvancement by remember { mutableStateOf(false) }
-    LaunchedEffect(showAdvancement) {
-        if (showAdvancement) {
-            kotlinx.coroutines.delay(2_600L)
-            showAdvancement = false
-        }
-    }
     Card(
         shape = CardOuterShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Box(Modifier.fillMaxWidth()) {
-        if (showAdvancement) {
-            // Minecraft "Advancement made!" toast: dark plaque, yellow title,
-            // a tiny grass-block icon, slides in top-center of the card.
-            Surface(
-                shape = RoundedCornerShape(10.dp),
-                color = Color(0xFF212121),
-                border = androidx.compose.foundation.BorderStroke(2.dp, Color(0xFF555555)),
-                shadowElevation = 6.dp,
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(top = 10.dp),
-            ) {
-                Row(
-                    Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Column(
-                        Modifier
-                            .size(30.dp)
-                            .clip(RoundedCornerShape(4.dp)),
-                    ) {
-                        Box(Modifier.weight(1f).fillMaxWidth().background(Color(0xFF7CBD4C)))
-                        Box(Modifier.weight(1f).fillMaxWidth().background(Color(0xFF79553A)))
-                    }
-                    Column {
-                        Text(
-                            "Advancement made!",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFFFFFF55),
-                        )
-                        Text(
-                            "Welcome to the craft",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = Color.White,
-                        )
-                    }
-                }
-            }
-        }
         Column(
             Modifier.fillMaxWidth().padding(vertical = 28.dp, horizontal = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -597,7 +550,7 @@ internal fun AboutCard(
                     .background(colorResource(appIcon.backgroundRes))
                     .clickable {
                         logoTaps++
-                        if (logoTaps % 3 == 0) showAdvancement = true
+                        if (logoTaps % 3 == 0) onUnlockAdvancement()
                     },
                 contentAlignment = Alignment.Center,
             ) {
@@ -609,12 +562,14 @@ internal fun AboutCard(
                 )
             }
             Spacer(Modifier.height(14.dp))
-            Box {
-                Text("Aaravune", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                MinecraftSplashText(
-                    modifier = Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-6).dp),
-                )
-            }
+            Text("Aaravune", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            // Splash on its own line below the name (never overlaps the pill
+            // or badge rows), still yellow, tilted and pulsing.
+            MinecraftSplashText(
+                modifier = Modifier
+                    .padding(top = 6.dp)
+                    .graphicsLayer { rotationZ = -12f },
+            )
             Spacer(Modifier.height(8.dp))
             Surface(
                 shape = ExpressivePillShape,
@@ -658,7 +613,6 @@ internal fun AboutCard(
                 )
             }
         }
-        }
     }
 }
 
@@ -683,6 +637,106 @@ internal fun startActivitySafely(context: android.content.Context, intent: Inten
 }
 
 /**
+ * The Minecraft advancement toast, rendered at the TOP OF THE SCREEN by the
+ * Settings root (see SettingsScreen): slides down like the original game's
+ * toast, glows gold while visible, then slides back up. Auto-dismisses.
+ */
+@Composable
+internal fun MinecraftAdvancementOverlay(onDone: () -> Unit) {
+    var visible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(120L)
+        visible = true
+        kotlinx.coroutines.delay(2_900L)
+        visible = false
+        kotlinx.coroutines.delay(280L)
+        onDone()
+    }
+    // Window-level dialog so the toast really slides from the TOP OF THE
+    // SCREEN; the dim is zeroed so nothing behind is blocked or darkened.
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = { /* auto-dismisses; not user-closable early */ },
+        properties = androidx.compose.ui.window.DialogProperties(
+            usePlatformDefaultWidth = false,
+            dismissOnBackPress = false,
+            dismissOnClickOutside = false,
+            decorFitsSystemWindows = false,
+        ),
+    ) {
+        val view = androidx.compose.ui.platform.LocalView.current
+        if (!view.isInEditMode) {
+            (view.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window?.setDimAmount(0f)
+        }
+        Box(
+            Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            androidx.compose.animation.AnimatedVisibility(
+                visible = visible,
+                enter = androidx.compose.animation.slideInVertically(
+                    animationSpec = tween(420),
+                ) { fullHeight -> -fullHeight } + androidx.compose.animation.fadeIn(tween(180)),
+                exit = androidx.compose.animation.slideOutVertically(
+                    animationSpec = tween(260),
+                ) { fullHeight -> -fullHeight } + androidx.compose.animation.fadeOut(tween(220)),
+            ) {
+            // Minecraft-style pulsing golden glow around the plaque.
+            val glow by rememberInfiniteTransition(label = "mcGlow").animateFloat(
+                initialValue = 0.45f,
+                targetValue = 1f,
+                animationSpec = infiniteRepeatable(
+                    animation = tween(650),
+                    repeatMode = RepeatMode.Reverse,
+                ),
+                label = "mcGlow",
+            )
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = Color(0xFF212121),
+                border = androidx.compose.foundation.BorderStroke(
+                    2.dp,
+                    Color(0xFFFFD83D).copy(alpha = glow),
+                ),
+                shadowElevation = 10.dp,
+                modifier = Modifier.padding(top = 44.dp),
+            ) {
+                Row(
+                    Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    // Tiny grass block: green cap, dirt, bedrock-ish base.
+                    Column(
+                        Modifier
+                            .size(32.dp)
+                            .clip(RoundedCornerShape(4.dp))
+                            .border(1.dp, Color(0xFF111111), RoundedCornerShape(4.dp)),
+                    ) {
+                        Box(Modifier.weight(1f).fillMaxWidth().background(Color(0xFF7CBD4C)))
+                        Box(Modifier.weight(1f).fillMaxWidth().background(Color(0xFF79553A)))
+                        Box(Modifier.weight(1f).fillMaxWidth().background(Color(0xFF4C3A2A)))
+                    }
+                    Column {
+                        Text(
+                            "Advancement made!",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFFFFFF55),
+                        )
+                        Text(
+                            "Welcome to the craft",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.White,
+                        )
+                    }
+                }
+            }
+        }
+        }
+    }
+}
+
+/**
  * The Minecraft title-screen signature: a small yellow italic splash text,
  * tilted ~-20 degrees and gently pulsing, tacked onto the app name. Tap it
  * for another line. Pure easter egg — no settings, no persistence.
@@ -691,15 +745,15 @@ internal fun startActivitySafely(context: android.content.Context, intent: Inten
 internal fun MinecraftSplashText(modifier: Modifier = Modifier) {
     val lines = remember {
         listOf(
+            "Aaravune Goes Up!",
+            "Aaravune Goes Brrr!",
+            "Aaravune Goes Mining!",
+            "Aaravune Goes Crafting!",
             "Also try mining!",
             "100% block-free streaming!",
-            "Crafted with diamonds!",
-            "As seen on YouTube!",
             "Now with 64 more chunks!",
             "Creeper-approved!",
             "Punch a tree, press play!",
-            "Made in the overworld!",
-            "Don't look behind you!",
             "Respawning your playlists!",
         )
     }
@@ -719,14 +773,15 @@ internal fun MinecraftSplashText(modifier: Modifier = Modifier) {
         fontStyle = FontStyle.Italic,
         fontWeight = FontWeight.Bold,
         color = Color(0xFFFFF555),
+        maxLines = 1,
+        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         modifier = modifier
             .graphicsLayer {
                 scaleX = pulse
                 scaleY = pulse
-                rotationZ = -20f
             }
             .clip(RoundedCornerShape(6.dp))
             .clickable { index = (lines.indices).filter { it != index }.random() }
-            .padding(horizontal = 4.dp, vertical = 2.dp),
+            .padding(horizontal = 8.dp, vertical = 2.dp),
     )
 }
