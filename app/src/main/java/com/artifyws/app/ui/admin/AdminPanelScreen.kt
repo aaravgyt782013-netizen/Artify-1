@@ -91,6 +91,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -1052,9 +1053,50 @@ private fun SecurityTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
 @Composable
 private fun UpdateTab(viewModel: ArtifyAdminViewModel) {
     var version by remember { mutableStateOf("") }
-    var url by remember { mutableStateOf("") }
     var notes by remember { mutableStateOf("") }
-    var force by remember { mutableStateOf(false) }
+    var autoUpdate by remember { mutableStateOf(true) }
+    var apkName by remember { mutableStateOf<String?>(null) }
+    var apkBytes by remember { mutableStateOf<ByteArray?>(null) }
+    var preparing by remember { mutableStateOf(false) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+
+    // "Choose APK file" - pick the release APK from storage; publishing
+    // uploads it to the auth API (no external file host needed).
+    val pickApk = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.GetContent(),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        preparing = true
+        val resolver = context.contentResolver
+        scope.launch {
+            val loaded = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching {
+                    val name = runCatching {
+                        resolver.query(uri, null, null, null, null)?.use { cursor ->
+                            val idx = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+                            if (idx >= 0 && cursor.moveToFirst()) cursor.getString(idx) else null
+                        }
+                    }.getOrNull() ?: "artify-update.apk"
+                    val bytes = resolver.openInputStream(uri)?.use { stream -> stream.readBytes() }
+                    name to bytes
+                }.getOrNull()
+            }
+            preparing = false
+            when {
+                loaded == null || loaded.second == null || loaded.second.size == 0 -> {
+                    apkName = null; apkBytes = null
+                    viewModel.reportAdminError("Could not read the selected file.")
+                }
+                loaded.second.size > 90 * 1024 * 1024 ->
+                    viewModel.reportAdminError("APK too large (max 90 MB).")
+                else -> {
+                    apkBytes = loaded.second
+                    apkName = loaded.first
+                }
+            }
+        }
+    }
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -1062,22 +1104,45 @@ private fun UpdateTab(viewModel: ArtifyAdminViewModel) {
     ) {
         Text("Publish latest APK", style = MaterialTheme.typography.titleMedium)
         Text(
-            "Paste a direct https link to the APK (e.g. the latest GitHub release asset). It appears in every app's About & Info → Update section for download.",
+            "Choose the release APK file. It uploads to the server and every app's About & Info → Update section picks it up.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        com.artifyws.app.ui.common.GradientPrimaryButton(
+            text = if (preparing) "Reading file…" else if (apkName != null) "Choose a different APK" else "Choose APK file",
+            enabled = !preparing,
+            onClick = { pickApk.launch("*/*") },
+        )
+        apkName?.let { name ->
+            val sizeMb = apkBytes?.let { "%.1f MB".format(it.size / (1024f * 1024f)) } ?: ""
+            Text(
+                "$name  •  $sizeMb",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
         OutlinedTextField(value = version, onValueChange = { version = it }, label = { Text("Version name (e.g. 5.3.4)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(value = url, onValueChange = { url = it }, label = { Text("APK download URL (https://…apk)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(value = notes, onValueChange = { notes = it }, label = { Text("Release notes") }, minLines = 2, modifier = Modifier.fillMaxWidth())
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(checked = force, onCheckedChange = { force = it })
-            Text("Strongly recommend (show caution banner)", style = MaterialTheme.typography.bodySmall)
+            Checkbox(checked = autoUpdate, onCheckedChange = { autoUpdate = it })
+            Text(
+                "Auto update — every app installs this automatically on launch and restarts updated",
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
         Button(
-            onClick = { viewModel.publishUpdate(version, url, notes, force) },
-            enabled = version.isNotBlank() && url.trim().startsWith("https://"),
+            onClick = {
+                val bytes = apkBytes
+                val name = apkName
+                if (bytes == null || name == null) {
+                    viewModel.reportAdminError("Choose an APK file first.")
+                } else {
+                    viewModel.publishApkUpdate(version, notes, autoUpdate, bytes, name)
+                }
+            },
+            enabled = version.isNotBlank() && apkBytes != null && !preparing,
             modifier = Modifier.fillMaxWidth(),
-        ) { Text("Publish update") }
+        ) { Text(if (autoUpdate) "Publish auto update" else "Publish update") }
         Icon(Icons.Rounded.Smartphone, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

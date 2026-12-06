@@ -17,11 +17,19 @@ const handler = mod.default;
 const PORT = Number(process.env.PORT || 8080);
 
 async function readBody(req) {
+  const ct = String(req.headers["content-type"] || "").toLowerCase();
+  if (ct.includes("application/octet-stream")) {
+    // Raw binary body (admin APK upload) - pass the Buffer through untouched;
+    // converting to a utf8 string would corrupt the bytes.
+    const chunks = [];
+    for await (const c of req) chunks.push(c);
+    if (!chunks.length) return undefined;
+    return Buffer.concat(chunks);
+  }
   const chunks = [];
   for await (const c of req) chunks.push(c);
   if (!chunks.length) return undefined;
   const raw = Buffer.concat(chunks).toString("utf8");
-  const ct = String(req.headers["content-type"] || "").toLowerCase();
   if (ct.includes("application/json")) {
     try { return JSON.parse(raw); } catch { return {}; }
   }

@@ -36,8 +36,8 @@ data class UpdateInfo(
     val downloadUrl: String? = null,
     val downloadFileName: String? = null,
     val isDismissed: Boolean = false,
-    /** Admin published this update as "strongly recommend": non-cancellable dialog. */
-    val isForced: Boolean = false,
+    /** Admin published this update with AUTO UPDATE: the app installs it by itself on launch. */
+    val autoUpdate: Boolean = false,
     val message: String? = null,
     /** Release title and publish date, shown in the update dialog. */
     val releaseTitle: String = "",
@@ -136,19 +136,19 @@ class AppUpdateManager @Inject constructor(
                     val currentVersion = getCurrentVersion()
                     val hasNewer = isNewerVersion(override.version, currentVersion)
                     val dismissed = prefs.getString("dismissed_version", null) == override.version.removePrefix("v").removePrefix("V")
-                    // Admin "strongly recommend" = mandatory: a non-cancellable
-                    // dialog re-opens on every launch until the app is updated.
-                    val forced = override.force && hasNewer
-                    // Like the desktop app: a new, not-dismissed release opens
-                    // the update dialog by itself once per launch — forced
-                    // updates ignore dismissal and re-open every launch.
-                    val autoOpen = isSilent && hasNewer && (forced || (!dismissed && !autoDialogShown))
+                    // AUTO UPDATE mode: the app downloads and installs this
+                    // update BY ITSELF on every launch until it is applied —
+                    // no dialog; the app restarts into the new version.
+                    val auto = override.auto && hasNewer
+                    // Normal mode: like the desktop app, a new not-dismissed
+                    // release opens the update dialog by itself once per launch.
+                    val autoOpen = isSilent && hasNewer && !auto && !dismissed && !autoDialogShown
                     if (autoOpen) autoDialogShown = true
                     _updateInfo.update {
                         it.copy(
                             isChecking = false,
                             isUpdateAvailable = hasNewer,
-                            isForced = forced,
+                            autoUpdate = auto,
                             latestVersion = override.version,
                             currentVersion = currentVersion,
                             releaseNotes = override.notes,
@@ -157,11 +157,13 @@ class AppUpdateManager @Inject constructor(
                             publishedAt = "",
                             downloadUrl = override.url,
                             downloadFileName = override.url.substringAfterLast('/'),
-                            isDismissed = dismissed && !forced,
+                            downloadDigest = override.sha256?.let { hex -> "sha256:$hex" },
+                            isDismissed = dismissed,
                             showDialog = it.showDialog || autoOpen,
                             message = if (hasNewer) "New version " + override.version + " available!" else "You're on the latest version (" + currentVersion + ")",
                         )
                     }
+                    if (auto && hasNewer) maybeAutoUpdate()
                     return@launch
                 }
                 val request = Request.Builder()
@@ -250,7 +252,7 @@ class AppUpdateManager @Inject constructor(
                         downloadUrl = downloadUrl,
                         downloadFileName = downloadFileName,
                         downloadDigest = bestAsset?.digest,
-                        isForced = false,
+                        autoUpdate = false,
                         isDismissed = isDismissed,
                         message = if (!isSilent) {
                             if (hasNewer) "New version $cleanTag available!" else "You're on the latest version ($currentVersion)"
@@ -343,8 +345,15 @@ class AppUpdateManager @Inject constructor(
                 }
             } else {
                 downloadedApk = file
-                _updateInfo.update { it.copy(downloadProgress = null, readyToInstall = true) }
-                install()
+                // Android 12+ commits the install with no prompt: the app
+                // replaces itself and restarts into the new version. Older
+                // versions need one system confirmation, so once the download
+                // is ready surface the dialog with the "Install update" button.
+                val silentCommit = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                _updateInfo.update {
+                    it.copy(downloadProgress = null, readyToInstall = true, showDialog = it.showDialog || !silentCommit)
+                }
+                if (silentCommit) install()
             }
         }
     }
@@ -433,6 +442,10 @@ class AppUpdateManager @Inject constructor(
                     )
                     session.commit(callback.intentSender)
                 }
+                // The system kills the process while replacing the app. Mark
+                // the attempt and bring the app back up into the new version.
+                prefs.edit().putBoolean("auto_attempted_" + _updateInfo.value.latestVersion, true).apply()
+                scheduleRestart()
             }.onFailure { e ->
                 if (sessionId >= 0) runCatching { installer.abandonSession(sessionId) }
                 _updateInfo.update { it.copy(isInstalling = false, installError = "Install failed: ${e.message}") }
@@ -447,6 +460,50 @@ class AppUpdateManager @Inject constructor(
                 PackageInstaller.STATUS_SUCCESS, PackageInstaller.STATUS_FAILURE_ABORTED -> it.copy(isInstalling = false)
                 else -> it.copy(isInstalling = false, installError = "Install failed" + (message?.let { m -> ": $m" } ?: ""))
             }
+        }
+    }
+
+    /** AUTO UPDATE: silent download + install on launch (see checkForUpdate). */
+    @Volatile private var autoInstallInFlight = false
+
+    private fun maybeAutoUpdate() {
+        val info = _updateInfo.value
+        if (!info.autoUpdate || !info.isUpdateAvailable) return
+        val versionKey = "auto_attempted_" + info.latestVersion
+        val fileReady = info.readyToInstall && downloadedApk?.isFile == true
+        // One silent attempt per version per device; if it failed, fall back
+        // to the regular dialog on later launches so the user can act.
+        if (prefs.getBoolean(versionKey, false) && !fileReady) return
+        val canInstall = Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
+            context.packageManager.canRequestPackageInstalls()
+        if (!canInstall) {
+            // Cannot install silently yet: present the dialog (Update now
+            // carries the "Allow Artify to install apps" handoff).
+            showDialog()
+            return
+        }
+        if (autoInstallInFlight) return
+        autoInstallInFlight = true
+        startUpdate(context)
+    }
+
+    /** After the system kills the app mid-install, open the (new) app again. */
+    private fun scheduleRestart() {
+        runCatching {
+            val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
+            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            val callback = PendingIntent.getActivity(
+                context,
+                9001,
+                launch,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+            val alarms = context.getSystemService(Context.ALARM_SERVICE) as? android.app.AlarmManager ?: return
+            alarms.setAndAllowWhileIdle(
+                android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP,
+                android.os.SystemClock.elapsedRealtime() + 2_500,
+                callback,
+            )
         }
     }
 

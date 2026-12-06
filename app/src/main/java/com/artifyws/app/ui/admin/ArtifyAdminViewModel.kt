@@ -256,13 +256,29 @@ class ArtifyAdminViewModel @Inject constructor(
         }
     }
 
-    fun publishUpdate(version: String, url: String, notes: String, force: Boolean) = adminAction {
+    fun reportAdminError(message: String) {
+        _state.value = _state.value.copy(error = message)
+    }
+
+    fun publishApkUpdate(version: String, notes: String, auto: Boolean, apk: ByteArray, fileName: String) = adminAction {
+        val uploaded = api.adminUploadApk(token(), apk, fileName)
+        val url = uploaded.optString("url")
+        check(url.startsWith("https://")) { "The upload did not return a download URL." }
         api.adminSetConfig(
             token(),
             "update_override",
-            JSONObject().put("version", version.trim()).put("url", url.trim()).put("notes", notes).put("force", force),
+            JSONObject()
+                .put("version", version.trim())
+                .put("url", url)
+                .put("notes", notes)
+                .put("auto", auto)
+                .put("sha256", uploaded.optString("sha256")),
         )
-        "Update published — it now appears in every app's About → Update section."
+        if (auto) {
+            "AUTO-UPDATE published — every app downloads and installs it on its next launch and restarts updated."
+        } else {
+            "Update published — every app shows it in About → Update."
+        }
     }
 
     fun publishAnnouncement(message: String) = adminAction {

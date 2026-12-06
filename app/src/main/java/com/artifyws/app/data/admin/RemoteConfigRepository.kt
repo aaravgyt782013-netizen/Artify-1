@@ -51,7 +51,10 @@ data class UpdateOverride(
     val version: String,
     val url: String,
     val notes: String,
-    val force: Boolean,
+    /** AUTO UPDATE: every app downloads and installs this update by itself on launch. */
+    val auto: Boolean,
+    /** Server-computed SHA-256 of the uploaded APK (hex), verified before install. */
+    val sha256: String?,
 ) {
     companion object {
         fun fromJson(json: JSONObject?): UpdateOverride? {
@@ -59,7 +62,12 @@ data class UpdateOverride(
             val version = json.optString("version", "").trim()
             val url = json.optString("url", "").trim()
             if (version.isEmpty() || !url.startsWith("https://")) return null
-            return UpdateOverride(version, url, json.optString("notes", ""), json.optBoolean("force", false))
+            val sha = json.optString("sha256", "").trim().lowercase()
+            return UpdateOverride(
+                version, url, json.optString("notes", ""),
+                json.optBoolean("auto", false),
+                sha.takeIf { it.matches(Regex("[0-9a-f]{64}")) },
+            )
         }
     }
 }
