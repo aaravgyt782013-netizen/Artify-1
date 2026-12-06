@@ -71,6 +71,8 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
                 runCatching { trackDownloadManager.get().restoreDownloadsAfterReinstall() }
             }
         }
+        // End of the audio step: next in the startup permission chain.
+        maybeRequestInstallPermission()
     }
 
     private val notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
@@ -393,13 +395,17 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
         if (hasPromptedAudioThisSession) return
         hasPromptedAudioThisSession = true
 
-        if (com.artifyws.app.data.download.TrackDownloadManager.isDownloadsScanned(this)) return
+        if (com.artifyws.app.data.download.TrackDownloadManager.isDownloadsScanned(this)) {
+            maybeRequestInstallPermission()
+            return
+        }
 
         val requiredPermission = com.artifyws.app.data.download.TrackDownloadManager.getRequiredAudioPermission()
         if (checkSelfPermission(requiredPermission) == PackageManager.PERMISSION_GRANTED) {
             lifecycleScope.launch(Dispatchers.IO) {
                 runCatching { trackDownloadManager.get().restoreDownloadsAfterReinstall() }
             }
+            maybeRequestInstallPermission()
             return
         }
 
@@ -407,8 +413,34 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
             audioPermissionLauncher.launch(requiredPermission)
         }.onFailure {
             android.util.Log.w(STARTUP_TAG, "Audio permission request skipped", it)
+            maybeRequestInstallPermission()
         }
     }
+
+    /**
+     * Android cannot install updates silently without the user granting
+     * "install unknown apps" for THIS app once. Ask at startup, immediately
+     * after the other permission prompts (notifications, audio), so
+     * auto-update can work from the very first run. One-time consent per
+     * device; the screen only opens while it is still missing.
+     */
+    private fun maybeRequestInstallPermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        if (hasPromptedInstallThisSession) return
+        if (runCatching { packageManager.canRequestPackageInstalls() }.getOrNull() == true) return
+        hasPromptedInstallThisSession = true
+        runCatching {
+            val intent = android.content.Intent(
+                android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                android.net.Uri.parse("package:$packageName"),
+            ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            startActivity(intent)
+        }.onFailure {
+            android.util.Log.w(STARTUP_TAG, "Install-permission screen unavailable", it)
+        }
+    }
+
+    private var hasPromptedInstallThisSession = false
 
     override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
         if (event.action == android.view.KeyEvent.ACTION_DOWN) {
