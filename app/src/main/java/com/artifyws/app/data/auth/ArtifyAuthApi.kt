@@ -130,6 +130,23 @@ class ArtifyAuthApi @Inject constructor(
     suspend fun adminDevices(token: String, email: String): JSONObject =
         request("GET", "auth/admin/devices?email=" + android.net.Uri.encode(email.trim()), token)
 
+    // ---- Admin-panel access management (writes are owner-only, server-enforced) ----
+
+    suspend fun adminAccessList(token: String): JSONObject =
+        request("GET", "auth/admin/access", token)
+
+    suspend fun adminAccessMe(token: String): JSONObject =
+        request("GET", "auth/admin/access/me", token)
+
+    suspend fun adminAccessSet(token: String, email: String, role: String, perms: List<String>?): JSONObject {
+        val body = JSONObject().put("email", email.trim()).put("role", role)
+        perms?.let { list -> body.put("perms", org.json.JSONArray(list)) }
+        return post("auth/admin/access/set", body, token)
+    }
+
+    suspend fun adminAccessRemove(token: String, email: String): JSONObject =
+        post("auth/admin/access/remove", JSONObject().put("email", email.trim()), token)
+
     /** Personalized remote config: global overrides + this account's theme. */
     suspend fun configForMe(token: String) = request("GET", "config/me", token)
 

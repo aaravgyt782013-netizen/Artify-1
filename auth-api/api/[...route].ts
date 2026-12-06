@@ -140,21 +140,172 @@ function adminEmails(): string[] {
     .filter(Boolean);
 }
 
-async function requireAdmin(req: VercelRequest): Promise<{ kind: "token" | "user"; email: string | null }> {
+// ---- Admin-panel access control (per-email permissions) ----
+// The ADMIN_TOKEN and ADMIN_EMAILS are "owners" (everything). Additional
+// staff are stored in artify_admin_users with a role preset and/or an
+// explicit permission list; every admin route then requires one permission.
+type AdminPermission = "stats" | "users" | "themes" | "texts" | "updates" | "access";
+const ALL_ADMIN_PERMISSIONS: AdminPermission[] = ["stats", "users", "themes", "texts", "updates", "access"];
+const ADMIN_ROLES: Record<string, AdminPermission[]> = {
+  owner: ["stats", "users", "themes", "texts", "updates", "access"],
+  admin: ["stats", "users", "themes", "texts", "updates"],
+  moderator: ["stats", "users"],
+  viewer: ["stats"],
+};
+
+let adminUsersTableReady = false;
+async function ensureAdminUsersTable() {
+  if (adminUsersTableReady) return;
+  await db()`CREATE TABLE IF NOT EXISTS artify_admin_users (
+    email TEXT PRIMARY KEY,
+    role TEXT NOT NULL DEFAULT 'moderator',
+    perms TEXT,
+    created_by TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`;
+  adminUsersTableReady = true;
+}
+
+function permsForRole(role: string): AdminPermission[] {
+  return ADMIN_ROLES[role] ?? ADMIN_ROLES.moderator;
+}
+
+function parsePerms(raw: unknown): AdminPermission[] | null {
+  if (typeof raw !== "string" || !raw.trim()) return null;
+  try {
+    const list = JSON.parse(raw);
+    if (!Array.isArray(list)) return null;
+    return list.filter((p) => ALL_ADMIN_PERMISSIONS.includes(p));
+  } catch {
+    return null;
+  }
+}
+
+/** Throws FORBIDDEN unless the caller holds the permission. */
+async function requirePermission(
+  req: VercelRequest,
+  needed: AdminPermission,
+): Promise<{ kind: "token" | "user"; email: string | null; isOwner: boolean }> {
   const header = req.headers.authorization ?? "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
   const expected = process.env.ADMIN_TOKEN ?? "";
   if (expected && token.length === expected.length && token === expected)
-    return { kind: "token", email: null };
+    return { kind: "token", email: null, isOwner: true };
   if (token) {
     try {
       const { payload } = await jwtVerify(token, secret(), { issuer: "artify-auth", audience: "artify-app" });
       const email = typeof payload.email === "string" ? payload.email : null;
-      if (email && adminEmails().includes(email.trim().toLowerCase()))
-        return { kind: "user", email };
-    } catch { /* fall through */ }
+      if (!email) throw new Error("FORBIDDEN");
+      const normalized = email.trim().toLowerCase();
+      // Built-in owners from the environment always keep full access.
+      if (adminEmails().includes(normalized))
+        return { kind: "user", email, isOwner: true };
+      await ensureAdminUsersTable();
+      const rows = (await db()`SELECT role, perms FROM artify_admin_users WHERE email = ${normalized} LIMIT 1`) as unknown as Array<{ role: string; perms: string | null }>;
+      const row = rows[0];
+      if (!row) throw new Error("FORBIDDEN");
+      const effective = parsePerms(row.perms) ?? permsForRole(row.role);
+      if (effective.includes(needed))
+        return { kind: "user", email, isOwner: row.role === "owner" };
+    } catch (err) {
+      if (err instanceof Error && err.message === "FORBIDDEN") throw err;
+      throw new Error("FORBIDDEN");
+    }
   }
   throw new Error("FORBIDDEN");
+}
+
+// Keep requireAdmin available for ownership-only checks (access management).
+async function requireAdmin(req: VercelRequest): Promise<{ kind: "token" | "user"; email: string | null }> {
+  const result = await requirePermission(req, "access");
+  return { kind: result.kind, email: result.email };
+}
+
+async function adminAccessList(req: VercelRequest, res: VercelResponse) {
+  const principal = await requirePermission(req, "access");
+  await ensureAdminUsersTable();
+  const rows = (await db()`SELECT email, role, perms, created_by, created_at FROM artify_admin_users ORDER BY created_at ASC`) as unknown as Array<{ email: string; role: string; perms: string | null; created_by: string | null; created_at: string }>;
+  return json(res, 200, {
+    admins: rows.map((row) => ({
+      email: row.email,
+      role: row.role,
+      perms: parsePerms(row.perms),
+      created_by: row.created_by,
+      created_at: row.created_at,
+    })),
+    permissions: ALL_ADMIN_PERMISSIONS,
+    roles: Object.keys(ADMIN_ROLES),
+    caller: { kind: principal.kind, email: principal.email, isOwner: principal.isOwner },
+  });
+}
+
+async function adminAccessSet(req: VercelRequest, res: VercelResponse) {
+  const principal = await requirePermission(req, "access");
+  if (!principal.isOwner)
+    return json(res, 403, { error: "Only the owner (admin token / owner email) can change admin access." });
+  await ensureAdminUsersTable();
+  const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : ((req.body ?? {}) as Record<string, unknown>);
+  const email = String(body.email ?? "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(res, 400, { error: "A valid email is required." });
+  const role = String(body.role ?? "moderator").trim().toLowerCase();
+  if (role !== "custom" && !(role in ADMIN_ROLES))
+    return json(res, 400, { error: "Unknown role. Use: custom, " + Object.keys(ADMIN_ROLES).join(", ") });
+  const permsInput = Array.isArray(body.perms) ? (body.perms as string[]).filter((p) => ALL_ADMIN_PERMISSIONS.includes(p as AdminPermission)) : null;
+  if (role === "owner" && !adminEmails().includes(email))
+    return json(res, 400, { error: "Grant the built-in owner role via the ADMIN_EMAILS environment variable instead." });
+  const effectiveRole = role === "owner" ? "admin" : role;
+  const permsJson = permsInput ? JSON.stringify(permsInput) : null;
+  await db()`
+    INSERT INTO artify_admin_users (email, role, perms, created_by)
+    VALUES (${email}, ${effectiveRole}, ${permsJson}, ${principal.email ?? "admin-token"})
+    ON CONFLICT (email) DO UPDATE SET role = EXCLUDED.role, perms = EXCLUDED.perms, created_by = EXCLUDED.created_by
+  `;
+  await audit(ipOf(req), null, "admin-access-set", email + ":" + effectiveRole);
+  return json(res, 200, { email, role: effectiveRole, perms: permsInput });
+}
+
+async function adminAccessRemove(req: VercelRequest, res: VercelResponse) {
+  const principal = await requirePermission(req, "access");
+  if (!principal.isOwner)
+    return json(res, 403, { error: "Only the owner (admin token / owner email) can change admin access." });
+  await ensureAdminUsersTable();
+  const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : ((req.body ?? {}) as Record<string, unknown>);
+  const email = String(body.email ?? "").trim().toLowerCase();
+  if (!email) return json(res, 400, { error: "email is required." });
+  await db()`DELETE FROM artify_admin_users WHERE email = ${email}`;
+  await audit(ipOf(req), null, "admin-access-remove", email);
+  return json(res, 200, { removed: email });
+}
+
+/** A signed-in staff member's own effective permissions (for hiding UI). */
+async function adminAccessMe(req: VercelRequest, res: VercelResponse) {
+  const principal = await requirePermission(req, "stats");
+  const header = req.headers.authorization ?? "";
+  const token = header.startsWith("Bearer ") ? header.slice(7) : "";
+  let perms: AdminPermission[] = ALL_ADMIN_PERMISSIONS;
+  let role = "owner";
+  let email: string | null = null;
+  if (principal.kind === "token") {
+    perms = ALL_ADMIN_PERMISSIONS;
+    role = "owner";
+  } else {
+    try {
+      const { payload } = await jwtVerify(token, secret(), { issuer: "artify-auth", audience: "artify-app" });
+      email = typeof payload.email === "string" ? payload.email : null;
+      const normalized = (email ?? "").trim().toLowerCase();
+      if (adminEmails().includes(normalized)) {
+        perms = ALL_ADMIN_PERMISSIONS;
+        role = "owner";
+      } else {
+        await ensureAdminUsersTable();
+        const rows = (await db()`SELECT role, perms FROM artify_admin_users WHERE email = ${normalized} LIMIT 1`) as unknown as Array<{ role: string; perms: string | null }>;
+        const row = rows[0];
+        role = row?.role ?? "viewer";
+        perms = row ? (parsePerms(row.perms) ?? permsForRole(row.role)) : [];
+      }
+    } catch { /* fall through */ }
+  }
+  return json(res, 200, { email, role, perms, isOwner: principal.isOwner });
 }
 
 type UserRow = {
@@ -269,7 +420,7 @@ async function sendVerification(email: string, code: string) {
 }
 
 async function adminBan(req: VercelRequest, res: VercelResponse) {
-  await requireAdmin(req);
+  await requirePermission(req, "users");
   await ensureSecurityColumns();
   const body = (req.body ?? {}) as { email?: unknown; user_id?: unknown; reason?: unknown };
   const email = normalEmail(body.email);
@@ -286,7 +437,7 @@ async function adminBan(req: VercelRequest, res: VercelResponse) {
 }
 
 async function adminUnban(req: VercelRequest, res: VercelResponse) {
-  await requireAdmin(req);
+  await requirePermission(req, "users");
   await ensureSecurityColumns();
   const body = (req.body ?? {}) as { email?: unknown; user_id?: unknown };
   const email = normalEmail(body.email);
@@ -302,7 +453,7 @@ async function adminUnban(req: VercelRequest, res: VercelResponse) {
 }
 
 async function adminUser(req: VercelRequest, res: VercelResponse) {
-  await requireAdmin(req);
+  await requirePermission(req, "users");
   await ensureSecurityColumns();
   const email = normalEmail(req.query.email);
   const userId = typeof req.query.user_id === "string" ? req.query.user_id.trim() : "";
@@ -317,7 +468,7 @@ async function adminUser(req: VercelRequest, res: VercelResponse) {
 
 async function adminStats(req: VercelRequest, res: VercelResponse) {
   await ensureSecurityColumns();
-  await requireAdmin(req);
+  await requirePermission(req, "stats");
   const sql = db();
   const [totals] = await sql`SELECT
       COUNT(*)::int AS total_users,
@@ -343,7 +494,7 @@ async function adminStats(req: VercelRequest, res: VercelResponse) {
 
 async function adminUsers(req: VercelRequest, res: VercelResponse) {
   await ensureSecurityColumns();
-  await requireAdmin(req);
+  await requirePermission(req, "users");
   const query = typeof req.query.query === "string" ? req.query.query.trim() : "";
   const limitRaw = Number(req.query.limit ?? 50);
   const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.trunc(limitRaw), 1), 100) : 50;
@@ -356,7 +507,12 @@ async function adminUsers(req: VercelRequest, res: VercelResponse) {
 
 async function adminConfigGet(req: VercelRequest, res: VercelResponse) {
   await ensureSecurityColumns();
-  await requireAdmin(req);
+  // Reading config powers several tabs; any admin permission unlocks it.
+  let allowed = false;
+  for (const p of ALL_ADMIN_PERMISSIONS) {
+    try { await requirePermission(req, p); allowed = true; break; } catch { /* try next */ }
+  }
+  if (!allowed) return json(res, 403, { error: "Admin access required." });
   const rows = await db()`SELECT key, value, updated_at, updated_by FROM artify_admin_config ORDER BY key`;
   return json(res, 200, { config: rows });
 }
@@ -365,9 +521,14 @@ const CONFIG_KEYS = new Set(["theme_overrides", "announcement", "update_override
 
 async function adminConfigSet(req: VercelRequest, res: VercelResponse) {
   await ensureSecurityColumns();
-  const principal = await requireAdmin(req);
   const body = (req.body ?? {}) as { key?: unknown; value?: unknown };
   const key = typeof body.key === "string" ? body.key.trim() : "";
+  // Config keys map to tab permissions: themes, texts or updates.
+  const needed: AdminPermission =
+    key === "theme_overrides" || key === "user_themes" ? "themes"
+    : key === "update_override" ? "updates"
+    : "texts";
+  const principal = await requirePermission(req, needed);
   if (!CONFIG_KEYS.has(key))
     return json(res, 400, { error: "Unknown config key. Allowed: " + [...CONFIG_KEYS].join(", ") });
   const value = body.value;
@@ -431,7 +592,7 @@ async function configForMe(req: VercelRequest, res: VercelResponse) {
 // Admin: every known device for an account, with coarse location (country +
 // region/city from Vercel geo headers) and last-seen time. Never exact coords.
 async function adminDevices(req: VercelRequest, res: VercelResponse) {
-  await requireAdmin(req);
+  await requirePermission(req, "users");
   await ensureSecurityColumns();
   const email = normalEmail(req.query.email);
   if (!validEmail(email)) return json(res, 400, { error: "Provide ?email=." });
@@ -442,7 +603,7 @@ async function adminDevices(req: VercelRequest, res: VercelResponse) {
 // Admin: sign an account out of every phone immediately. Existing session
 // tokens fail on the very next authenticated call.
 async function adminRevokeSessions(req: VercelRequest, res: VercelResponse) {
-  await requireAdmin(req);
+  await requirePermission(req, "users");
   await ensureSecurityColumns();
   const body = (req.body ?? {}) as { email?: unknown; user_id?: unknown };
   const email = normalEmail(body.email);
@@ -484,7 +645,7 @@ async function ensureTrackedSongsTable() {
 }
 
 async function trackerIngest(req: VercelRequest, res: VercelResponse) {
-  await requireAdmin(req);
+  await requirePermission(req, "updates");
   await ensureTrackedSongsTable();
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body ?? {});
   const tracks = Array.isArray(body.tracks) ? body.tracks : [];
@@ -604,7 +765,7 @@ function apkDownloadUrl(req: VercelRequest, id: string): string {
 }
 
 async function adminApkUploadInit(req: VercelRequest, res: VercelResponse) {
-  await requireAdmin(req);
+  await requirePermission(req, "updates");
   await ensureApkBlobsTable();
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : ((req.body ?? {}) as Record<string, unknown>);
   const size = Math.round(Number(body.size ?? 0));
@@ -624,7 +785,7 @@ async function adminApkUploadInit(req: VercelRequest, res: VercelResponse) {
 }
 
 async function adminApkUploadChunk(req: VercelRequest, res: VercelResponse) {
-  await requireAdmin(req);
+  await requirePermission(req, "updates");
   await ensureApkBlobsTable();
   const id = String(req.query.id ?? "");
   const index = Math.round(Number(req.query.index ?? -1));
@@ -654,7 +815,7 @@ async function adminApkUploadChunk(req: VercelRequest, res: VercelResponse) {
 }
 
 async function adminApkUploadFinalize(req: VercelRequest, res: VercelResponse) {
-  await requireAdmin(req);
+  await requirePermission(req, "updates");
   await ensureApkBlobsTable();
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : ((req.body ?? {}) as Record<string, unknown>);
   const id = String(body.id ?? "");
@@ -818,7 +979,7 @@ async function analyticsHeartbeat(req: VercelRequest, res: VercelResponse) {
 }
 
 async function adminAudit(req: VercelRequest, res: VercelResponse) {
-  await requireAdmin(req);
+  await requirePermission(req, "users");
   await ensureSecurityColumns();
   const limitRaw = Number(req.query.limit ?? 50);
   const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.trunc(limitRaw), 1), 100) : 50;
@@ -1473,6 +1634,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (route === "auth/admin/unban" && req.method === "POST") return await adminUnban(req, res);
     if (route === "auth/admin/user" && req.method === "GET") return await adminUser(req, res);
     if (route === "auth/admin/audit" && req.method === "GET") return await adminAudit(req, res);
+    if (route === "auth/admin/access" && req.method === "GET") return await adminAccessList(req, res);
+    if (route === "auth/admin/access/set" && req.method === "POST") return await adminAccessSet(req, res);
+    if (route === "auth/admin/access/remove" && req.method === "POST") return await adminAccessRemove(req, res);
+    if (route === "auth/admin/access/me" && req.method === "GET") return await adminAccessMe(req, res);
     if (route === "auth/profile/update" && req.method === "POST") return await updateProfile(req, res);
     if (route === "auth/me/devices" && req.method === "GET") return await myDevices(req, res);
     if (route === "auth/sessions/revoke" && req.method === "POST") return await revokeOwnSessions(req, res);
