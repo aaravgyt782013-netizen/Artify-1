@@ -525,25 +525,23 @@ internal fun MiniPlayer(
                             )
                         }
                         // Inner controls sit plain on the glass card (no nested glass).
-                        // X in the circled gap, sized exactly like the Next
-                        // button. Cancels the mini player AND stops the music.
-                        Surface(
+                        // X in the circled gap: same touch size and icon size
+                        // as the Next button, transparent background, theme
+                        // tint. Cancels the mini player AND stops the music.
+                        IconButton(
                             onClick = onClose,
-                            shape = CircleShape,
-                            color = MaterialTheme.colorScheme.errorContainer,
-                            contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                            shapes = IconButtonDefaults.shapes(),
                             modifier = Modifier
                                 .padding(start = 4.dp)
                                 .size(46.dp)
                                 .collapseScale(0.85f, compactProgress),
                         ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    Icons.Rounded.Close,
-                                    contentDescription = "Close mini player and stop music",
-                                    modifier = Modifier.size(24.dp),
-                                )
-                            }
+                            Icon(
+                                Icons.Rounded.Close,
+                                contentDescription = "Close mini player and stop music",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(24.dp),
+                            )
                         }
                         Surface(
                             onClick = onToggle,
@@ -669,12 +667,11 @@ internal fun MiniPlayer(
                         )
                     }
 
-                    // X in the circled gap, sized exactly like the Next button.
-                    Surface(
+                    // X in the circled gap: same 42dp touch size and 24dp icon
+                    // as the Next button, transparent background, theme tint.
+                    IconButton(
                         onClick = onClose,
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.errorContainer,
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                        shapes = IconButtonDefaults.shapes(),
                         modifier = Modifier
                             .padding(start = 4.dp)
                             .size(42.dp)
@@ -683,6 +680,7 @@ internal fun MiniPlayer(
                         Icon(
                             Icons.Rounded.Close,
                             contentDescription = "Close mini player and stop music",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(24.dp),
                         )
                     }

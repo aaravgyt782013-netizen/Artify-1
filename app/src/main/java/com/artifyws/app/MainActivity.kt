@@ -194,6 +194,8 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
             }
         }
 
+        permissionGateSteps = com.artifyws.app.ui.startup.computePermissionSteps(this)
+
         setContent {
             val themeViewModel: ThemeViewModel = hiltViewModel()
             val themeState by themeViewModel.uiState.collectAsStateWithLifecycle()
@@ -206,6 +208,15 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
             }
 
             ArtifyTheme(themeState = themeState) {
+                // PERMISSION GATE: the app renders only after every required
+                // permission is granted; returning from a dialog or the
+                // install-consent screen recomputes the list in onResume().
+                if (permissionGateSteps.any { !it.granted }) {
+                    com.artifyws.app.ui.startup.PermissionGateScreen(
+                        steps = permissionGateSteps,
+                        onAllow = { step -> requestPermissionStep(step) },
+                    )
+                } else {
                 val currentConfig = androidx.compose.ui.platform.LocalViewConfiguration.current
                 val customViewConfig = androidx.compose.runtime.remember(currentConfig) {
                     object : androidx.compose.ui.platform.ViewConfiguration by currentConfig {
@@ -247,6 +258,7 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
                         com.artifyws.app.ui.update.AppUpdateDialogHost()
                     }
                 }
+                }
             }
         }
         StartupTrail.mark("activity.content.set")
@@ -271,6 +283,31 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
     override fun onResume() {
         super.onResume()
         requestHighestSupportedRefreshRate()
+        // Permission gate: recompute after any grant dialog or the system
+        // install-consent screen closes, so the gate unlocks immediately.
+        permissionGateSteps = com.artifyws.app.ui.startup.computePermissionSteps(this)
+    }
+
+    /** Opens exactly one pending permission step from the startup gate. */
+    private fun requestPermissionStep(step: com.artifyws.app.ui.startup.PermissionStep) {
+        when (step.key) {
+            "notifications" -> runCatching {
+                notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+            "audio" -> runCatching {
+                audioPermissionLauncher.launch(
+                    com.artifyws.app.data.download.TrackDownloadManager.getRequiredAudioPermission(),
+                )
+            }
+            "install" -> runCatching {
+                startActivity(
+                    android.content.Intent(
+                        android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        android.net.Uri.parse("package:$packageName"),
+                    ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
+                )
+            }
+        }
     }
 
     /**
@@ -441,6 +478,11 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
     }
 
     private var hasPromptedInstallThisSession = false
+
+    /** Steps shown by the startup gate; empty list = everything granted. */
+    private var permissionGateSteps by androidx.compose.runtime.mutableStateOf(
+        listOf<com.artifyws.app.ui.startup.PermissionStep>(),
+    )
 
     override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
         if (event.action == android.view.KeyEvent.ACTION_DOWN) {

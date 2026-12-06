@@ -149,7 +149,6 @@ import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.HighQuality
 import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.VideogameAsset
 import androidx.compose.material.icons.rounded.Usb
 import androidx.compose.material.icons.rounded.SpeakerPhone
 import androidx.compose.material.icons.rounded.TextFields
@@ -1431,29 +1430,6 @@ fun SettingsScreen(
                 }
             }
 
-                        item {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SectionLabel("Minecraft")
-                    SettingsGroup(rowCount = 1) { index, position ->
-                        when (index) {
-                            0 -> SettingsToggleCard(
-                                icon = Icons.Rounded.VideogameAsset,
-                                iconContainer = MaterialTheme.colorScheme.primaryContainer,
-                                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                title = "Minecraft mode",
-                                subtitle = if (misc.minecraftMode) {
-                                    "Pixel font everywhere + splash text & advancement toasts · ON"
-                                } else {
-                                    "Pixel font everywhere + splash text & advancement toasts"
-                                },
-                                checked = misc.minecraftMode,
-                                onCheckedChange = viewModel::setMinecraftMode,
-                                position = position,
-                            )
-                        }
-                    }
-                }
-            }
                     }
 
                     SettingsTab.LYRICS -> {
