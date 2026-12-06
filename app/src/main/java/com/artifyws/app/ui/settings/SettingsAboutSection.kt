@@ -543,7 +543,7 @@ internal fun AboutCard(
                     // background color + the bars vector, both plain
                     // resources) reproduces it exactly without touching the
                     // adaptive icon resource at all.
-                    .background(colorResource(appIcon.backgroundRes))
+                    .background(colorResource(appIcon.backgroundRes)),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
