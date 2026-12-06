@@ -545,68 +545,157 @@ async function trackerSongs(req: VercelRequest, res: VercelResponse) {
 }
 
 // ---- Admin APK hosting ------------------------------------------------------
-// The admin panel uploads the release APK directly (no external file host):
-// the server stores the bytes (only the two newest are kept), computes the
-// SHA-256, and hands back a public download URL that update_override
-// references so every app can download and install it.
+// The admin panel uploads the release APK directly (no external file host).
+// A 35-40 MB APK cannot arrive as one request: buffering it whole OOMs the
+// Render free instance (proxy answers 502) and a single ~50 MB base64 row
+// exceeds what the database driver accepts. So the upload is CHUNKED:
+//   1. POST auth/admin/apk/init     -> creates an upload session
+//   2. POST auth/admin/apk/chunk    -> one 256 KB piece per request (with retries)
+//   3. POST auth/admin/apk/finalize -> reassembles, hashes, keeps 2 newest
+//   4. GET  auth/admin/apk/{id}     -> streams the assembled APK for install
+// Chunks are stored as base64 TEXT rows - small, unambiguous, and assembled
+// server-side so no request ever carries more than a quarter-megabyte.
 
 let apkBlobsTableReady = false;
 async function ensureApkBlobsTable() {
   if (apkBlobsTableReady) return;
-  await db()`CREATE TABLE IF NOT EXISTS artify_apk_blobs (
+  const sql = db();
+  await sql`CREATE TABLE IF NOT EXISTS artify_apk_uploads (
     id TEXT PRIMARY KEY,
     filename TEXT NOT NULL,
     size_bytes BIGINT NOT NULL,
-    sha256 TEXT NOT NULL,
-    data_base64 TEXT NOT NULL,
+    chunk_size INTEGER NOT NULL,
+    chunk_count INTEGER NOT NULL,
+    complete BOOLEAN NOT NULL DEFAULT false,
+    sha256 TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`;
+  await sql`CREATE TABLE IF NOT EXISTS artify_apk_chunks (
+    upload_id TEXT NOT NULL,
+    idx INTEGER NOT NULL,
+    data_base64 TEXT NOT NULL,
+    PRIMARY KEY (upload_id, idx)
   )`;
   apkBlobsTableReady = true;
 }
 
 const APK_MAX_BYTES = 90 * 1024 * 1024;
+const APK_UPLOAD_CHUNK_BYTES = 256 * 1024;
 
-async function adminApkUpload(req: VercelRequest, res: VercelResponse) {
+function apkFilenameFrom(headerValue: unknown): string {
+  return (
+    String(headerValue ?? "update.apk")
+      .replace(/[^\w.\- ]/g, "_")
+      .trim()
+      .slice(0, 120) || "update.apk"
+  );
+}
+
+function apkDownloadUrl(req: VercelRequest, id: string): string {
+  const host = String(req.headers.host ?? "artify-auth-api.onrender.com");
+  return `https://${host}/api/auth/admin/apk/${id}`;
+}
+
+async function adminApkUploadInit(req: VercelRequest, res: VercelResponse) {
   await requireAdmin(req);
   await ensureApkBlobsTable();
+  const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : ((req.body ?? {}) as Record<string, unknown>);
+  const size = Math.round(Number(body.size ?? 0));
+  if (!Number.isFinite(size) || size <= 0) return json(res, 400, { error: "size is required." });
+  if (size > APK_MAX_BYTES) return json(res, 413, { error: "APK too large (max 90 MB)." });
+  const filename = apkFilenameFrom(body.filename);
+  const chunkSize = APK_UPLOAD_CHUNK_BYTES;
+  const chunkCount = Math.ceil(size / chunkSize);
+  const id = randomUUID();
+  const sql = db();
+  // Drop abandoned sessions (never finalized) older than a day.
+  await sql`DELETE FROM artify_apk_chunks WHERE upload_id IN (SELECT id FROM artify_apk_uploads WHERE complete = false AND created_at < now() - interval '1 day')`;
+  await sql`DELETE FROM artify_apk_uploads WHERE complete = false AND created_at < now() - interval '1 day'`;
+  await sql`INSERT INTO artify_apk_uploads (id, filename, size_bytes, chunk_size, chunk_count)
+    VALUES (${id}, ${filename}, ${size}, ${chunkSize}, ${chunkCount})`;
+  return json(res, 200, { id, chunkSize, chunkCount });
+}
+
+async function adminApkUploadChunk(req: VercelRequest, res: VercelResponse) {
+  await requireAdmin(req);
+  await ensureApkBlobsTable();
+  const id = String(req.query.id ?? "");
+  const index = Math.round(Number(req.query.index ?? -1));
+  if (!/^[0-9a-fA-F-]{10,40}$/.test(id)) return json(res, 400, { error: "Bad upload id." });
+  const sql = db();
+  const sessions = (await sql`SELECT chunk_count, complete FROM artify_apk_uploads WHERE id = ${id} LIMIT 1`) as unknown as Array<{ chunk_count: number; complete: boolean }>;
+  const session = sessions[0];
+  if (!session) return json(res, 404, { error: "Upload session not found (expired). Start again." });
+  if (session.complete) return json(res, 409, { error: "Upload already finalized." });
+  if (!Number.isInteger(index) || index < 0 || index >= session.chunk_count)
+    return json(res, 400, { error: `index must be 0..${session.chunk_count - 1}.` });
   const raw = req.body as unknown;
   let data: Buffer | null = null;
   if (Buffer.isBuffer(raw)) data = raw;
   else if (typeof raw === "string" && raw.length > 0) data = Buffer.from(raw, "base64");
-  if (!data || data.length === 0)
-    return json(res, 400, { error: "Empty upload. Send the APK as application/octet-stream." });
-  if (data.length > APK_MAX_BYTES)
-    return json(res, 413, { error: "APK too large (max 90 MB)." });
-  const filename =
-    String(req.headers["x-filename"] ?? "update.apk")
-      .replace(/[^\w.\- ]/g, "_")
-      .trim()
-      .slice(0, 120) || "update.apk";
-  const sha256 = createHash("sha256").update(data).digest("hex");
-  const id = randomUUID();
+  if (!data || data.length === 0) return json(res, 400, { error: "Empty chunk. Send application/octet-stream." });
+  if (data.length > APK_UPLOAD_CHUNK_BYTES + 64 * 1024)
+    return json(res, 413, { error: "Chunk too large (max 256 KB)." });
+  await sql`INSERT INTO artify_apk_chunks (upload_id, idx, data_base64)
+    VALUES (${id}, ${index}, ${data.toString("base64")})
+    ON CONFLICT (upload_id, idx) DO UPDATE SET data_base64 = EXCLUDED.data_base64`;
+  return json(res, 200, { ok: true, index, received: true });
+}
+
+async function adminApkUploadFinalize(req: VercelRequest, res: VercelResponse) {
+  await requireAdmin(req);
+  await ensureApkBlobsTable();
+  const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : ((req.body ?? {}) as Record<string, unknown>);
+  const id = String(body.id ?? "");
+  if (!/^[0-9a-fA-F-]{10,40}$/.test(id)) return json(res, 400, { error: "Bad upload id." });
   const sql = db();
-  await sql`INSERT INTO artify_apk_blobs (id, filename, size_bytes, sha256, data_base64)
-    VALUES (${id}, ${filename}, ${data.length}, ${sha256}, ${data.toString("base64")})`;
-  // Each blob is a full APK - keep only the two newest.
-  await sql`DELETE FROM artify_apk_blobs WHERE id NOT IN (SELECT id FROM artify_apk_blobs ORDER BY created_at DESC LIMIT 2)`;
-  await audit(ipOf(req), null, "apk-upload", filename);
-  const host = String(req.headers.host ?? "artify-auth-api.onrender.com");
-  return json(res, 200, { url: `https://${host}/api/auth/admin/apk/${id}`, sha256, size: data.length, filename });
+  const sessions = (await sql`SELECT filename, size_bytes, chunk_count, complete FROM artify_apk_uploads WHERE id = ${id} LIMIT 1`) as unknown as Array<{ filename: string; size_bytes: number; chunk_count: number; complete: boolean }>;
+  const session = sessions[0];
+  if (!session) return json(res, 404, { error: "Upload session not found." });
+  if (session.complete) {
+    return json(res, 200, { url: apkDownloadUrl(req, id), sha256: (await sql`SELECT sha256 FROM artify_apk_uploads WHERE id = ${id}`)[0].sha256, size: session.size_bytes, filename: session.filename });
+  }
+  const counts = (await sql`SELECT COUNT(*)::int AS n FROM artify_apk_chunks WHERE upload_id = ${id}`) as unknown as Array<{ n: number }>;
+  if (counts[0].n < session.chunk_count)
+    return json(res, 400, { error: `Upload incomplete: ${counts[0].n}/${session.chunk_count} chunks received. Send the missing pieces.` });
+  // Reassemble while hashing: never the whole file in memory at once.
+  const hash = createHash("sha256");
+  const PAGE = 16; // 16 chunks (~4 MB) per query keeps memory flat.
+  for (let start = 0; start < session.chunk_count; start += PAGE) {
+    const end = Math.min(session.chunk_count, start + PAGE) - 1;
+    const rows = (await sql`SELECT idx, data_base64 FROM artify_apk_chunks WHERE upload_id = ${id} AND idx BETWEEN ${start} AND ${end} ORDER BY idx`) as unknown as Array<{ idx: number; data_base64: string }>;
+    if (rows.length !== end - start + 1) return json(res, 400, { error: "Missing chunks detected during assembly." });
+    for (const row of rows) hash.update(Buffer.from(row.data_base64, "base64"));
+  }
+  const sha256 = hash.digest("hex");
+  await sql`UPDATE artify_apk_uploads SET complete = true, sha256 = ${sha256} WHERE id = ${id}`;
+  // Keep only the two newest completed uploads (each is a full APK).
+  await sql`DELETE FROM artify_apk_chunks WHERE upload_id IN (SELECT id FROM artify_apk_uploads WHERE complete = true AND id NOT IN (SELECT id FROM artify_apk_uploads WHERE complete = true ORDER BY created_at DESC LIMIT 2))`;
+  await sql`DELETE FROM artify_apk_uploads WHERE complete = true AND id NOT IN (SELECT id FROM artify_apk_uploads WHERE complete = true ORDER BY created_at DESC LIMIT 2)`;
+  await audit(ipOf(req), null, "apk-upload", session.filename);
+  return json(res, 200, { url: apkDownloadUrl(req, id), sha256, size: session.size_bytes, filename: session.filename });
 }
 
 async function serveApkBlob(req: VercelRequest, res: VercelResponse, id: string) {
   await ensureApkBlobsTable();
   if (!/^[0-9a-fA-F-]{10,40}$/.test(id)) return json(res, 400, { error: "Bad APK id." });
-  const rows = (await db()`SELECT filename, data_base64 FROM artify_apk_blobs WHERE id = ${id} LIMIT 1`) as unknown as Array<{ filename: string; data_base64: string }>;
-  const row = rows[0];
-  if (!row) return json(res, 404, { error: "APK not found (expired or replaced by a newer upload)." });
-  const buffer = Buffer.from(row.data_base64, "base64");
+  const sql = db();
+  const sessions = (await sql`SELECT filename, size_bytes, chunk_count, complete FROM artify_apk_uploads WHERE id = ${id} AND complete = true LIMIT 1`) as unknown as Array<{ filename: string; size_bytes: number; chunk_count: number }>;
+  const session = sessions[0];
+  if (!session) return json(res, 404, { error: "APK not found (expired or replaced by a newer upload)." });
   res.status(200);
   res.setHeader("Content-Type", "application/vnd.android.package-archive");
-  res.setHeader("Content-Length", String(buffer.length));
-  res.setHeader("Content-Disposition", `attachment; filename="${row.filename.replace(/"/g, "")}"`);
+  res.setHeader("Content-Length", String(session.size_bytes));
+  res.setHeader("Content-Disposition", `attachment; filename="${session.filename.replace(/"/g, "")}"`);
   res.setHeader("Cache-Control", "public, max-age=604800");
-  return res.end(buffer);
+  // Stream chunk pages so memory stays flat even for 90 MB files.
+  const PAGE = 16;
+  for (let start = 0; start < session.chunk_count; start += PAGE) {
+    const end = Math.min(session.chunk_count, start + PAGE) - 1;
+    const rows = (await sql`SELECT data_base64 FROM artify_apk_chunks WHERE upload_id = ${id} AND idx BETWEEN ${start} AND ${end} ORDER BY idx`) as unknown as Array<{ data_base64: string }>;
+    for (const row of rows) res.write(Buffer.from(row.data_base64, "base64"));
+  }
+  return res.end();
 }
 
 // Public, read-only: the app fetches this on launch to apply admin-published
@@ -1317,7 +1406,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (route === "auth/sessions/revoke" && req.method === "POST") return await revokeOwnSessions(req, res);
     if (route === "tracker/ingest" && req.method === "POST") return await trackerIngest(req, res);
     if (route === "tracker/songs" && req.method === "GET") return await trackerSongs(req, res);
-    if (route === "auth/admin/apk" && req.method === "POST") return await adminApkUpload(req, res);
+    if (route === "auth/admin/apk/init" && req.method === "POST") return await adminApkUploadInit(req, res);
+    if (route === "auth/admin/apk/chunk" && req.method === "POST") return await adminApkUploadChunk(req, res);
+    if (route === "auth/admin/apk/finalize" && req.method === "POST") return await adminApkUploadFinalize(req, res);
     if (route.startsWith("auth/admin/apk/") && req.method === "GET") return await serveApkBlob(req, res, route.slice("auth/admin/apk/".length));
     if (route === "auth/me" && req.method === "GET") {
       await ensureProfileColumns();

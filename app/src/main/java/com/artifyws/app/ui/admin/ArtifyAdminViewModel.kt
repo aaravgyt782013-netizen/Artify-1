@@ -261,7 +261,9 @@ class ArtifyAdminViewModel @Inject constructor(
     }
 
     fun publishApkUpdate(version: String, notes: String, auto: Boolean, apk: ByteArray, fileName: String) = adminAction {
-        val uploaded = api.adminUploadApk(token(), apk, fileName)
+        val uploaded = api.adminUploadApk(token(), apk, fileName) { percent ->
+            _state.value = _state.value.copy(notice = "Uploading APK… $percent%")
+        }
         val url = uploaded.optString("url")
         check(url.startsWith("https://")) { "The upload did not return a download URL." }
         api.adminSetConfig(
