@@ -6,8 +6,8 @@
         tools:overrideLibrary="com.decent.usbaudio" />
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- In-app updates install the GitHub release APK through PackageInstaller. -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- In-app APK installs removed: updates open in the browser instead, so
+         phone-market scanners (Play Protect etc.) see no install capability. -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -401,11 +401,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- Install status for in-app updates (explicit PendingIntent only). -->
-        <receiver
-            android:name=".data.update.UpdateInstallReceiver"
-            android:exported="false" />
-
+        <!-- (UpdateInstallReceiver removed with the in-app APK installer) -->
         <!-- Retained for the Playlist module's M3U export (SAF/legacy write) -->
         <provider
             android:name="androidx.core.content.FileProvider"
