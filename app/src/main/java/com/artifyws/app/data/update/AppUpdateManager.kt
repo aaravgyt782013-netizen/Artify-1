@@ -33,6 +33,8 @@ data class UpdateInfo(
     val downloadUrl: String? = null,
     val downloadFileName: String? = null,
     val isDismissed: Boolean = false,
+    /** Admin published this update as "strongly recommend": non-cancellable dialog. */
+    val isForced: Boolean = false,
     val message: String? = null,
     /** Release title and publish date, shown in the update dialog. */
     val releaseTitle: String = "",
@@ -131,10 +133,19 @@ class AppUpdateManager @Inject constructor(
                     val currentVersion = getCurrentVersion()
                     val hasNewer = isNewerVersion(override.version, currentVersion)
                     val dismissed = prefs.getString("dismissed_version", null) == override.version.removePrefix("v").removePrefix("V")
+                    // Admin "strongly recommend" = mandatory: a non-cancellable
+                    // dialog re-opens on every launch until the app is updated.
+                    val forced = override.force && hasNewer
+                    // Like the desktop app: a new, not-dismissed release opens
+                    // the update dialog by itself once per launch — forced
+                    // updates ignore dismissal and re-open every launch.
+                    val autoOpen = isSilent && hasNewer && (forced || (!dismissed && !autoDialogShown))
+                    if (autoOpen) autoDialogShown = true
                     _updateInfo.update {
                         it.copy(
                             isChecking = false,
                             isUpdateAvailable = hasNewer,
+                            isForced = forced,
                             latestVersion = override.version,
                             currentVersion = currentVersion,
                             releaseNotes = override.notes,
@@ -143,7 +154,8 @@ class AppUpdateManager @Inject constructor(
                             publishedAt = "",
                             downloadUrl = override.url,
                             downloadFileName = override.url.substringAfterLast('/'),
-                            isDismissed = dismissed,
+                            isDismissed = dismissed && !forced,
+                            showDialog = it.showDialog || autoOpen,
                             message = if (hasNewer) "New version " + override.version + " available!" else "You're on the latest version (" + currentVersion + ")",
                         )
                     }
@@ -235,6 +247,7 @@ class AppUpdateManager @Inject constructor(
                         downloadUrl = downloadUrl,
                         downloadFileName = downloadFileName,
                         downloadDigest = bestAsset?.digest,
+                        isForced = false,
                         isDismissed = isDismissed,
                         message = if (!isSilent) {
                             if (hasNewer) "New version $cleanTag available!" else "You're on the latest version ($currentVersion)"

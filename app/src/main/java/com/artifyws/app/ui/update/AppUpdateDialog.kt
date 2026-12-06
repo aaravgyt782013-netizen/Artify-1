@@ -89,8 +89,14 @@ private fun AppUpdateDialog(
 ) {
     var skipThisVersion by rememberSaveable { mutableStateOf(false) }
     Dialog(
-        onDismissRequest = { onClose(skipThisVersion) },
-        properties = DialogProperties(usePlatformDefaultWidth = false),
+        onDismissRequest = { if (!info.isForced) onClose(skipThisVersion) },
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            // Forced updates cannot be dismissed: no back-press, no outside
+            // tap, no skip — the only exit is updating via the browser.
+            dismissOnBackPress = !info.isForced,
+            dismissOnClickOutside = !info.isForced,
+        ),
     ) {
         Surface(
             shape = RoundedCornerShape(28.dp),
@@ -106,7 +112,11 @@ private fun AppUpdateDialog(
                     Icon(Icons.Rounded.SystemUpdate, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.width(12.dp))
                     Column {
-                        Text("Update arrived", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        Text(
+                            if (info.isForced) "Update required" else "Update arrived",
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
+                        )
                         Text(
                             buildString {
                                 append("v${info.latestVersion}")
@@ -117,6 +127,13 @@ private fun AppUpdateDialog(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+                }
+                if (info.isForced) {
+                    Text(
+                        "This update is strongly recommended by the admin. Please update to the latest version to continue using Artify.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
                 }
                 if (info.releaseTitle.isNotBlank() && !info.releaseTitle.contains(info.latestVersion)) {
                     Text(info.releaseTitle, style = MaterialTheme.typography.titleSmall)
@@ -156,23 +173,27 @@ private fun AppUpdateDialog(
                     Text(error, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 }
 
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked = skipThisVersion, onCheckedChange = { skipThisVersion = it })
-                    Text("Don't show again for this version", style = MaterialTheme.typography.bodyMedium)
+                if (!info.isForced) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(checked = skipThisVersion, onCheckedChange = { skipThisVersion = it })
+                        Text("Don't show again for this version", style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End),
+                    horizontalArrangement = if (info.isForced) Arrangement.Center else Arrangement.spacedBy(4.dp, Alignment.End),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    TextButton(onClick = onOpenGitHub) { Text("GitHub") }
-                    TextButton(onClick = { onClose(skipThisVersion) }) { Text("Remind me later") }
+                    if (!info.isForced) {
+                        TextButton(onClick = onOpenGitHub) { Text("GitHub") }
+                        TextButton(onClick = { onClose(skipThisVersion) }) { Text("Remind me later") }
+                    }
                     // Updates hand off to the browser (no in-app APK install —
                     // phone-market scanners flag that capability), so the only
                     // states here are "ready" and "opened in browser".
                     com.artifyws.app.ui.common.GradientPrimaryButton(
-                        text = "Download update",
+                        text = if (info.isForced) "Update now" else "Download update",
                         onClick = onUpdate,
                     )
                 }
