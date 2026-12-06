@@ -225,6 +225,9 @@ class AppUpdateManager @Inject constructor(
                         } else null,
                     )
                 }
+                // FORCED update for GitHub-release-based checks too: the
+                // non-cancellable dialog gates the app until the update lands.
+                if (hasNewer) showDialog()
             } catch (e: Exception) {
                 _updateInfo.update {
                     it.copy(
@@ -479,6 +482,15 @@ class AppUpdateManager @Inject constructor(
             )
         }
         if (auto) maybeAutoUpdate()
+        // FORCED update: when an update is available but the silent install
+        // cannot run (no install consent, auto off, or attempt failed), the
+        // non-cancellable dialog gates the app until the update is installed.
+        val canInstallSilently = Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
+            context.packageManager.canRequestPackageInstalls()
+        val infoNow = _updateInfo.value
+        if (infoNow.isUpdateAvailable && (!auto || !canInstallSilently) && !infoNow.readyToInstall) {
+            showDialog()
+        }
     }
 
     private fun maybeAutoUpdate() {
@@ -494,8 +506,10 @@ class AppUpdateManager @Inject constructor(
         val canInstall = Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
             context.packageManager.canRequestPackageInstalls()
         if (!canInstall) {
-            // Cannot install silently yet. Stay quiet (no popup): the user can
-            // install manually from About → Update (consent handoff lives there).
+            // Cannot install silently yet: surface the FORCED dialog — its
+            // Update button opens the consent screen ("install unknown apps")
+            // and the dialog stays until the update is installed.
+            showDialog()
             return
         }
         if (autoInstallInFlight) return
