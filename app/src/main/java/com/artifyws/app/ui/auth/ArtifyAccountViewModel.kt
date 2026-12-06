@@ -74,13 +74,14 @@ class ArtifyAccountViewModel @Inject constructor(
                 if (pending == null) return@collect
                 callback.consume(pending.code)
                 val result = runCatching {
-                    // Cold Render instances can take 50s+ to wake; never let
-                    // the spinner run forever — time out with a clear message.
+                    // Bounded wait sized for a sleeping free-tier host (~50s
+                    // wake): never spin forever, but give the first attempt a
+                    // real chance before asking for a retry.
                     when (pending.provider) {
                         com.artifyws.app.data.auth.ArtifyAuthProvider.GOOGLE ->
-                            kotlinx.coroutines.withTimeoutOrNull(25_000L) { api.googleExchange(pending.code) }
+                            kotlinx.coroutines.withTimeoutOrNull(70_000L) { api.googleExchange(pending.code) }
                         com.artifyws.app.data.auth.ArtifyAuthProvider.DISCORD ->
-                            kotlinx.coroutines.withTimeoutOrNull(25_000L) { api.discordExchange(pending.code) }
+                            kotlinx.coroutines.withTimeoutOrNull(70_000L) { api.discordExchange(pending.code) }
                     } ?: error("Sign-in took too long — the service may be waking up. Please try again.")
                 }
                 result.onSuccess { completeLogin(it) }
@@ -113,9 +114,14 @@ class ArtifyAccountViewModel @Inject constructor(
             val request = androidx.credentials.GetCredentialRequest.Builder()
                 .addCredentialOption(option)
                 .build()
-            val response = androidx.credentials.CredentialManager
-                .create(context)
-                .getCredential(context, request)
+            // Bound the system account picker: if Google Play services stalls
+            // (no dialog, silent update, etc.) we must NOT spin forever —
+            // fall back to the browser flow instead.
+            val response = kotlinx.coroutines.withTimeoutOrNull(30_000L) {
+                androidx.credentials.CredentialManager
+                    .create(context)
+                    .getCredential(context, request)
+            } ?: return@runCatching null
             val credential = response.credential
             when (credential) {
                 is androidx.credentials.CustomCredential ->
@@ -127,8 +133,10 @@ class ArtifyAccountViewModel @Inject constructor(
         }.getOrNull()
 
         if (!nativeToken.isNullOrBlank()) {
-            // Same guard as the browser path: bounded wait + clear retry message.
-            val nativeResult = kotlinx.coroutines.withTimeoutOrNull(25_000L) { api.googleNative(nativeToken) }
+            // Bounded wait sized for a sleeping free-tier host (~50s wake) so
+            // the first attempt usually completes instead of bouncing the
+            // user to a manual retry.
+            val nativeResult = kotlinx.coroutines.withTimeoutOrNull(70_000L) { api.googleNative(nativeToken) }
                 ?: error("Sign-in took too long — the service may be waking up. Please try again.")
             completeLogin(nativeResult)
             return@runRequest
