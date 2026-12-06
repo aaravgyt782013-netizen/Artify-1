@@ -582,7 +582,7 @@ async function ensureApkBlobsTable() {
 const APK_MAX_BYTES = 90 * 1024 * 1024;
 // 64 KB per request: small enough that no proxy, load balancer, or captive
 // portal in the wild can reject the body as "payload too large".
-const APK_UPLOAD_CHUNK_BYTES = 64 * 1024;
+const APK_UPLOAD_CHUNK_BYTES = 512 * 1024;
 
 function apkFilenameFrom(headerValue: unknown): string {
   return (
