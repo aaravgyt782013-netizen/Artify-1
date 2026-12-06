@@ -525,6 +525,26 @@ internal fun MiniPlayer(
                             )
                         }
                         // Inner controls sit plain on the glass card (no nested glass).
+                        // X in the circled gap: cancel the mini player AND stop
+                        // the music (onClose is stopAndClear in PlayerHost).
+                        Surface(
+                            onClick = onClose,
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.errorContainer,
+                            contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                            modifier = Modifier
+                                .padding(start = 4.dp)
+                                .size(38.dp)
+                                .collapseScale(0.85f, compactProgress),
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    Icons.Rounded.Close,
+                                    contentDescription = "Close mini player and stop music",
+                                    modifier = Modifier.size(22.dp),
+                                )
+                            }
+                        }
                         Surface(
                             onClick = onToggle,
                             shape = CircleShape,
@@ -564,26 +584,6 @@ internal fun MiniPlayer(
                                 contentDescription = "Next",
                                 modifier = Modifier.size(24.dp),
                             )
-                        }
-                        // Trailing end: prominent X cancels the mini player AND
-                        // stops the music (onClose is stopAndClear in PlayerHost).
-                        Surface(
-                            onClick = onClose,
-                            shape = CircleShape,
-                            color = MaterialTheme.colorScheme.errorContainer,
-                            contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                            modifier = Modifier
-                                .padding(start = 8.dp)
-                                .size(38.dp)
-                                .collapseScale(0.85f, compactProgress),
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    Icons.Rounded.Close,
-                                    contentDescription = "Close mini player and stop music",
-                                    modifier = Modifier.size(22.dp),
-                                )
-                            }
                         }
                     }
                     MiniPlayerProgress(progressState)
@@ -669,6 +669,24 @@ internal fun MiniPlayer(
                         )
                     }
 
+                    // X in the circled gap (same spot as the glass layout).
+                    Surface(
+                        onClick = onClose,
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.errorContainer,
+                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                        modifier = Modifier
+                            .padding(start = 4.dp)
+                            .size(38.dp)
+                            .collapseScale(0.9f, compactProgress),
+                    ) {
+                        Icon(
+                            Icons.Rounded.Close,
+                            contentDescription = "Close mini player and stop music",
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+
                     // Solid vibrant play/pause button matching the theme primary color
                     Surface(
                         onClick = onToggle,
@@ -710,23 +728,6 @@ internal fun MiniPlayer(
                             Icons.Rounded.SkipNext,
                             contentDescription = "Next",
                             modifier = Modifier.size(24.dp),
-                        )
-                    }
-                    // Trailing X: cancel the mini player AND stop the music.
-                    Surface(
-                        onClick = onClose,
-                        shape = CircleShape,
-                        color = MaterialTheme.colorScheme.errorContainer,
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                        modifier = Modifier
-                            .padding(start = 6.dp)
-                            .size(38.dp)
-                            .collapseScale(0.9f, compactProgress),
-                    ) {
-                        Icon(
-                            Icons.Rounded.Close,
-                            contentDescription = "Close mini player and stop music",
-                            modifier = Modifier.size(22.dp),
                         )
                     }
                 }

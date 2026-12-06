@@ -193,7 +193,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -522,11 +521,62 @@ internal fun AboutCard(
     autoUpdated: Boolean = false,
 ) {
     val context = LocalContext.current
+    // Minecraft advancement: tap the logo a few times to unlock it.
+    var logoTaps by remember { mutableIntStateOf(0) }
+    var showAdvancement by remember { mutableStateOf(false) }
+    LaunchedEffect(showAdvancement) {
+        if (showAdvancement) {
+            kotlinx.coroutines.delay(2_600L)
+            showAdvancement = false
+        }
+    }
     Card(
         shape = CardOuterShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         modifier = Modifier.fillMaxWidth(),
     ) {
+        Box(Modifier.fillMaxWidth()) {
+        if (showAdvancement) {
+            // Minecraft "Advancement made!" toast: dark plaque, yellow title,
+            // a tiny grass-block icon, slides in top-center of the card.
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = Color(0xFF212121),
+                border = androidx.compose.foundation.BorderStroke(2.dp, Color(0xFF555555)),
+                shadowElevation = 6.dp,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = 10.dp),
+            ) {
+                Row(
+                    Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Column(
+                        Modifier
+                            .size(30.dp)
+                            .clip(RoundedCornerShape(4.dp)),
+                    ) {
+                        Box(Modifier.weight(1f).fillMaxWidth().background(Color(0xFF7CBD4C)))
+                        Box(Modifier.weight(1f).fillMaxWidth().background(Color(0xFF79553A)))
+                    }
+                    Column {
+                        Text(
+                            "Advancement made!",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFFFFFF55),
+                        )
+                        Text(
+                            "Welcome to the craft",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.White,
+                        )
+                    }
+                }
+            }
+        }
         Column(
             Modifier.fillMaxWidth().padding(vertical = 28.dp, horizontal = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -544,7 +594,11 @@ internal fun AboutCard(
                     // background color + the bars vector, both plain
                     // resources) reproduces it exactly without touching the
                     // adaptive icon resource at all.
-                    .background(colorResource(appIcon.backgroundRes)),
+                    .background(colorResource(appIcon.backgroundRes))
+                    .clickable {
+                        logoTaps++
+                        if (logoTaps % 3 == 0) showAdvancement = true
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -603,6 +657,7 @@ internal fun AboutCard(
                     contentDescription = "India",
                 )
             }
+        }
         }
     }
 }
