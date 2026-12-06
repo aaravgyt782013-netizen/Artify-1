@@ -48,7 +48,7 @@ class ArtifyAuthApi @Inject constructor(
         request("GET", "auth/admin/audit?limit=$limit", token)
 
     /**
-     * Uploads a release APK to the auth API in 256 KB chunks (a single
+     * Uploads a release APK to the auth API in 64 KB chunks (a single
      * multi-megabyte request OOMs the server and fails with 502; chunks with
      * retries survive flaky mobile networks). The server reassembles, hashes,
      * keeps the two newest uploads, and returns {url, sha256, size} — the URL
@@ -68,7 +68,7 @@ class ArtifyAuthApi @Inject constructor(
         )
         val id = init.optString("id")
         check(id.isNotBlank()) { "The server did not start the upload session." }
-        val chunkSize = init.optInt("chunkSize", 256 * 1024).coerceIn(64 * 1024, 256 * 1024)
+        val chunkSize = init.optInt("chunkSize", 64 * 1024).coerceIn(32 * 1024, 256 * 1024)
         val chunkCount = init.optInt("chunkCount", (bytes.size + chunkSize - 1) / chunkSize)
         var lastReported = -10
         for (index in 0 until chunkCount) {

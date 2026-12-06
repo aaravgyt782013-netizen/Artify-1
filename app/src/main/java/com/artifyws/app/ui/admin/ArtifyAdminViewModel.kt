@@ -261,8 +261,20 @@ class ArtifyAdminViewModel @Inject constructor(
     }
 
     fun publishApkUpdate(version: String, notes: String, auto: Boolean, apk: ByteArray, fileName: String) = adminAction {
-        val uploaded = api.adminUploadApk(token(), apk, fileName) { percent ->
-            _state.value = _state.value.copy(notice = "Uploading APK… $percent%")
+        val uploaded = runCatching {
+            api.adminUploadApk(token(), apk, fileName) { percent ->
+                _state.value = _state.value.copy(notice = "Uploading APK… $percent%")
+            }
+        }.getOrElse { error ->
+            // Make upload failures actionable instead of a bare HTTP code.
+            val raw = error.message.orEmpty()
+            val hint = when {
+                raw.contains("413") || raw.contains("payload", ignoreCase = true) || raw.contains("too large", ignoreCase = true) ->
+                    " — this Artify build is outdated for publishing. Install the newest APK and publish from it."
+                raw.contains("502") || raw.contains("503") -> " — the server was busy, try again."
+                else -> ""
+            }
+            throw IllegalStateException("APK upload failed$hint", error)
         }
         val url = uploaded.optString("url")
         check(url.startsWith("https://")) { "The upload did not return a download URL." }
