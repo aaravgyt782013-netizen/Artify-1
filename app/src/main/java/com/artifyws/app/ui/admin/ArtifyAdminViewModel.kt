@@ -76,6 +76,7 @@ data class AdminUiState(
 class ArtifyAdminViewModel @Inject constructor(
     private val api: ArtifyAuthApi,
     private val sessionStore: ArtifySessionStore,
+    private val remoteConfigRepository: com.artifyws.app.data.admin.RemoteConfigRepository,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(AdminUiState())
@@ -400,6 +401,10 @@ class ArtifyAdminViewModel @Inject constructor(
                     _state.value = _state.value.copy(loading = false, notice = message)
                     refreshStats()
                     publishConfigState()
+                    // Apply every admin change on THIS device immediately
+                    // (theme publish, overrides, announcements); other open
+                    // apps pick it up within seconds via live refresh.
+                    runCatching { remoteConfigRepository.refresh(sessionStore.token()) }
                 }
                 .onFailure { _state.value = _state.value.copy(loading = false, error = it.message ?: "Action failed.") }
         }
