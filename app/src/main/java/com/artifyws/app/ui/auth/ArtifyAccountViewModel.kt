@@ -189,6 +189,9 @@ class ArtifyAccountViewModel @Inject constructor(
                     if (failure.message == "Please sign in again.") {
                         sessionStore.clear()
                         _profile.value = null
+                        // Remote revocation (admin "sign out everywhere" or
+                        // session expiry): this device is locked to login too.
+                        runCatching { sessionPreferences.setForceAccountLogin(true) }
                     } else if (showError) {
                         showError(failure)
                     }
@@ -213,7 +216,11 @@ class ArtifyAccountViewModel @Inject constructor(
         sessionStore.clear()
         _profile.value = null
         _state.value = ArtifyAccountUiState(message = "Signed out.")
-        viewModelScope.launch { runCatching { sessionPreferences.exitGuestMode() } }
+        viewModelScope.launch {
+            runCatching { sessionPreferences.exitGuestMode() }
+            // Lock the app to the login screen until the next account login.
+            runCatching { sessionPreferences.setForceAccountLogin(true) }
+        }
     }
 
     fun dismissMessage() {
@@ -266,6 +273,7 @@ class ArtifyAccountViewModel @Inject constructor(
                     sessionStore.clear()
                     _profile.value = null
                     _state.value = ArtifyAccountUiState()
+                    runCatching { sessionPreferences.setForceAccountLogin(true) }
                     onSignedOut()
                 }
                 .onFailure { showError(it) }
@@ -327,6 +335,8 @@ class ArtifyAccountViewModel @Inject constructor(
         sessionStore.save(token, user.optString("email"), user.optString("display_name"))
         sessionStore.saveProfile(user.toString())
         _profile.value = runCatching { user.toProfile() }.getOrNull()
+        // Successful account login releases the forced-login lock.
+        runCatching { sessionPreferences.setForceAccountLogin(false) }
         // Existing onboarding gate accepts an account-backed session as an onboarded state.
         sessionPreferences.enterGuestMode()
         _state.value = ArtifyAccountUiState(signedIn = true, message = "Signed in successfully.")

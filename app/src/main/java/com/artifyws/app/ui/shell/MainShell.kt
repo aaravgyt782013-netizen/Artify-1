@@ -190,10 +190,14 @@ class MainShellViewModel @Inject constructor(
     val settingsPreferences: com.artifyws.app.data.local.SettingsPreferences,
     val remoteConfigRepository: com.artifyws.app.data.admin.RemoteConfigRepository,
     val sessionStore: com.artifyws.app.data.auth.ArtifySessionStore,
+    val sessionPreferences: com.artifyws.app.data.local.SessionPreferences,
 ) : ViewModel() {
     val updateInfo = appUpdateManager.updateInfo
     val ytConnection = ytAuthManager.connection
     val settings = settingsPreferences.settings
+
+    /** True while the app must stay locked to the login screen. */
+    val forceAccountLogin = sessionPreferences.forceAccountLogin
 
     init {
         // Track the GitHub repository on every launch of the shell: silently
@@ -298,9 +302,20 @@ fun MainShell(
     /** True once Home is the only screen showing; false while a page covers it or slides over it. */
     isCurrent: () -> Boolean = { true },
     mainShellViewModel: MainShellViewModel = hiltViewModel(),
+    /** Fired when the account session ends remotely while the shell is open. */
+    onForcedSignOut: () -> Unit = {},
 ) {
     val tabs = MainTab.entries
     val pagerState = rememberPagerState(pageCount = { tabs.size })
+
+    // In-session lock: if the account is signed out while the shell is open
+    // (admin "sign out everywhere", remote revocation, expiry), jump to the
+    // login screen immediately and stay there until the user signs in again.
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        mainShellViewModel.forceAccountLogin.collect { forced ->
+            if (forced) onForcedSignOut()
+        }
+    }
     val feedTapEvents = remember { kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current

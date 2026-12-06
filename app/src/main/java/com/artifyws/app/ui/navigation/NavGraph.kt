@@ -1,3 +1,5 @@
+@file:OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+
 package com.artifyws.app.ui.navigation
 
 import androidx.compose.animation.fadeIn
@@ -59,6 +61,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
@@ -96,22 +99,31 @@ class LaunchGateViewModel @Inject constructor(
 
     val gateTarget: kotlinx.coroutines.flow.StateFlow<GateTarget> =
         kotlinx.coroutines.flow.combine(
-            authRepository.authState,
-            sessionPreferences.session,
-            sessionPreferences.guestMode,
             ytAuthManager.connection,
             settingsPreferences.settings.map { it.enabledHttpAddons.isNotEmpty() }.distinctUntilChanged(),
-        ) { authState, session, guestMode, ytConnection, hasAddon ->
-            when {
-                !session.isLoaded || authState is AuthState.Unknown -> GateTarget.Loading
-                authState is AuthState.SignedIn || guestMode || ytConnection.isConnected || hasAddon -> GateTarget.MainShell
-                else -> GateTarget.Login
-            }
-        }.stateIn(
-            scope = viewModelScope,
-            started = kotlinx.coroutines.flow.SharingStarted.WhileSubscribed(5_000),
-            initialValue = GateTarget.Loading,
-        )
+        ) { ytConnection, hasAddon -> ytConnection to hasAddon }
+            .flatMapLatest { aux ->
+                kotlinx.coroutines.flow.combine(
+                    authRepository.authState,
+                    sessionPreferences.session,
+                    sessionPreferences.guestMode,
+                    sessionPreferences.forceAccountLogin,
+                ) { authState, session, guestMode, forceAccountLogin ->
+                    when {
+                        !session.isLoaded || authState is AuthState.Unknown -> GateTarget.Loading
+                        // A signed-out account locks the app to the login
+                        // screen until the next successful sign-in — the
+                        // guest/YouTube/addon fallbacks must not override it.
+                        forceAccountLogin -> GateTarget.Login
+                        authState is AuthState.SignedIn || guestMode || aux.first.isConnected || aux.second -> GateTarget.MainShell
+                        else -> GateTarget.Login
+                    }
+                }
+            }.stateIn(
+                scope = viewModelScope,
+                started = kotlinx.coroutines.flow.SharingStarted.WhileSubscribed(5_000),
+                initialValue = GateTarget.Loading,
+            )
 }
 
 private var lastPopTimeMs = 0L
@@ -282,6 +294,12 @@ private fun KeptShell(
                 },
                 onOpenYouTubeLogin = {
                     navController.navigate(Screen.YouTubeLogin.route)
+                },
+                onForcedSignOut = {
+                    navController.navigate(Screen.Login.route) {
+                        popUpTo(Screen.MainShell.route) { inclusive = true }
+                        launchSingleTop = true
+                    }
                 },
                 onReturnToHome = {
                     if (navController.currentDestination?.route != Screen.MainShell.route) {
