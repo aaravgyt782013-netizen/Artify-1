@@ -119,7 +119,7 @@ class SessionPreferences @Inject constructor(
     }
 
     suspend fun suspensionNotice(): String? =
-        dataStore.data.map { p -> p.readSafely(Keys.SUSPENSION_NOTICE) }.firstOrNull()
+        dataStore.data.map { p -> p.readSafely(Keys.SUSPENSION_NOTICE) }.first()
 
     /** Enter account-free guest mode, clearing any stale Last.fm identity. */
     suspend fun enterGuestMode() {
