@@ -700,6 +700,52 @@ async function serveApkBlob(req: VercelRequest, res: VercelResponse, id: string)
   return res.end();
 }
 
+// ---- Account data sync (Spotify-like) --------------------------------------
+// The app stores its playlists (including Liked Songs), display name and
+// appearance settings as ONE JSON document per account. On login the app
+// pulls it; on every local change it pushes (debounced). Uninstalling or
+// switching phones no longer loses data: it lives with the account.
+
+let userDataTableReady = false;
+async function ensureUserDataTable() {
+  if (userDataTableReady) return;
+  await db()`CREATE TABLE IF NOT EXISTS artify_user_data (
+    user_id TEXT PRIMARY KEY,
+    data TEXT NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`;
+  userDataTableReady = true;
+}
+
+const USER_DATA_MAX_BYTES = 4 * 1024 * 1024;
+
+async function userDataGet(req: VercelRequest, res: VercelResponse) {
+  await ensureUserDataTable();
+  const user = await authenticatedUser(req);
+  const rows = (await db()`SELECT data, updated_at FROM artify_user_data WHERE user_id = ${user.id} LIMIT 1`) as unknown as Array<{ data: string; updated_at: string }>;
+  const row = rows[0];
+  if (!row) return json(res, 200, { data: null, updatedAt: null });
+  let parsed: unknown = null;
+  try { parsed = JSON.parse(row.data); } catch { parsed = null; }
+  return json(res, 200, { data: parsed, updatedAt: row.updated_at });
+}
+
+async function userDataPut(req: VercelRequest, res: VercelResponse) {
+  await ensureUserDataTable();
+  const user = await authenticatedUser(req);
+  const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : ((req.body ?? {}) as Record<string, unknown>);
+  const payload = body.data;
+  if (typeof payload !== "object" || payload === null || Array.isArray(payload))
+    return json(res, 400, { error: "data must be a JSON object." });
+  const serialized = JSON.stringify(payload);
+  if (serialized.length > USER_DATA_MAX_BYTES)
+    return json(res, 413, { error: "Account data too large (max 4 MB)." });
+  await db()`INSERT INTO artify_user_data (user_id, data, updated_at)
+    VALUES (${user.id}, ${serialized}, now())
+    ON CONFLICT (user_id) DO UPDATE SET data = EXCLUDED.data, updated_at = now()`;
+  return json(res, 200, { ok: true, updatedAt: new Date().toISOString() });
+}
+
 // Public, read-only: the app fetches this on launch to apply admin-published
 // configuration (theme colors, announcement, update override). Returns only
 // the three published keys, never admin metadata.
@@ -1412,6 +1458,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (route === "auth/admin/apk/chunk" && req.method === "POST") return await adminApkUploadChunk(req, res);
     if (route === "auth/admin/apk/finalize" && req.method === "POST") return await adminApkUploadFinalize(req, res);
     if (route.startsWith("auth/admin/apk/") && req.method === "GET") return await serveApkBlob(req, res, route.slice("auth/admin/apk/".length));
+    if (route === "user/data" && req.method === "GET") return await userDataGet(req, res);
+    if (route === "user/data" && req.method === "POST") return await userDataPut(req, res);
     if (route === "auth/me" && req.method === "GET") {
       await ensureProfileColumns();
       const user = await authenticatedUser(req);
