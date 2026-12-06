@@ -373,7 +373,7 @@ private fun OverviewTab(state: AdminUiState, onGoToTab: (Int) -> Unit) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Quick actions", style = MaterialTheme.typography.titleMedium)
+        com.artifyws.app.ui.common.BrandSectionHeader("Quick actions")
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(quickActions) { action ->
                 Surface(
@@ -397,7 +397,7 @@ private fun OverviewTab(state: AdminUiState, onGoToTab: (Int) -> Unit) {
                 }
             }
         }
-        Text("At a glance", style = MaterialTheme.typography.titleMedium)
+        com.artifyws.app.ui.common.BrandSectionHeader("At a glance")
         stats.chunked(2).forEach { pair ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 pair.forEach { stat -> StatCard(stat.label, stat.value, stat.accent, stat.icon) }
