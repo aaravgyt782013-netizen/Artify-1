@@ -13,6 +13,7 @@ import javax.inject.Singleton
 @Singleton
 class ArtifyAuthApi @Inject constructor(
     private val client: OkHttpClient,
+    private val authEvents: com.artifyws.app.data.auth.AuthEvents,
 ) {
     suspend fun discordStart(): JSONObject = request("GET", "auth/discord/start")
 
@@ -200,7 +201,13 @@ class ArtifyAuthApi @Inject constructor(
                 val raw = response.body?.string().orEmpty()
                 val payload = runCatching { JSONObject(raw) }.getOrElse { JSONObject() }
                 if (!response.isSuccessful) {
-                    throw IllegalStateException(payload.optString("error").ifBlank { "Aaravune sign-in failed (${response.code})." })
+                    val serverError = payload.optString("error")
+                    // Account suspended: raise the account event so the app
+                    // signs out and locks to the login screen with the reason.
+                    if (response.code == 403 && serverError.contains("suspend", ignoreCase = true)) {
+                        authEvents.reportSuspended(serverError)
+                    }
+                    throw IllegalStateException(serverError.ifBlank { "Aaravune sign-in failed (${response.code})." })
                 }
                 payload
             }

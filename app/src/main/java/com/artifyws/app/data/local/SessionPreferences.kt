@@ -43,6 +43,7 @@ class SessionPreferences @Inject constructor(
         val USERNAME = stringPreferencesKey("lw_username")
         val GUEST_MODE = booleanPreferencesKey("lw_guest_mode")
         val FORCE_ACCOUNT_LOGIN = booleanPreferencesKey("lw_force_account_login")
+        val SUSPENSION_NOTICE = stringPreferencesKey("lw_suspension_notice")
     }
 
     val session: StateFlow<SessionData> = dataStore.data
@@ -108,6 +109,17 @@ class SessionPreferences @Inject constructor(
     suspend fun setForceAccountLogin(enabled: Boolean) {
         dataStore.edit { it[Keys.FORCE_ACCOUNT_LOGIN] = enabled }
     }
+
+    /** Reason shown on the login screen after a suspension; cleared on next sign-in. */
+    suspend fun setSuspensionNotice(message: String?) {
+        dataStore.edit {
+            if (message.isNullOrBlank()) it.remove(Keys.SUSPENSION_NOTICE)
+            else it[Keys.SUSPENSION_NOTICE] = message.take(300)
+        }
+    }
+
+    suspend fun suspensionNotice(): String? =
+        dataStore.data.map { p -> p.readSafely(Keys.SUSPENSION_NOTICE) }.firstOrNull()
 
     /** Enter account-free guest mode, clearing any stale Last.fm identity. */
     suspend fun enterGuestMode() {
