@@ -48,12 +48,10 @@ class ArtifyAuthApi @Inject constructor(
         request("GET", "auth/admin/audit?limit=$limit", token)
 
     /**
-     * Uploads a release APK to the auth API in 64 KB chunks (a single
-     * multi-megabyte request OOMs the server and fails with 502; chunks with
-     * retries survive flaky mobile networks). The server reassembles, hashes,
-     * keeps the two newest uploads, and returns {url, sha256, size} — the URL
-     * goes into update_override, the SHA-256 is verified before installing.
-     * [onProgress] reports 0..100 during the chunk loop.
+     * Uploads a release APK to the auth API in 512 KB chunks with hard
+     * timeouts, retry (only on recoverable errors), and per-chunk progress.
+     * Returns {url, sha256, size} — the URL goes into update_override and the
+     * SHA-256 is verified before installing. [onProgress] reports 0..100.
      */
     suspend fun adminUploadApk(
         token: String,
@@ -62,53 +60,58 @@ class ArtifyAuthApi @Inject constructor(
         onProgress: (suspend (Int) -> Unit)? = null,
     ): JSONObject = withContext(Dispatchers.IO) {
         check(bytes.isNotEmpty()) { "The selected APK file is empty." }
+        onProgress?.invoke(0)
         val init = request(
             "POST", "auth/admin/apk/init", token,
             JSONObject().put("filename", fileName).put("size", bytes.size),
         )
         val id = init.optString("id")
         check(id.isNotBlank()) { "The server did not start the upload session." }
-        val chunkSize = init.optInt("chunkSize", 64 * 1024).coerceIn(32 * 1024, 256 * 1024)
+        val chunkSize = init.optInt("chunkSize", 512 * 1024).coerceIn(256 * 1024, 768 * 1024)
         val chunkCount = init.optInt("chunkCount", (bytes.size + chunkSize - 1) / chunkSize)
-        var lastReported = -10
         for (index in 0 until chunkCount) {
             val from = index * chunkSize
             val to = minOf(bytes.size, from + chunkSize)
             postChunkWithRetry(token, "auth/admin/apk/chunk?id=$id&index=$index", bytes.copyOfRange(from, to))
-            if (onProgress != null) {
-                val progress = ((index + 1) * 100) / chunkCount
-                if (progress >= lastReported + 10 || progress == 100) {
-                    lastReported = progress
-                    onProgress(progress)
-                }
-            }
+            onProgress?.invoke(((index + 1) * 100) / chunkCount)
         }
         request("POST", "auth/admin/apk/finalize", token, JSONObject().put("id", id))
     }
 
-    /** One chunk with up to 3 attempts (mobile networks drop requests). */
+    /**
+     * One chunk, up to 4 attempts. Timeouts are HARD (45 s cap per request) so
+     * a dead connection can never make the upload look stuck. Definitive
+     * client errors (400/404/409/413) fail immediately with the server's
+     * message; only network errors, 5xx and 429 are retried.
+     */
     private suspend fun postChunkWithRetry(token: String, pathWithQuery: String, chunk: ByteArray) {
         var lastError: Exception? = null
-        repeat(3) { attempt ->
+        repeat(4) { attempt ->
             try {
                 val builder = Request.Builder()
                     .url("${BASE_URL}$pathWithQuery")
                     .header("Authorization", "Bearer $token")
                     .post(chunk.toRequestBody("application/octet-stream".toMediaType()))
-                uploadClient.newCall(builder.build()).execute().use { response ->
+                chunkClient.newCall(builder.build()).execute().use { response ->
                     val raw = response.body?.string().orEmpty()
                     val payload = runCatching { JSONObject(raw) }.getOrElse { JSONObject() }
-                    if (!response.isSuccessful) {
-                        throw IllegalStateException(payload.optString("error").ifBlank { "APK chunk upload failed (${response.code})." })
+                    when {
+                        response.isSuccessful -> return
+                        response.code in listOf(400, 404, 409, 413) ->
+                            throw IllegalStateException(
+                                payload.optString("error").ifBlank { "Upload rejected (${response.code})." },
+                            )
+                        else -> throw java.io.IOException("HTTP ${response.code}: ${payload.optString("error")}")
                     }
                 }
-                return
+            } catch (error: IllegalStateException) {
+                throw error // definitive rejection — retrying cannot help
             } catch (error: Exception) {
                 lastError = error
-                if (attempt < 2) kotlinx.coroutines.delay(1_500L * (attempt + 1))
+                if (attempt < 3) kotlinx.coroutines.delay(1_000L shl attempt)
             }
         }
-        throw lastError ?: IllegalStateException("APK chunk upload failed.")
+        throw lastError ?: java.io.IOException("APK chunk upload failed after retries.")
     }
 
     suspend fun adminSetConfig(token: String, key: String, value: JSONObject) =
@@ -218,11 +221,13 @@ class ArtifyAuthApi @Inject constructor(
         .readTimeout(75, java.util.concurrent.TimeUnit.SECONDS)
         .build()
 
-    // APK uploads are tens of MB on mobile data: long write window, no overall cap.
-    private val uploadClient: OkHttpClient = client.newBuilder()
-        .connectTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
-        .writeTimeout(10, java.util.concurrent.TimeUnit.MINUTES)
-        .readTimeout(2, java.util.concurrent.TimeUnit.MINUTES)
-        .callTimeout(0, java.util.concurrent.TimeUnit.SECONDS)
+    // APK uploads are tens of MB on mobile data. Each chunk request is HARD
+    // CAPPED at 45 s total so a hung connection can never make the upload sit
+    // at 0% — the retry loop moves on or fails with a clear error instead.
+    private val chunkClient: OkHttpClient = client.newBuilder()
+        .connectTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
+        .writeTimeout(40, java.util.concurrent.TimeUnit.SECONDS)
+        .readTimeout(45, java.util.concurrent.TimeUnit.SECONDS)
+        .callTimeout(45, java.util.concurrent.TimeUnit.SECONDS)
         .build()
 }

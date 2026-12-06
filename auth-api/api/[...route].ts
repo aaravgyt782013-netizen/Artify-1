@@ -625,19 +625,23 @@ async function adminApkUploadChunk(req: VercelRequest, res: VercelResponse) {
   const index = Math.round(Number(req.query.index ?? -1));
   if (!/^[0-9a-fA-F-]{10,40}$/.test(id)) return json(res, 400, { error: "Bad upload id." });
   const sql = db();
-  const sessions = (await sql`SELECT chunk_count, complete FROM artify_apk_uploads WHERE id = ${id} LIMIT 1`) as unknown as Array<{ chunk_count: number; complete: boolean }>;
+  const sessions = (await sql`SELECT size_bytes, chunk_size, chunk_count, complete FROM artify_apk_uploads WHERE id = ${id} LIMIT 1`) as unknown as Array<{ size_bytes: number; chunk_size: number; chunk_count: number; complete: boolean }>;
   const session = sessions[0];
   if (!session) return json(res, 404, { error: "Upload session not found (expired). Start again." });
   if (session.complete) return json(res, 409, { error: "Upload already finalized." });
-  if (!Number.isInteger(index) || index < 0 || index >= session.chunk_count)
-    return json(res, 400, { error: `index must be 0..${session.chunk_count - 1}.` });
+  // Tolerant index bound: accept any chunk size the client chose (older app
+  // builds sent 64 KB, current ones 512 KB) — finalize assembles whatever
+  // arrived, in order.
+  const maxIndex = Math.ceil(session.size_bytes / (64 * 1024)) + 8;
+  if (!Number.isInteger(index) || index < 0 || index > maxIndex)
+    return json(res, 400, { error: `index out of range (max ${maxIndex}).` });
   const raw = req.body as unknown;
   let data: Buffer | null = null;
   if (Buffer.isBuffer(raw)) data = raw;
   else if (typeof raw === "string" && raw.length > 0) data = Buffer.from(raw, "base64");
   if (!data || data.length === 0) return json(res, 400, { error: "Empty chunk. Send application/octet-stream." });
-  if (data.length > APK_UPLOAD_CHUNK_BYTES + 16 * 1024)
-    return json(res, 413, { error: "Chunk too large (max 64 KB)." });
+  if (data.length > 768 * 1024 + 128 * 1024)
+    return json(res, 413, { error: "Chunk too large (max 768 KB)." });
   await sql`INSERT INTO artify_apk_chunks (upload_id, idx, data_base64)
     VALUES (${id}, ${index}, ${data.toString("base64")})
     ON CONFLICT (upload_id, idx) DO UPDATE SET data_base64 = EXCLUDED.data_base64`;
@@ -655,22 +659,28 @@ async function adminApkUploadFinalize(req: VercelRequest, res: VercelResponse) {
   const session = sessions[0];
   if (!session) return json(res, 404, { error: "Upload session not found." });
   if (session.complete) {
-    return json(res, 200, { url: apkDownloadUrl(req, id), sha256: (await sql`SELECT sha256 FROM artify_apk_uploads WHERE id = ${id}`)[0].sha256, size: session.size_bytes, filename: session.filename });
+    const rowsFinal = (await sql`SELECT sha256 FROM artify_apk_uploads WHERE id = ${id}`) as unknown as Array<{ sha256: string }>;
+    return json(res, 200, { url: apkDownloadUrl(req, id), sha256: rowsFinal[0]?.sha256 ?? "", size: session.size_bytes, filename: session.filename });
   }
   const counts = (await sql`SELECT COUNT(*)::int AS n FROM artify_apk_chunks WHERE upload_id = ${id}`) as unknown as Array<{ n: number }>;
-  if (counts[0].n < session.chunk_count)
-    return json(res, 400, { error: `Upload incomplete: ${counts[0].n}/${session.chunk_count} chunks received. Send the missing pieces.` });
-  // Reassemble while hashing: never the whole file in memory at once.
+  const storedChunks = counts[0].n;
+  if (storedChunks === 0)
+    return json(res, 400, { error: "Upload incomplete: no chunks received. Send the pieces first." });
+  // Assemble whatever arrived, in index order (client chunk size may differ
+  // from the session default — old builds sent 64 KB, new ones 512 KB).
   const hash = createHash("sha256");
-  const PAGE = 16; // 16 chunks (~4 MB) per query keeps memory flat.
-  for (let start = 0; start < session.chunk_count; start += PAGE) {
-    const end = Math.min(session.chunk_count, start + PAGE) - 1;
-    const rows = (await sql`SELECT idx, data_base64 FROM artify_apk_chunks WHERE upload_id = ${id} AND idx BETWEEN ${start} AND ${end} ORDER BY idx`) as unknown as Array<{ idx: number; data_base64: string }>;
-    if (rows.length !== end - start + 1) return json(res, 400, { error: "Missing chunks detected during assembly." });
-    for (const row of rows) hash.update(Buffer.from(row.data_base64, "base64"));
+  const PAGE = 8; // 8 chunks per query keeps memory flat regardless of chunk size.
+  let assembled = 0;
+  for (let start = 0; start < storedChunks; start += PAGE) {
+    const end = start + PAGE - 1;
+    const rows = (await sql`SELECT idx, data_base64 FROM artify_apk_chunks WHERE upload_id = ${id} ORDER BY idx LIMIT ${PAGE} OFFSET ${start}`) as unknown as Array<{ idx: number; data_base64: string }>;
+    for (const row of rows) {
+      hash.update(Buffer.from(row.data_base64, "base64"));
+      assembled++;
+    }
   }
   const sha256 = hash.digest("hex");
-  await sql`UPDATE artify_apk_uploads SET complete = true, sha256 = ${sha256} WHERE id = ${id}`;
+  await sql`UPDATE artify_apk_uploads SET complete = true, sha256 = ${sha256}, chunk_count = ${storedChunks} WHERE id = ${id}`;
   // Keep only the two newest completed uploads (each is a full APK).
   await sql`DELETE FROM artify_apk_chunks WHERE upload_id IN (SELECT id FROM artify_apk_uploads WHERE complete = true AND id NOT IN (SELECT id FROM artify_apk_uploads WHERE complete = true ORDER BY created_at DESC LIMIT 2))`;
   await sql`DELETE FROM artify_apk_uploads WHERE complete = true AND id NOT IN (SELECT id FROM artify_apk_uploads WHERE complete = true ORDER BY created_at DESC LIMIT 2)`;
