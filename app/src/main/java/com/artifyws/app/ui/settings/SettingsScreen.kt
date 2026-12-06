@@ -1395,6 +1395,33 @@ fun SettingsScreen(
                     }
                 }
             }
+
+                        item {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    SettingsGroup(rowCount = 2) { index, position ->
+                        when (index) {
+                            0 -> SettingsActionCard(
+                                icon = Icons.Rounded.Lyrics,
+                                iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
+                                title = stringResource(R.string.settings_lyrics_settings),
+                                subtitle = stringResource(R.string.settings_lyrics_settings_sub),
+                                onClick = { activeTab = SettingsTab.LYRICS },
+                                position = position,
+                            )
+                            else -> SettingsActionCard(
+                                icon = Icons.Rounded.PlayCircle,
+                                iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                title = stringResource(R.string.settings_now_playing_title),
+                                subtitle = stringResource(R.string.settings_now_playing_player_sub),
+                                onClick = { activeTab = SettingsTab.NOW_PLAYING },
+                                position = position,
+                            )
+                        }
+                    }
+                }
+            }
                     }
 
                     SettingsTab.LYRICS -> {
