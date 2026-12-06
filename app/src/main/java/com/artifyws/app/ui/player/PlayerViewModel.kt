@@ -468,6 +468,11 @@ class PlayerViewModel @Inject constructor(
         /** Spinner only appears when loading actually takes time; cache
          *  hits resolve well inside this window with no flash. */
         const val LOADING_SPINNER_DELAY_MS = 250L
+        /** Next-track canvas warm-up waits this long after the current track's
+         *  lookup resolves. Rapid skips cancel the job inside this window, so a
+         *  prefetch never spends network/decoder time on a track the user has
+         *  already left behind. */
+        const val CANVAS_PREFETCH_DELAY_MS = 4_000L
     }
 
     init {
