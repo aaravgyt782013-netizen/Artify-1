@@ -1083,16 +1083,18 @@ private fun UpdateTab(viewModel: ArtifyAdminViewModel) {
                 }.getOrNull()
             }
             preparing = false
+            val pickedName = loaded?.first
+            val pickedBytes = loaded?.second
             when {
-                loaded == null || loaded.second == null || loaded.second.size == 0 -> {
+                pickedBytes == null || pickedBytes.isEmpty() -> {
                     apkName = null; apkBytes = null
                     viewModel.reportAdminError("Could not read the selected file.")
                 }
-                loaded.second.size > 90 * 1024 * 1024 ->
+                pickedBytes.size > 90 * 1024 * 1024 ->
                     viewModel.reportAdminError("APK too large (max 90 MB).")
                 else -> {
-                    apkBytes = loaded.second
-                    apkName = loaded.first
+                    apkBytes = pickedBytes
+                    apkName = pickedName
                 }
             }
         }
