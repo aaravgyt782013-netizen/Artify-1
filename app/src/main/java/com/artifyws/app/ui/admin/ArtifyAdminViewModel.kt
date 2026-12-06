@@ -271,7 +271,12 @@ class ArtifyAdminViewModel @Inject constructor(
             val hint = when {
                 raw.contains("413") || raw.contains("payload", ignoreCase = true) || raw.contains("too large", ignoreCase = true) ->
                     " — this Artify build is outdated for publishing. Install the newest APK and publish from it."
-                raw.contains("502") || raw.contains("503") -> " — the server was busy, try again."
+                raw.contains("session") || raw.contains("expired") ->
+                    " — start the publish again (the upload session timed out)."
+                raw.contains("HTTP 5") || raw.contains("502") || raw.contains("503") ->
+                    " — the server was busy, try again in a minute."
+                raw.contains("timeout") || raw.contains("Timeout") ->
+                    " — your connection stalled too long. Check the network and publish again."
                 else -> ""
             }
             throw IllegalStateException("APK upload failed$hint", error)
