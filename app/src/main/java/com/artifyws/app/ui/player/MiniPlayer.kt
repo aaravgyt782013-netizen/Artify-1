@@ -584,30 +584,13 @@ internal fun MiniPlayer(
 
             Surface(
                 shape = CircleShape,
-                color = Color.Transparent,
+                color = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                 tonalElevation = 0.dp,
                 shadowElevation = 6.dp,
                 modifier = Modifier
                     .fillMaxWidth()
                     .collapseHeight(72.dp, 56.dp, compactProgress)
-                    // Premium bar treatment: vertical brand-tinted gradient
-                    // (primaryContainer → deeper) with a hairline outline so
-                    // the floating bar reads as a raised glass disc.
-                    .background(
-                        Brush.verticalGradient(
-                            listOf(
-                                MaterialTheme.colorScheme.primaryContainer,
-                                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.82f),
-                            ),
-                        ),
-                        CircleShape,
-                    )
-                    .border(
-                        0.5.dp,
-                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.10f),
-                        CircleShape,
-                    )
                     .clickable(interactionSource = barInteraction, indication = null, onClick = onExpand),
             ) {
                 Row(

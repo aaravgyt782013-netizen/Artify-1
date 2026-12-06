@@ -149,12 +149,10 @@ class ArtifyAccountViewModel @Inject constructor(
         }.getOrNull()
 
         if (!nativeToken.isNullOrBlank()) {
-            // Bounded wait sized for a sleeping free-tier host (~50s wake). The
-            // id_token is not consumed server-side, so one automatic retry is
-            // safe: if the first attempt timed out while the host was waking,
-            // the retry rides the now-awake host and succeeds.
+            // Bounded wait sized for a sleeping free-tier host (~50s wake) so
+            // the first attempt usually completes instead of bouncing the
+            // user to a manual retry.
             val nativeResult = kotlinx.coroutines.withTimeoutOrNull(70_000L) { api.googleNative(nativeToken) }
-                ?: kotlinx.coroutines.withTimeoutOrNull(70_000L) { api.googleNative(nativeToken) }
                 ?: error("Sign-in took too long — the service may be waking up. Please try again.")
             completeLogin(nativeResult)
             return@runRequest
