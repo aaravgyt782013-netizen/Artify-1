@@ -1365,46 +1365,6 @@ fun SettingsScreen(
                     SettingsTab.APPEARANCE -> {
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SectionLabel("Theme (your own colors)")
-                    Spacer(Modifier.height(10.dp))
-                    Card(
-                        shape = CardOuterShape,
-                        colors = CardDefaults.cardColors(
-                            containerColor = if (highlightedSettingId == "appearance.accent_preset") MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surfaceContainer
-                        ),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .settingHighlightGlow(
-                                isHighlighted = (highlightedSettingId == "appearance.accent_preset"),
-                                shape = CardOuterShape,
-                            ),
-                    ) {
-                        Column(Modifier.padding(20.dp)) {
-                            com.artifyws.app.ui.settings.AccentPresetGrid(
-                                currentMode = theme?.mode ?: AccentMode.MANUAL,
-                                selectedHex = theme?.accentColorHex,
-                                onPickPreset = { hex ->
-                                    if (theme?.isArtifyTheme == true) {
-                                        viewModel.setArtifyTheme(false)
-                                    }
-                                    viewModel.setManualAccent(Color(android.graphics.Color.parseColor(hex)))
-                                },
-                                onPickMono = {
-                                    if (theme?.isArtifyTheme == true) {
-                                        viewModel.setArtifyTheme(false)
-                                    }
-                                    viewModel.setAccentMode(AccentMode.MONOCHROME)
-                                },
-                                onPickCustom = viewModel::openColorWheel,
-                            )
-                        }
-                    }
-                }
-            }
-
-                        item {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     SectionLabel(stringResource(R.string.settings_section_navigation_menus))
                     SettingsGroup(rowCount = 2) { index, position ->
                         when (index) {
@@ -2683,11 +2643,6 @@ fun SettingsScreen(
         }
         }
     }
-    }
-
-    // -- Custom color wheel dialog (par 8.4) --
-    if (state.showColorWheel) {
-        ColorWheelSheet(onDismiss = viewModel::dismissColorWheel, onApply = viewModel::applyCustomColor)
     }
 
     // -- Clear-all-data confirm --

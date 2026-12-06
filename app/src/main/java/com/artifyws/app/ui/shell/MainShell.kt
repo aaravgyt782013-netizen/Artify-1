@@ -224,11 +224,12 @@ class MainShellViewModel @Inject constructor(
                 }
             }
         }
-        // Live remote config: admin-panel changes (theme, overrides, texts)
-        // reach every open app within a minute — no restart needed.
+        // Live remote config: admin-panel changes (per-email themes,
+        // overrides, announcements, texts) reach every open app within
+        // seconds — no reopen, no pull-to-refresh.
         viewModelScope.launch {
             while (true) {
-                kotlinx.coroutines.delay(60_000L)
+                kotlinx.coroutines.delay(15_000L)
                 if (sessionStore.token() != null) {
                     runCatching { remoteConfigRepository.refresh(sessionStore.token()) }
                 }
