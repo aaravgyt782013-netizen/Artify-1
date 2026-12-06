@@ -905,7 +905,9 @@ private fun LandscapeArtworkContent(
     if (canvas != null) {
         CanvasArtworkPlayer(
             canvas = canvas,
-            isPlaying = state.isPlaying,
+            // The explicit Watch-video player wins: pause the background
+            // original-video canvas while it is open.
+            isPlaying = state.isPlaying && !isVideoActive,
             contentMode = CanvasContentMode.CROP,
             alignPortraitTop = true,
             pausedForTransition = pausedForTransition,

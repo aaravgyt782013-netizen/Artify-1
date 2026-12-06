@@ -1017,10 +1017,14 @@ internal fun FullPlayer(
                         )
                     }
                     if (activeCanvas != null) {
+                        // While the explicit Watch-video player is open, the
+                        // background original-video canvas pauses — one video
+                        // streams at a time.
+                        val canvasAudible = state.isPlaying && !showSyncedVideo
                         if (isTallCanvas) {
                             CanvasArtworkPlayer(
                                 canvas = activeCanvas,
-                                isPlaying = state.isPlaying,
+                                isPlaying = canvasAudible,
                                 contentMode = CanvasContentMode.CROP,
                                 alignPortraitTop = true,
                                 bottomFade = 0f,
@@ -1039,7 +1043,7 @@ internal fun FullPlayer(
                             ) {
                                 CanvasArtworkPlayer(
                                     canvas = activeCanvas,
-                                    isPlaying = state.isPlaying,
+                                    isPlaying = canvasAudible,
                                     contentMode = CanvasContentMode.CROP,
                                     alignPortraitTop = true,
                                     bottomFade = 0.38f,
