@@ -42,6 +42,7 @@ class SessionPreferences @Inject constructor(
         val SESSION_KEY = stringPreferencesKey("lw_sessionkey")
         val USERNAME = stringPreferencesKey("lw_username")
         val GUEST_MODE = booleanPreferencesKey("lw_guest_mode")
+        val FORCE_ACCOUNT_LOGIN = booleanPreferencesKey("lw_force_account_login")
     }
 
     val session: StateFlow<SessionData> = dataStore.data
@@ -86,7 +87,27 @@ class SessionPreferences @Inject constructor(
             initialValue = false,
         )
 
+    /**
+     * Set the moment an account session ends in ANY way (manual sign-out,
+     * signed out everywhere, remote revocation) and cleared only by a
+     * successful account sign-in. While true the app is locked to the login
+     * screen — other "continue without account" fallbacks (YouTube Music
+     * connection, HTTP addons, guest mode) must not keep the user inside.
+     */
+    val forceAccountLogin: StateFlow<Boolean> = dataStore.data
+        .recoverPreferences("SessionPreferences.forceAccountLogin")
+        .map { p -> p.readSafely(Keys.FORCE_ACCOUNT_LOGIN) ?: false }
+        .stateIn(
+            scope = externalScope,
+            started = SharingStarted.Eagerly,
+            initialValue = false,
+        )
+
     val isGuestMode: Boolean get() = guestMode.value
+
+    suspend fun setForceAccountLogin(enabled: Boolean) {
+        dataStore.edit { it[Keys.FORCE_ACCOUNT_LOGIN] = enabled }
+    }
 
     /** Enter account-free guest mode, clearing any stale Last.fm identity. */
     suspend fun enterGuestMode() {
