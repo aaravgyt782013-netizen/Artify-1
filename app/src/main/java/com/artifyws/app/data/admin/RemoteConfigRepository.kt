@@ -141,6 +141,11 @@ object RemoteThemeState {
         }
     }.getOrNull()
 
+    /** True when the admin published any remote theme colors for this account. */
+    val hasOverrides: Boolean
+        get() = primary.value != null || secondary.value != null || tertiary.value != null ||
+            background.value != null || surface.value != null
+
     var primary = mutableStateOf<String?>(null)
         private set
     var secondary = mutableStateOf<String?>(null)

@@ -192,7 +192,8 @@ fun HomeScreen(
             ExpressiveHeader(
                 title = "Statistics",
                 actions = {
-                    HeaderActionIcon(Icons.Rounded.Search, "Search", onOpenSearch)
+                    // Search moved to the bottom bar tab — no top-bar icon.
+
                     IconButton(onClick = onOpenSettings) {
                         ProfileAvatar(avatarUrl = avatarUrl, modifier = Modifier.size(38.dp))
                     }

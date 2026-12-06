@@ -228,7 +228,10 @@ class ArtifyAdminViewModel @Inject constructor(
     }
 
     /** Publishes a personal theme for one account; blank color = keep global. */
-    fun publishUserTheme(email: String, colors: Map<String, String>) {
+    fun publishUserTheme(rawEmail: String, colors: Map<String, String>) {
+        // Normalize: the server matches the signed-in email case-insensitively,
+        // so publish under one canonical lowercase key.
+        val email = rawEmail.trim().lowercase()
         val value = JSONObject()
         for ((key, hex) in colors) if (hex.isNotBlank()) value.put(key, hex)
         if (value.length() == 0) {
@@ -236,12 +239,25 @@ class ArtifyAdminViewModel @Inject constructor(
         } else {
             rawUserThemes.put(email, value)
         }
-        saveConfigKey("user_themes", rawUserThemes, "Theme published for $email." )
+        saveConfigKey("user_themes", normalizedUserThemes(), "Theme published for $email.")
     }
 
-    fun removeUserTheme(email: String) {
+    fun removeUserTheme(rawEmail: String) {
+        val email = rawEmail.trim().lowercase()
         rawUserThemes.remove(email)
-        saveConfigKey("user_themes", rawUserThemes, "Personal theme removed — $email sees the default black & yellow theme again.")
+        saveConfigKey("user_themes", normalizedUserThemes(), "Personal theme removed — $email sees the default black & yellow theme again.")
+    }
+
+    /** user_themes with every key lowercased, so lookups always match. */
+    private fun normalizedUserThemes(): JSONObject {
+        val out = JSONObject()
+        val keys = rawUserThemes.keys()
+        while (keys.hasNext()) {
+            val k = keys.next()
+            val v = rawUserThemes.optJSONObject(k) ?: continue
+            out.put(k.trim().lowercase(), v)
+        }
+        return out
     }
 
     /** Global theme (every user) — per-user overrides take precedence. */
