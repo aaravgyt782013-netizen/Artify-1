@@ -115,7 +115,14 @@ class ArtifyAccountViewModel @Inject constructor(
         // system dialog and the id_token is verified by the API server-side —
         // no browser, so a "Dangerous site" interstitial can never interrupt
         // sign-in again.
-        val nativeToken = runCatching {
+        // The account picker MUST be presented from an Activity — an
+        // application context silently fails and nothing opens. Use the
+        // foreground activity when we have one; otherwise skip straight to
+        // the browser flow.
+        val activity = com.artifyws.app.util.AppVisibility.currentActivity
+        val nativeToken = if (activity == null) {
+            null
+        } else runCatching {
             val option = com.google.android.libraries.identity.googleid.GetGoogleIdOption.Builder()
                 .setServerClientId(googleWebClientId)
                 .setFilterByAuthorizedAccounts(false)
@@ -124,12 +131,12 @@ class ArtifyAccountViewModel @Inject constructor(
                 .addCredentialOption(option)
                 .build()
             // Bound the system account picker: if Google Play services stalls
-            // (no dialog, silent update, etc.) we must NOT spin forever —
-            // fall back to the browser flow instead.
-            val response = kotlinx.coroutines.withTimeoutOrNull(30_000L) {
+            // (no dialog, silent update, etc.) fall back to the browser flow
+            // quickly instead of leaving the user staring at a spinner.
+            val response = kotlinx.coroutines.withTimeoutOrNull(12_000L) {
                 androidx.credentials.CredentialManager
                     .create(context)
-                    .getCredential(context, request)
+                    .getCredential(activity, request)
             } ?: return@runCatching null
             val credential = response.credential
             when (credential) {
