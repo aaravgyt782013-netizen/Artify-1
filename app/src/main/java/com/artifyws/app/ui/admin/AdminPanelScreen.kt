@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -50,6 +51,7 @@ import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.Group
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.ManageAccounts
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Logout
 import androidx.compose.material.icons.rounded.Palette
@@ -88,6 +90,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -122,7 +125,7 @@ fun AdminPanelScreen(
 ) {
     val state by viewModel.state.collectAsState()
     var tab by remember { mutableStateOf(0) }
-    val tabs = listOf("Overview", "Users", "Texts", "Update", "Security")
+    val tabs = listOf("Overview", "Users", "Texts", "Update", "Security", "Access")
 
     Scaffold(
         topBar = {
@@ -150,6 +153,7 @@ fun AdminPanelScreen(
                     Icons.Rounded.TextFields,
                     Icons.Rounded.SystemUpdate,
                     Icons.Rounded.Key,
+                    Icons.Rounded.ManageAccounts,
                 )
                 tabs.forEachIndexed { index, label ->
                     Tab(selected = tab == index, onClick = { tab = index }) {
@@ -185,6 +189,7 @@ fun AdminPanelScreen(
                     2 -> TextsTab(state, viewModel)
                     3 -> UpdateTab(viewModel)
                     4 -> SecurityTab(state, viewModel)
+                    5 -> AccessTab(state, viewModel)
                 }
             }
         }
@@ -682,49 +687,6 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                             },
                         )
                     }
-                    Spacer(Modifier.height(6.dp))
-                    Text("Minecraft colors", style = MaterialTheme.typography.titleSmall)
-                    Text(
-                        "Tap a color to fill the last-picked row · one-tap full sets below",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf(
-                            "Creeper" to "#55FF55",
-                            "Diamond" to "#55FFFF",
-                            "Redstone" to "#FF5555",
-                            "Gold" to "#FFAA00",
-                            "End" to "#FF55FF",
-                            "Lapis" to "#5555FF",
-                        ).forEach { (name, hex) ->
-                            val swatch = parseOrNull(hex) ?: Color(0xFF55FF55)
-                            Box(
-                                Modifier
-                                    .size(34.dp)
-                                    .background(swatch, RoundedCornerShape(8.dp))
-                                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(8.dp))
-                                    .combinedClickable(onClick = { slots[lastSlot].set(hex) }),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Text(
-                                    name,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = Color.Black.copy(alpha = 0.7f),
-                                )
-                            }
-                        }
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = {
-                            p = "#55FF55"; sec = "#FFFF55"; ter = "#55FFFF"; bg = "#050505"; sf = "#0B0B0B"
-                        }) { Text("Creeper set") }
-                        Button(onClick = {
-                            p = "#55FFFF"; sec = "#FFFFFF"; ter = "#5555FF"; bg = "#050505"; sf = "#0B0B0B"
-                        }) { Text("Diamond set") }
-                    }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = {
@@ -1216,3 +1178,173 @@ private fun UpdateTab(viewModel: ArtifyAdminViewModel) {
     }
 }
 
+// ================= Access (who can use the admin panel, and what they may do) =================
+
+private val ACCESS_ROLE_PRESETS = mapOf(
+    "admin" to listOf("stats", "users", "themes", "texts", "updates"),
+    "moderator" to listOf("stats", "users"),
+    "viewer" to listOf("stats"),
+)
+
+private val ACCESS_PERM_LABELS = linkedMapOf(
+    "stats" to "Stats",
+    "users" to "Users",
+    "themes" to "Themes",
+    "texts" to "Texts",
+    "updates" to "Updates",
+    "access" to "Access",
+)
+
+@Composable
+private fun AccessTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
+    LaunchedEffect(Unit) { viewModel.refreshAccess() }
+    var email by remember { mutableStateOf("") }
+    var role by remember { mutableStateOf("moderator") }
+    var customPerms by remember { mutableStateOf(false) }
+    var picked by remember { mutableStateOf(setOf("stats", "users")) }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        item {
+            Text(
+                "Give other people access to this admin panel. They sign in with their own Google account and only see the tabs you allow.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (!state.accessCallerIsOwner) {
+            item {
+                Card(
+                    Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                ) {
+                    Text(
+                        "Only the owner can grant or remove access. You can view who currently has it.",
+                        Modifier.padding(12.dp),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
+        }
+        item { Text("People with access", style = MaterialTheme.typography.titleMedium) }
+        if (state.accessLoading) {
+            item {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    CircularProgressIndicator(Modifier.size(20.dp))
+                    Text("Loading…", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+        if (!state.accessLoading && state.accessAdmins.isEmpty()) {
+            item {
+                Text(
+                    "No extra staff yet. Everyone in the built-in owner list always has full access; add people below.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        items(state.accessAdmins) { person ->
+            Card(
+                Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+            ) {
+                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(person.email, style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        person.role.replaceFirstChar { it.uppercase() } + " · " +
+                            (person.perms?.mapNotNull { ACCESS_PERM_LABELS[it] }?.joinToString(", ")
+                                ?: "role default permissions"),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        "Added by " + (person.createdBy ?: "—") + " · " + person.createdAt,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (state.accessCallerIsOwner) {
+                        TextButton(onClick = { viewModel.revokeAccess(person.email) }) {
+                            Text("Remove access")
+                        }
+                    }
+                }
+            }
+        }
+        if (state.accessCallerIsOwner) {
+            item {
+                Card(
+                    Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                ) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("Grant access", style = MaterialTheme.typography.titleMedium)
+                        OutlinedTextField(
+                            value = email,
+                            onValueChange = { email = it },
+                            label = { Text("Email") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf("admin", "moderator", "viewer").forEach { r ->
+                                FilterChip(
+                                    selected = !customPerms && role == r,
+                                    onClick = {
+                                        role = r
+                                        customPerms = false
+                                        picked = (ACCESS_ROLE_PRESETS[r] ?: emptyList()).toSet()
+                                    },
+                                    label = { Text(r.replaceFirstChar { it.uppercase() }) },
+                                )
+                            }
+                        }
+                        FilterChip(
+                            selected = customPerms,
+                            onClick = { customPerms = !customPerms },
+                            label = { Text("Pick permissions myself") },
+                        )
+                        if (customPerms) {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                ACCESS_PERM_LABELS.forEach { (perm, label) ->
+                                    FilterChip(
+                                        selected = perm in picked,
+                                        onClick = { picked = if (perm in picked) picked - perm else picked + perm },
+                                        label = { Text(label) },
+                                    )
+                                }
+                            }
+                        }
+                        Button(
+                            onClick = {
+                                viewModel.grantAccess(
+                                    email,
+                                    if (customPerms) "custom" else role,
+                                    if (customPerms) picked.toList() else null,
+                                )
+                                email = ""
+                            },
+                            enabled = email.contains("@") && (!customPerms || picked.isNotEmpty()),
+                        ) {
+                            Text("Grant access")
+                        }
+                        Text(
+                            if (customPerms)
+                                "Saved with exactly the permissions you picked."
+                            else
+                                "Admin: everything except managing access · Moderator: stats + users · Viewer: stats only.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}

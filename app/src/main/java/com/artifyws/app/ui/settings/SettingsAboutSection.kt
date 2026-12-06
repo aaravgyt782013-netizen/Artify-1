@@ -519,12 +519,8 @@ internal fun AboutCard(
     versionName: String,
     appIcon: AppIcon = AppIcon.DEFAULT,
     autoUpdated: Boolean = false,
-    onUnlockAdvancement: () -> Unit = {},
 ) {
     val context = LocalContext.current
-    // Minecraft advancement: tap the logo a few times to unlock it — the
-    // screen-top toast itself is rendered by the Settings root overlay.
-    var logoTaps by remember { mutableIntStateOf(0) }
     Card(
         shape = CardOuterShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -548,10 +544,6 @@ internal fun AboutCard(
                     // resources) reproduces it exactly without touching the
                     // adaptive icon resource at all.
                     .background(colorResource(appIcon.backgroundRes))
-                    .clickable {
-                        logoTaps++
-                        if (logoTaps % 3 == 0) onUnlockAdvancement()
-                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -563,13 +555,6 @@ internal fun AboutCard(
             }
             Spacer(Modifier.height(14.dp))
             Text("Aaravune", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            // Splash on its own line below the name (never overlaps the pill
-            // or badge rows), still yellow, tilted and pulsing.
-            MinecraftSplashText(
-                modifier = Modifier
-                    .padding(top = 6.dp)
-                    .graphicsLayer { rotationZ = -12f },
-            )
             Spacer(Modifier.height(8.dp))
             Surface(
                 shape = ExpressivePillShape,
@@ -636,152 +621,3 @@ internal fun startActivitySafely(context: android.content.Context, intent: Inten
     }
 }
 
-/**
- * The Minecraft advancement toast, rendered at the TOP OF THE SCREEN by the
- * Settings root (see SettingsScreen): slides down like the original game's
- * toast, glows gold while visible, then slides back up. Auto-dismisses.
- */
-@Composable
-internal fun MinecraftAdvancementOverlay(onDone: () -> Unit) {
-    var visible by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        kotlinx.coroutines.delay(120L)
-        visible = true
-        kotlinx.coroutines.delay(2_900L)
-        visible = false
-        kotlinx.coroutines.delay(280L)
-        onDone()
-    }
-    // Window-level dialog so the toast really slides from the TOP OF THE
-    // SCREEN; the dim is zeroed so nothing behind is blocked or darkened.
-    androidx.compose.ui.window.Dialog(
-        onDismissRequest = { /* auto-dismisses; not user-closable early */ },
-        properties = androidx.compose.ui.window.DialogProperties(
-            usePlatformDefaultWidth = false,
-            dismissOnBackPress = false,
-            dismissOnClickOutside = false,
-            decorFitsSystemWindows = false,
-        ),
-    ) {
-        val view = androidx.compose.ui.platform.LocalView.current
-        if (!view.isInEditMode) {
-            (view.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window?.setDimAmount(0f)
-        }
-        Box(
-            Modifier.fillMaxSize(),
-            contentAlignment = Alignment.TopCenter,
-        ) {
-            androidx.compose.animation.AnimatedVisibility(
-                visible = visible,
-                enter = androidx.compose.animation.slideInVertically(
-                    animationSpec = tween(420),
-                ) { fullHeight -> -fullHeight } + androidx.compose.animation.fadeIn(tween(180)),
-                exit = androidx.compose.animation.slideOutVertically(
-                    animationSpec = tween(260),
-                ) { fullHeight -> -fullHeight } + androidx.compose.animation.fadeOut(tween(220)),
-            ) {
-            // Minecraft-style pulsing golden glow around the plaque.
-            val glow by rememberInfiniteTransition(label = "mcGlow").animateFloat(
-                initialValue = 0.45f,
-                targetValue = 1f,
-                animationSpec = infiniteRepeatable(
-                    animation = tween(650),
-                    repeatMode = RepeatMode.Reverse,
-                ),
-                label = "mcGlow",
-            )
-            Surface(
-                shape = RoundedCornerShape(10.dp),
-                color = Color(0xFF212121),
-                border = androidx.compose.foundation.BorderStroke(
-                    2.dp,
-                    Color(0xFFFFD83D).copy(alpha = glow),
-                ),
-                shadowElevation = 10.dp,
-                modifier = Modifier.padding(top = 44.dp),
-            ) {
-                Row(
-                    Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    // Tiny grass block: green cap, dirt, bedrock-ish base.
-                    Column(
-                        Modifier
-                            .size(32.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .border(1.dp, Color(0xFF111111), RoundedCornerShape(4.dp)),
-                    ) {
-                        Box(Modifier.weight(1f).fillMaxWidth().background(Color(0xFF7CBD4C)))
-                        Box(Modifier.weight(1f).fillMaxWidth().background(Color(0xFF79553A)))
-                        Box(Modifier.weight(1f).fillMaxWidth().background(Color(0xFF4C3A2A)))
-                    }
-                    Column {
-                        Text(
-                            "Advancement made!",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFFFFFF55),
-                        )
-                        Text(
-                            "Welcome to the craft",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = Color.White,
-                        )
-                    }
-                }
-            }
-        }
-        }
-    }
-}
-
-/**
- * The Minecraft title-screen signature: a small yellow italic splash text,
- * tilted ~-20 degrees and gently pulsing, tacked onto the app name. Tap it
- * for another line. Pure easter egg — no settings, no persistence.
- */
-@Composable
-internal fun MinecraftSplashText(modifier: Modifier = Modifier) {
-    val lines = remember {
-        listOf(
-            "Aaravune Goes Up!",
-            "Aaravune Goes Brrr!",
-            "Aaravune Goes Mining!",
-            "Aaravune Goes Crafting!",
-            "Also try mining!",
-            "100% block-free streaming!",
-            "Now with 64 more chunks!",
-            "Creeper-approved!",
-            "Punch a tree, press play!",
-            "Respawning your playlists!",
-        )
-    }
-    var index by remember { mutableIntStateOf((lines.indices).random()) }
-    val pulse by rememberInfiniteTransition(label = "splashPulse").animateFloat(
-        initialValue = 1f,
-        targetValue = 1.08f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(320, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "splashPulse",
-    )
-    androidx.compose.material3.Text(
-        text = lines[index],
-        style = MaterialTheme.typography.labelMedium,
-        fontStyle = FontStyle.Italic,
-        fontWeight = FontWeight.Bold,
-        color = Color(0xFFFFF555),
-        maxLines = 1,
-        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-        modifier = modifier
-            .graphicsLayer {
-                scaleX = pulse
-                scaleY = pulse
-            }
-            .clip(RoundedCornerShape(6.dp))
-            .clickable { index = (lines.indices).filter { it != index }.random() }
-            .padding(horizontal = 8.dp, vertical = 2.dp),
-    )
-}

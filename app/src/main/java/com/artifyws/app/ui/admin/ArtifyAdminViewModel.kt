@@ -42,6 +42,14 @@ data class AdminAuditRow(
     val createdAt: String,
 )
 
+data class AdminAccessRow(
+    val email: String,
+    val role: String,
+    val perms: List<String>?,
+    val createdBy: String?,
+    val createdAt: String,
+)
+
 data class AdminUiState(
     val loading: Boolean = true,
     val error: String? = null,
@@ -70,6 +78,12 @@ data class AdminUiState(
     val devicesEmail: String? = null,
     val audit: List<AdminAuditRow> = emptyList(),
     val auditLoading: Boolean = false,
+    /** Staff accounts allowed into the admin panel, with effective permissions. */
+    val accessAdmins: List<AdminAccessRow> = emptyList(),
+    val accessLoading: Boolean = false,
+    val accessCallerIsOwner: Boolean = false,
+    val accessPermissions: List<String> = emptyList(),
+    val accessRoles: List<String> = emptyList(),
 )
 
 @HiltViewModel
@@ -174,6 +188,74 @@ class ArtifyAdminViewModel @Inject constructor(
                         searchUsers(lastUsersQuery)
                     }
                 }
+        }
+    }
+
+    // ---------- Admin access (who may open the panel, and which tabs) ----------
+
+    private var accessRetried = false
+
+    fun refreshAccess() {
+        viewModelScope.launch {
+            _state.value = _state.value.copy(accessLoading = true)
+            runCatching { api.adminAccessList(token()) }
+                .onSuccess { json ->
+                    val rows = json.optJSONArray("admins") ?: JSONArray()
+                    val list = buildList {
+                        for (i in 0 until rows.length()) {
+                            val row = rows.optJSONObject(i) ?: continue
+                            val permsArray = row.optJSONArray("perms")
+                            add(
+                                AdminAccessRow(
+                                    email = row.optString("email"),
+                                    role = row.optString("role"),
+                                    perms = if (permsArray == null) null else List(permsArray.length()) { permsArray.optString(it) },
+                                    createdBy = row.optString("created_by").takeIf { it.isNotBlank() },
+                                    createdAt = row.optString("created_at").take(10),
+                                ),
+                            )
+                        }
+                    }
+                    val caller = json.optJSONObject("caller") ?: JSONObject()
+                    accessRetried = false
+                    _state.value = _state.value.copy(
+                        accessLoading = false,
+                        accessAdmins = list,
+                        accessCallerIsOwner = caller.optBoolean("isOwner", false),
+                        accessPermissions = json.optJSONArray("permissions")?.let { a -> List(a.length()) { a.optString(it) } } ?: emptyList(),
+                        accessRoles = json.optJSONArray("roles")?.let { a -> List(a.length()) { a.optString(it) } } ?: emptyList(),
+                    )
+                }
+                .onFailure {
+                    _state.value = _state.value.copy(accessLoading = false, error = it.message ?: "Could not load admin access.")
+                    if (!accessRetried) {
+                        accessRetried = true
+                        kotlinx.coroutines.delay(2_500L)
+                        refreshAccess()
+                    }
+                }
+        }
+    }
+
+    fun grantAccess(email: String, role: String, perms: List<String>?) {
+        viewModelScope.launch {
+            runCatching { api.adminAccessSet(token(), email, role, perms) }
+                .onSuccess { json ->
+                    _state.value = _state.value.copy(notice = "Access granted for " + email.trim() + ".")
+                    refreshAccess()
+                }
+                .onFailure { _state.value = _state.value.copy(error = it.message ?: "Could not grant access.") }
+        }
+    }
+
+    fun revokeAccess(email: String) {
+        viewModelScope.launch {
+            runCatching { api.adminAccessRemove(token(), email) }
+                .onSuccess {
+                    _state.value = _state.value.copy(notice = "Access removed for " + email.trim() + ".")
+                    refreshAccess()
+                }
+                .onFailure { _state.value = _state.value.copy(error = it.message ?: "Could not remove access.") }
         }
     }
 
