@@ -89,14 +89,8 @@ private fun AppUpdateDialog(
 ) {
     var skipThisVersion by rememberSaveable { mutableStateOf(false) }
     Dialog(
-        onDismissRequest = { if (!info.isForced) onClose(skipThisVersion) },
-        properties = DialogProperties(
-            usePlatformDefaultWidth = false,
-            // Forced updates cannot be dismissed: no back-press, no outside
-            // tap, no skip — the only exit is updating via the browser.
-            dismissOnBackPress = !info.isForced,
-            dismissOnClickOutside = !info.isForced,
-        ),
+        onDismissRequest = { onClose(skipThisVersion) },
+        properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         Surface(
             shape = RoundedCornerShape(28.dp),
@@ -112,11 +106,7 @@ private fun AppUpdateDialog(
                     Icon(Icons.Rounded.SystemUpdate, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.width(12.dp))
                     Column {
-                        Text(
-                            if (info.isForced) "Update required" else "Update arrived",
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                        )
+                        Text("Update arrived", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                         Text(
                             buildString {
                                 append("v${info.latestVersion}")
@@ -127,13 +117,6 @@ private fun AppUpdateDialog(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                }
-                if (info.isForced) {
-                    Text(
-                        "This update is strongly recommended by the admin. Please update to the latest version to continue using Artify.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error,
-                    )
                 }
                 if (info.releaseTitle.isNotBlank() && !info.releaseTitle.contains(info.latestVersion)) {
                     Text(info.releaseTitle, style = MaterialTheme.typography.titleSmall)
@@ -173,21 +156,17 @@ private fun AppUpdateDialog(
                     Text(error, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 }
 
-                if (!info.isForced) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(checked = skipThisVersion, onCheckedChange = { skipThisVersion = it })
-                        Text("Don't show again for this version", style = MaterialTheme.typography.bodyMedium)
-                    }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = skipThisVersion, onCheckedChange = { skipThisVersion = it })
+                    Text("Don't show again for this version", style = MaterialTheme.typography.bodyMedium)
                 }
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = if (info.isForced) Arrangement.Center else Arrangement.spacedBy(4.dp, Alignment.End),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    if (!info.isForced) {
-                        TextButton(onClick = onOpenGitHub) { Text("GitHub") }
-                    }
+                    TextButton(onClick = onOpenGitHub) { Text("GitHub") }
                     when {
                         // Downloading: the only action is cancelling the download.
                         info.downloadProgress != null ->
@@ -200,9 +179,7 @@ private fun AppUpdateDialog(
                                 enabled = !info.isInstalling,
                             )
                         else -> {
-                            if (!info.isForced) {
-                                TextButton(onClick = { onClose(skipThisVersion) }) { Text("Remind me later") }
-                            }
+                            TextButton(onClick = { onClose(skipThisVersion) }) { Text("Remind me later") }
                             com.artifyws.app.ui.common.GradientPrimaryButton(
                                 text = "Update now",
                                 onClick = onUpdate,

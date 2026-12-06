@@ -47,6 +47,28 @@ class ArtifyAuthApi @Inject constructor(
     suspend fun adminAuditFeed(token: String, limit: Int = 60): JSONObject =
         request("GET", "auth/admin/audit?limit=$limit", token)
 
+    /**
+     * Uploads a release APK to the auth API (stored server-side, only the two
+     * newest kept). Returns {url, sha256, size} — the URL goes into
+     * update_override and the app verifies the SHA-256 before installing.
+     */
+    suspend fun adminUploadApk(token: String, bytes: ByteArray, fileName: String): JSONObject =
+        withContext(Dispatchers.IO) {
+            val builder = Request.Builder()
+                .url("${BASE_URL}auth/admin/apk")
+                .header("Authorization", "Bearer $token")
+                .header("x-filename", fileName)
+                .post(bytes.toRequestBody("application/octet-stream".toMediaType()))
+            uploadClient.newCall(builder.build()).execute().use { response ->
+                val raw = response.body?.string().orEmpty()
+                val payload = runCatching { JSONObject(raw) }.getOrElse { JSONObject() }
+                if (!response.isSuccessful) {
+                    throw IllegalStateException(payload.optString("error").ifBlank { "APK upload failed (${response.code})." })
+                }
+                payload
+            }
+        }
+
     suspend fun adminSetConfig(token: String, key: String, value: JSONObject) =
         post("auth/admin/config/set", JSONObject().put("key", key).put("value", value), token)
 
@@ -146,5 +168,13 @@ class ArtifyAuthApi @Inject constructor(
     private val authClient: OkHttpClient = client.newBuilder()
         .connectTimeout(20, java.util.concurrent.TimeUnit.SECONDS)
         .readTimeout(75, java.util.concurrent.TimeUnit.SECONDS)
+        .build()
+
+    // APK uploads are tens of MB on mobile data: long write window, no overall cap.
+    private val uploadClient: OkHttpClient = client.newBuilder()
+        .connectTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+        .writeTimeout(10, java.util.concurrent.TimeUnit.MINUTES)
+        .readTimeout(2, java.util.concurrent.TimeUnit.MINUTES)
+        .callTimeout(0, java.util.concurrent.TimeUnit.SECONDS)
         .build()
 }

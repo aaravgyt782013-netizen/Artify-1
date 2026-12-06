@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { neon } from "@neondatabase/serverless";
 import bcrypt from "bcryptjs";
-import { createHash, createHmac, randomBytes, randomInt } from "node:crypto";
+import { createHash, createHmac, randomBytes, randomInt, randomUUID } from "node:crypto";
 import { SignJWT, jwtVerify } from "jose";
 import { Resend } from "resend";
 
@@ -542,6 +542,71 @@ async function trackerSongs(req: VercelRequest, res: VercelResponse) {
       firstSeenAt: r.first_seen_at,
     })),
   });
+}
+
+// ---- Admin APK hosting ------------------------------------------------------
+// The admin panel uploads the release APK directly (no external file host):
+// the server stores the bytes (only the two newest are kept), computes the
+// SHA-256, and hands back a public download URL that update_override
+// references so every app can download and install it.
+
+let apkBlobsTableReady = false;
+async function ensureApkBlobsTable() {
+  if (apkBlobsTableReady) return;
+  await db()`CREATE TABLE IF NOT EXISTS artify_apk_blobs (
+    id TEXT PRIMARY KEY,
+    filename TEXT NOT NULL,
+    size_bytes BIGINT NOT NULL,
+    sha256 TEXT NOT NULL,
+    data_base64 TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`;
+  apkBlobsTableReady = true;
+}
+
+const APK_MAX_BYTES = 90 * 1024 * 1024;
+
+async function adminApkUpload(req: VercelRequest, res: VercelResponse) {
+  await requireAdmin(req);
+  await ensureApkBlobsTable();
+  const raw = req.body as unknown;
+  let data: Buffer | null = null;
+  if (Buffer.isBuffer(raw)) data = raw;
+  else if (typeof raw === "string" && raw.length > 0) data = Buffer.from(raw, "base64");
+  if (!data || data.length === 0)
+    return json(res, 400, { error: "Empty upload. Send the APK as application/octet-stream." });
+  if (data.length > APK_MAX_BYTES)
+    return json(res, 413, { error: "APK too large (max 90 MB)." });
+  const filename =
+    String(req.headers["x-filename"] ?? "update.apk")
+      .replace(/[^\w.\- ]/g, "_")
+      .trim()
+      .slice(0, 120) || "update.apk";
+  const sha256 = createHash("sha256").update(data).digest("hex");
+  const id = randomUUID();
+  const sql = db();
+  await sql`INSERT INTO artify_apk_blobs (id, filename, size_bytes, sha256, data_base64)
+    VALUES (${id}, ${filename}, ${data.length}, ${sha256}, ${data.toString("base64")})`;
+  // Each blob is a full APK - keep only the two newest.
+  await sql`DELETE FROM artify_apk_blobs WHERE id NOT IN (SELECT id FROM artify_apk_blobs ORDER BY created_at DESC LIMIT 2)`;
+  await audit(ipOf(req), null, "apk-upload", filename);
+  const host = String(req.headers.host ?? "artify-auth-api.onrender.com");
+  return json(res, 200, { url: `https://${host}/api/auth/admin/apk/${id}`, sha256, size: data.length, filename });
+}
+
+async function serveApkBlob(req: VercelRequest, res: VercelResponse, id: string) {
+  await ensureApkBlobsTable();
+  if (!/^[0-9a-fA-F-]{10,40}$/.test(id)) return json(res, 400, { error: "Bad APK id." });
+  const rows = (await db()`SELECT filename, data_base64 FROM artify_apk_blobs WHERE id = ${id} LIMIT 1`) as unknown as Array<{ filename: string; data_base64: string }>;
+  const row = rows[0];
+  if (!row) return json(res, 404, { error: "APK not found (expired or replaced by a newer upload)." });
+  const buffer = Buffer.from(row.data_base64, "base64");
+  res.status(200);
+  res.setHeader("Content-Type", "application/vnd.android.package-archive");
+  res.setHeader("Content-Length", String(buffer.length));
+  res.setHeader("Content-Disposition", `attachment; filename="${row.filename.replace(/"/g, "")}"`);
+  res.setHeader("Cache-Control", "public, max-age=604800");
+  return res.end(buffer);
 }
 
 // Public, read-only: the app fetches this on launch to apply admin-published
@@ -1252,6 +1317,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (route === "auth/sessions/revoke" && req.method === "POST") return await revokeOwnSessions(req, res);
     if (route === "tracker/ingest" && req.method === "POST") return await trackerIngest(req, res);
     if (route === "tracker/songs" && req.method === "GET") return await trackerSongs(req, res);
+    if (route === "auth/admin/apk" && req.method === "POST") return await adminApkUpload(req, res);
+    if (route.startsWith("auth/admin/apk/") && req.method === "GET") return await serveApkBlob(req, res, route.slice("auth/admin/apk/".length));
     if (route === "auth/me" && req.method === "GET") {
       await ensureProfileColumns();
       const user = await authenticatedUser(req);
