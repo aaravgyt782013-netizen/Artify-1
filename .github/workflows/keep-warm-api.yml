@@ -4,7 +4,11 @@ name: Keep auth API warm
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # GitHub silently drops/delays scheduled runs under load; two staggered
+    # 5-minute entries double the chance a ping lands inside every idle
+    # window (free instances sleep after 15 min).
+    - cron: "*/5 * * * *"
+    - cron: "2-59/5 * * * *"
   workflow_dispatch:
 
 permissions: {}
