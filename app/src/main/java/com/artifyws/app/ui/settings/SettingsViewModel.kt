@@ -173,6 +173,9 @@ class SettingsViewModel @Inject constructor(
     fun checkForUpdates() = appUpdateManager.checkForUpdate(isSilent = false)
     fun openUpdate(context: android.content.Context) = appUpdateManager.openUpdate(context)
 
+    /** True when the currently installed version arrived via auto-update. */
+    fun isAutoApplied(): Boolean = appUpdateManager.isAutoAppliedVersion()
+
     /** Opens the latest release's APK download (always available, even when up to date). */
     fun downloadLatestRelease(context: android.content.Context) = appUpdateManager.openDownload(context)
 

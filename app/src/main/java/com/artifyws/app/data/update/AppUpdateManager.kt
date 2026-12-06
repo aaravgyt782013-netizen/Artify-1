@@ -138,12 +138,10 @@ class AppUpdateManager @Inject constructor(
                     val dismissed = prefs.getString("dismissed_version", null) == override.version.removePrefix("v").removePrefix("V")
                     // AUTO UPDATE mode: the app downloads and installs this
                     // update BY ITSELF on every launch until it is applied —
-                    // no dialog; the app restarts into the new version.
+                    // fully silent, no dialog; the app restarts into the new
+                    // version. Normal mode never pops a dialog either: the
+                    // update is surfaced in About → Update only.
                     val auto = override.auto && hasNewer
-                    // Normal mode: like the desktop app, a new not-dismissed
-                    // release opens the update dialog by itself once per launch.
-                    val autoOpen = isSilent && hasNewer && !auto && !dismissed && !autoDialogShown
-                    if (autoOpen) autoDialogShown = true
                     _updateInfo.update {
                         it.copy(
                             isChecking = false,
@@ -159,7 +157,6 @@ class AppUpdateManager @Inject constructor(
                             downloadFileName = override.url.substringAfterLast('/'),
                             downloadDigest = override.sha256?.let { hex -> "sha256:$hex" },
                             isDismissed = dismissed,
-                            showDialog = it.showDialog || autoOpen,
                             message = if (hasNewer) "New version " + override.version + " available!" else "You're on the latest version (" + currentVersion + ")",
                         )
                     }
@@ -233,10 +230,8 @@ class AppUpdateManager @Inject constructor(
                 val dismissedVersion = prefs.getString("dismissed_version", null)
                 val isDismissed = dismissedVersion == cleanTag
 
-                // Like the desktop app: a new, not-dismissed release opens the
-                // update dialog by itself once per launch.
-                val autoOpen = isSilent && hasNewer && !isDismissed && !autoDialogShown
-                if (autoOpen) autoDialogShown = true
+                // No update popup anywhere: availability is surfaced in
+                // About → Update (and the inline banner there) only.
                 _updateInfo.update {
                     it.copy(
                         isChecking = false,
@@ -247,7 +242,6 @@ class AppUpdateManager @Inject constructor(
                         releaseTitle = releaseTitle,
                         publishedAt = publishedAt,
                         downloadSizeBytes = bestAsset?.sizeBytes ?: 0L,
-                        showDialog = it.showDialog || autoOpen,
                         releaseUrl = releaseUrl,
                         downloadUrl = downloadUrl,
                         downloadFileName = downloadFileName,
@@ -296,7 +290,6 @@ class AppUpdateManager @Inject constructor(
         } catch (_: Exception) { }
     }
 
-    @Volatile private var autoDialogShown = false
     @Volatile private var activeDownload: okhttp3.Call? = null
     @Volatile private var downloadedApk: File? = null
 
@@ -351,9 +344,12 @@ class AppUpdateManager @Inject constructor(
                 // is ready surface the dialog with the "Install update" button.
                 val silentCommit = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                 _updateInfo.update {
-                    it.copy(downloadProgress = null, readyToInstall = true, showDialog = it.showDialog || !silentCommit)
+                    it.copy(downloadProgress = null, readyToInstall = true)
                 }
-                if (silentCommit) install()
+                // Always proceed (no completion popup): Android 12+ commits
+                // silently; older versions get the system confirmation from
+                // the install receiver.
+                install()
             }
         }
     }
@@ -463,7 +459,9 @@ class AppUpdateManager @Inject constructor(
         }
     }
 
-    /** AUTO UPDATE: silent download + install on launch (see checkForUpdate). */
+    /**
+     * AUTO UPDATE: silent download + install on launch (see checkForUpdate).
+     */
     @Volatile private var autoInstallInFlight = false
 
     private fun maybeAutoUpdate() {
@@ -477,9 +475,8 @@ class AppUpdateManager @Inject constructor(
         val canInstall = Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
             context.packageManager.canRequestPackageInstalls()
         if (!canInstall) {
-            // Cannot install silently yet: present the dialog (Update now
-            // carries the "Allow Artify to install apps" handoff).
-            showDialog()
+            // Cannot install silently yet. Stay quiet (no popup): the user can
+            // install manually from About → Update (consent handoff lives there).
             return
         }
         if (autoInstallInFlight) return
@@ -506,6 +503,14 @@ class AppUpdateManager @Inject constructor(
             )
         }
     }
+
+    /**
+     * True when the CURRENTLY installed version arrived via the auto-update
+     * system (the marker is written the moment its install session commits).
+     * Used by About to show the "auto-updated" badge.
+     */
+    fun isAutoAppliedVersion(): Boolean =
+        prefs.getBoolean("auto_attempted_" + getCurrentVersion(), false)
 
     /** Opens this build's APK download in the browser; used when the in-app install can't run. */
     fun openDownload(context: Context) {
