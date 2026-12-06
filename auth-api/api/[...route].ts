@@ -452,6 +452,98 @@ async function adminRevokeSessions(req: VercelRequest, res: VercelResponse) {
   return json(res, 200, { message: "All sessions signed out. The app signs out on its next check." });
 }
 
+// ---- Daily YouTube Music tracker -------------------------------------------
+// The GitHub Actions music-tracker workflow scrapes YouTube's music section
+// once a day (chart of the most popular music videos per region, enriched
+// with yt-dlp) and POSTs the batch here. The app then reads the catalog and
+// streams every tracked song through its normal YouTube Music pipeline.
+
+let trackedSongsTableReady = false;
+async function ensureTrackedSongsTable() {
+  if (trackedSongsTableReady) return;
+  await db()`CREATE TABLE IF NOT EXISTS tracked_songs (
+    video_id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    artist TEXT,
+    album TEXT,
+    duration_ms INTEGER,
+    thumbnail_url TEXT,
+    source TEXT NOT NULL DEFAULT 'yt_music_chart',
+    chart_rank INTEGER,
+    region TEXT,
+    published_at TIMESTAMPTZ,
+    first_seen_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    last_seen_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`;
+  trackedSongsTableReady = true;
+}
+
+async function trackerIngest(req: VercelRequest, res: VercelResponse) {
+  await requireAdmin(req);
+  await ensureTrackedSongsTable();
+  const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body ?? {});
+  const tracks = Array.isArray(body.tracks) ? body.tracks : [];
+  if (tracks.length === 0) return json(res, 400, { error: "tracks[] is empty." });
+  if (tracks.length > 500) return json(res, 413, { error: "tracks[] too large (max 500)." });
+  const sql = db();
+  let saved = 0;
+  for (const t of tracks as Array<Record<string, unknown>>) {
+    const videoId = typeof t.videoId === "string" ? t.videoId.trim() : "";
+    const title = typeof t.title === "string" ? t.title.trim() : "";
+    if (!/^[A-Za-z0-9_-]{6,20}$/.test(videoId) || !title) continue;
+    const artist = typeof t.artist === "string" ? t.artist.trim() : null;
+    const album = typeof t.album === "string" ? t.album.trim() : null;
+    const durationMs = Number.isFinite(t.durationMs) ? Math.round(Number(t.durationMs)) : null;
+    const thumbnailUrl = typeof t.thumbnailUrl === "string" && t.thumbnailUrl.startsWith("https://") ? t.thumbnailUrl : null;
+    const source = typeof t.source === "string" ? t.source.slice(0, 40) : "yt_music_chart";
+    const chartRank = Number.isFinite(t.chartRank) ? Math.round(Number(t.chartRank)) : null;
+    const region = typeof t.region === "string" ? t.region.slice(0, 8) : null;
+    const publishedAt = typeof t.publishedAt === "string" && t.publishedAt ? t.publishedAt : null;
+    await sql`INSERT INTO tracked_songs (video_id, title, artist, album, duration_ms, thumbnail_url, source, chart_rank, region, published_at)
+      VALUES (${videoId}, ${title}, ${artist}, ${album}, ${durationMs}, ${thumbnailUrl}, ${source}, ${chartRank}, ${region}, ${publishedAt})
+      ON CONFLICT (video_id) DO UPDATE SET
+        title = EXCLUDED.title,
+        artist = COALESCE(EXCLUDED.artist, tracked_songs.artist),
+        album = COALESCE(EXCLUDED.album, tracked_songs.album),
+        duration_ms = COALESCE(EXCLUDED.duration_ms, tracked_songs.duration_ms),
+        thumbnail_url = COALESCE(EXCLUDED.thumbnail_url, tracked_songs.thumbnail_url),
+        chart_rank = EXCLUDED.chart_rank,
+        region = COALESCE(EXCLUDED.region, tracked_songs.region),
+        last_seen_at = now()`;
+    saved++;
+  }
+  await db()`INSERT INTO artify_admin_config (key, value) VALUES ('tracker_last_run', ${JSON.stringify({ at: new Date().toISOString(), saved })})
+    ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
+  return json(res, 200, { ok: true, saved });
+}
+
+async function trackerSongs(req: VercelRequest, res: VercelResponse) {
+  await ensureTrackedSongsTable();
+  const limitRaw = Number(req.query.limit ?? 150);
+  const limit = Math.min(Math.max(Number.isFinite(limitRaw) ? limitRaw : 150, 1), 300);
+  const after = typeof req.query.after === "string" ? req.query.after : null;
+  const sql = db();
+  const rows = (after
+    ? await sql`SELECT video_id, title, artist, album, duration_ms, thumbnail_url, source, chart_rank, region, first_seen_at
+        FROM tracked_songs WHERE first_seen_at > ${after}::timestamptz ORDER BY first_seen_at DESC, chart_rank ASC LIMIT ${limit}`
+    : await sql`SELECT video_id, title, artist, album, duration_ms, thumbnail_url, source, chart_rank, region, first_seen_at
+        FROM tracked_songs ORDER BY first_seen_at DESC, chart_rank ASC LIMIT ${limit}`) as unknown as Array<Record<string, unknown>>;
+  return json(res, 200, {
+    tracks: rows.map((r) => ({
+      videoId: r.video_id,
+      title: r.title,
+      artist: r.artist ?? "",
+      album: r.album ?? null,
+      durationMs: r.duration_ms ?? null,
+      thumbnailUrl: r.thumbnail_url ?? null,
+      source: r.source,
+      chartRank: r.chart_rank ?? null,
+      region: r.region ?? null,
+      firstSeenAt: r.first_seen_at,
+    })),
+  });
+}
+
 // Public, read-only: the app fetches this on launch to apply admin-published
 // configuration (theme colors, announcement, update override). Returns only
 // the three published keys, never admin metadata.
@@ -1158,6 +1250,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (route === "auth/profile/update" && req.method === "POST") return await updateProfile(req, res);
     if (route === "auth/me/devices" && req.method === "GET") return await myDevices(req, res);
     if (route === "auth/sessions/revoke" && req.method === "POST") return await revokeOwnSessions(req, res);
+    if (route === "tracker/ingest" && req.method === "POST") return await trackerIngest(req, res);
+    if (route === "tracker/songs" && req.method === "GET") return await trackerSongs(req, res);
     if (route === "auth/me" && req.method === "GET") {
       await ensureProfileColumns();
       const user = await authenticatedUser(req);
