@@ -23,6 +23,17 @@ object AppVisibility {
     val isVisible: Boolean
         get() = startedActivities.get() > 0
 
+    @Volatile
+    private var resumedActivity: Activity? = null
+
+    /**
+     * The foreground activity, or null when none is resumed. Needed by flows
+     * that must present UI from a process-wide context (Credential Manager's
+     * account picker refuses an application context).
+     */
+    val currentActivity: Activity?
+        get() = resumedActivity
+
     fun install(application: Application) {
         if (!installed.compareAndSet(false, true)) return
         application.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
@@ -40,10 +51,21 @@ object AppVisibility {
             }
 
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
-            override fun onActivityResumed(activity: Activity) = Unit
-            override fun onActivityPaused(activity: Activity) = Unit
+
+            override fun onActivityResumed(activity: Activity) {
+                resumedActivity = activity
+            }
+
+            override fun onActivityPaused(activity: Activity) {
+                if (resumedActivity === activity) resumedActivity = null
+            }
+
             override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
-            override fun onActivityDestroyed(activity: Activity) = Unit
+
+            override fun onActivityDestroyed(activity: Activity) {
+                // Hard leak guard: never hold a destroyed instance.
+                if (resumedActivity === activity) resumedActivity = null
+            }
         })
     }
 }
