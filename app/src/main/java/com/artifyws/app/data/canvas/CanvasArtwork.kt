@@ -25,12 +25,14 @@ private val artistSplitRegex = Regex(
 )
 
 enum class CanvasSource {
+    YOUTUBE,
     SPOTIFY,
     APPLE,
     TIDAL,
 }
 
 fun CanvasSource.displayName(): String = when (this) {
+    CanvasSource.YOUTUBE -> "Original video"
     CanvasSource.APPLE -> "Apple Music Motion"
     CanvasSource.TIDAL -> "TIDAL Video Cover"
     CanvasSource.SPOTIFY -> "Spotify Canvas"
@@ -45,6 +47,8 @@ data class CanvasArtwork(
     val artist: String? = null,
     val album: String? = null,
     val source: CanvasSource = CanvasSource.APPLE,
+    /** Where to start the video, aligned with the song's playback position. */
+    val startPositionMs: Long = 0L,
 ) {
     fun matches(wantTitle: String, wantArtist: String, wantAlbum: String?): Boolean {
         if (title != null && wantTitle.isNotBlank() && !sameRecordingTitle(title, wantTitle)) {
