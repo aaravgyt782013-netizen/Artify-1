@@ -344,6 +344,7 @@ class PlayerViewModel @Inject constructor(
     private val playlistRepository: PlaylistRepository,
     private val lyricsRepository: LyricsRepository,
     private val canvasRepository: com.artifyws.app.data.canvas.CanvasRepository,
+    private val innerTube: com.artifyws.app.data.music.InnerTubeMusicApi,
     private val settingsPreferences: com.artifyws.app.data.local.SettingsPreferences,
     val navigator: com.artifyws.app.ui.navigation.ArtistAlbumNavigator,
     val genreExplorer: com.artifyws.app.ui.genres.GenreExplorer,
@@ -467,11 +468,6 @@ class PlayerViewModel @Inject constructor(
         /** Spinner only appears when loading actually takes time; cache
          *  hits resolve well inside this window with no flash. */
         const val LOADING_SPINNER_DELAY_MS = 250L
-        /** Next-track canvas warm-up waits this long after the current track's
-         *  lookup resolves. Rapid skips cancel the job inside this window, so a
-         *  prefetch never spends network/decoder time on a track the user has
-         *  already left behind. */
-        const val CANVAS_PREFETCH_DELAY_MS = 4_000L
     }
 
     init {
@@ -521,7 +517,6 @@ class PlayerViewModel @Inject constructor(
                     currentCanvasTrackKey = key
                     canvasJob?.cancel()
                     if (track != null && enabled && track.mediaType != com.artifyws.app.playback.MediaType.PODCAST_EPISODE) {
-                        _canvasState.value = canvasRepository.cached(track)
                         canvasJob = viewModelScope.launch {
                             waitUntilAudible(track)
                             MetadataLog.delayed("canvas", track.videoId)
@@ -531,35 +526,35 @@ class PlayerViewModel @Inject constructor(
                                 return@launch
                             }
                             MetadataLog.started("canvas", track.videoId)
-                            val result = canvasRepository.canvasFor(track, cellularAllowed = cellular)
-                            // A skip during the lookup cancels this job; only the
-                            // winner publishes.
+                            // Every song shows its ORIGINAL YouTube music video:
+                            // resolve the track's own video stream (muted player,
+                            // audio keeps streaming from the music engine) and
+                            // start it at the song's current position. If that
+                            // fails, fall back to the external canvas providers.
+                            val videoStream = track.videoId?.takeIf { it.isNotBlank() }?.let { videoId ->
+                                runCatching { innerTube.resolveVideoStreamBundle(videoId) }.getOrNull()
+                            }?.let { bundle ->
+                                val mp4 = bundle.availableStreams.filter { it.mimeType == "video/mp4" }
+                                mp4.filter { (it.height ?: 0) >= 360 }.minByOrNull { it.height ?: Int.MAX_VALUE }
+                                    ?: mp4.minByOrNull { it.height ?: Int.MAX_VALUE }
+                            }
                             if (currentCanvasTrackKey != key) return@launch
-                            _canvasState.value = result
-                            // Warm the next track's cache entry while this one plays,
-                            // so a skip usually lands on an in-memory hit instead of a
-                            // cold network waterfall. Chained in this same job, strictly
-                            // after the current lookup: the repository serializes on one
-                            // mutex, so a standalone prefetch job could otherwise hold
-                            // the lock inside a blocking HTTP call right when the next
-                            // track needs it. The delay means rapid skips cancel before
-                            // any prefetch traffic starts.
-                            val upcoming = player.state.value.let { snapshot ->
-                                if (snapshot.shuffleEnabled) {
-                                    // Engine shuffle order is not visible here; warming
-                                    // the wrong track would only spend lookups.
-                                    null
-                                } else {
-                                    snapshot.queue.getOrNull(snapshot.currentIndex + 1)
-                                }
-                            }?.takeIf {
-                                it.videoId != track.videoId || it.title != track.title || it.artist != track.artist
-                            } ?: return@launch
-                            delay(CANVAS_PREFETCH_DELAY_MS)
-                            if (currentCanvasTrackKey != key) return@launch
-                            // Result discarded: canvasFor caches it, which is the
-                            // whole point. Never published to _canvasState here.
-                            canvasRepository.canvasFor(upcoming, cellularAllowed = cellular)
+                            if (videoStream != null) {
+                                _canvasState.value = com.artifyws.app.data.canvas.CanvasArtwork(
+                                    url = videoStream.url,
+                                    title = track.title,
+                                    artist = track.artist,
+                                    album = track.album,
+                                    source = com.artifyws.app.data.canvas.CanvasSource.YOUTUBE,
+                                    startPositionMs = player.state.value.positionMs,
+                                )
+                            } else {
+                                val result = canvasRepository.canvasFor(track, cellularAllowed = cellular)
+                                // A skip during the lookup cancels this job; only the
+                                // winner publishes.
+                                if (currentCanvasTrackKey != key) return@launch
+                                _canvasState.value = result
+                            }
                         }
                     } else {
                         _canvasState.value = null

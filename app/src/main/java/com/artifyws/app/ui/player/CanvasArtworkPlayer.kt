@@ -144,6 +144,10 @@ fun CanvasArtworkPlayer(
         detectMimeType(activeUrl)?.let { mime -> mediaBuilder.setMimeType(mime) }
         exoPlayer.setMediaItem(mediaBuilder.build())
         exoPlayer.prepare()
+        // The original music video starts where the song is right now, not at 0.
+        if (canvas.startPositionMs > 0L) {
+            runCatching { exoPlayer.seekTo(canvas.startPositionMs.coerceIn(0L, Long.MAX_VALUE)) }
+        }
     }
 
     // Paused music or the shade over the player: stop decoding the Canvas video too.
