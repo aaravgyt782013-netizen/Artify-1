@@ -417,9 +417,9 @@ async function configForMe(req: VercelRequest, res: VercelResponse) {
       // Case-insensitive match: admins publish by the email shown in the
       // users list, which may differ in casing from the signed-in email.
       const email = String(user.email ?? "").toLowerCase();
-      const personal =
-        row.value[email] ?:
-        Object.entries(row.value).find(([k]) => k.toLowerCase() === email)?.[1];
+      const direct = row.value[email];
+      const fallback = Object.entries(row.value).find(([k]) => k.toLowerCase() === email)?.[1];
+      const personal = direct ?? fallback;
       if (personal && typeof personal === "object") config.user_theme = personal;
     } else {
       config[row.key] = row.value;
