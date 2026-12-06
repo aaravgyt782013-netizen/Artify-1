@@ -619,6 +619,13 @@ fun SettingsScreen(
         }
         BackHandler(enabled = searchQuery.isNotBlank() || isSearchBarVisible || activeTab != null, onBack = handleBack)
 
+        // Minecraft advancement: unlocked by tapping the About logo; the
+        // toast slides from the top of the screen with a golden glow.
+        var minecraftAdvancement by remember { mutableStateOf(false) }
+        if (minecraftAdvancement) {
+            MinecraftAdvancementOverlay(onDone = { minecraftAdvancement = false })
+        }
+
         GlassHeaderLayout(
             Modifier
                 .fillMaxSize()
@@ -2633,6 +2640,7 @@ fun SettingsScreen(
                         versionName = appVersionName(context),
                         appIcon = theme?.appIcon ?: AppIcon.DEFAULT,
                         autoUpdated = viewModel.isAutoApplied(),
+                        onUnlockAdvancement = { minecraftAdvancement = true },
                     )
 
                     Spacer(Modifier.height(10.dp))
