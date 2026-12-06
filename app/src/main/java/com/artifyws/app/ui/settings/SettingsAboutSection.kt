@@ -73,6 +73,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -191,6 +192,8 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -214,6 +217,7 @@ import com.artifyws.app.data.local.AppLanguage
 import com.artifyws.app.data.local.nativeDisplayName
 import com.artifyws.app.data.lyrics.TRANSLATION_LANGUAGES
 import com.artifyws.app.data.lyrics.translationLanguageName
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
@@ -551,7 +555,12 @@ internal fun AboutCard(
                 )
             }
             Spacer(Modifier.height(14.dp))
-            Text("Aaravune", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Box {
+                Text("Aaravune", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                MinecraftSplashText(
+                    modifier = Modifier.align(Alignment.TopEnd).offset(x = 8.dp, y = (-6).dp),
+                )
+            }
             Spacer(Modifier.height(8.dp))
             Surface(
                 shape = ExpressivePillShape,
@@ -616,4 +625,53 @@ internal fun startActivitySafely(context: android.content.Context, intent: Inten
     } catch (_: LinkageError) {
         false
     }
+}
+
+/**
+ * The Minecraft title-screen signature: a small yellow italic splash text,
+ * tilted ~-20 degrees and gently pulsing, tacked onto the app name. Tap it
+ * for another line. Pure easter egg — no settings, no persistence.
+ */
+@Composable
+internal fun MinecraftSplashText(modifier: Modifier = Modifier) {
+    val lines = remember {
+        listOf(
+            "Also try mining!",
+            "100% block-free streaming!",
+            "Crafted with diamonds!",
+            "As seen on YouTube!",
+            "Now with 64 more chunks!",
+            "Creeper-approved!",
+            "Punch a tree, press play!",
+            "Made in the overworld!",
+            "Don't look behind you!",
+            "Respawning your playlists!",
+        )
+    }
+    var index by remember { mutableIntStateOf((lines.indices).random()) }
+    val pulse by rememberInfiniteTransition(label = "splashPulse").animateFloat(
+        initialValue = 1f,
+        targetValue = 1.08f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(320, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "splashPulse",
+    )
+    androidx.compose.material3.Text(
+        text = lines[index],
+        style = MaterialTheme.typography.labelMedium,
+        fontStyle = FontStyle.Italic,
+        fontWeight = FontWeight.Bold,
+        color = Color(0xFFFFF555),
+        modifier = modifier
+            .graphicsLayer {
+                scaleX = pulse
+                scaleY = pulse
+                rotationZ = -20f
+            }
+            .clip(RoundedCornerShape(6.dp))
+            .clickable { index = (lines.indices).filter { it != index }.random() }
+            .padding(horizontal = 4.dp, vertical = 2.dp),
+    )
 }

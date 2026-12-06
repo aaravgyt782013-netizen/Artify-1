@@ -650,6 +650,7 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
         var bg by remember(user.email) { mutableStateOf(current["background"] ?: "") }
         var sf by remember(user.email) { mutableStateOf(current["surface"] ?: "") }
         var pickingSlot by remember(user.email) { mutableStateOf<Int?>(null) }
+        var lastSlot by remember(user.email) { mutableStateOf(0) }
 
         data class UserSlot(val label: String, val hex: String, val fallback: Color, val set: (String) -> Unit)
         val slots = listOf(
@@ -675,8 +676,54 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                         ColorSlotRow(
                             label = slot.label + if (slot.hex.isBlank()) "  ·  default" else "",
                             hex = slot.hex.ifBlank { toHex(slot.fallback) },
-                            onPick = { pickingSlot = index },
+                            onPick = {
+                                lastSlot = index
+                                pickingSlot = index
+                            },
                         )
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Text("Minecraft colors", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "Tap a color to fill the last-picked row · one-tap full sets below",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(
+                            "Creeper" to "#55FF55",
+                            "Diamond" to "#55FFFF",
+                            "Redstone" to "#FF5555",
+                            "Gold" to "#FFAA00",
+                            "End" to "#FF55FF",
+                            "Lapis" to "#5555FF",
+                        ).forEach { (name, hex) ->
+                            val swatch = parseOrNull(hex) ?: Color(0xFF55FF55)
+                            Box(
+                                Modifier
+                                    .size(34.dp)
+                                    .background(swatch, RoundedCornerShape(8.dp))
+                                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(8.dp))
+                                    .combinedClickable(onClick = { slots[lastSlot].set(hex) }),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    name,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color.Black.copy(alpha = 0.7f),
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = {
+                            p = "#55FF55"; sec = "#FFFF55"; ter = "#55FFFF"; bg = "#050505"; sf = "#0B0B0B"
+                        }) { Text("Creeper set") }
+                        Button(onClick = {
+                            p = "#55FFFF"; sec = "#FFFFFF"; ter = "#5555FF"; bg = "#050505"; sf = "#0B0B0B"
+                        }) { Text("Diamond set") }
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
