@@ -552,7 +552,7 @@ fun MainShell(
                             feedTapEvents = feedTapEvents,
                         )
                         MainTab.SEARCH -> com.artifyws.app.ui.search.SearchScreen(
-                            onOpenPlaylist = onOpenPlaylist,
+                            onOpenPlaylist = onOpenFeedPlaylist,
                         )
                         MainTab.STATS -> HomeScreen(
                             onOpenSettings = { showAccountMenu = true },
