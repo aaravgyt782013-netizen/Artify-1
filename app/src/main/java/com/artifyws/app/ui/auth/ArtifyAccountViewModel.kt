@@ -69,7 +69,16 @@ class ArtifyAccountViewModel @Inject constructor(
     init {
         loadCachedProfile()
         refreshProfile(showError = false)
-            viewModelScope.launch {
+        // PRE-WARM: fire a liveness probe the moment the login surface exists.
+        // A sleeping free-tier host takes ~50s to wake; by the time the user
+        // reads the screen and taps a sign-in button, the host is already up
+        // and sign-in completes in one round trip.
+        viewModelScope.launch {
+            kotlinx.coroutines.withTimeoutOrNull(60_000L) {
+                runCatching { api.health() }
+            }
+        }
+        viewModelScope.launch {
             callback.pending.collect { pending ->
                 if (pending == null) return@collect
                 callback.consume(pending.code)
@@ -133,10 +142,12 @@ class ArtifyAccountViewModel @Inject constructor(
         }.getOrNull()
 
         if (!nativeToken.isNullOrBlank()) {
-            // Bounded wait sized for a sleeping free-tier host (~50s wake) so
-            // the first attempt usually completes instead of bouncing the
-            // user to a manual retry.
+            // Bounded wait sized for a sleeping free-tier host (~50s wake). The
+            // id_token is not consumed server-side, so one automatic retry is
+            // safe: if the first attempt timed out while the host was waking,
+            // the retry rides the now-awake host and succeeds.
             val nativeResult = kotlinx.coroutines.withTimeoutOrNull(70_000L) { api.googleNative(nativeToken) }
+                ?: kotlinx.coroutines.withTimeoutOrNull(70_000L) { api.googleNative(nativeToken) }
                 ?: error("Sign-in took too long — the service may be waking up. Please try again.")
             completeLogin(nativeResult)
             return@runRequest

@@ -21,6 +21,9 @@ class ArtifyAuthApi @Inject constructor(
 
     suspend fun googleStart(): JSONObject = request("GET", "auth/google/start")
 
+    /** Lightweight liveness probe used to wake a sleeping host before sign-in. */
+    suspend fun health(): JSONObject = request("GET", "health")
+
     /** Native Credential Manager sign-in: id_token verified server-side. */
     suspend fun googleNative(idToken: String): JSONObject =
         request("POST", "auth/google/native", body = JSONObject().put("id_token", idToken))
