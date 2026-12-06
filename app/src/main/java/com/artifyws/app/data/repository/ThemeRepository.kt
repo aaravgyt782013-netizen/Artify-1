@@ -256,7 +256,13 @@ class ThemeRepository @Inject constructor(
         // Real wallpaper Monet on S+. Built here (not only in ArtifyTheme)
         // so widgets and the media notification use the same colors as the UI.
         val systemDynamic = if (prefs.accentMode == AccentMode.DYNAMIC && !isArtify) systemDynamicSchemes(isAmoled, useLegacy) else null
+        // Admin-published per-email theme is AUTHORITATIVE: it wins over the
+        // wallpaper-Monet seed, manual accents and the artwork palette, and it
+        // renders through the same builder the default black&yellow theme uses.
         val (baseDark, baseLight) = when {
+            com.artifyws.app.data.admin.RemoteThemeState.hasOverrides ->
+                Md3SchemeBuilder.buildArtifyDarkScheme(isAmoled, isGlass, useLegacy) to
+                    Md3SchemeBuilder.buildArtifyLightScheme(isGlass)
             isArtify -> {
                 val dark = Md3SchemeBuilder.buildArtifyDarkScheme(isAmoled, isGlass, useLegacy)
                 val light = Md3SchemeBuilder.buildArtifyLightScheme(isGlass)
@@ -287,7 +293,7 @@ class ThemeRepository @Inject constructor(
         }
         // The cover owns the palette while there is one: blended 40% into the
         // wallpaper theme and muted, every song ended up the same generic tint.
-        val (darkScheme, lightScheme) = if (nowPlayingActive) {
+        val (darkScheme, lightScheme) = if (nowPlayingActive && !com.artifyws.app.data.admin.RemoteThemeState.hasOverrides) {
             Md3SchemeBuilder.buildArtworkSchemes(nowPlaying!!.seed, nowPlaying.second, isAmoled, useLegacy)
         } else {
             baseDark to baseLight
