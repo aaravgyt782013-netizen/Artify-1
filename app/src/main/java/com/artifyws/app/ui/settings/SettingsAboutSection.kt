@@ -515,6 +515,7 @@ internal fun MoreFromUsCard() {
 internal fun AboutCard(
     versionName: String,
     appIcon: AppIcon = AppIcon.DEFAULT,
+    autoUpdated: Boolean = false,
 ) {
     val context = LocalContext.current
     Card(
@@ -563,6 +564,21 @@ internal fun AboutCard(
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
                 )
+            }
+            if (autoUpdated) {
+                Spacer(Modifier.height(8.dp))
+                Surface(
+                    shape = ExpressivePillShape,
+                    color = MaterialTheme.colorScheme.tertiaryContainer,
+                ) {
+                    Text(
+                        "Auto-updated ✓",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onTertiaryContainer,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 5.dp),
+                    )
+                }
             }
             Spacer(Modifier.height(12.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {

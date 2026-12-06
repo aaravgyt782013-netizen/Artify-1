@@ -2765,6 +2765,7 @@ fun SettingsScreen(
                     AboutCard(
                         versionName = appVersionName(context),
                         appIcon = theme?.appIcon ?: AppIcon.DEFAULT,
+                        autoUpdated = viewModel.isAutoApplied(),
                     )
 
                     Spacer(Modifier.height(10.dp))
