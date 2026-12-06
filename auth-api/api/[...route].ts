@@ -1411,6 +1411,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const route = (req.url ?? "").split("?")[0].replace(/^\/api\/?/, "");
   try {
     // ---- Anti-abuse guard: runs before every route ----
+    // Admin APK upload routes (init/chunk/finalize) carry large binary
+    // bodies and are authenticated by the admin token, so they bypass the
+    // generic 500 KB body cap and the per-IP rate limit below. Without the
+    // bypass, a 512 KB chunk (a Buffer) stringifies to megabytes and every
+    // chunk request died with 413 "Payload too large" — the app could never
+    // publish an update.
+    const apkAdminUpload = route.startsWith("auth/admin/apk/") && req.method === "POST";
     if (route !== "health") {
       await ensureSecurityColumns();
       const ip = ipOf(req);
@@ -1419,17 +1426,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         await audit(ip, null, "blocked-agent", userAgent.slice(0, 120));
         return json(res, 403, { error: "Automated attack tools are not allowed." });
       }
-      const bodySize = req.body ? JSON.stringify(req.body).length : 0;
-      if (bodySize > 500_000) {
-        await audit(ip, null, "oversized-payload", String(bodySize));
-        return json(res, 413, { error: "Payload too large." });
+      if (!apkAdminUpload) {
+        const bodySize = req.body ? JSON.stringify(req.body).length : 0;
+        if (bodySize > 500_000) {
+          await audit(ip, null, "oversized-payload", String(bodySize));
+          return json(res, 413, { error: "Payload too large." });
+        }
+        if (!(await rateLimit(`ip:${ip}`, 120, 5))) {
+          await audit(ip, null, "ip-rate-limited", route);
+          return json(res, 429, { error: "Too many requests from this network. Slow down." });
+        }
+        if (await failLockActive(ip))
+          return json(res, 429, { error: "Too many failed sign-in attempts. Try again in 15 minutes." });
       }
-      if (!(await rateLimit(`ip:${ip}`, 120, 5))) {
-        await audit(ip, null, "ip-rate-limited", route);
-        return json(res, 429, { error: "Too many requests from this network. Slow down." });
-      }
-      if (await failLockActive(ip))
-        return json(res, 429, { error: "Too many failed sign-in attempts. Try again in 15 minutes." });
     }
     if (route === "health" && req.method === "GET") {
       await db()`SELECT 1`;

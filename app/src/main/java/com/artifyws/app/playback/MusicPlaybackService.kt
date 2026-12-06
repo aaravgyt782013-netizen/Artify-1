@@ -813,10 +813,10 @@ class MusicPlaybackService : MediaBrowserServiceCompat() {
             playerState.current == null ||
             !activelyPlaying
         if (shouldStop) {
-            // clearSession = false keeps the last queue/track restorable on the
-            // next launch while still stopping audio, notification, cast and
-            // wake/wifi locks immediately.
-            musicPlayer.stopAndClear(clearSession = false)
+            // Full clear (not just stop): the user closed the app "properly",
+            // so nothing may keep playing AND no player bar may come back on
+            // the next launch — a fresh start every time.
+            musicPlayer.stopAndClear(clearSession = true)
             if (::discordPresenceManager.isInitialized) {
                 discordPresenceManager.clearOnRemoval()
             }

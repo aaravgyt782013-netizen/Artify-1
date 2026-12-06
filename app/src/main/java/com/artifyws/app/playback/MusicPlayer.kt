@@ -497,9 +497,10 @@ class MusicPlayer @Inject constructor(
      * the first settings emission still stops playback.
      */
     @Volatile
-    // Off by default: a music player keeps playing after it is swiped out of
-    // Recents. Users who turn the setting on get the stop behaviour.
-    private var stopPlaybackOnTaskRemovedPref = false
+    // On by default: closing/swiping the app away must stop the music — a
+    // service that keeps playing after "the app is properly closed" reads as
+    // a bug. Users who turn the setting off get the keep-playing behaviour.
+    private var stopPlaybackOnTaskRemovedPref = true
 
     /**
      * Where the song was when [stopAndClear] stopped it while keeping the

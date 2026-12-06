@@ -61,6 +61,7 @@ import androidx.compose.material.icons.automirrored.rounded.Send
 import com.artifyws.app.R
 import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -223,6 +224,16 @@ class MainShellViewModel @Inject constructor(
                 }
             }
         }
+        // Live remote config: admin-panel changes (theme, overrides, texts)
+        // reach every open app within a minute — no restart needed.
+        viewModelScope.launch {
+            while (true) {
+                kotlinx.coroutines.delay(60_000L)
+                if (sessionStore.token() != null) {
+                    runCatching { remoteConfigRepository.refresh(sessionStore.token()) }
+                }
+            }
+        }
         // Track the GitHub repository on every launch of the shell: silently
         // re-check the latest release so the About tab always shows a fresh
         // latest-version state (and outdated builds raise the caution banner).
@@ -265,6 +276,7 @@ class MainShellViewModel @Inject constructor(
 
 private enum class MainTab(val labelRes: Int) {
     FEED(com.artifyws.app.R.string.nav_feed),
+    SEARCH(com.artifyws.app.R.string.nav_search),
     STATS(com.artifyws.app.R.string.nav_stats),
     PLAYLISTS(com.artifyws.app.R.string.nav_playlists),
 }
@@ -538,6 +550,9 @@ fun MainShell(
                             onOpenPodcastShow = onOpenPodcastShow,
                             onOpenYouTubeLogin = onOpenYouTubeLogin,
                             feedTapEvents = feedTapEvents,
+                        )
+                        MainTab.SEARCH -> com.artifyws.app.ui.search.SearchScreen(
+                            onOpenPlaylist = onOpenPlaylist,
                         )
                         MainTab.STATS -> HomeScreen(
                             onOpenSettings = { showAccountMenu = true },
@@ -1258,6 +1273,7 @@ private fun FloatingNavItem(
 
 private fun MainTab.icon(selected: Boolean = true): ImageVector = when (this) {
     MainTab.FEED -> if (selected) Icons.Rounded.Home else Icons.Rounded.Home
+    MainTab.SEARCH -> if (selected) Icons.Rounded.Search else Icons.Rounded.Search
     MainTab.STATS -> if (selected) Icons.Rounded.Leaderboard else Icons.Rounded.Leaderboard
     MainTab.PLAYLISTS -> if (selected) Icons.AutoMirrored.Rounded.QueueMusic else Icons.AutoMirrored.Rounded.QueueMusic
 }
