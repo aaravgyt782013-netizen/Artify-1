@@ -180,7 +180,7 @@ fun AdminPanelScreen(
                 label = "adminTab",
             ) { activeTab ->
                 when (activeTab) {
-                    0 -> OverviewTab(state, onGoToTab = { tab = it })
+                    0 -> OverviewTab(state, onGoToTab = { tab = it }, onRetry = viewModel::refreshStats)
                     1 -> UsersTab(state, viewModel)
                     2 -> TextsTab(state, viewModel)
                     3 -> UpdateTab(viewModel)
@@ -340,10 +340,20 @@ private data class AdminStat(val label: String, val value: Int, val accent: Colo
 private data class QuickAction(val label: String, val icon: ImageVector, val tab: Int)
 
 @Composable
-private fun OverviewTab(state: AdminUiState, onGoToTab: (Int) -> Unit) {
+private fun OverviewTab(state: AdminUiState, onGoToTab: (Int) -> Unit, onRetry: () -> Unit) {
     if (state.loading && state.totalUsers == 0) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             com.artifyws.app.ui.common.ExpressiveLoadingIndicator(message = "Loading dashboard…")
+        }
+        return
+    }
+    if (!state.loading && state.totalUsers == 0 && state.error != null) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("Couldn't load the dashboard", style = MaterialTheme.typography.titleMedium)
+                Text(state.error, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = onRetry) { Text("Retry") }
+            }
         }
         return
     }
@@ -486,6 +496,16 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 CircularProgressIndicator(Modifier.size(16.dp))
                 Text("Loading users…", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        if (state.users.isEmpty() && !state.usersLoading && state.error != null) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(
+                    "Couldn't load users",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                )
+                Button(onClick = viewModel::retryUsers) { Text("Retry") }
             }
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxSize()) {

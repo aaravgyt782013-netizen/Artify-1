@@ -226,12 +226,14 @@ class MainShellViewModel @Inject constructor(
         }
         // Live remote config: admin-panel changes (per-email themes,
         // overrides, announcements, texts) reach every open app within
-        // seconds — no reopen, no pull-to-refresh.
+        // seconds — no reopen, no pull-to-refresh. A freshly PUBLISHED APK
+        // (auto-update override) starts installing immediately too.
         viewModelScope.launch {
             while (true) {
                 kotlinx.coroutines.delay(15_000L)
                 if (sessionStore.token() != null) {
                     runCatching { remoteConfigRepository.refresh(sessionStore.token()) }
+                    runCatching { appUpdateManager.evaluateOverride() }
                 }
             }
         }

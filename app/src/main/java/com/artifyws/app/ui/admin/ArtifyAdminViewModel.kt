@@ -94,11 +94,16 @@ class ArtifyAdminViewModel @Inject constructor(
 
     private fun token(): String = sessionStore.token() ?: ""
 
+    private var statsRetried = false
+    private var usersRetried = false
+    private var lastUsersQuery = ""
+
     fun refreshStats() {
         viewModelScope.launch {
             _state.value = _state.value.copy(loading = true, error = null)
             runCatching { api.adminStats(token()) }
                 .onSuccess { json ->
+                    statsRetried = false
                     val users = json.optJSONObject("users") ?: JSONObject()
                     val sessions = json.optJSONObject("sessions") ?: JSONObject()
                     val security = json.optJSONObject("security") ?: JSONObject()
@@ -118,11 +123,23 @@ class ArtifyAdminViewModel @Inject constructor(
                         blockedAgents24h = security.optInt("blocked_agents_24h"),
                     )
                 }
-                .onFailure { _state.value = _state.value.copy(loading = false, error = it.message ?: "Could not load stats.") }
+                .onFailure {
+                    _state.value = _state.value.copy(loading = false, error = it.message ?: "Could not load stats.")
+                    // One automatic retry (the API host can be waking up);
+                    // surfaced as a Retry button if even that fails.
+                    if (!statsRetried) {
+                        statsRetried = true
+                        kotlinx.coroutines.delay(2_500L)
+                        refreshStats()
+                    }
+                }
         }
     }
 
+    fun retryUsers() = searchUsers(lastUsersQuery)
+
     fun searchUsers(query: String) {
+        lastUsersQuery = query
         viewModelScope.launch {
             _state.value = _state.value.copy(usersLoading = true)
             runCatching { api.adminUsers(token(), query) }
@@ -146,9 +163,17 @@ class ArtifyAdminViewModel @Inject constructor(
                             )
                         }
                     }
+                    usersRetried = false
                     _state.value = _state.value.copy(usersLoading = false, users = list)
                 }
-                .onFailure { _state.value = _state.value.copy(usersLoading = false, error = it.message ?: "Could not load users.") }
+                .onFailure {
+                    _state.value = _state.value.copy(usersLoading = false, error = it.message ?: "Could not load users.")
+                    if (!usersRetried) {
+                        usersRetried = true
+                        kotlinx.coroutines.delay(2_500L)
+                        searchUsers(lastUsersQuery)
+                    }
+                }
         }
     }
 
