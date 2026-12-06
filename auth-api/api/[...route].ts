@@ -580,7 +580,9 @@ async function ensureApkBlobsTable() {
 }
 
 const APK_MAX_BYTES = 90 * 1024 * 1024;
-const APK_UPLOAD_CHUNK_BYTES = 256 * 1024;
+// 64 KB per request: small enough that no proxy, load balancer, or captive
+// portal in the wild can reject the body as "payload too large".
+const APK_UPLOAD_CHUNK_BYTES = 64 * 1024;
 
 function apkFilenameFrom(headerValue: unknown): string {
   return (
@@ -634,8 +636,8 @@ async function adminApkUploadChunk(req: VercelRequest, res: VercelResponse) {
   if (Buffer.isBuffer(raw)) data = raw;
   else if (typeof raw === "string" && raw.length > 0) data = Buffer.from(raw, "base64");
   if (!data || data.length === 0) return json(res, 400, { error: "Empty chunk. Send application/octet-stream." });
-  if (data.length > APK_UPLOAD_CHUNK_BYTES + 64 * 1024)
-    return json(res, 413, { error: "Chunk too large (max 256 KB)." });
+  if (data.length > APK_UPLOAD_CHUNK_BYTES + 16 * 1024)
+    return json(res, 413, { error: "Chunk too large (max 64 KB)." });
   await sql`INSERT INTO artify_apk_chunks (upload_id, idx, data_base64)
     VALUES (${id}, ${index}, ${data.toString("base64")})
     ON CONFLICT (upload_id, idx) DO UPDATE SET data_base64 = EXCLUDED.data_base64`;
