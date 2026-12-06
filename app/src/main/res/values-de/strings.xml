@@ -4,6 +4,7 @@
     <string name="widget_name">Aaravune Player</string>
     <string name="widget_description">Cover, Trackdetails und Wiedergabesteuerung für alle Medien-Apps</string>
 
+    <string name="nav_search">Suche</string>
     <string name="nav_feed">Feed</string>
     <string name="nav_stats">Statistiken</string>
     <string name="nav_playlists">Bibliothek</string>

@@ -7,6 +7,7 @@
     <string name="widget_obsidian_description">Lettore in vetro ossidiana smerigliato, con profondità traslucida e bordo cristallino</string>
 
     <!-- Bottom navigation -->
+    <string name="nav_search">Cerca</string>
     <string name="nav_feed">Home</string>
     <string name="nav_stats">Statistiche</string>
     <string name="nav_playlists">Libreria</string>

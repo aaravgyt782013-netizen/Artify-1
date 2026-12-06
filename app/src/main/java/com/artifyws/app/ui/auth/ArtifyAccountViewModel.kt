@@ -57,6 +57,7 @@ class ArtifyAccountViewModel @Inject constructor(
     private val callback: ArtifyAuthCallbackCoordinator,
     private val sessionPreferences: SessionPreferences,
     private val accountDataSync: com.artifyws.app.data.sync.AccountDataSyncManager,
+    private val musicPlayer: com.artifyws.app.playback.MusicPlayer,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
     private val _state = MutableStateFlow(ArtifyAccountUiState())
@@ -221,6 +222,9 @@ class ArtifyAccountViewModel @Inject constructor(
     }
 
     fun signOut() {
+        // Signed out = playback stops immediately; the service/notification
+        // must not keep playing music for a signed-out account.
+        runCatching { musicPlayer.stopAndClear() }
         sessionStore.clear()
         _profile.value = null
         _state.value = ArtifyAccountUiState(message = "Signed out.")
@@ -278,6 +282,7 @@ class ArtifyAccountViewModel @Inject constructor(
         viewModelScope.launch {
             runCatching { api.revokeMySessions(token) }
                 .onSuccess {
+                    runCatching { musicPlayer.stopAndClear() }
                     sessionStore.clear()
                     _profile.value = null
                     _state.value = ArtifyAccountUiState()
