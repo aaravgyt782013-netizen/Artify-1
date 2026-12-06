@@ -525,8 +525,8 @@ internal fun MiniPlayer(
                             )
                         }
                         // Inner controls sit plain on the glass card (no nested glass).
-                        // X in the circled gap: cancel the mini player AND stop
-                        // the music (onClose is stopAndClear in PlayerHost).
+                        // X in the circled gap, sized exactly like the Next
+                        // button. Cancels the mini player AND stops the music.
                         Surface(
                             onClick = onClose,
                             shape = CircleShape,
@@ -534,14 +534,14 @@ internal fun MiniPlayer(
                             contentColor = MaterialTheme.colorScheme.onErrorContainer,
                             modifier = Modifier
                                 .padding(start = 4.dp)
-                                .size(38.dp)
+                                .size(46.dp)
                                 .collapseScale(0.85f, compactProgress),
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     Icons.Rounded.Close,
                                     contentDescription = "Close mini player and stop music",
-                                    modifier = Modifier.size(22.dp),
+                                    modifier = Modifier.size(24.dp),
                                 )
                             }
                         }
@@ -669,7 +669,7 @@ internal fun MiniPlayer(
                         )
                     }
 
-                    // X in the circled gap (same spot as the glass layout).
+                    // X in the circled gap, sized exactly like the Next button.
                     Surface(
                         onClick = onClose,
                         shape = CircleShape,
@@ -677,13 +677,13 @@ internal fun MiniPlayer(
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier
                             .padding(start = 4.dp)
-                            .size(38.dp)
+                            .size(42.dp)
                             .collapseScale(0.9f, compactProgress),
                     ) {
                         Icon(
                             Icons.Rounded.Close,
                             contentDescription = "Close mini player and stop music",
-                            modifier = Modifier.size(22.dp),
+                            modifier = Modifier.size(24.dp),
                         )
                     }
 

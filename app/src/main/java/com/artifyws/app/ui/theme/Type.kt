@@ -225,6 +225,32 @@ val ArtifyTypography = lastWaveTypography(REGULAR_FONT_TRIM)
 val ArtifyBoldTypography = lastWaveTypography(BOLD_FONT_BOOST)
 
 /**
+ * Minecraft mode: the bundled Press Start 2P pixel font (SIL OFL 1.1, via
+ * expo-google-fonts) applied across the WHOLE type scale. Same sizes,
+ * weights and spacing as [ArtifyTypography] — only the typeface changes.
+ * The font ships a single 400 weight; Android fake-bolds heavier weights.
+ */
+val MinecraftPixelFontFamily = FontFamily(Font(R.font.minecraft_pixel))
+
+val MinecraftTypography = ArtifyTypography.copy(
+    displayLarge = ArtifyTypography.displayLarge.copy(fontFamily = MinecraftPixelFontFamily),
+    displayMedium = ArtifyTypography.displayMedium.copy(fontFamily = MinecraftPixelFontFamily),
+    displaySmall = ArtifyTypography.displaySmall.copy(fontFamily = MinecraftPixelFontFamily),
+    headlineLarge = ArtifyTypography.headlineLarge.copy(fontFamily = MinecraftPixelFontFamily),
+    headlineMedium = ArtifyTypography.headlineMedium.copy(fontFamily = MinecraftPixelFontFamily),
+    headlineSmall = ArtifyTypography.headlineSmall.copy(fontFamily = MinecraftPixelFontFamily),
+    titleLarge = ArtifyTypography.titleLarge.copy(fontFamily = MinecraftPixelFontFamily),
+    titleMedium = ArtifyTypography.titleMedium.copy(fontFamily = MinecraftPixelFontFamily),
+    titleSmall = ArtifyTypography.titleSmall.copy(fontFamily = MinecraftPixelFontFamily),
+    bodyLarge = ArtifyTypography.bodyLarge.copy(fontFamily = MinecraftPixelFontFamily),
+    bodyMedium = ArtifyTypography.bodyMedium.copy(fontFamily = MinecraftPixelFontFamily),
+    bodySmall = ArtifyTypography.bodySmall.copy(fontFamily = MinecraftPixelFontFamily),
+    labelLarge = ArtifyTypography.labelLarge.copy(fontFamily = MinecraftPixelFontFamily),
+    labelMedium = ArtifyTypography.labelMedium.copy(fontFamily = MinecraftPixelFontFamily),
+    labelSmall = ArtifyTypography.labelSmall.copy(fontFamily = MinecraftPixelFontFamily),
+)
+
+/**
  * Aliased typography maintaining backward compatibility so both bold and regular states
  * accurately preserve the authentic typography architecture from the initial release (tag 2.0).
  */
