@@ -94,6 +94,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.artifyws.app.data.admin.RemoteConfigRepository
+import com.artifyws.app.ui.settings.SettingsActionCard
 
 /**
  * The in-app Admin Panel: live stats, user management, color changer with
@@ -456,48 +457,50 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
                         color = MaterialTheme.colorScheme.error,
                     )
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SettingsActionCard(
+                        icon = Icons.Rounded.Palette,
+                        iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                        iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                        title = "Theme",
+                        subtitle = "Personal colors only this account's app uses",
+                        onClick = { theming = user },
+                    )
+                    SettingsActionCard(
+                        icon = Icons.Rounded.Smartphone,
+                        iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                        iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                        title = "Devices",
+                        subtitle = "Phones signed into this account",
+                        onClick = { viewModel.loadDevices(user.email); devicesFor = user },
+                    )
+                    SettingsActionCard(
+                        icon = Icons.Rounded.Logout,
+                        iconContainer = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        iconTint = MaterialTheme.colorScheme.onSurface,
+                        title = "Sign out everywhere",
+                        subtitle = "Log this account out on every device now",
+                        onClick = { revoking = user },
+                    )
                     if (user.banned) {
-                        FilledTonalButton(
+                        SettingsActionCard(
+                            icon = Icons.Rounded.CheckCircle,
+                            iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                            iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            title = "Resume access",
+                            subtitle = "They can sign in again right away",
                             onClick = { unbanning = user },
-                            colors = ButtonDefaults.filledTonalButtonColors(
-                                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                            ),
-                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                        ) {
-                            Icon(Icons.Rounded.CheckCircle, contentDescription = null, modifier = Modifier.size(14.dp))
-                            Spacer(Modifier.width(5.dp))
-                            Text("Resume", style = MaterialTheme.typography.labelSmall)
-                        }
+                        )
                     } else {
-                        FilledTonalButton(
+                        SettingsActionCard(
+                            icon = Icons.Rounded.Block,
+                            iconContainer = MaterialTheme.colorScheme.errorContainer,
+                            iconTint = MaterialTheme.colorScheme.onErrorContainer,
+                            title = "Suspend",
+                            subtitle = "Block sign-in immediately, with a reason",
+                            danger = true,
                             onClick = { banning = user },
-                            colors = ButtonDefaults.filledTonalButtonColors(
-                                containerColor = MaterialTheme.colorScheme.errorContainer,
-                                contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                            ),
-                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                        ) {
-                            Icon(Icons.Rounded.Block, contentDescription = null, modifier = Modifier.size(14.dp))
-                            Spacer(Modifier.width(5.dp))
-                            Text("Suspend", style = MaterialTheme.typography.labelSmall)
-                        }
-                    }
-                    OutlinedButton(onClick = { theming = user }) {
-                        Icon(Icons.Rounded.Palette, contentDescription = null, modifier = Modifier.size(14.dp))
-                        Spacer(Modifier.width(5.dp))
-                        Text("Theme", style = MaterialTheme.typography.labelSmall)
-                    }
-                    OutlinedButton(onClick = { viewModel.loadDevices(user.email); devicesFor = user }) {
-                        Icon(Icons.Rounded.Smartphone, contentDescription = null, modifier = Modifier.size(14.dp))
-                        Spacer(Modifier.width(5.dp))
-                        Text("Devices", style = MaterialTheme.typography.labelSmall)
-                    }
-                    OutlinedButton(onClick = { revoking = user }) {
-                        Icon(Icons.Rounded.Logout, contentDescription = null, modifier = Modifier.size(14.dp))
-                        Spacer(Modifier.width(5.dp))
-                        Text("Sign out all", style = MaterialTheme.typography.labelSmall)
+                        )
                     }
                 }
                         state.userThemes[user.email]?.let { theme ->
