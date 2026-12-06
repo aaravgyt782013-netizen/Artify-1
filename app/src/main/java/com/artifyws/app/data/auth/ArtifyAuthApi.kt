@@ -48,26 +48,68 @@ class ArtifyAuthApi @Inject constructor(
         request("GET", "auth/admin/audit?limit=$limit", token)
 
     /**
-     * Uploads a release APK to the auth API (stored server-side, only the two
-     * newest kept). Returns {url, sha256, size} — the URL goes into
-     * update_override and the app verifies the SHA-256 before installing.
+     * Uploads a release APK to the auth API in 256 KB chunks (a single
+     * multi-megabyte request OOMs the server and fails with 502; chunks with
+     * retries survive flaky mobile networks). The server reassembles, hashes,
+     * keeps the two newest uploads, and returns {url, sha256, size} — the URL
+     * goes into update_override, the SHA-256 is verified before installing.
+     * [onProgress] reports 0..100 during the chunk loop.
      */
-    suspend fun adminUploadApk(token: String, bytes: ByteArray, fileName: String): JSONObject =
-        withContext(Dispatchers.IO) {
-            val builder = Request.Builder()
-                .url("${BASE_URL}auth/admin/apk")
-                .header("Authorization", "Bearer $token")
-                .header("x-filename", fileName)
-                .post(bytes.toRequestBody("application/octet-stream".toMediaType()))
-            uploadClient.newCall(builder.build()).execute().use { response ->
-                val raw = response.body?.string().orEmpty()
-                val payload = runCatching { JSONObject(raw) }.getOrElse { JSONObject() }
-                if (!response.isSuccessful) {
-                    throw IllegalStateException(payload.optString("error").ifBlank { "APK upload failed (${response.code})." })
+    suspend fun adminUploadApk(
+        token: String,
+        bytes: ByteArray,
+        fileName: String,
+        onProgress: (suspend (Int) -> Unit)? = null,
+    ): JSONObject = withContext(Dispatchers.IO) {
+        check(bytes.isNotEmpty()) { "The selected APK file is empty." }
+        val init = request(
+            "POST", "auth/admin/apk/init", token,
+            JSONObject().put("filename", fileName).put("size", bytes.size),
+        )
+        val id = init.optString("id")
+        check(id.isNotBlank()) { "The server did not start the upload session." }
+        val chunkSize = init.optInt("chunkSize", 256 * 1024).coerceIn(64 * 1024, 256 * 1024)
+        val chunkCount = init.optInt("chunkCount", (bytes.size + chunkSize - 1) / chunkSize)
+        var lastReported = -10
+        for (index in 0 until chunkCount) {
+            val from = index * chunkSize
+            val to = minOf(bytes.size, from + chunkSize)
+            postChunkWithRetry(token, "auth/admin/apk/chunk?id=$id&index=$index", bytes.copyOfRange(from, to))
+            if (onProgress != null) {
+                val progress = ((index + 1) * 100) / chunkCount
+                if (progress >= lastReported + 10 || progress == 100) {
+                    lastReported = progress
+                    onProgress(progress)
                 }
-                payload
             }
         }
+        request("POST", "auth/admin/apk/finalize", token, JSONObject().put("id", id))
+    }
+
+    /** One chunk with up to 3 attempts (mobile networks drop requests). */
+    private suspend fun postChunkWithRetry(token: String, pathWithQuery: String, chunk: ByteArray) {
+        var lastError: Exception? = null
+        repeat(3) { attempt ->
+            try {
+                val builder = Request.Builder()
+                    .url("${BASE_URL}$pathWithQuery")
+                    .header("Authorization", "Bearer $token")
+                    .post(chunk.toRequestBody("application/octet-stream".toMediaType()))
+                uploadClient.newCall(builder.build()).execute().use { response ->
+                    val raw = response.body?.string().orEmpty()
+                    val payload = runCatching { JSONObject(raw) }.getOrElse { JSONObject() }
+                    if (!response.isSuccessful) {
+                        throw IllegalStateException(payload.optString("error").ifBlank { "APK chunk upload failed (${response.code})." })
+                    }
+                }
+                return
+            } catch (error: Exception) {
+                lastError = error
+                if (attempt < 2) kotlinx.coroutines.delay(1_500L * (attempt + 1))
+            }
+        }
+        throw lastError ?: IllegalStateException("APK chunk upload failed.")
+    }
 
     suspend fun adminSetConfig(token: String, key: String, value: JSONObject) =
         post("auth/admin/config/set", JSONObject().put("key", key).put("value", value), token)
