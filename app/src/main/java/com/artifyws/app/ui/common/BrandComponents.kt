@@ -40,22 +40,21 @@ fun GradientPrimaryButton(
     height: Dp = 54.dp,
 ) {
     val shape = RoundedCornerShape(18.dp)
+    val fill: Brush = if (!enabled) {
+        SolidColor(MaterialTheme.colorScheme.surfaceContainerHighest)
+    } else {
+        Brush.horizontalGradient(
+            listOf(
+                MaterialTheme.colorScheme.primary,
+                MaterialTheme.colorScheme.secondary,
+            ),
+        )
+    }
     Box(
         modifier
             .height(height)
             .clip(shape)
-            .background(
-                when {
-                    !enabled -> SolidColor(MaterialTheme.colorScheme.surfaceContainerHighest)
-                    else -> Brush.horizontalGradient(
-                        listOf(
-                            MaterialTheme.colorScheme.primary,
-                            MaterialTheme.colorScheme.secondary,
-                        ),
-                    ),
-                },
-                shape,
-            )
+            .background(fill, shape)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
