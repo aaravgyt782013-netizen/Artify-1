@@ -9,7 +9,11 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -413,11 +417,21 @@ internal fun FeedMediaCard(
 ) {
     val haptics = LocalHapticFeedback.current
     val coverHeight = cardWidth
+    // Press-scale: the card gently compresses under the finger and springs
+    // back — the tactile "professional" feel used across premium apps.
+    val cardInteraction = remember { MutableInteractionSource() }
+    val pressed by cardInteraction.collectIsPressedAsState()
+    val pressScale by animateFloatAsState(
+        targetValue = if (pressed) 0.96f else 1f,
+        animationSpec = spring(stiffness = 520f),
+        label = "cardPressScale",
+    )
     Column(
         modifier = Modifier
             .width(cardWidth)
+            .graphicsLayer { scaleX = pressScale; scaleY = pressScale }
             .combinedClickable(
-                interactionSource = remember { MutableInteractionSource() },
+                interactionSource = cardInteraction,
                 indication = null,
                 onLongClick = onLongClick,
                 onClick = {
@@ -502,11 +516,19 @@ internal fun RecentTrackCard(
     val haptics = LocalHapticFeedback.current
     val cardWidth = rememberSquareCardWidth()
     val coverHeight = cardWidth
+    val trackInteraction = remember { MutableInteractionSource() }
+    val trackPressed by trackInteraction.collectIsPressedAsState()
+    val trackScale by animateFloatAsState(
+        targetValue = if (trackPressed) 0.96f else 1f,
+        animationSpec = spring(stiffness = 520f),
+        label = "trackPressScale",
+    )
     Column(
         modifier = Modifier
             .width(cardWidth)
+            .graphicsLayer { scaleX = trackScale; scaleY = trackScale }
             .combinedClickable(
-                interactionSource = remember { MutableInteractionSource() },
+                interactionSource = trackInteraction,
                 indication = null,
                 onClick = {
                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)

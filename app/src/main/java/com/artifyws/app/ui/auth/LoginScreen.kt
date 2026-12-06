@@ -1,6 +1,10 @@
 package com.artifyws.app.ui.auth
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,12 +34,16 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -57,22 +65,55 @@ fun LoginScreen(
 ) {
     var localError by remember { mutableStateOf<String?>(null) }
 
+    // One-shot entrance: the hero fades in and rises while the card settles.
+    var appeared by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { appeared = true }
+    val heroAlpha by animateFloatAsState(if (appeared) 1f else 0f, tween(520), label = "heroAlpha")
+    val heroRise by animateFloatAsState(if (appeared) 0f else 44f, tween(520), label = "heroRise")
+
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Column(
-                modifier = Modifier.fillMaxSize().adaptiveContentWidth(maxWidth = 480.dp)
+                modifier = Modifier
+                    .fillMaxSize().adaptiveContentWidth(maxWidth = 480.dp)
                     .windowInsetsPadding(WindowInsets.safeDrawing).padding(padding)
-                    .padding(horizontal = 24.dp, vertical = 20.dp),
+                    .padding(horizontal = 24.dp, vertical = 20.dp)
+                    .graphicsLayer { alpha = heroAlpha; translationY = heroRise },
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                Surface(shape = RoundedCornerShape(30.dp), color = MaterialTheme.colorScheme.primaryContainer, tonalElevation = 5.dp) {
-                    Image(painter = painterResource(R.drawable.ic_launcher_logo), contentDescription = "Aaravune", modifier = Modifier.padding(16.dp).size(64.dp))
+                Box(contentAlignment = Alignment.Center) {
+                    // Soft brand glow radiating from behind the logo — makes
+                    // the first screen feel alive instead of flat.
+                    Box(
+                        Modifier
+                            .size(150.dp)
+                            .background(
+                                Brush.radialGradient(
+                                    listOf(
+                                        MaterialTheme.colorScheme.primary.copy(alpha = 0.32f),
+                                        MaterialTheme.colorScheme.secondary.copy(alpha = 0.10f),
+                                        Color.Transparent,
+                                    ),
+                                ),
+                                CircleShape,
+                            ),
+                    )
+                    Surface(shape = RoundedCornerShape(30.dp), color = MaterialTheme.colorScheme.primaryContainer, tonalElevation = 5.dp) {
+                        Image(painter = painterResource(R.drawable.ic_launcher_logo), contentDescription = "Aaravune", modifier = Modifier.padding(16.dp).size(64.dp))
+                    }
                 }
                 Spacer(Modifier.height(22.dp))
                 Text(
                     com.artifyws.app.data.admin.RemoteTextState.loginTitle.value ?: "Welcome to Aaravune",
-                    style = MaterialTheme.typography.headlineLarge,
+                    style = MaterialTheme.typography.headlineLarge.copy(
+                        brush = Brush.linearGradient(
+                            listOf(
+                                MaterialTheme.colorScheme.primary,
+                                MaterialTheme.colorScheme.secondary,
+                            ),
+                        ),
+                    ),
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                 )
