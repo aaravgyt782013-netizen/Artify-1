@@ -168,20 +168,11 @@ private fun AppUpdateDialog(
                 ) {
                     TextButton(onClick = onOpenGitHub) { Text("GitHub") }
                     TextButton(onClick = { onClose(skipThisVersion) }) { Text("Remind me later") }
-                    val downloading = info.downloadProgress != null
-                    Button(
-                        onClick = if (downloading) onCancelDownload else onUpdate,
-                        enabled = !info.isInstalling,
-                        shapes = ButtonDefaults.shapes(),
-                    ) {
-                        Text(
-                            when {
-                                downloading -> "Cancel ${info.downloadProgress}%"
-                                info.isInstalling -> "Installing…"
-                                info.readyToInstall -> "Install"
-                                else -> "Update now"
-                            },
-                        )
+                    // Updates hand off to the browser (no in-app APK install —
+                    // phone-market scanners flag that capability), so the only
+                    // states here are "ready" and "opened in browser".
+                    Button(onClick = onUpdate, shapes = ButtonDefaults.shapes()) {
+                        Text("Download update")
                     }
                 }
             }

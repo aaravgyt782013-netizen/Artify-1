@@ -2,6 +2,16 @@
 
 package com.artifyws.app.ui.admin
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -21,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -58,6 +69,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -161,12 +173,18 @@ fun AdminPanelScreen(
                 AdminNotice(message = notice, isError = false, onDismiss = viewModel::clearError)
             }
 
-            when (tab) {
-                0 -> OverviewTab(state)
-                1 -> UsersTab(state, viewModel)
-                2 -> TextsTab(state, viewModel)
-                3 -> UpdateTab(viewModel)
-                4 -> SecurityTab(state, viewModel)
+            Crossfade(
+                targetState = tab,
+                animationSpec = tween(220),
+                label = "adminTab",
+            ) { activeTab ->
+                when (activeTab) {
+                    0 -> OverviewTab(state, onGoToTab = { tab = it })
+                    1 -> UsersTab(state, viewModel)
+                    2 -> TextsTab(state, viewModel)
+                    3 -> UpdateTab(viewModel)
+                    4 -> SecurityTab(state, viewModel)
+                }
             }
         }
     }
@@ -233,7 +251,15 @@ private fun AdminHero(state: AdminUiState) {
                     Icon(
                         if (state.loading) Icons.Rounded.Sync else Icons.Rounded.CheckCircle,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer.copy(
+                            alpha = if (state.loading) 1f else rememberInfiniteTransition(label = "livePulse")
+                                .animateFloat(
+                                    initialValue = 0.45f,
+                                    targetValue = 1f,
+                                    animationSpec = infiniteRepeatable(tween(900, easing = LinearEasing), RepeatMode.Reverse),
+                                    label = "livePulseAlpha",
+                                ).value,
+                        ),
                         modifier = Modifier.size(13.dp),
                     )
                     Text(
@@ -274,7 +300,14 @@ private fun AdminNotice(message: String, isError: Boolean, onDismiss: () -> Unit
 }
 
 @Composable
-private fun RowScope.StatCard(label: String, value: String, accent: Color, icon: ImageVector) {
+private fun RowScope.StatCard(label: String, value: Int, accent: Color, icon: ImageVector) {
+    // Count-up animation: numbers roll from their previous value instead of
+    // snapping — the dashboard feels alive on every refresh.
+    val shown by animateIntAsState(
+        targetValue = value,
+        animationSpec = spring(stiffness = Spring.StiffnessLow),
+        label = "statValue",
+    )
     Card(
         modifier = Modifier.weight(1f),
         shape = RoundedCornerShape(18.dp),
@@ -288,23 +321,25 @@ private fun RowScope.StatCard(label: String, value: String, accent: Color, icon:
             Box(
                 modifier = Modifier
                     .size(40.dp)
-                    .background(accent.copy(alpha = 0.15f), CircleShape),
+                    .background(accent.copy(alpha = 0.15f), RoundedCornerShape(14.dp)),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(21.dp))
             }
             Column {
-                Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = accent)
+                Text(shown.toString(), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = accent)
                 Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
 }
 
-private data class AdminStat(val label: String, val value: String, val accent: Color, val icon: ImageVector)
+private data class AdminStat(val label: String, val value: Int, val accent: Color, val icon: ImageVector)
+
+private data class QuickAction(val label: String, val icon: ImageVector, val tab: Int)
 
 @Composable
-private fun OverviewTab(state: AdminUiState) {
+private fun OverviewTab(state: AdminUiState, onGoToTab: (Int) -> Unit) {
     if (state.loading && state.totalUsers == 0) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             com.artifyws.app.ui.common.ExpressiveLoadingIndicator(message = "Loading dashboard…")
@@ -312,18 +347,24 @@ private fun OverviewTab(state: AdminUiState) {
         return
     }
     val stats = listOf(
-        AdminStat("Accounts", state.totalUsers.toString(), MaterialTheme.colorScheme.primary, Icons.Rounded.Group),
-        AdminStat("Signed-in (15m)", state.active15m.toString(), MaterialTheme.colorScheme.secondary, Icons.Rounded.Visibility),
-        AdminStat("Active (5m)", state.active5m.toString(), MaterialTheme.colorScheme.tertiary, Icons.Rounded.Bolt),
-        AdminStat("Playing (5m)", state.playing5m.toString(), MaterialTheme.colorScheme.primary, Icons.Rounded.PlayArrow),
-        AdminStat("New (24h)", state.created24h.toString(), MaterialTheme.colorScheme.secondary, Icons.Rounded.PersonAdd),
-        AdminStat("New (7d)", state.created7d.toString(), MaterialTheme.colorScheme.tertiary, Icons.Rounded.TrendingUp),
-        AdminStat("Discord", state.viaDiscord.toString(), MaterialTheme.colorScheme.primary, Icons.Rounded.Campaign),
-        AdminStat("Google", state.viaGoogle.toString(), MaterialTheme.colorScheme.secondary, Icons.Rounded.AutoAwesome),
-        AdminStat("Email", state.viaEmail.toString(), MaterialTheme.colorScheme.tertiary, Icons.Rounded.AlternateEmail),
-        AdminStat("Suspended", state.banned.toString(), MaterialTheme.colorScheme.error, Icons.Rounded.Block),
-        AdminStat("Lockouts (24h)", state.lockouts24h.toString(), MaterialTheme.colorScheme.error, Icons.Rounded.Lock),
-        AdminStat("Scanners blocked", state.blockedAgents24h.toString(), MaterialTheme.colorScheme.primary, Icons.Rounded.SearchOff),
+        AdminStat("Accounts", state.totalUsers, MaterialTheme.colorScheme.primary, Icons.Rounded.Group),
+        AdminStat("Signed-in (15m)", state.active15m, MaterialTheme.colorScheme.secondary, Icons.Rounded.Visibility),
+        AdminStat("Active (5m)", state.active5m, MaterialTheme.colorScheme.tertiary, Icons.Rounded.Bolt),
+        AdminStat("Playing (5m)", state.playing5m, MaterialTheme.colorScheme.primary, Icons.Rounded.PlayArrow),
+        AdminStat("New (24h)", state.created24h, MaterialTheme.colorScheme.secondary, Icons.Rounded.PersonAdd),
+        AdminStat("New (7d)", state.created7d, MaterialTheme.colorScheme.tertiary, Icons.Rounded.TrendingUp),
+        AdminStat("Discord", state.viaDiscord, MaterialTheme.colorScheme.primary, Icons.Rounded.Campaign),
+        AdminStat("Google", state.viaGoogle, MaterialTheme.colorScheme.secondary, Icons.Rounded.AutoAwesome),
+        AdminStat("Email", state.viaEmail, MaterialTheme.colorScheme.tertiary, Icons.Rounded.AlternateEmail),
+        AdminStat("Suspended", state.banned, MaterialTheme.colorScheme.error, Icons.Rounded.Block),
+        AdminStat("Lockouts (24h)", state.lockouts24h, MaterialTheme.colorScheme.error, Icons.Rounded.Lock),
+        AdminStat("Scanners blocked", state.blockedAgents24h, MaterialTheme.colorScheme.primary, Icons.Rounded.SearchOff),
+    )
+    val quickActions = listOf(
+        QuickAction("Manage users", Icons.Rounded.Group, 1),
+        QuickAction("Edit texts", Icons.Rounded.TextFields, 2),
+        QuickAction("Push update", Icons.Rounded.SystemUpdate, 3),
+        QuickAction("Security log", Icons.Rounded.Key, 4),
     )
     Column(
         Modifier
@@ -332,6 +373,31 @@ private fun OverviewTab(state: AdminUiState) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        Text("Quick actions", style = MaterialTheme.typography.titleMedium)
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(quickActions) { action ->
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    modifier = Modifier.clip(RoundedCornerShape(14.dp)).combinedClickable(onClick = { onGoToTab(action.tab) }),
+                ) {
+                    Row(
+                        Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    ) {
+                        Icon(
+                            action.icon,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Text(action.label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+        }
+        Text("At a glance", style = MaterialTheme.typography.titleMedium)
         stats.chunked(2).forEach { pair ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 pair.forEach { stat -> StatCard(stat.label, stat.value, stat.accent, stat.icon) }
@@ -364,11 +430,23 @@ private fun OverviewTab(state: AdminUiState) {
 @Composable
 private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
     var query by remember { mutableStateOf("") }
+    var filter by remember { mutableStateOf("ALL") }
     var banning by remember { mutableStateOf<AdminUserRow?>(null) }
     var unbanning by remember { mutableStateOf<AdminUserRow?>(null) }
     var theming by remember { mutableStateOf<AdminUserRow?>(null) }
     var revoking by remember { mutableStateOf<AdminUserRow?>(null) }
     var devicesFor by remember { mutableStateOf<AdminUserRow?>(null) }
+
+    val filterOptions = listOf("ALL", "SUSPENDED", "GOOGLE", "DISCORD", "EMAIL")
+    val shownUsers = state.users.filter { user ->
+        when (filter) {
+            "SUSPENDED" -> user.banned
+            "GOOGLE" -> user.viaGoogle
+            "DISCORD" -> user.viaDiscord
+            "EMAIL" -> user.viaEmail
+            else -> true
+        }
+    }
 
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         OutlinedTextField(
@@ -381,6 +459,28 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(filterOptions) { option ->
+                FilterChip(
+                    selected = filter == option,
+                    onClick = { filter = option },
+                    label = {
+                        Text(
+                            option.lowercase().replaceFirstChar { it.uppercase() },
+                            style = MaterialTheme.typography.labelMedium,
+                        )
+                    },
+                    shape = RoundedCornerShape(12.dp),
+                )
+            }
+        }
+        if (filter != "ALL") {
+            Text(
+                "${shownUsers.size} of ${state.users.size} users",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         if (state.usersLoading) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 CircularProgressIndicator(Modifier.size(16.dp))
@@ -388,7 +488,7 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
             }
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxSize()) {
-            items(state.users, key = { it.id }) { user ->
+            items(shownUsers, key = { it.id }) { user ->
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
