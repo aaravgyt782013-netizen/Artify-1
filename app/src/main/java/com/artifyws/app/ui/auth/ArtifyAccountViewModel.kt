@@ -70,6 +70,13 @@ class ArtifyAccountViewModel @Inject constructor(
     init {
         loadCachedProfile()
         refreshProfile(showError = false)
+        // Surface a suspension reason (if any) directly on the login screen.
+        viewModelScope.launch {
+            val notice = runCatching { sessionPreferences.suspensionNotice() }.getOrNull()
+            if (!notice.isNullOrBlank() && sessionStore.token() == null) {
+                _state.value = _state.value.copy(message = notice)
+            }
+        }
         // PRE-WARM: fire a liveness probe the moment the login surface exists.
         // A sleeping free-tier host takes ~50s to wake; by the time the user
         // reads the screen and taps a sign-in button, the host is already up
@@ -337,7 +344,10 @@ class ArtifyAccountViewModel @Inject constructor(
         sessionStore.saveProfile(user.toString())
         _profile.value = runCatching { user.toProfile() }.getOrNull()
         // Successful account login releases the forced-login lock.
-        runCatching { sessionPreferences.setForceAccountLogin(false) }
+        runCatching {
+            sessionPreferences.setForceAccountLogin(false)
+            sessionPreferences.setSuspensionNotice(null)
+        }
         // Spotify-like restore: pull this account's playlists/likes right away.
         viewModelScope.launch { runCatching { accountDataSync.pullAndRestore() } }
         // Existing onboarding gate accepts an account-backed session as an onboarded state.

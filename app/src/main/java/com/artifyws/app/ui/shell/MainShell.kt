@@ -192,6 +192,7 @@ class MainShellViewModel @Inject constructor(
     val sessionStore: com.artifyws.app.data.auth.ArtifySessionStore,
     val sessionPreferences: com.artifyws.app.data.local.SessionPreferences,
     val accountDataSync: com.artifyws.app.data.sync.AccountDataSyncManager,
+    private val authEvents: com.artifyws.app.data.auth.AuthEvents,
     playlistRepository: com.artifyws.app.data.playlist.PlaylistRepository,
     externalScope: dagger.Lazy<kotlinx.coroutines.CoroutineScope>,
 ) : ViewModel() {
@@ -210,6 +211,17 @@ class MainShellViewModel @Inject constructor(
         }
         externalScope.get().let { scope ->
             accountDataSync.start(scope, playlistRepository.changes)
+        }
+        // Account suspended (any authenticated call answered 403 "suspended"):
+        // sign out, lock to the login screen, and show the reason there.
+        viewModelScope.launch {
+            authEvents.accountSuspended.collect { message ->
+                if (message != null && sessionStore.token() != null) {
+                    sessionStore.clear()
+                    runCatching { sessionPreferences.setSuspensionNotice(message) }
+                    runCatching { sessionPreferences.setForceAccountLogin(true) }
+                }
+            }
         }
         // Track the GitHub repository on every launch of the shell: silently
         // re-check the latest release so the About tab always shows a fresh
