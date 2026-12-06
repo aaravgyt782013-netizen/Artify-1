@@ -313,15 +313,15 @@ object Md3SchemeBuilder {
         return darkColorScheme(
             primary = brandRed,
             onPrimary = deepRed,
-            primaryContainer = Color(0xFF7A1710),
-            onPrimaryContainer = Color(0xFFFFD9D2),
+            primaryContainer = Color(0xFF10386B),
+            onPrimaryContainer = Color(0xFFD6E7FF),
 
             secondary = brandGreen,
             onSecondary = deepGreen,
-            secondaryContainer = Color(0xFF0B5227),
-            onSecondaryContainer = Color(0xFF9CF6B7),
+            secondaryContainer = Color(0xFF3A3000),
+            onSecondaryContainer = Color(0xFFFFE08D),
 
-            tertiary = remoteTertiary ?: Color(0xFFFFB74D),
+            tertiary = remoteTertiary ?: Color(0xFF4CAF50),
             onTertiary = Color(0xFF00240F),
             tertiaryContainer = Color(0xFF0A4D29),
             onTertiaryContainer = Color(0xFFA9F2C3),
@@ -348,20 +348,23 @@ object Md3SchemeBuilder {
 
             inverseSurface = Color(0xFFECECEC),
             inverseOnSurface = Color(0xFF161616),
-            inversePrimary = Color(0xFFB3261E),
+            inversePrimary = Color(0xFF9ECDFF),
             scrim = Color.Black,
         )
     }
 
     /**
-     * Artify Signature Light Scheme — red and green accents on warm paper
-     * surfaces for users who override the default dark theme.
-     * Reads the same admin theme overrides as the dark scheme so a published
-     * palette propagates to every user in both modes (Step 14), with a
-     * contrast guard: very light accents are darkened before being used as
-     * `primary` so text/icons stay readable on white surfaces.
+     * Artify Signature "Light" Scheme — the default palette is ALWAYS black:
+     * blue primary, yellow secondary, green tertiary on black background and
+     * surfaces. Light mode no longer produces white for the signature theme
+     * (per product decision), so this simply resolves to the same scheme as
+     * the dark builder — admin overrides keep working in both modes.
      */
     fun buildArtifyLightScheme(@Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false): ColorScheme {
+        return buildArtifyDarkScheme(amoled = false)
+    }
+
+    private fun legacyArtifyLightScheme(@Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false): ColorScheme {
         val remotePrimary = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.primary.value)
         val remoteSecondary = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.secondary.value)
         val remoteTertiary = com.artifyws.app.data.admin.RemoteThemeState.color(com.artifyws.app.data.admin.RemoteThemeState.tertiary.value)
