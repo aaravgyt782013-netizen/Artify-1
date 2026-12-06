@@ -187,15 +187,28 @@ private fun AppUpdateDialog(
                 ) {
                     if (!info.isForced) {
                         TextButton(onClick = onOpenGitHub) { Text("GitHub") }
-                        TextButton(onClick = { onClose(skipThisVersion) }) { Text("Remind me later") }
                     }
-                    // Updates hand off to the browser (no in-app APK install —
-                    // phone-market scanners flag that capability), so the only
-                    // states here are "ready" and "opened in browser".
-                    com.artifyws.app.ui.common.GradientPrimaryButton(
-                        text = if (info.isForced) "Update now" else "Download update",
-                        onClick = onUpdate,
-                    )
+                    when {
+                        // Downloading: the only action is cancelling the download.
+                        info.downloadProgress != null ->
+                            TextButton(onClick = onCancelDownload) { Text("Cancel download") }
+                        // Downloaded and verified: one tap hands it to the system installer.
+                        info.readyToInstall ->
+                            com.artifyws.app.ui.common.GradientPrimaryButton(
+                                text = if (info.isInstalling) "Installing…" else "Install update",
+                                onClick = onUpdate,
+                                enabled = !info.isInstalling,
+                            )
+                        else -> {
+                            if (!info.isForced) {
+                                TextButton(onClick = { onClose(skipThisVersion) }) { Text("Remind me later") }
+                            }
+                            com.artifyws.app.ui.common.GradientPrimaryButton(
+                                text = "Update now",
+                                onClick = onUpdate,
+                            )
+                        }
+                    }
                 }
             }
         }
