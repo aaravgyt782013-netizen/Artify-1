@@ -7,6 +7,7 @@ import com.artifyws.app.data.discover.DiscoverRepository
 import com.artifyws.app.data.generate.GeneratedTrack
 import com.artifyws.app.data.naming.PlaylistNamer
 import com.artifyws.app.data.playlist.PlaylistRepository
+import com.artifyws.app.data.tracker.TrackedSongsRepository
 import com.artifyws.app.data.ytmusic.YtMusicAuthManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
@@ -41,12 +42,20 @@ class DiscoverViewModel @Inject constructor(
     private val playlistRepository: PlaylistRepository,
     private val artworkRepository: ArtworkRepository,
     private val ytMusicAuth: YtMusicAuthManager,
+    private val trackedSongsRepository: com.artifyws.app.data.tracker.TrackedSongsRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DiscoverUiState())
     val uiState: StateFlow<DiscoverUiState> = _uiState.asStateFlow()
 
+    /** Songs the daily tracker collected from YouTube's music section. */
+    val trackedTracks: StateFlow<List<com.artifyws.app.data.generate.GeneratedTrack>> =
+        trackedSongsRepository.tracks
+
     init {
+        viewModelScope.launch {
+            trackedSongsRepository.refresh()
+        }
         viewModelScope.launch {
             ytMusicAuth.connection.collect { conn ->
                 _uiState.update { it.copy(isYtConnected = conn.isConnected) }

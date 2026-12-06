@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -56,6 +57,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import com.artifyws.app.ui.common.TrackMiniTrayData
 import com.artifyws.app.ui.common.TrackMiniTraySheet
@@ -131,6 +133,14 @@ fun DiscoverScreen(onBack: () -> Unit = {}, viewModel: DiscoverViewModel = hiltV
     val playFromDiscover: (GeneratedTrack) -> Unit = { track ->
         val index = state.tracks.indexOfFirst { it.key == track.key }.coerceAtLeast(0)
         musicPlayer.playDiscoverQueue(playbackQueue, index)
+    }
+
+    // Daily-tracked songs from YouTube's music section (fresh catalog).
+    val trackedTracks by viewModel.trackedTracks.collectAsStateWithLifecycle()
+    val trackedQueue = remember(trackedTracks) { trackedTracks.map(GeneratedTrack::toPlayableTrack) }
+    val playFromTracked: (GeneratedTrack) -> Unit = { track ->
+        val index = trackedTracks.indexOfFirst { it.key == track.key }.coerceAtLeast(0)
+        musicPlayer.playDiscoverQueue(trackedQueue, index)
     }
 
     val shouldLoadMore by remember(listState, state.tracks.size) {
@@ -222,6 +232,29 @@ fun DiscoverScreen(onBack: () -> Unit = {}, viewModel: DiscoverViewModel = hiltV
                         verticalArrangement = Arrangement.spacedBy(GroupGap),
                         modifier = Modifier,
                     ) {
+                        if (trackedTracks.isNotEmpty()) {
+                            item(key = "tracked_header", contentType = "tracked_header") {
+                                com.artifyws.app.ui.common.BrandSectionHeader("Fresh from YouTube Music")
+                            }
+                            item(key = "tracked_row", contentType = "tracked_row") {
+                                LazyRow(
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    itemsIndexed(
+                                        trackedTracks,
+                                        key = { _, track -> "tracked_${track.key}" },
+                                        contentType = { _, _ -> "tracked_song" },
+                                    ) { _, track ->
+                                        TrackedSongCard(
+                                            track = track,
+                                            onPlay = { playFromTracked(track) },
+                                            modifier = Modifier.width(148.dp),
+                                        )
+                                    }
+                                }
+                            }
+                        }
                         itemsIndexed(
                             state.tracks,
                             key = { index, t -> "${t.key}_$index" },
@@ -330,6 +363,41 @@ private fun DiscoverCard(
         },
         trailing = { com.artifyws.app.ui.common.OverflowMenuButton(onClick = onMenu) },
     )
+}
+
+/** Small cover-first card for a daily-tracked YouTube Music song. */
+@Composable
+private fun TrackedSongCard(
+    track: GeneratedTrack,
+    onPlay: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.clip(RoundedCornerShape(18.dp)).clickable(onClick = onPlay),
+    ) {
+        ArtworkImage(
+            name = track.name,
+            artist = track.artist,
+            embeddedUrl = track.artworkUrl,
+            fallbackIcon = Icons.Rounded.MusicNote,
+            modifier = Modifier.fillMaxWidth().height(148.dp).clip(RoundedCornerShape(18.dp)),
+        )
+        Text(
+            track.name,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 8.dp),
+        )
+        Text(
+            track.artist,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
 }
 
 @Composable

@@ -1,0 +1,52 @@
+# Daily YouTube Music tracker for Artify.
+#
+# Scrapes YouTube's music section once a day (chart of the most popular
+# music videos per region via the Data API + yt-dlp metadata enrichment,
+# with a yt-dlp-only fallback when no API key is configured) and publishes
+# the batch to the auth API, which stores the catalog the app reads.
+#
+# Required repo secrets (Settings -> Secrets and variables -> Actions):
+#   TRACKER_TOKEN or ADMIN_TOKEN - bearer token for /api/tracker/ingest
+#                                   (same value as the Render ADMIN_TOKEN env var)
+# Optional:
+#   YOUTUBE_API_KEY - enables the primary music-chart source (recommended)
+#   REGIONS         - comma list, default "US,IN,GB"
+
+name: Music Tracker
+
+on:
+  schedule:
+    # Daily 03:30 UTC (after the auth API keep-warm window; Render is awake).
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+    inputs:
+      regions:
+        description: 'Comma-separated region codes (empty = default US,IN,GB)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install yt-dlp
+        run: python -m pip install --upgrade yt-dlp
+
+      - name: Track YouTube music section
+        env:
+          API_BASE: https://artify-auth-api.onrender.com/api/
+          TRACKER_TOKEN: ${{ secrets.TRACKER_TOKEN }}
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          REGIONS: ${{ github.event.inputs.regions || 'US,IN,GB' }}
+        run: python scripts/ytmusic_tracker.py
