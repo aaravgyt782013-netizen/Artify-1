@@ -50,6 +50,8 @@ data class ThemeUiState(
     /** Settings' "Use Application Font" toggle — see ui/theme/Type.kt for
      *  what turning it off falls back to. */
     val useCustomFont: Boolean = true,
+    /** Minecraft mode: whole app in the bundled pixel font. */
+    val minecraftMode: Boolean = false,
     val useBoldFont: Boolean = false,
     /** Experimental liquid-glass materials (Settings → Experimental). When
      *  true, container roles in [colorScheme] are semi-translucent and the
@@ -244,7 +246,7 @@ class ThemeRepository @Inject constructor(
         dynamicHex,
         nowPlayingAccent,
         settingsPreferences.settings.distinctUntilChangedBy {
-            Triple(it.dynamicNowPlayingEnabled, it.useCustomFont, it.useBoldFont)
+            listOf(it.dynamicNowPlayingEnabled, it.useCustomFont, it.useBoldFont, it.minecraftMode)
         },
         remoteConfigRepository.revision,
     ) { prefs: ThemePrefs, dynamic: String?, nowPlaying: ArtworkAccent?, misc: MiscSettings, _ ->
@@ -307,6 +309,7 @@ class ThemeRepository @Inject constructor(
             mode = prefs.accentMode,
             accentColorHex = if (isArtify) "#E03030" else prefs.accentColor,
             useCustomFont = misc.useCustomFont,
+            minecraftMode = misc.minecraftMode,
             useBoldFont = misc.useBoldFont,
             liquidGlass = isGlass,
             md3NavBar = prefs.md3NavBar,
