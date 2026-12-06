@@ -69,13 +69,6 @@ fun AppUpdateDialogHost(viewModel: AppUpdateDialogViewModel = hiltViewModel()) {
     AppUpdateDialog(
         info = info,
         onUpdate = { manager.startUpdate(context) },
-        onCancelDownload = manager::cancelDownload,
-        onOpenGitHub = { manager.openReleasePage(context) },
-        onClose = { skipThisVersion ->
-            manager.cancelDownload()
-            if (skipThisVersion) manager.dismissUpdate(info.latestVersion)
-            manager.hideDialog()
-        },
     )
 }
 
@@ -83,14 +76,16 @@ fun AppUpdateDialogHost(viewModel: AppUpdateDialogViewModel = hiltViewModel()) {
 private fun AppUpdateDialog(
     info: UpdateInfo,
     onUpdate: () -> Unit,
-    onCancelDownload: () -> Unit,
-    onOpenGitHub: () -> Unit,
-    onClose: (skipThisVersion: Boolean) -> Unit,
 ) {
-    var skipThisVersion by rememberSaveable { mutableStateOf(false) }
+    // FORCED update gate: the dialog cannot be dismissed — no back-press,
+    // no outside tap, no "later". The only way out is installing the update.
     Dialog(
-        onDismissRequest = { onClose(skipThisVersion) },
-        properties = DialogProperties(usePlatformDefaultWidth = false),
+        onDismissRequest = { /* intentionally non-cancellable */ },
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            dismissOnBackPress = false,
+            dismissOnClickOutside = false,
+        ),
     ) {
         Surface(
             shape = RoundedCornerShape(28.dp),
@@ -156,35 +151,31 @@ private fun AppUpdateDialog(
                     Text(error, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 }
 
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked = skipThisVersion, onCheckedChange = { skipThisVersion = it })
-                    Text("Don't show again for this version", style = MaterialTheme.typography.bodyMedium)
-                }
-
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End),
+                    horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    TextButton(onClick = onOpenGitHub) { Text("GitHub") }
                     when {
-                        // Downloading: the only action is cancelling the download.
-                        info.downloadProgress != null ->
-                            TextButton(onClick = onCancelDownload) { Text("Cancel download") }
+                        // Downloading/installing: no cancel — the update must finish.
+                        info.downloadProgress != null || info.isInstalling ->
+                            Text(
+                                if (info.isInstalling) "Installing the update…" else "Downloading the update… do not close the app",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         // Downloaded and verified: one tap hands it to the system installer.
                         info.readyToInstall ->
                             com.artifyws.app.ui.common.GradientPrimaryButton(
-                                text = if (info.isInstalling) "Installing…" else "Install update",
+                                text = "Install update",
                                 onClick = onUpdate,
                                 enabled = !info.isInstalling,
                             )
-                        else -> {
-                            TextButton(onClick = { onClose(skipThisVersion) }) { Text("Remind me later") }
+                        else ->
                             com.artifyws.app.ui.common.GradientPrimaryButton(
                                 text = "Update now",
                                 onClick = onUpdate,
                             )
-                        }
                     }
                 }
             }
