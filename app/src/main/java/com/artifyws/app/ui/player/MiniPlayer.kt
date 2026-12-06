@@ -525,6 +525,19 @@ internal fun MiniPlayer(
                             )
                         }
                         // Inner controls sit plain on the glass card (no nested glass).
+                        // X first: cancel/close the mini player without killing playback.
+                        IconButton(
+                            onClick = onClose,
+                            shapes = IconButtonDefaults.shapes(),
+                            modifier = Modifier.size(38.dp).collapseScale(0.85f, compactProgress),
+                        ) {
+                            Icon(
+                                Icons.Rounded.Close,
+                                contentDescription = "Close mini player",
+                                tint = miniArtistColor,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
                         Surface(
                             onClick = onToggle,
                             shape = CircleShape,

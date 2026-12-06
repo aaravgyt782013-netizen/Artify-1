@@ -138,9 +138,8 @@ class AppUpdateManager @Inject constructor(
                     val dismissed = prefs.getString("dismissed_version", null) == override.version.removePrefix("v").removePrefix("V")
                     // AUTO UPDATE mode: the app downloads and installs this
                     // update BY ITSELF on every launch until it is applied —
-                    // fully silent, no dialog; the app restarts into the new
-                    // version. Normal mode never pops a dialog either: the
-                    // update is surfaced in About → Update only.
+                    // fully silent, no dialog. Normal mode never pops a dialog
+                    // either: the update is surfaced in About → Update only.
                     val auto = override.auto && hasNewer
                     _updateInfo.update {
                         it.copy(

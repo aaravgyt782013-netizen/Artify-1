@@ -191,6 +191,9 @@ class MainShellViewModel @Inject constructor(
     val remoteConfigRepository: com.artifyws.app.data.admin.RemoteConfigRepository,
     val sessionStore: com.artifyws.app.data.auth.ArtifySessionStore,
     val sessionPreferences: com.artifyws.app.data.local.SessionPreferences,
+    val accountDataSync: com.artifyws.app.data.sync.AccountDataSyncManager,
+    playlistRepository: com.artifyws.app.data.playlist.PlaylistRepository,
+    externalScope: dagger.Lazy<kotlinx.coroutines.CoroutineScope>,
 ) : ViewModel() {
     val updateInfo = appUpdateManager.updateInfo
     val ytConnection = ytAuthManager.connection
@@ -200,6 +203,14 @@ class MainShellViewModel @Inject constructor(
     val forceAccountLogin = sessionPreferences.forceAccountLogin
 
     init {
+        // Spotify-like account sync: pull the account's playlists/likes right
+        // after launch, then push local changes (debounced) while signed in.
+        viewModelScope.launch {
+            if (sessionStore.token() != null) accountDataSync.pullAndRestore()
+        }
+        externalScope.get().let { scope ->
+            accountDataSync.start(scope, playlistRepository.changes)
+        }
         // Track the GitHub repository on every launch of the shell: silently
         // re-check the latest release so the About tab always shows a fresh
         // latest-version state (and outdated builds raise the caution banner).

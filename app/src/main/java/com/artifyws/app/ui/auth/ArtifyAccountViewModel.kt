@@ -56,6 +56,7 @@ class ArtifyAccountViewModel @Inject constructor(
     private val sessionStore: ArtifySessionStore,
     private val callback: ArtifyAuthCallbackCoordinator,
     private val sessionPreferences: SessionPreferences,
+    private val accountDataSync: com.artifyws.app.data.sync.AccountDataSyncManager,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
     private val _state = MutableStateFlow(ArtifyAccountUiState())
@@ -337,6 +338,8 @@ class ArtifyAccountViewModel @Inject constructor(
         _profile.value = runCatching { user.toProfile() }.getOrNull()
         // Successful account login releases the forced-login lock.
         runCatching { sessionPreferences.setForceAccountLogin(false) }
+        // Spotify-like restore: pull this account's playlists/likes right away.
+        viewModelScope.launch { runCatching { accountDataSync.pullAndRestore() } }
         // Existing onboarding gate accepts an account-backed session as an onboarded state.
         sessionPreferences.enterGuestMode()
         _state.value = ArtifyAccountUiState(signedIn = true, message = "Signed in successfully.")

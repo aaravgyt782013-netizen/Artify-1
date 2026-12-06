@@ -139,6 +139,12 @@ class ArtifyAuthApi @Inject constructor(
     /** Public remote config every app fetches on launch (theme, announcement, update override). */
     suspend fun fetchAppConfig(): JSONObject = request("GET", "config/app")
 
+    /** Spotify-like account sync: the app's playlists/likes/settings document. */
+    suspend fun getUserData(token: String): JSONObject = request("GET", "user/data", token)
+
+    suspend fun putUserData(token: String, data: JSONObject): JSONObject =
+        post("user/data", JSONObject().put("data", data), token)
+
     /** Live-usage ping; identity is optional and only feeds the admin devices list. */
     suspend fun heartbeat(
         sessionId: String,
