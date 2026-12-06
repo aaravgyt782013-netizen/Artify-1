@@ -1,0 +1,18 @@
+{
+  "name": "artify",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Repo root deploy target: boots the auth API from auth-api/ so a Render service pointed at the repository root finds a package.json and start script.",
+  "scripts": {
+    "start": "tsx auth-api/render-server.mjs",
+    "typecheck": "cd auth-api && npm run typecheck"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "bcryptjs": "^3.0.2",
+    "jose": "^6.1.0",
+    "resend": "^6.0.2",
+    "tsx": "^4.20.6"
+  }
+}
