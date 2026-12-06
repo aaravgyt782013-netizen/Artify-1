@@ -870,11 +870,6 @@ class SettingsViewModel @Inject constructor(
         launchSettingsAction("update stop playback on recents setting") {
             settingsPreferences.setStopPlaybackOnTaskRemoved(enabled)
         }
-
-    fun setMinecraftMode(enabled: Boolean) =
-        launchSettingsAction("update Minecraft mode") {
-            settingsPreferences.setMinecraftMode(enabled)
-        }
     fun setPauseOnZeroVolume(enabled: Boolean) =
         launchSettingsAction("update pause on zero volume setting") {
             settingsPreferences.setPauseOnZeroVolume(enabled)

@@ -225,42 +225,6 @@ val ArtifyTypography = lastWaveTypography(REGULAR_FONT_TRIM)
 val ArtifyBoldTypography = lastWaveTypography(BOLD_FONT_BOOST)
 
 /**
- * Minecraft mode: the bundled Press Start 2P pixel font (SIL OFL 1.1, via
- * expo-google-fonts) applied across the WHOLE type scale. Pixel glyphs are
- * physically much wider and taller than proportional fonts at the same
- * point size, so every tier is scaled down (~0.72x) with extra line height —
- * layouts keep their normal proportions and nothing overflows; the app just
- * reads as Minecraft. The font ships a single 400 weight; Android fake-bolds.
- */
-val MinecraftPixelFontFamily = FontFamily(Font(R.font.minecraft_pixel))
-
-private fun minecraftStyle(base: TextStyle): TextStyle = base.copy(
-    fontFamily = MinecraftPixelFontFamily,
-    fontSize = base.fontSize * 0.72f,
-    lineHeight = base.lineHeight * 0.95f,
-)
-
-val MinecraftTypography = ArtifyTypography.let { t ->
-    t.copy(
-        displayLarge = minecraftStyle(t.displayLarge),
-        displayMedium = minecraftStyle(t.displayMedium),
-        displaySmall = minecraftStyle(t.displaySmall),
-        headlineLarge = minecraftStyle(t.headlineLarge),
-        headlineMedium = minecraftStyle(t.headlineMedium),
-        headlineSmall = minecraftStyle(t.headlineSmall),
-        titleLarge = minecraftStyle(t.titleLarge),
-        titleMedium = minecraftStyle(t.titleMedium),
-        titleSmall = minecraftStyle(t.titleSmall),
-        bodyLarge = minecraftStyle(t.bodyLarge),
-        bodyMedium = minecraftStyle(t.bodyMedium),
-        bodySmall = minecraftStyle(t.bodySmall),
-        labelLarge = minecraftStyle(t.labelLarge),
-        labelMedium = minecraftStyle(t.labelMedium),
-        labelSmall = minecraftStyle(t.labelSmall),
-    )
-}
-
-/**
  * Aliased typography maintaining backward compatibility so both bold and regular states
  * accurately preserve the authentic typography architecture from the initial release (tag 2.0).
  */

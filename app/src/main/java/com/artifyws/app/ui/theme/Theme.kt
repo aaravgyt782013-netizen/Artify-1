@@ -128,7 +128,6 @@ fun ArtifyTheme(
         colorScheme = activeColorScheme,
         motionScheme = MotionScheme.expressive(),
         typography = when {
-            themeState.minecraftMode -> MinecraftTypography
             !themeState.useCustomFont -> if (themeState.useBoldFont) SystemBoldTypography else SystemTypography
             themeState.useBoldFont -> ArtifyBoldTypography
             else -> ArtifyTypography
