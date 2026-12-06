@@ -131,35 +131,8 @@ class AppUpdateManager @Inject constructor(
                 // Admin-published update (About & Info -> Update section) wins
                 // over the GitHub release so the team can ship hotfix APKs.
                 remoteConfigRepository.refresh()
-                val override = remoteConfigRepository.config.value.updateOverride
-                if (override != null) {
-                    val currentVersion = getCurrentVersion()
-                    val hasNewer = isNewerVersion(override.version, currentVersion)
-                    val dismissed = prefs.getString("dismissed_version", null) == override.version.removePrefix("v").removePrefix("V")
-                    // AUTO UPDATE mode: the app downloads and installs this
-                    // update BY ITSELF on every launch until it is applied —
-                    // fully silent, no dialog. Normal mode never pops a dialog
-                    // either: the update is surfaced in About → Update only.
-                    val auto = override.auto && hasNewer
-                    _updateInfo.update {
-                        it.copy(
-                            isChecking = false,
-                            isUpdateAvailable = hasNewer,
-                            autoUpdate = auto,
-                            latestVersion = override.version,
-                            currentVersion = currentVersion,
-                            releaseNotes = override.notes,
-                            releaseUrl = override.url,
-                            releaseTitle = "Aaravune " + override.version,
-                            publishedAt = "",
-                            downloadUrl = override.url,
-                            downloadFileName = override.url.substringAfterLast('/'),
-                            downloadDigest = override.sha256?.let { hex -> "sha256:$hex" },
-                            isDismissed = dismissed,
-                            message = if (hasNewer) "New version " + override.version + " available!" else "You're on the latest version (" + currentVersion + ")",
-                        )
-                    }
-                    if (auto && hasNewer) maybeAutoUpdate()
+                if (remoteConfigRepository.config.value.updateOverride != null) {
+                    evaluateOverride()
                     return@launch
                 }
                 val request = Request.Builder()
@@ -310,7 +283,7 @@ class AppUpdateManager @Inject constructor(
         if (fileName == null || url.isNullOrBlank()) return openDownload(context)
         // Before Android 8 unknown sources is a global setting the installer prompt checks itself.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !context.packageManager.canRequestPackageInstalls()) {
-            _updateInfo.update { it.copy(installError = "Allow Artify to install apps, then tap Update again") }
+            _updateInfo.update { it.copy(installError = "Allow Aaravune to install apps, then tap Update again") }
             runCatching {
                 context.startActivity(
                     Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))
@@ -362,7 +335,7 @@ class AppUpdateManager @Inject constructor(
         dir.listFiles()?.forEach(File::delete)
         val partial = File(dir, "$fileName.part")
         val output = File(dir, fileName)
-        val request = Request.Builder().url(url).header("User-Agent", "Artify-Android").build()
+        val request = Request.Builder().url(url).header("User-Agent", "Aaravune-Android").build()
         val call = okHttpClient.newCall(request).also { activeDownload = it }
         call.execute().use { response ->
             check(response.isSuccessful) { "HTTP ${response.code}" }
@@ -438,8 +411,14 @@ class AppUpdateManager @Inject constructor(
                     session.commit(callback.intentSender)
                 }
                 // The system kills the process while replacing the app. Mark
-                // the attempt and bring the app back up into the new version.
-                prefs.edit().putBoolean("auto_attempted_" + _updateInfo.value.latestVersion, true).apply()
+                // the attempt (per version for the About badge, per URL so a
+                // republished APK never reinstalls itself) and bring the app
+                // back up into the new version.
+                prefs.edit()
+                    .putBoolean("auto_attempted_" + _updateInfo.value.latestVersion, true)
+                    .putBoolean("auto_attempted_url_" + _updateInfo.value.downloadUrl, true)
+                    .putString("auto_applied_url", _updateInfo.value.downloadUrl)
+                    .apply()
                 scheduleRestart()
             }.onFailure { e ->
                 if (sessionId >= 0) runCatching { installer.abandonSession(sessionId) }
@@ -463,14 +442,55 @@ class AppUpdateManager @Inject constructor(
      */
     @Volatile private var autoInstallInFlight = false
 
+    /**
+     * Evaluates the admin-published update override from the ALREADY-LOADED
+     * config (no network call). Called after every live-config refresh so a
+     * freshly published update reaches OPEN apps within seconds, not just on
+     * the next launch. Also installs same-version republishes: the APK's URL
+     * is the identity — once this device has applied that exact APK it never
+     * reinstalls it.
+     */
+    fun evaluateOverride() {
+        val override = remoteConfigRepository.config.value.updateOverride ?: return
+        val currentVersion = getCurrentVersion()
+        val hasNewer = isNewerVersion(override.version, currentVersion)
+        val urlSeen = override.url.isNotBlank() && prefs.getString("auto_applied_url", null) == override.url
+        val dismissed = prefs.getString("dismissed_version", null) == override.version.removePrefix("v").removePrefix("V")
+        // AUTO UPDATE mode: the app downloads and installs this update BY
+        // ITSELF — fully silent, no dialog. Normal mode never pops a dialog
+        // either: the update is surfaced in About → Update only.
+        val auto = override.auto && (hasNewer || !urlSeen)
+        _updateInfo.update {
+            it.copy(
+                isChecking = false,
+                isUpdateAvailable = hasNewer || auto,
+                autoUpdate = auto,
+                latestVersion = override.version,
+                currentVersion = currentVersion,
+                releaseNotes = override.notes,
+                releaseUrl = override.url,
+                releaseTitle = "Aaravune " + override.version,
+                publishedAt = "",
+                downloadUrl = override.url,
+                downloadFileName = override.url.substringAfterLast('/'),
+                downloadDigest = override.sha256?.let { hex -> "sha256:$hex" },
+                isDismissed = dismissed,
+                message = if (hasNewer || auto) "New version " + override.version + " available!" else "You're on the latest version (" + currentVersion + ")",
+            )
+        }
+        if (auto) maybeAutoUpdate()
+    }
+
     private fun maybeAutoUpdate() {
         val info = _updateInfo.value
         if (!info.autoUpdate || !info.isUpdateAvailable) return
-        val versionKey = "auto_attempted_" + info.latestVersion
+        // One silent attempt per PUBLISHED APK (keyed by its URL): a
+        // same-version republish gets a fresh URL, so it fires exactly once.
+        val urlKey = "auto_attempted_url_" + info.downloadUrl
         val fileReady = info.readyToInstall && downloadedApk?.isFile == true
-        // One silent attempt per version per device; if it failed, fall back
-        // to the regular dialog on later launches so the user can act.
-        if (prefs.getBoolean(versionKey, false) && !fileReady) return
+        // If the attempt failed, fall back to the regular About → Update flow
+        // so the user can act manually instead of looping.
+        if (info.downloadUrl != null && prefs.getBoolean(urlKey, false) && !fileReady) return
         val canInstall = Build.VERSION.SDK_INT < Build.VERSION_CODES.O ||
             context.packageManager.canRequestPackageInstalls()
         if (!canInstall) {
