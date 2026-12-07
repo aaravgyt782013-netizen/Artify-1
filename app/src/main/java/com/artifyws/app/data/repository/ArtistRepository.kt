@@ -7,6 +7,7 @@ import com.artifyws.app.data.model.ArtistAlbumItem
 import com.artifyws.app.data.model.ArtistPageData
 import com.artifyws.app.data.model.ArtistSummaryItem
 import com.artifyws.app.data.music.InnerTubeMusicApi
+import com.artifyws.app.data.tracker.TrackedArtistsRepository
 import com.artifyws.app.data.network.ITunesSearchClient
 import com.artifyws.app.data.network.LastFmApiService
 import com.artifyws.app.data.scrobbler.ExtraScrobblerPreferences
@@ -34,8 +35,14 @@ class ArtistRepository @Inject constructor(
     private val extraScrobblerPreferences: ExtraScrobblerPreferences,
     private val listenBrainzClient: ListenBrainzClient,
     private val iTunesSearchClient: ITunesSearchClient,
+    private val trackedArtists: TrackedArtistsRepository,
 ) {
     private val json = Json { ignoreUnknownKeys = true }
+
+    private companion object {
+        /** Songs pulled from the daily tracker archive into one artist page. */
+        const val TRACKED_MERGE_LIMIT = 300
+    }
 
     suspend fun getArtistDetails(
         artistName: String,
@@ -126,11 +133,42 @@ class ArtistRepository @Inject constructor(
                 topSongs = (topSongs + additionalTracks).distinctBy { it.videoId ?: it.title }
             }
 
+            // Merge the daily tracker's archive for this artist: every song
+            // the tracker recorded (including uploads made after YouTube's
+            // page cached) plays right here, exactly like every other song
+            // on the page. Also yields the channel avatar when nothing else
+            // resolved.
+            var trackedAvatar: String? = null
+            runCatching {
+                val tracked = trackedArtists.byName(finalName)
+                if (tracked != null) {
+                    val catalog = trackedArtists.artistCatalog(tracked.slug)
+                    if (catalog != null) {
+                        trackedAvatar = catalog.avatarUrl
+                        val existingIds = topSongs.mapNotNull { it.videoId }.toSet()
+                        val existingTitles = topSongs.map { it.title.lowercase().trim() }.toSet()
+                        val trackedTracks = catalog.songs
+                            .filterNot { it.videoId in existingIds || it.title.lowercase().trim() in existingTitles }
+                            .take(TRACKED_MERGE_LIMIT)
+                            .map { song ->
+                                PlayableTrack(
+                                    title = song.title,
+                                    artist = song.artist.ifBlank { finalName },
+                                    album = null,
+                                    artworkUrl = song.artworkUrl ?: catalog.avatarUrl ?: artwork,
+                                    videoId = song.videoId,
+                                )
+                            }
+                        topSongs = (topSongs + trackedTracks).distinctBy { it.videoId ?: it.title }
+                    }
+                }
+            }
+
             val pageData = ArtistPageData(
                 name = finalName,
                 browseId = resolvedId.orEmpty(),
-                artworkUrl = artwork,
-                fallbackArtworkUrl = searchArtwork,
+                artworkUrl = artwork ?: trackedAvatar,
+                fallbackArtworkUrl = searchArtwork ?: trackedAvatar,
                 bannerUrl = banner,
                 monthlyListeners = ytData?.monthlyListeners ?: listeners,
                 subscribers = ytData?.subscribers ?: listeners,
@@ -166,17 +204,53 @@ class ArtistRepository @Inject constructor(
                 similarArtists = pageData.similarArtists.ifEmpty { lfmData?.similarArtists.orEmpty() },
             )
             }
-        } ?: throw java.io.IOException("Couldn't load \"$cleanName\". Check your connection and try again.")
+        } ?: trackedFallbackPage(cleanName, browseId)
+            ?: throw java.io.IOException("Couldn't load \"$cleanName\". Check your connection and try again.")
 
         // Never hand the UI a completely hollow page (no songs, no albums,
         // no artwork): it looks exactly like a stuck loader with dead play
-        // buttons. Surface an error with Retry instead.
-        if (loaded.topSongs.isEmpty() && loaded.albums.isEmpty() && loaded.singles.isEmpty() &&
-            !ArtworkNormalizer.isRealImage(loaded.artworkUrl)
-        ) {
-            throw java.io.IOException("No playable tracks found for \"$cleanName\" right now.")
-        }
-        loaded
+        // buttons. Surface an error with Retry instead. A tracked artist
+        // (discovered by the daily yt-dlp ingest) still gets its full page
+        // from the tracker archive instead of an error.
+        val resolved =
+            if (loaded.topSongs.isEmpty() && loaded.albums.isEmpty() && loaded.singles.isEmpty() &&
+                !ArtworkNormalizer.isRealImage(loaded.artworkUrl)
+            ) {
+                trackedFallbackPage(cleanName, browseId)
+                    ?: throw java.io.IOException("No playable tracks found for \"$cleanName\" right now.")
+            } else {
+                loaded
+            }
+        resolved
+    }
+
+    /**
+     * Builds a complete artist page purely from the daily tracker archive:
+     * this is how an artist who has never been opened in the app before
+     * (but whose songs the tracker recorded) appears with all its info and
+     * a playlist of every recorded song.
+     */
+    private suspend fun trackedFallbackPage(name: String, browseId: String?): ArtistPageData? {
+        return runCatching {
+            val tracked = trackedArtists.byName(name) ?: return@runCatching null
+            val catalog = trackedArtists.artistCatalog(tracked.slug) ?: return@runCatching null
+            if (catalog.songs.isEmpty()) return@runCatching null
+            ArtistPageData(
+                name = name,
+                browseId = browseId.orEmpty(),
+                artworkUrl = catalog.avatarUrl ?: catalog.songs.firstOrNull()?.artworkUrl,
+                fallbackArtworkUrl = catalog.songs.firstOrNull()?.artworkUrl,
+                topSongs = catalog.songs.take(TRACKED_MERGE_LIMIT).map { song ->
+                    PlayableTrack(
+                        title = song.title,
+                        artist = song.artist.ifBlank { name },
+                        album = null,
+                        artworkUrl = song.artworkUrl ?: catalog.avatarUrl,
+                        videoId = song.videoId,
+                    )
+                },
+            )
+        }.getOrNull()
     }
 
     private data class LastFmArtistMeta(

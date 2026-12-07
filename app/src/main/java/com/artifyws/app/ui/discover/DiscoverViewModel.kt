@@ -43,6 +43,7 @@ class DiscoverViewModel @Inject constructor(
     private val artworkRepository: ArtworkRepository,
     private val ytMusicAuth: YtMusicAuthManager,
     private val trackedSongsRepository: com.artifyws.app.data.tracker.TrackedSongsRepository,
+    private val trackedArtistsRepository: com.artifyws.app.data.tracker.TrackedArtistsRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DiscoverUiState())
@@ -52,9 +53,16 @@ class DiscoverViewModel @Inject constructor(
     val trackedTracks: StateFlow<List<com.artifyws.app.data.generate.GeneratedTrack>> =
         trackedSongsRepository.tracks
 
+    /** Artists the daily tracker discovered (new uploads create new artists). */
+    val trackedArtists: StateFlow<List<com.artifyws.app.data.tracker.TrackedArtist>> =
+        trackedArtistsRepository.artists
+
     init {
         viewModelScope.launch {
             trackedSongsRepository.refresh()
+        }
+        viewModelScope.launch {
+            trackedArtistsRepository.refresh()
         }
         viewModelScope.launch {
             ytMusicAuth.connection.collect { conn ->
@@ -116,6 +124,7 @@ class DiscoverViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isRefreshing = true, endReached = false) }
             repository.reset()
+            trackedArtistsRepository.refresh()
             try {
                 repository.nextBatch(INITIAL_BATCH_SIZE)
                 _uiState.update { it.copy(isRefreshing = false, tracks = repository.getCachedFeed()) }

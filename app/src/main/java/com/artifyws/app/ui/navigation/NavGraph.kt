@@ -709,7 +709,12 @@ private fun RootNavHost(navController: NavHostController) {
 
         composable(Screen.Discover.route) { backStackEntry ->
             PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
-                DiscoverScreen(onBack = { navController.safePopBackStack(backStackEntry) })
+                DiscoverScreen(
+                    onBack = { navController.safePopBackStack(backStackEntry) },
+                    onOpenArtist = { artistName ->
+                        navController.navigate(Screen.ArtistDetail.createRoute(artistName))
+                    },
+                )
             }
         }
 
