@@ -53,7 +53,7 @@ jobs:
       - name: Build desktop packages
         run: |
           set -o pipefail
-          gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon 2>&1 | tee build-out.log
+          gradle :composeApp:packageDistributionForCurrentOS --no-daemon 2>&1 | tee build-out.log
         working-directory: artify-multiplatform
       - name: Report failure (readable via git)
         if: failure()
@@ -76,7 +76,8 @@ jobs:
       - name: Collect artifacts
         run: |
           mkdir -p dist
-          cp composeApp/build/compose/binaries/main/release/* dist/ || true
+          cp composeApp/build/compose/binaries/main/app/* dist/ || true
+          cp composeApp/build/compose/binaries/main/*.dmg dist/ 2>/dev/null || true
           ls -la dist
         working-directory: artify-multiplatform
       - name: Publish to GitHub Release
@@ -112,7 +113,7 @@ jobs:
       - name: Build desktop packages
         run: |
           set -o pipefail
-          gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon 2>&1 | tee build-out.log
+          gradle :composeApp:packageDistributionForCurrentOS --no-daemon 2>&1 | tee build-out.log
         working-directory: artify-multiplatform
       - name: Report failure (readable via git)
         if: failure()
@@ -135,7 +136,8 @@ jobs:
       - name: Collect artifacts
         run: |
           mkdir -p dist
-          cp composeApp/build/compose/binaries/main/release/* dist/ || true
+          cp composeApp/build/compose/binaries/main/app/* dist/ || true
+          cp composeApp/build/compose/binaries/main/*.dmg dist/ 2>/dev/null || true
           ls -la dist
         working-directory: artify-multiplatform
       - name: Publish to GitHub Release
@@ -168,7 +170,7 @@ jobs:
       - name: Build macOS package + iOS XCFramework
         run: |
           set -o pipefail
-          gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon 2>&1 | tee build-out.log
+          gradle :composeApp:packageDistributionForCurrentOS --no-daemon 2>&1 | tee build-out.log
           gradle :composeApp:assembleXCFramework --no-daemon 2>&1 | tee -a build-out.log
         working-directory: artify-multiplatform
       - name: Report failure (readable via git)
@@ -192,7 +194,8 @@ jobs:
       - name: Collect artifacts
         run: |
           mkdir -p dist
-          cp composeApp/build/compose/binaries/main/release/* dist/ || true
+          cp composeApp/build/compose/binaries/main/app/* dist/ || true
+          cp composeApp/build/compose/binaries/main/*.dmg dist/ 2>/dev/null || true
           XCF=$(find composeApp/build -type d -name "ArtifyKit.xcframework" | head -1)
           echo "XCFramework at: $XCF"
           if [ -n "$XCF" ]; then
