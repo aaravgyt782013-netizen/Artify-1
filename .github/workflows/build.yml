@@ -214,23 +214,25 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -noaudio
           script: python3 .github/scripts/phone-ui-smoke.py --apk "$(find phone-apk -name '*.apk' -print -quit)" --profile "${{ matrix.profile }}" --out phone-ui-smoke
-      - name: Push smoke report to ci-diagnosis branch
+      - name: Push smoke report to its own branch
         if: always()
         run: |
+          set +e
           git config user.name "artify-check-bot"
           git config user.email "actions@noreply.github.com"
-          D="smoke-$PROFILE-$(date +%s)"
-          mkdir -p /tmp/smokediag-out/$D
+          BR="ci-smoke-$PROFILE"
+          mkdir -p report
           for f in summary.json failure.png failure.xml failure-logcat.txt logcat.txt; do
-            [ -f "phone-ui-smoke/$f" ] && cp "phone-ui-smoke/$f" /tmp/smokediag-out/$D/ || true
+            [ -f "phone-ui-smoke/$f" ] && cp "phone-ui-smoke/$f" report/ || true
           done
-          git fetch origin ci-diagnosis --depth=1 || true
-          git worktree add /tmp/smokediag origin/ci-diagnosis || git worktree add /tmp/smokediag FETCH_HEAD || true
-          cp -r /tmp/smokediag-out/* /tmp/smokediag/.github/ci-diagnosis/ || true
-          cd /tmp/smokediag
-          git add -f .github/ci-diagnosis || true
-          git diff --cached --quiet || git commit -m "Phone smoke report ($PROFILE)" || true
-          git push origin HEAD:ci-diagnosis || echo "report push failed (non-fatal)"
+          git fetch origin "$BR" --depth=1 || true
+          git checkout -B "$BR" "origin/$BR" 2>/dev/null || git checkout --orphan "$BR"
+          git reset --quiet
+          mkdir -p .github/smoke/$PROFILE
+          cp -r report/. .github/smoke/$PROFILE/ || true
+          git add -f .github/smoke/$PROFILE
+          git commit -m "Phone smoke report ($PROFILE)" || true
+          git push origin "$BR" --force
         env:
           PROFILE: ${{ matrix.profile }}
 
