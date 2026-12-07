@@ -462,7 +462,14 @@ class AppUpdateManager @Inject constructor(
         // AUTO UPDATE mode: the app downloads and installs this update BY
         // ITSELF — fully silent, no dialog. Normal mode never pops a dialog
         // either: the update is surfaced in About → Update only.
-        val auto = override.auto && (hasNewer || !urlSeen)
+        // AUTO mode fires ONLY when a genuinely NEWER version exists. The
+        // old `|| !urlSeen` clause also fired for the version the user ALREADY
+        // runs (manual installs never write auto_applied_url), which popped
+        // the forced update dialog on every launch and froze the app behind
+        // it — the reported "app is not responding / touching buttons fails".
+        // Same-version republishes still reach older devices because for them
+        // hasNewer stays true.
+        val auto = override.auto && hasNewer
         _updateInfo.update {
             it.copy(
                 isChecking = false,
