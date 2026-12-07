@@ -51,7 +51,23 @@ jobs:
         with:
           gradle-version: '8.10.2'
       - name: Build desktop packages
-        run: gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon
+        run: |
+          set -o pipefail
+          gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon 2>&1 | tee build-out.log
+        working-directory: artify-multiplatform
+      - name: Publish build log to summary
+        if: failure()
+        run: |
+          {
+            echo "### Gradle errors (grep)"
+            echo '```'
+            grep -E "^e: |error:|FAILURE|What went wrong|Caused by" build-out.log | head -40 || true
+            echo '```'
+            echo "### Gradle output (tail)"
+            echo '```'
+            tail -120 build-out.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
         working-directory: artify-multiplatform
       - name: Collect artifacts
         run: |
@@ -90,7 +106,23 @@ jobs:
         with:
           gradle-version: '8.10.2'
       - name: Build desktop packages
-        run: gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon
+        run: |
+          set -o pipefail
+          gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon 2>&1 | tee build-out.log
+        working-directory: artify-multiplatform
+      - name: Publish build log to summary
+        if: failure()
+        run: |
+          {
+            echo "### Gradle errors (grep)"
+            echo '```'
+            grep -E "^e: |error:|FAILURE|What went wrong|Caused by" build-out.log | head -40 || true
+            echo '```'
+            echo "### Gradle output (tail)"
+            echo '```'
+            tail -120 build-out.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
         working-directory: artify-multiplatform
       - name: Collect artifacts
         run: |
@@ -127,8 +159,23 @@ jobs:
           gradle-version: '8.10.2'
       - name: Build macOS package + iOS XCFramework
         run: |
-          gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon
-          gradle :composeApp:assembleXCFramework --no-daemon
+          set -o pipefail
+          gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon 2>&1 | tee build-out.log
+          gradle :composeApp:assembleXCFramework --no-daemon 2>&1 | tee -a build-out.log
+        working-directory: artify-multiplatform
+      - name: Publish build log to summary
+        if: failure()
+        run: |
+          {
+            echo "### Gradle errors (grep)"
+            echo '```'
+            grep -E "^e: |error:|FAILURE|What went wrong|Caused by" build-out.log | head -40 || true
+            echo '```'
+            echo "### Gradle output (tail)"
+            echo '```'
+            tail -120 build-out.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
         working-directory: artify-multiplatform
       - name: Collect artifacts
         run: |
