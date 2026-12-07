@@ -52,6 +52,11 @@ compose.desktop {
             targetFormats(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Dmg)
             packageName = "Aaravune"
             packageVersion = "1.0.0"
+            // ProGuard (default-on in CMP 1.7 for release packaging) chokes on
+            // OkHttp's android.* / conscrypt references — ship unminified.
+            proguard {
+                isEnabled = false
+            }
         }
     }
 }
