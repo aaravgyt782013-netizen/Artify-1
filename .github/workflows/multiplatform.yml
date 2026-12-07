@@ -34,7 +34,7 @@ env:
 
 jobs:
   desktop-linux:
-    if: ${{ inputs.desktop != false }}
+    if: ${{ github.event_name == 'push' || inputs.desktop }}
     name: Desktop (Linux)
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -70,7 +70,7 @@ jobs:
           gh release upload "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
 
   desktop-windows:
-    if: ${{ inputs.desktop != false }}
+    if: ${{ github.event_name == 'push' || inputs.desktop }}
     name: Desktop (Windows)
     runs-on: windows-latest
     timeout-minutes: 60
@@ -109,7 +109,7 @@ jobs:
           gh release upload "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
 
   ios:
-    if: ${{ inputs.ios != false }}
+    if: ${{ github.event_name == 'push' || inputs.ios }}
     name: iOS framework + macOS dmg
     runs-on: macos-latest
     timeout-minutes: 90
