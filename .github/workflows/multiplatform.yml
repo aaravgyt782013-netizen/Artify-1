@@ -100,7 +100,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-        run: |
           shopt -s nullglob
           FILES=(dist/*)
           if [ ${#FILES[@]} -eq 0 ]; then
@@ -183,7 +182,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-        run: |
           shopt -s nullglob
           FILES=(dist/*)
           if [ ${#FILES[@]} -eq 0 ]; then
@@ -263,7 +261,6 @@ jobs:
       - name: Publish to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
         run: |
           shopt -s nullglob
           FILES=(dist/*)
