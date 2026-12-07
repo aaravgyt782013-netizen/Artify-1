@@ -213,7 +213,7 @@ def main():
         # Emulators occasionally SIGKILL the fresh process (config reaper /
         # GMS churn); retry the cold start up to three times before failing.
         last_error = None
-        for attempt in range(3):
+        for attempt in range(4):
             shell("am", "start", "-W", "-n", launcher_component)
             time.sleep(2)
             try:
@@ -240,9 +240,10 @@ def main():
                 last_error = exc
                 if not shell("pidof", args.package, check=False).strip():
                     print(f"launch attempt {attempt + 1}: process died, retrying", flush=True)
-                    time.sleep(3)
+                    time.sleep(4)
                 else:
-                    break
+                    dismiss_prompts()
+                    time.sleep(2)
         raise last_error or RuntimeError("launch failed: neither Home nor login screen appeared")
 
     def open_account_menu():
