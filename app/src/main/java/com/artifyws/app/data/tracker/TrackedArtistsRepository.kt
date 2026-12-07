@@ -157,6 +157,6 @@ class TrackedArtistsRepository @Inject constructor(
         private const val ROSTER_TTL_MILLIS = 10 * 60 * 1000L
 
         fun normalize(name: String): String =
-            name.trim().toLowerCase().replace(Regex("\\s+"), " ")
+            name.trim().lowercase().replace(Regex("\\s+"), " ")
     }
 }

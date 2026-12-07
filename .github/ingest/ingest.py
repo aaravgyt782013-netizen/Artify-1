@@ -64,7 +64,11 @@ CHANNEL_DEFAULT_BOUND = 5000 # default --playlist-items bound for channel URLs
 SOURCE_TIMEOUT = 1200        # seconds per source (big channels need minutes)
 AVATAR_TIMEOUT = 240         # seconds per channel-avatar metadata call
 
-FIELDS = "{id}\t{title}\t{duration}\t{channel}"
+# yt-dlp template syntax is %(...)s — the old {id} form was never supported
+# and printed literally, which is why the tracker ingested nothing for weeks.
+FIELDS = "%(id)s\t%(title)s\t%(duration)s\t%(channel)s"
+
+VALID_VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 
 
 def load_json(path: Path, default):
@@ -192,7 +196,9 @@ def channel_avatar(url: str) -> tuple[str | None, str | None]:
         return None, None
     try:
         doc = json.loads(output.stdout.strip().splitlines()[-1])
-    except ValueError:
+    except (ValueError, IndexError):
+        return None, None
+    if not isinstance(doc, dict):
         return None, None
     name = doc.get("title") or doc.get("channel") or doc.get("uploader")
     thumbs = doc.get("thumbnails") or []
@@ -225,6 +231,11 @@ def make_item(video_id: str, title: str, duration, channel: str, source_url: str
     }
 
 
+def sanitize_items(items: list) -> list:
+    """Drops entries that are not real YouTube videos (e.g. junk from old runs)."""
+    return [i for i in items if VALID_VIDEO_ID.match(str(i.get("id", "")))]
+
+
 def rebuild_roster(now: str, avatars: dict[str, str]) -> list[dict]:
     """artists.json from every artist archive on disk (newest activity first).
 
@@ -236,8 +247,14 @@ def rebuild_roster(now: str, avatars: dict[str, str]) -> list[dict]:
     if ARTISTS_DIR.is_dir():
         for path in sorted(ARTISTS_DIR.glob("*.json")):
             doc = load_json(path, {})
-            items = doc.get("items", [])
+            items = sanitize_items(doc.get("items", []))
             if not items:
+                # Archive with no valid songs (e.g. junk from a broken run):
+                # remove it so no ghost artist stays in the roster.
+                try:
+                    path.unlink()
+                except OSError:
+                    pass
                 continue
             name = doc.get("name") or items[0].get("artist") or "Unknown artist"
             fresh_avatar = avatars.get(norm_name(name))
@@ -278,15 +295,15 @@ def main() -> int:
         return 2
 
     state = load_json(STATE_FILE, {"seen": [], "avatars": {}})
-    seen = set(state.get("seen", []))
+    seen = {v for v in state.get("seen", []) if VALID_VIDEO_ID.match(str(v))}
     avatars: dict[str, str] = dict(state.get("avatars", {}))
 
     new_catalog = load_json(NEW_SONGS_FILE, {"generated_at": None, "items": []})
-    new_items = list(new_catalog.get("items", []))
+    new_items = sanitize_items(new_catalog.get("items", []))
     new_existing = {item.get("id") for item in new_items}
 
     all_catalog = load_json(ALL_SONGS_FILE, {"generated_at": None, "items": []})
-    all_items = list(all_catalog.get("items", []))
+    all_items = sanitize_items(all_catalog.get("items", []))
     all_existing = {item.get("id") for item in all_items}
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
