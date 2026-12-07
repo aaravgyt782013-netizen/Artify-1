@@ -1,6 +1,5 @@
-package com.artify.multiplatform
+package com.artify.multiplatform.data
 
-import com.artify.multiplatform.data.TokenStore
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.darwin.Darwin
 import platform.Foundation.NSUserDefaults

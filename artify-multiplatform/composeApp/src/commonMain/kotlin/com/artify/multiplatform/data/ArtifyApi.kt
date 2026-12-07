@@ -9,7 +9,6 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpMethod
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
-import kotlin.io.IOException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -23,6 +22,9 @@ fun JsonObject.string(key: String): String? =
 fun JsonObject.obj(key: String): JsonObject? = this[key] as? JsonObject
 
 fun JsonObject.array(key: String): JsonArray = (this[key] as? JsonArray) ?: JsonArray(emptyList())
+
+/** The only exception ArtifyApi throws on the happy-path-check. */
+class ArtifyApiException(message: String) : Throwable(message)
 
 /** The one client every Artify platform (desktop/iOS) talks to. Same base URL as Android. */
 class ArtifyApi(
@@ -40,7 +42,7 @@ class ArtifyApi(
                 put("password", password)
             },
         )
-        val token = root.string("token") ?: throw IOException("Sign-in did not return a token.")
+        val token = root.string("token") ?: throw ArtifyApiException("Sign-in did not return a token.")
         return Session(token, root.obj("user") ?: buildJsonObject { put("email", email.trim()) })
     }
 
@@ -69,7 +71,7 @@ class ArtifyApi(
         val text = response.bodyAsText()
         val root = runCatching { json.parseToJsonElement(text).jsonObject }.getOrNull()
         if (!response.status.isSuccess()) {
-            throw IOException(root?.string("error") ?: "Request failed (HTTP ${response.status.value}).")
+            throw ArtifyApiException(root?.string("error") ?: "Request failed (HTTP ${response.status.value}).")
         }
         return root ?: JsonObject(emptyMap())
     }
