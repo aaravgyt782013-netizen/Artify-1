@@ -36,6 +36,10 @@ on:
         description: Actions run ID containing the Artify-tv-APK artifact (required for smoke-only runs)
         type: string
         required: false
+      run_phone_smoke:
+        description: Run the 5-profile phone emulator UI smoke (ANR/crash detection)
+        type: boolean
+        default: false
 
 jobs:
   build:
@@ -156,7 +160,7 @@ jobs:
   phone-ui-smoke:
     name: UI smoke (${{ matrix.profile }})
     needs: build
-    if: ${{ github.ref_name == 'feature/music-recommendations-chip' && needs.build.result == 'success' }}
+    if: ${{ (github.ref_name == 'feature/music-recommendations-chip' || (github.event_name == 'workflow_dispatch' && inputs.run_phone_smoke)) && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -201,6 +205,24 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -noaudio
           script: python3 .github/scripts/phone-ui-smoke.py --apk "$(find phone-apk -name '*.apk' -print -quit)" --profile "${{ matrix.profile }}" --out phone-ui-smoke
+      - name: Push smoke report to ci-diagnosis branch
+        if: always()
+        run: |
+          git config user.name "artify-check-bot"
+          git config user.email "actions@noreply.github.com"
+          git fetch origin ci-diagnosis --depth=1 || true
+          git worktree add /tmp/smokediag origin/ci-diagnosis 2>/dev/null || git worktree add /tmp/smokediag FETCH_HEAD
+          D=.github/ci-diagnosis/smoke-$PROFILE
+          mkdir -p /tmp/smokediag/$D
+          cp phone-ui-smoke/summary.json /tmp/smokediag/$D/summary.json 2>/dev/null || true
+          tail -c 200000 phone-ui-smoke/logcat.txt > /tmp/smokediag/$D/logcat-tail.txt 2>/dev/null || true
+          cd /tmp/smokediag
+          git add -f $D
+          git diff --cached --quiet || git commit -m "Phone smoke report ($PROFILE)"
+          git push origin HEAD:ci-diagnosis
+        env:
+          PROFILE: ${{ matrix.profile }}
+
       - name: Upload UI screenshots and diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
