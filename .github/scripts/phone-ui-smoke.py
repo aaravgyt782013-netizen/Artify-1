@@ -141,10 +141,10 @@ def main():
         return root
 
     def dismiss_prompts():
-        for _ in range(14):
+        for _ in range(16):
             _, root = hierarchy()
-            # The "Install unknown apps" consent screen (install-consent gate
-            # step / auto-update consent) must be toggled and dismissed with
+            # The "Install unknown apps" consent screen (opened by the app's
+            # install-consent gate step) must be toggled and dismissed with
             # BACK — it has no Allow button to tap.
             if find(root, "Allow from this source") is not None:
                 switch = find(root, klass="android.widget.Switch")
@@ -152,6 +152,20 @@ def main():
                     tap(switch)
                 shell("input", "keyevent", "KEYCODE_BACK")
                 time.sleep(1.2)
+                continue
+            # The in-app permission gate: tap its Allow button. Its exact text
+            # is 'Allow "Install updates"' (curly quotes), so match by contains.
+            gate_button = None
+            for node in root.iter("node"):
+                if node.get("clickable") != "true":
+                    continue
+                text = node.get("text", "").casefold()
+                if "allow" in text and "install" in text:
+                    gate_button = node
+                    break
+            if gate_button is not None:
+                tap(gate_button)
+                time.sleep(1.0)
                 continue
             for label in ("Continue as Guest", "OK, thanks", "Close", "Not now", "Allow"):
                 node = find(root, label)
