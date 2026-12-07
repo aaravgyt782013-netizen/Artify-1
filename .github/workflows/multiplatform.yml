@@ -130,11 +130,11 @@ jobs:
             echo "NO ARTIFACTS PRODUCED — see Collect artifacts output" >&2
             exit 1
           fi
-          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
-              --title "Aaravune for Desktop & iOS — v1" \
-              --notes "First desktop + iOS builds of Aaravune. See the README in artify-multiplatform/ for iOS Xcode integration."
-          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --title "Aaravune for Desktop & iOS — v1" \
+            --notes "First desktop + iOS builds of Aaravune. See the README in artify-multiplatform/ for iOS Xcode integration." || true
+          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber || \
+            { sleep 20; gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber; }
 
   desktop-windows:
     if: ${{ github.event_name == 'push' || inputs.desktop }}
@@ -236,11 +236,11 @@ jobs:
             echo "NO ARTIFACTS PRODUCED — see Collect artifacts output" >&2
             exit 1
           fi
-          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
-              --title "Aaravune for Desktop & iOS — v1" \
-              --notes "First desktop + iOS builds of Aaravune."
-          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --title "Aaravune for Desktop & iOS — v1" \
+            --notes "First desktop + iOS builds of Aaravune." || true
+          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber || \
+            { sleep 20; gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber; }
 
   ios:
     if: ${{ github.event_name == 'push' || inputs.ios }}
@@ -340,8 +340,8 @@ jobs:
             echo "NO ARTIFACTS PRODUCED — see Collect artifacts output" >&2
             exit 1
           fi
-          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
-              --title "Aaravune for Desktop & iOS — v1" \
-              --notes "First desktop + iOS builds of Aaravune."
-          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --title "Aaravune for Desktop & iOS — v1" \
+            --notes "First desktop + iOS builds of Aaravune." || true
+          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber || \
+            { sleep 20; gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber; }
