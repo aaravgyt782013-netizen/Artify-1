@@ -81,7 +81,9 @@ fun HomeScreen(api: ArtifyApi, session: Session, onLogout: () -> Unit) {
     LaunchedEffect(Unit) {
         runCatching {
             announcement = extractAnnouncement(api.configForMe(session.token))
-            devices = api.myDevices(session.token).map { row ->
+            devices = api.myDevices(session.token)
+                .mapNotNull { it as? JsonObject }
+                .map { row ->
                 listOf(
                     row.string("device") ?: "Unknown device",
                     (row.string("os_version") ?: "—") + " · " + (row.string("app_version") ?: "—"),
