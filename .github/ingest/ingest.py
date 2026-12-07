@@ -54,7 +54,7 @@ ARTISTS_DIR = CATALOG_DIR / "artists"
 CATALOG_MAX = 150            # newest entries kept in the "New on Artify" shelf
 ALL_SONGS_MAX = 5000         # rolling archive of everything tracked
 ARTIST_ARCHIVE_MAX = 20000   # full per-artist archive ("every song")
-ROSTER_MAX = 500             # artists listed in artists.json
+ROSTER_MAX = 2000            # artists listed in artists.json
 SEEN_MAX = 100000            # rolling memory of already-ingested videoIds
 MIN_DURATION = 60            # skip obvious shorts / snippets (when known)
 MAX_DURATION = 1800          # skip streams and full albums as single items
@@ -268,7 +268,7 @@ def rebuild_roster(now: str, avatars: dict[str, str]) -> list[dict]:
                 "song_count": len(items),
                 "last_added": items[0].get("added_at") or now,
             })
-    roster.sort(key=lambda e: e["last_added"], reverse=True)
+    roster.sort(key=lambda e: (e["last_added"], e["song_count"]), reverse=True)
     return roster[:ROSTER_MAX]
 
 
@@ -309,19 +309,30 @@ def main() -> int:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     # Fresh avatar metadata for followed channels (cached in state.json).
+    # Also yields the channel NAME for each followed source — flat playlist
+    # entries often carry channel=NA, so the source's own channel name is the
+    # reliable artist for those rows.
     avatar_updates = {}
+    source_channel_names: dict[str, str] = {}
     for source in sources:
         if source["kind"] != "channel":
             continue
         name, avatar = channel_avatar(source["url"])
-        if name and avatar:
-            avatar_updates[norm_name(name)] = avatar
+        if name:
+            source_channel_names[source["url"]] = name[:120]
+            if avatar:
+                avatar_updates[norm_name(name)] = avatar
+        else:
+            handle = re.search(r"/@([A-Za-z0-9._-]+)", source["url"])
+            if handle:
+                source_channel_names[source["url"]] = handle.group(1)[:120]
     if avatar_updates:
         avatars.update(avatar_updates)
         print(f"avatars refreshed: {len(avatar_updates)}")
 
     # Per-artist archives touched this run (loaded once, saved once).
     artist_cache: dict[str, dict] = {}  # norm_name -> archive doc
+    archive_ids: dict[str, set] = {}    # norm_name -> set of video ids in doc
 
     def artist_for(name: str) -> dict:
         key = norm_name(name or "Unknown artist")
@@ -333,7 +344,44 @@ def main() -> int:
             doc["name"] = display
             doc.setdefault("items", [])
             artist_cache[key] = doc
+            archive_ids[key] = {i.get("id") for i in doc["items"]}
         return artist_cache[key]
+
+    def artist_add(name: str, item: dict) -> None:
+        doc = artist_for(name)
+        key = norm_name(name or "Unknown artist")
+        if item["id"] not in archive_ids[key]:
+            doc["items"].insert(0, item)
+            archive_ids[key].add(item["id"])
+            if avatars.get(key) and not doc.get("avatar"):
+                doc["avatar"] = avatars[key]
+
+    # Migrate legacy dumps where channel=NA rows were filed under an unknown
+    # artist ("NA" / "Unknown artist"): reassign each song to the channel of
+    # the source it came from; drop the dump when nothing is left.
+    if ARTISTS_DIR.is_dir():
+        for path in sorted(ARTISTS_DIR.glob("*.json")):
+            doc = load_json(path, {})
+            if doc.get("name") not in ("NA", "Unknown artist"):
+                continue
+            kept = []
+            for item in sanitize_items(doc.get("items", [])):
+                target = item.get("artist")
+                if target in ("NA", "", "Unknown artist", None):
+                    target = source_channel_names.get(item.get("source", ""), "Unknown artist")
+                if target in ("NA", "", "Unknown artist", None):
+                    kept.append(item)
+                    continue
+                item["artist"] = target
+                artist_add(target, item)
+            if kept:
+                doc["items"] = kept
+                save_json(path, doc)
+            else:
+                try:
+                    path.unlink()
+                except OSError:
+                    pass
 
     for source in sources:
         rows, error_excerpt = extract_rows(source)
@@ -350,7 +398,11 @@ def main() -> int:
                 skipped_duration += 1
                 continue
             seen.add(video_id)
-            item = make_item(video_id, row["title"], duration, row["channel"], source["url"], now)
+            # Flat channel entries often carry channel=NA: fall back to the
+            # source's own channel name, then to the title-derived artist.
+            raw_channel = row["channel"] if row["channel"] and row["channel"] != "NA" else ""
+            effective_channel = raw_channel or source_channel_names.get(source["url"], "")
+            item = make_item(video_id, row["title"], duration, effective_channel, source["url"], now)
             if video_id not in new_existing and added_new_here < PER_SOURCE_NEW_CAP:
                 new_items.insert(0, item)
                 new_existing.add(video_id)
@@ -359,14 +411,11 @@ def main() -> int:
                 all_items.insert(0, item)
                 all_existing.add(video_id)
                 added_all_here += 1
-            artist_name = row["channel"] or item["artist"]
-            archive = artist_for(artist_name)
-            archive_ids = {i.get("id") for i in archive.get("items", [])}
-            if video_id not in archive_ids:
-                archive["items"].insert(0, item)
-                archive_ids.add(video_id)
-                key = norm_name(artist_name or "Unknown artist")
-                archive["avatar"] = avatars.get(key) or archive.get("avatar")
+            artist_name = item["artist"]
+            if artist_name in ("NA", "", "Unknown artist"):
+                artist_name = source_channel_names.get(source["url"], "Unknown artist")
+                item["artist"] = artist_name
+            artist_add(artist_name, item)
         diagnostics["sources"].append({
             "source": source["url"],
             "kind": source["kind"],
