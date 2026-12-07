@@ -147,9 +147,33 @@ def main():
             # install-consent gate step) must be toggled and dismissed with
             # BACK — it has no Allow button to tap.
             if find(root, "Allow from this source") is not None:
-                switch = find(root, klass="android.widget.Switch")
+                # The toggle is rendered by the settings app; its class varies
+                # (Switch / Compose view). Match any checkable node and verify
+                # it actually turned on before leaving the screen.
+                switch = None
+                for node in root.iter("node"):
+                    if node.get("checkable") == "true":
+                        switch = node
+                        break
+                if switch is None:
+                    for node in root.iter("node"):
+                        if (node.get("class") or "").endswith("Switch"):
+                            switch = node
+                            break
                 if switch is not None:
                     tap(switch)
+                    time.sleep(1.0)
+                    _, root2 = hierarchy()
+                    still_off = False
+                    for node in root2.iter("node"):
+                        if node.get("checkable") == "true" and node.get("checked") != "true":
+                            still_off = True
+                            break
+                    if still_off:
+                        # Second chance: tap the row area right of the label.
+                        lx1, ly1, lx2, ly2 = bounds(find(root2, "Allow from this source"))
+                        shell("input", "tap", str(min(width - 40, lx2 - 60)), str((ly1 + ly2) // 2))
+                        time.sleep(1.0)
                 shell("input", "keyevent", "KEYCODE_BACK")
                 time.sleep(1.2)
                 continue
