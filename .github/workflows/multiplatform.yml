@@ -124,17 +124,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -o pipefail
           shopt -s nullglob
           FILES=(dist/*)
           if [ ${#FILES[@]} -eq 0 ]; then
             echo "NO ARTIFACTS PRODUCED — see Collect artifacts output" >&2
             exit 1
           fi
+          ls -la dist
           gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
             --title "Aaravune for Desktop & iOS — v1" \
-            --notes "First desktop + iOS builds of Aaravune. See the README in artify-multiplatform/ for iOS Xcode integration." || true
-          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber || \
-            { sleep 20; gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber; }
+            --notes "First desktop + iOS builds of Aaravune." || true | tee publish-out.log
+          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber 2>&1 | tee -a publish-out.log || \
+            { sleep 20; gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber 2>&1 | tee -a publish-out.log; }
+          true
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-publish-$(date +%s).txt" \
+            -f message="mp publish report (${RUNNER_OS})" \
+            -f content="$(base64 -w0 publish-out.log 2>/dev/null || echo IFNyZWQ=)" \
+            -f branch="ci-diagnosis" >/dev/null || true
 
   desktop-windows:
     if: ${{ github.event_name == 'push' || inputs.desktop }}
@@ -230,17 +237,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -o pipefail
           shopt -s nullglob
           FILES=(dist/*)
           if [ ${#FILES[@]} -eq 0 ]; then
             echo "NO ARTIFACTS PRODUCED — see Collect artifacts output" >&2
             exit 1
           fi
+          ls -la dist
           gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
             --title "Aaravune for Desktop & iOS — v1" \
-            --notes "First desktop + iOS builds of Aaravune." || true
-          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber || \
-            { sleep 20; gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber; }
+            --notes "First desktop + iOS builds of Aaravune." || true | tee publish-out.log
+          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber 2>&1 | tee -a publish-out.log || \
+            { sleep 20; gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber 2>&1 | tee -a publish-out.log; }
+          true
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-publish-$(date +%s).txt" \
+            -f message="mp publish report (${RUNNER_OS})" \
+            -f content="$(base64 -w0 publish-out.log 2>/dev/null || echo IFNyZWQ=)" \
+            -f branch="ci-diagnosis" >/dev/null || true
 
   ios:
     if: ${{ github.event_name == 'push' || inputs.ios }}
@@ -334,14 +348,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -o pipefail
           shopt -s nullglob
           FILES=(dist/*)
           if [ ${#FILES[@]} -eq 0 ]; then
             echo "NO ARTIFACTS PRODUCED — see Collect artifacts output" >&2
             exit 1
           fi
+          ls -la dist
           gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
             --title "Aaravune for Desktop & iOS — v1" \
-            --notes "First desktop + iOS builds of Aaravune." || true
-          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber || \
-            { sleep 20; gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber; }
+            --notes "First desktop + iOS builds of Aaravune." || true | tee publish-out.log
+          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber 2>&1 | tee -a publish-out.log || \
+            { sleep 20; gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber 2>&1 | tee -a publish-out.log; }
+          true
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-publish-$(date +%s).txt" \
+            -f message="mp publish report (${RUNNER_OS})" \
+            -f content="$(base64 -w0 publish-out.log 2>/dev/null || echo IFNyZWQ=)" \
+            -f branch="ci-diagnosis" >/dev/null || true
