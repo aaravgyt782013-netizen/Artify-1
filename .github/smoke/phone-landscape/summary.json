@@ -1,0 +1,8 @@
+{
+  "package": "com.artifyws.app",
+  "requested_profile": "phone-landscape",
+  "screenshots": [],
+  "checks": [],
+  "status": "failed",
+  "error": "adb install -r -g .: adb: filename doesn't end .apk or .apex: .\n"
+}
