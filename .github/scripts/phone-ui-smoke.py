@@ -436,20 +436,27 @@ def main():
                     "has_ytm_button": find(login_root, "Connect YouTube Music") is not None,
                     "has_discord_button": find(login_root, "Continue with Discord") is not None,
                 })
+                def soft_capture(name):
+                    # Transitional screens may legitimately background the app
+                    # (OAuth in browser). health is the hard gate; shots are best effort.
+                    try:
+                        capture(name)
+                    except RuntimeError as exc:
+                        report["checks"].append({"profile": profile, f"shot_{name}": str(exc)[:120]})
                 tap(wait_for("Connect YouTube Music", seconds=8))
                 time.sleep(4)
                 healthy()
-                capture("login-oauth-attempt")
                 shell("input", "keyevent", "KEYCODE_BACK")
                 time.sleep(1)
                 healthy()
+                soft_capture("login-after-oauth")
                 tap(wait_for("Continue with Discord", seconds=8))
                 time.sleep(4)
                 healthy()
-                capture("login-discord-attempt")
                 shell("input", "keyevent", "KEYCODE_BACK")
                 time.sleep(1)
                 healthy()
+                soft_capture("login-after-discord")
                 report["checks"].append({"profile": profile, "login_buttons_respond": "passed"})
                 report["status"] = "passed"
                 continue
