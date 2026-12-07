@@ -1,0 +1,152 @@
+name: Artify Multiplatform (Desktop + iOS)
+
+# Builds the shared Compose Multiplatform app:
+#  - Desktop installers: .deb/.rpm/AppImage (Linux), .msi/.exe (Windows), .dmg (macOS)
+#  - iOS: ArtifyKit.xcframework (static) for Xcode integration
+# All artifacts are attached to the GitHub Release "artify-multiplatform-v1".
+
+on:
+  workflow_dispatch:
+    inputs:
+      desktop:
+        description: 'Build desktop installers'
+        type: boolean
+        default: true
+      ios:
+        description: 'Build iOS XCFramework'
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - "artify-multiplatform/**"
+      - ".github/workflows/multiplatform.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: multiplatform
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: artify-multiplatform-v1
+
+jobs:
+  desktop-linux:
+    if: ${{ inputs.desktop != false }}
+    name: Desktop (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build desktop packages
+        run: gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon
+        working-directory: artify-multiplatform
+      - name: Collect artifacts
+        run: |
+          mkdir -p dist
+          cp composeApp/build/compose/binaries/main/release/* dist/ || true
+          ls -la dist
+        working-directory: artify-multiplatform
+      - name: Publish to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "Aaravune for Desktop & iOS — v1" \
+              --notes "First desktop + iOS builds of Aaravune. See the README in artify-multiplatform/ for iOS Xcode integration."
+          gh release upload "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+
+  desktop-windows:
+    if: ${{ inputs.desktop != false }}
+    name: Desktop (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build desktop packages
+        run: gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon
+        working-directory: artify-multiplatform
+      - name: Collect artifacts
+        run: |
+          mkdir -p dist
+          cp composeApp/build/compose/binaries/main/release/* dist/ || true
+          ls -la dist
+        working-directory: artify-multiplatform
+      - name: Publish to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "Aaravune for Desktop & iOS — v1" \
+              --notes "First desktop + iOS builds of Aaravune."
+          gh release upload "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+
+  ios:
+    if: ${{ inputs.ios != false }}
+    name: iOS framework + macOS dmg
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build macOS package + iOS XCFramework
+        run: |
+          gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon
+          gradle :composeApp:assembleXCFramework --no-daemon
+        working-directory: artify-multiplatform
+      - name: Collect artifacts
+        run: |
+          mkdir -p dist
+          cp composeApp/build/compose/binaries/main/release/* dist/ || true
+          XCF=$(find composeApp/build -type d -name "ArtifyKit.xcframework" | head -1)
+          echo "XCFramework at: $XCF"
+          if [ -n "$XCF" ]; then
+            (cd "$(dirname "$XCF")" && zip -qry "$GITHUB_WORKSPACE/artify-multiplatform/dist/ArtifyKit.xcframework.zip" "$(basename "$XCF")")
+          fi
+          ls -la dist
+        working-directory: artify-multiplatform
+      - name: Publish to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "Aaravune for Desktop & iOS — v1" \
+              --notes "First desktop + iOS builds of Aaravune."
+          gh release upload "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
