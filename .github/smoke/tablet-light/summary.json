@@ -8,7 +8,12 @@
       "height": 2560
     },
     {
-      "name": "tablet-light-login-oauth-attempt",
+      "name": "tablet-light-login-after-oauth",
+      "width": 1600,
+      "height": 2560
+    },
+    {
+      "name": "tablet-light-login-after-discord",
       "width": 1600,
       "height": 2560
     }
@@ -23,8 +28,11 @@
       "login_screen": "visible",
       "has_ytm_button": true,
       "has_discord_button": true
+    },
+    {
+      "profile": "tablet-light",
+      "login_buttons_respond": "passed"
     }
   ],
-  "status": "failed",
-  "error": "login-discord-attempt: LastWave content is not visible"
+  "status": "passed"
 }
