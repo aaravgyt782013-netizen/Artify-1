@@ -1352,7 +1352,7 @@ private fun JoinSupportDialog(
 
                 Spacer(Modifier.height(2.dp))
 
-                // Instagram: @aaravg782013.exe
+                // Instagram: @1aarav.exe1
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -1393,7 +1393,7 @@ private fun JoinSupportDialog(
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = "@aaravg782013.exe",
+                                text = "@1aarav.exe1",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
