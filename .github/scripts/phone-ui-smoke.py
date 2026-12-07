@@ -153,19 +153,21 @@ def main():
                 shell("input", "keyevent", "KEYCODE_BACK")
                 time.sleep(1.2)
                 continue
-            # The in-app permission gate: tap its Allow button. Its exact text
-            # is 'Allow "Install updates"' (curly quotes), so match by contains.
+            # The in-app permission gate: tap its Allow button. Compose puts
+            # the text on a non-clickable child INSIDE the button, so tap the
+            # text node's bounds center directly (they overlap).
             gate_button = None
             for node in root.iter("node"):
-                if node.get("clickable") != "true":
-                    continue
-                text = node.get("text", "").casefold()
+                text = (node.get("text") or "").casefold()
                 if "allow" in text and "install" in text:
                     gate_button = node
                     break
             if gate_button is not None:
-                tap(gate_button)
-                time.sleep(1.0)
+                x1, y1, x2, y2 = bounds(gate_button)
+                shell("input", "tap",
+                      str((max(0, x1) + min(width, x2)) // 2),
+                      str((max(0, y1) + min(height, y2)) // 2))
+                time.sleep(1.4)
                 continue
             for label in ("Continue as Guest", "OK, thanks", "Close", "Not now", "Allow"):
                 node = find(root, label)
