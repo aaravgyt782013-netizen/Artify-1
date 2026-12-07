@@ -218,15 +218,24 @@ def main():
             time.sleep(2)
             try:
                 dismiss_prompts()
-                # The gate walks several system permission screens; keep
-                # clearing prompts until Home (Search action) is visible.
+                # The app either reaches Home (guest path) or the login
+                # screen (sign-in required). Both are valid launch outcomes;
+                # reaching NEITHER is the failure the smoke must report.
                 try:
-                    wait_for("Search", seconds=20)
+                    wait_for("Search", seconds=12)
+                    healthy()
+                    return "home"
                 except RuntimeError:
                     dismiss_prompts()
-                    wait_for("Search", seconds=20)
+                    try:
+                        wait_for("Search", seconds=8)
+                        healthy()
+                        return "home"
+                    except RuntimeError:
+                        pass
+                wait_for("Connect YouTube Music", seconds=12)
                 healthy()
-                return
+                return "login"
             except RuntimeError as exc:
                 last_error = exc
                 if not shell("pidof", args.package, check=False).strip():
@@ -234,7 +243,7 @@ def main():
                     time.sleep(3)
                 else:
                     break
-        raise last_error or RuntimeError("launch failed")
+        raise last_error or RuntimeError("launch failed: neither Home nor login screen appeared")
 
     def open_account_menu():
         _, root = hierarchy()
@@ -414,7 +423,36 @@ def main():
             shell("wm", "density", str(density))
             shell("cmd", "uimode", "night", dark)
             time.sleep(1)
-            launch()
+            mode = launch()
+            report["checks"].append({"profile": profile, "launch_mode": mode})
+            if mode == "login":
+                # Sign-in required build: validate the login screen and its
+                # buttons respond without crashing (guest journey is gone).
+                _, login_root = hierarchy()
+                capture("login")
+                report["checks"].append({
+                    "profile": profile,
+                    "login_screen": "visible",
+                    "has_ytm_button": find(login_root, "Connect YouTube Music") is not None,
+                    "has_discord_button": find(login_root, "Continue with Discord") is not None,
+                })
+                tap(wait_for("Connect YouTube Music", seconds=8))
+                time.sleep(4)
+                healthy()
+                capture("login-oauth-attempt")
+                shell("input", "keyevent", "KEYCODE_BACK")
+                time.sleep(1)
+                healthy()
+                tap(wait_for("Continue with Discord", seconds=8))
+                time.sleep(4)
+                healthy()
+                capture("login-discord-attempt")
+                shell("input", "keyevent", "KEYCODE_BACK")
+                time.sleep(1)
+                healthy()
+                report["checks"].append({"profile": profile, "login_buttons_respond": "passed"})
+                report["status"] = "passed"
+                continue
             capture("home")
             inspect_statistics()
             open_settings()
