@@ -96,6 +96,26 @@ jobs:
           name: artify-multiplatform-${{ runner.os }}
           path: artify-multiplatform/dist/*
           if-no-files-found: ignore
+      - name: Publish layout report (always)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "### binaries tree (files)"
+            find composeApp/build/compose/binaries -type f 2>/dev/null | head -60 || true
+            echo ""
+            echo "### dist contents"
+            ls -la dist 2>/dev/null || true
+            echo ""
+            echo "### build-out tail"
+            tail -40 build-out.log 2>/dev/null || true
+          } > layout-report.txt
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-layout-$(date +%s).txt" \
+            -f message="mp layout report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
+            -f content="$(base64 -w0 layout-report.txt)" \
+            -f branch="ci-diagnosis" >/dev/null
+        working-directory: artify-multiplatform
       - name: Publish to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -178,6 +198,26 @@ jobs:
           name: artify-multiplatform-${{ runner.os }}
           path: artify-multiplatform/dist/*
           if-no-files-found: ignore
+      - name: Publish layout report (always)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "### binaries tree (files)"
+            find composeApp/build/compose/binaries -type f 2>/dev/null | head -60 || true
+            echo ""
+            echo "### dist contents"
+            ls -la dist 2>/dev/null || true
+            echo ""
+            echo "### build-out tail"
+            tail -40 build-out.log 2>/dev/null || true
+          } > layout-report.txt
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-layout-$(date +%s).txt" \
+            -f message="mp layout report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
+            -f content="$(base64 -w0 layout-report.txt)" \
+            -f branch="ci-diagnosis" >/dev/null
+        working-directory: artify-multiplatform
       - name: Publish to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -258,6 +298,26 @@ jobs:
           name: artify-multiplatform-${{ runner.os }}
           path: artify-multiplatform/dist/*
           if-no-files-found: ignore
+      - name: Publish layout report (always)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "### binaries tree (files)"
+            find composeApp/build/compose/binaries -type f 2>/dev/null | head -60 || true
+            echo ""
+            echo "### dist contents"
+            ls -la dist 2>/dev/null || true
+            echo ""
+            echo "### build-out tail"
+            tail -40 build-out.log 2>/dev/null || true
+          } > layout-report.txt
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-layout-$(date +%s).txt" \
+            -f message="mp layout report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
+            -f content="$(base64 -w0 layout-report.txt)" \
+            -f branch="ci-diagnosis" >/dev/null
+        working-directory: artify-multiplatform
       - name: Publish to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
