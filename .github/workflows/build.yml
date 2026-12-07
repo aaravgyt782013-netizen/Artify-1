@@ -210,6 +210,7 @@ jobs:
             exit 1
           fi
           echo "Smoke APK: $APK"
+          echo "SMOKE_APK=$APK" >> "$GITHUB_ENV"
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -224,7 +225,7 @@ jobs:
           profile: pixel_2
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -noaudio
-          script: python3 .github/scripts/phone-ui-smoke.py --apk "$(find phone-apk -name '*.apk' -print -quit)" --profile "${{ matrix.profile }}" --out phone-ui-smoke
+          script: python3 .github/scripts/phone-ui-smoke.py --apk "$SMOKE_APK" --profile "${{ matrix.profile }}" --out phone-ui-smoke
       - name: Push smoke report to its own branch
         if: always()
         run: |
