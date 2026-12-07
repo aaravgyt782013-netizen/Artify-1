@@ -198,7 +198,7 @@ jobs:
           pattern: Artify-v*-APK
           path: phone-apk
           merge-multiple: true
-          run_id: ${{ inputs.phone_apk_run_id || github.run_id }}
+          run-id: ${{ inputs.phone_apk_run_id || github.run_id }}
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
