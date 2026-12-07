@@ -76,19 +76,42 @@ jobs:
       - name: Collect artifacts
         run: |
           mkdir -p dist
-          cp composeApp/build/compose/binaries/main/app/* dist/ || true
-          cp composeApp/build/compose/binaries/main/*.dmg dist/ 2>/dev/null || true
-          ls -la dist
+          for d in composeApp/build/compose/binaries/main/app \
+                   composeApp/build/compose/binaries/main/release \
+                   composeApp/build/compose/binaries/main/dmg; do
+            cp "$d"/* dist/ 2>/dev/null || true
+          done
+          XCF=$(find composeApp/build -type d -name "ArtifyKit.xcframework" | head -1)
+          echo "XCFramework at: $XCF"
+          if [ -n "$XCF" ]; then
+            (cd "$(dirname "$XCF")" && zip -qry "$GITHUB_WORKSPACE/artify-multiplatform/dist/ArtifyKit.xcframework.zip" "$(basename "$XCF")")
+          fi
+          echo "--- dist contents:"
+          ls -la dist || true
         working-directory: artify-multiplatform
+      - name: Upload workflow artifact (backup copy)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: artify-multiplatform-${{ runner.os }}
+          path: artify-multiplatform/dist/*
+          if-no-files-found: ignore
       - name: Publish to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+        run: |
+          shopt -s nullglob
+          FILES=(dist/*)
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "NO ARTIFACTS PRODUCED — see Collect artifacts output" >&2
+            exit 1
+          fi
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
               --title "Aaravune for Desktop & iOS — v1" \
               --notes "First desktop + iOS builds of Aaravune. See the README in artify-multiplatform/ for iOS Xcode integration."
-          gh release upload "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber
 
   desktop-windows:
     if: ${{ github.event_name == 'push' || inputs.desktop }}
@@ -136,19 +159,42 @@ jobs:
       - name: Collect artifacts
         run: |
           mkdir -p dist
-          cp composeApp/build/compose/binaries/main/app/* dist/ || true
-          cp composeApp/build/compose/binaries/main/*.dmg dist/ 2>/dev/null || true
-          ls -la dist
+          for d in composeApp/build/compose/binaries/main/app \
+                   composeApp/build/compose/binaries/main/release \
+                   composeApp/build/compose/binaries/main/dmg; do
+            cp "$d"/* dist/ 2>/dev/null || true
+          done
+          XCF=$(find composeApp/build -type d -name "ArtifyKit.xcframework" | head -1)
+          echo "XCFramework at: $XCF"
+          if [ -n "$XCF" ]; then
+            (cd "$(dirname "$XCF")" && zip -qry "$GITHUB_WORKSPACE/artify-multiplatform/dist/ArtifyKit.xcframework.zip" "$(basename "$XCF")")
+          fi
+          echo "--- dist contents:"
+          ls -la dist || true
         working-directory: artify-multiplatform
+      - name: Upload workflow artifact (backup copy)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: artify-multiplatform-${{ runner.os }}
+          path: artify-multiplatform/dist/*
+          if-no-files-found: ignore
       - name: Publish to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+        run: |
+          shopt -s nullglob
+          FILES=(dist/*)
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "NO ARTIFACTS PRODUCED — see Collect artifacts output" >&2
+            exit 1
+          fi
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
               --title "Aaravune for Desktop & iOS — v1" \
               --notes "First desktop + iOS builds of Aaravune."
-          gh release upload "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber
 
   ios:
     if: ${{ github.event_name == 'push' || inputs.ios }}
@@ -194,21 +240,39 @@ jobs:
       - name: Collect artifacts
         run: |
           mkdir -p dist
-          cp composeApp/build/compose/binaries/main/app/* dist/ || true
-          cp composeApp/build/compose/binaries/main/*.dmg dist/ 2>/dev/null || true
+          for d in composeApp/build/compose/binaries/main/app \
+                   composeApp/build/compose/binaries/main/release \
+                   composeApp/build/compose/binaries/main/dmg; do
+            cp "$d"/* dist/ 2>/dev/null || true
+          done
           XCF=$(find composeApp/build -type d -name "ArtifyKit.xcframework" | head -1)
           echo "XCFramework at: $XCF"
           if [ -n "$XCF" ]; then
             (cd "$(dirname "$XCF")" && zip -qry "$GITHUB_WORKSPACE/artify-multiplatform/dist/ArtifyKit.xcframework.zip" "$(basename "$XCF")")
           fi
-          ls -la dist
+          echo "--- dist contents:"
+          ls -la dist || true
         working-directory: artify-multiplatform
+      - name: Upload workflow artifact (backup copy)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: artify-multiplatform-${{ runner.os }}
+          path: artify-multiplatform/dist/*
+          if-no-files-found: ignore
       - name: Publish to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+        run: |
+          shopt -s nullglob
+          FILES=(dist/*)
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "NO ARTIFACTS PRODUCED — see Collect artifacts output" >&2
+            exit 1
+          fi
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
               --title "Aaravune for Desktop & iOS — v1" \
               --notes "First desktop + iOS builds of Aaravune."
-          gh release upload "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber
