@@ -4,5 +4,5 @@
   "screenshots": [],
   "checks": [],
   "status": "failed",
-  "error": "LastWave process exited"
+  "error": "UI element did not appear: Search"
 }
