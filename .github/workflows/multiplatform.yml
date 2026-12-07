@@ -68,10 +68,6 @@ jobs:
             tail -150 build-out.log
           } > failure-report.txt
           B64=$(base64 -w0 failure-report.txt)
-          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}.log" \
-            -f message="mp failure report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
-            -f content="$B64" \
-            -f branch="ci-diagnosis" >/dev/null || \
           gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-$(date +%s).log" \
             -f message="mp failure report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
             -f content="$B64" \
@@ -131,10 +127,6 @@ jobs:
             tail -150 build-out.log
           } > failure-report.txt
           B64=$(base64 -w0 failure-report.txt)
-          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}.log" \
-            -f message="mp failure report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
-            -f content="$B64" \
-            -f branch="ci-diagnosis" >/dev/null || \
           gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-$(date +%s).log" \
             -f message="mp failure report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
             -f content="$B64" \
@@ -192,10 +184,6 @@ jobs:
             tail -150 build-out.log
           } > failure-report.txt
           B64=$(base64 -w0 failure-report.txt)
-          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}.log" \
-            -f message="mp failure report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
-            -f content="$B64" \
-            -f branch="ci-diagnosis" >/dev/null || \
           gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-$(date +%s).log" \
             -f message="mp failure report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
             -f content="$B64" \
