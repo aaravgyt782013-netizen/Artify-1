@@ -184,17 +184,31 @@ def main():
         if component is None:
             raise RuntimeError("No launcher alias resolves to MainShellActivity for installed package")
         launcher_component = component
-        shell("am", "start", "-W", "-n", launcher_component)
-        time.sleep(2)
-        dismiss_prompts()
-        # The gate walks several system permission screens; keep clearing
-        # prompts until Home (Search action) is actually visible.
-        try:
-            wait_for("Search", seconds=20)
-        except RuntimeError:
-            dismiss_prompts()
-            wait_for("Search", seconds=20)
-        healthy()
+        # Emulators occasionally SIGKILL the fresh process (config reaper /
+        # GMS churn); retry the cold start up to three times before failing.
+        last_error = None
+        for attempt in range(3):
+            shell("am", "start", "-W", "-n", launcher_component)
+            time.sleep(2)
+            try:
+                dismiss_prompts()
+                # The gate walks several system permission screens; keep
+                # clearing prompts until Home (Search action) is visible.
+                try:
+                    wait_for("Search", seconds=20)
+                except RuntimeError:
+                    dismiss_prompts()
+                    wait_for("Search", seconds=20)
+                healthy()
+                return
+            except RuntimeError as exc:
+                last_error = exc
+                if not shell("pidof", args.package, check=False).strip():
+                    print(f"launch attempt {attempt + 1}: process died, retrying", flush=True)
+                    time.sleep(3)
+                else:
+                    break
+        raise last_error or RuntimeError("launch failed")
 
     def open_account_menu():
         _, root = hierarchy()
