@@ -78,7 +78,11 @@ jobs:
           mkdir -p dist
           for d in composeApp/build/compose/binaries/main/app \
                    composeApp/build/compose/binaries/main/release \
-                   composeApp/build/compose/binaries/main/dmg; do
+                   composeApp/build/compose/binaries/main/deb \
+                   composeApp/build/compose/binaries/main/rpm \
+                   composeApp/build/compose/binaries/main/dmg \
+                   composeApp/build/compose/binaries/main/msi \
+                   composeApp/build/compose/binaries/main/exe; do
             cp "$d"/* dist/ 2>/dev/null || true
           done
           XCF=$(find composeApp/build -type d -name "ArtifyKit.xcframework" | head -1)
@@ -180,7 +184,11 @@ jobs:
           mkdir -p dist
           for d in composeApp/build/compose/binaries/main/app \
                    composeApp/build/compose/binaries/main/release \
-                   composeApp/build/compose/binaries/main/dmg; do
+                   composeApp/build/compose/binaries/main/deb \
+                   composeApp/build/compose/binaries/main/rpm \
+                   composeApp/build/compose/binaries/main/dmg \
+                   composeApp/build/compose/binaries/main/msi \
+                   composeApp/build/compose/binaries/main/exe; do
             cp "$d"/* dist/ 2>/dev/null || true
           done
           XCF=$(find composeApp/build -type d -name "ArtifyKit.xcframework" | head -1)
@@ -280,7 +288,11 @@ jobs:
           mkdir -p dist
           for d in composeApp/build/compose/binaries/main/app \
                    composeApp/build/compose/binaries/main/release \
-                   composeApp/build/compose/binaries/main/dmg; do
+                   composeApp/build/compose/binaries/main/deb \
+                   composeApp/build/compose/binaries/main/rpm \
+                   composeApp/build/compose/binaries/main/dmg \
+                   composeApp/build/compose/binaries/main/msi \
+                   composeApp/build/compose/binaries/main/exe; do
             cp "$d"/* dist/ 2>/dev/null || true
           done
           XCF=$(find composeApp/build -type d -name "ArtifyKit.xcframework" | head -1)
