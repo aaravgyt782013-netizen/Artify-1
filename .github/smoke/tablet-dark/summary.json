@@ -1,8 +1,30 @@
 {
   "package": "com.artifyws.app",
   "requested_profile": "tablet-dark",
-  "screenshots": [],
-  "checks": [],
+  "screenshots": [
+    {
+      "name": "tablet-dark-login",
+      "width": 1600,
+      "height": 2560
+    },
+    {
+      "name": "tablet-dark-login-oauth-attempt",
+      "width": 1600,
+      "height": 2560
+    }
+  ],
+  "checks": [
+    {
+      "profile": "tablet-dark",
+      "launch_mode": "login"
+    },
+    {
+      "profile": "tablet-dark",
+      "login_screen": "visible",
+      "has_ytm_button": true,
+      "has_discord_button": true
+    }
+  ],
   "status": "failed",
-  "error": "UI element did not appear: Search"
+  "error": "login-discord-attempt: LastWave content is not visible"
 }
