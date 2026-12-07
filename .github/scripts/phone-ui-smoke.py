@@ -141,8 +141,18 @@ def main():
         return root
 
     def dismiss_prompts():
-        for _ in range(8):
+        for _ in range(14):
             _, root = hierarchy()
+            # The "Install unknown apps" consent screen (install-consent gate
+            # step / auto-update consent) must be toggled and dismissed with
+            # BACK — it has no Allow button to tap.
+            if find(root, "Allow from this source") is not None:
+                switch = find(root, klass="android.widget.Switch")
+                if switch is not None:
+                    tap(switch)
+                shell("input", "keyevent", "KEYCODE_BACK")
+                time.sleep(1.2)
+                continue
             for label in ("Continue as Guest", "OK, thanks", "Close", "Not now", "Allow"):
                 node = find(root, label)
                 if node is not None:
@@ -163,7 +173,13 @@ def main():
         shell("am", "start", "-W", "-n", launcher_component)
         time.sleep(2)
         dismiss_prompts()
-        wait_for("Search", seconds=20)
+        # The gate walks several system permission screens; keep clearing
+        # prompts until Home (Search action) is actually visible.
+        try:
+            wait_for("Search", seconds=20)
+        except RuntimeError:
+            dismiss_prompts()
+            wait_for("Search", seconds=20)
         healthy()
 
     def open_account_menu():
