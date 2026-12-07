@@ -43,6 +43,12 @@ import javax.inject.Inject
 open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
 
     @Inject
+    lateinit var remoteConfigRepository: com.artifyws.app.data.admin.RemoteConfigRepository
+
+    @Inject
+    lateinit var artifySessionStore: com.artifyws.app.data.auth.ArtifySessionStore
+
+    @Inject
     lateinit var lastFmAuthCallback: LastFmAuthCallbackCoordinator
 
     @Inject
@@ -287,6 +293,14 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
         // Permission gate: recompute after any grant dialog or the system
         // install-consent screen closes, so the gate unlocks immediately.
         permissionGateSteps = com.artifyws.app.ui.startup.computePermissionSteps(this)
+        // Config freshness: every resume pulls the latest admin-published
+        // config (themes, texts, announcements, update override) so changes
+        // are visible immediately when the user comes back to the app.
+        lifecycleScope.launch {
+            runCatching {
+                remoteConfigRepository.refresh(artifySessionStore.token())
+            }
+        }
     }
 
     /** Opens exactly one pending permission step from the startup gate. */

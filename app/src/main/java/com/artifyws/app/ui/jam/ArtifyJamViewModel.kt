@@ -300,17 +300,4 @@ class ArtifyJamViewModel @Inject constructor(
         jamRepository.sendChat(text, replyToId)
     }
 
-    fun shareInvite(roomCode: String) {
-        val inviteLink = jamRepository.inviteLink(roomCode)
-        val shareIntent = Intent(Intent.ACTION_SEND).apply {
-            type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, "Join my Aaravune Jam session")
-            putExtra(Intent.EXTRA_TEXT, "Join my Aaravune Jam session! Room code: $roomCode\n$inviteLink")
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        val chooser = Intent.createChooser(shareIntent, "Share Aaravune Jam Invite").apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        context.startActivity(chooser)
-    }
 }

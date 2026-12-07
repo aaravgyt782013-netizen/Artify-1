@@ -164,20 +164,7 @@ class JamRepository @Inject constructor(
         }
     }
 
-    /**
-     * Shareable https link. Opens the web invite page, which launches whichever
-     * Artify is installed and previews with the room code in chat apps.
-     */
-    fun inviteLink(code: String): String {
-        val base = serverUrl
-            .replaceFirst("wss://", "https://")
-            .replaceFirst("ws://", "http://")
-            .substringBefore("/ws")
-            .trimEnd('/')
-        return "$base/?code=$code"
-    }
-
-    fun createRoom(displayName: String, roomMode: String = JamProtocolConstants.MODE_COLLABORATIVE) {
+        fun createRoom(displayName: String, roomMode: String = JamProtocolConstants.MODE_COLLABORATIVE) {
         val trimmed = displayName.trim().takeIf { it.isNotEmpty() } ?: "Listener"
         connectAndExecute {
             val payload = json.encodeToJsonElement(CreateRoomRequest(name = trimmed, roomMode = roomMode))

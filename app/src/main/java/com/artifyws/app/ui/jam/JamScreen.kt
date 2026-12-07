@@ -42,7 +42,6 @@ import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.automirrored.rounded.Reply
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Group
@@ -152,7 +151,6 @@ fun JamScreen(
     var selectedTabIndex by remember { mutableIntStateOf(0) }
     var setupModeIndex by remember { mutableIntStateOf(0) } // 0 = Join, 1 = Create
     var chatInputText by remember { mutableStateOf("") }
-    var showAdvancedServer by remember { mutableStateOf(false) }
     var customServerUrlInput by remember(uiState.serverUrl) { mutableStateOf(uiState.serverUrl) }
 
     val chatListState = rememberLazyListState()
@@ -217,13 +215,7 @@ fun JamScreen(
                                     fontWeight = FontWeight.Bold,
                                 )
                             }
-                        } else {
-                            HeaderActionIcon(
-                                icon = Icons.Rounded.Dns,
-                                contentDescription = "Server settings",
-                                onClick = { showAdvancedServer = !showAdvancedServer },
-                            )
-                        }
+                                            },
                     },
                 )
                 },
@@ -464,50 +456,6 @@ fun JamScreen(
                         }
 
                         // Advanced Server URL Settings (Collapsed by default)
-                        AnimatedVisibility(visible = showAdvancedServer) {
-                            Card(
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(16.dp),
-                                colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                                ),
-                            ) {
-                                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Text(text = "Sync Server Address", fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                                    OutlinedTextField(
-                                        value = customServerUrlInput,
-                                        onValueChange = { customServerUrlInput = it },
-                                        singleLine = true,
-                                        shape = RoundedCornerShape(12.dp),
-                                        modifier = Modifier.fillMaxWidth(),
-                                    )
-                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        Button(
-                                            onClick = {
-                                                viewModel.setCustomServerUrl(customServerUrlInput)
-                                                Toast.makeText(context, "Server URL updated", Toast.LENGTH_SHORT).show()
-                                            },
-                                            shape = RoundedCornerShape(10.dp),
-                                            colors = ButtonDefaults.buttonColors(
-                                                containerColor = jamAccent,
-                                                contentColor = onJamAccent,
-                                            ),
-                                        ) {
-                                            Text("Save")
-                                        }
-                                        TextButton(
-                                            onClick = {
-                                                viewModel.resetServerUrl()
-                                                customServerUrlInput = JamRepository.DEFAULT_JAM_SERVER_WS
-                                            },
-                                        ) {
-                                            Text("Reset")
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
                         Spacer(modifier = Modifier.height(16.dp))
                     }
                 } else {
@@ -531,7 +479,7 @@ fun JamScreen(
                             listOf(
                                 "Controls" to null,
                                 "Chat" to if (chatMessages.isNotEmpty()) chatMessages.size else null,
-                                "Share" to null,
+                                "Room" to null,
                                 "Panel" to uiState.participants.size,
                             ).forEachIndexed { index, (label, count) ->
                                 val selected = selectedTabIndex == index
@@ -987,7 +935,7 @@ fun JamScreen(
                                 )
 
                                 Text(
-                                    text = "Friends can join with this code or invite link to listen synchronously.",
+                                    text = "Friends can join with this room code to listen synchronously — stays inside Aaravune.",
                                     fontSize = 13.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = TextAlign.Center,
@@ -1012,18 +960,6 @@ fun JamScreen(
                                         Text("Copy Code")
                                     }
 
-                                    Button(
-                                        onClick = { viewModel.shareInvite(uiState.roomCode) },
-                                        shape = RoundedCornerShape(12.dp),
-                                        colors = ButtonDefaults.buttonColors(
-                                            containerColor = jamAccent,
-                                            contentColor = onJamAccent,
-                                        ),
-                                    ) {
-                                        Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
-                                        Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Share Invite")
-                                    }
                                 }
                             }
                         }

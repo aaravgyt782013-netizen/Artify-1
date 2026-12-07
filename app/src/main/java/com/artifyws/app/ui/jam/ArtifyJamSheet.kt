@@ -126,7 +126,6 @@ fun ArtifyJamSheet(
 
     var selectedTabIndex by remember { mutableIntStateOf(0) }
     var chatInputText by remember { mutableStateOf("") }
-    var showAdvancedServer by remember { mutableStateOf(false) }
     var customServerUrlInput by remember(uiState.serverUrl) { mutableStateOf(uiState.serverUrl) }
 
     val chatListState = rememberLazyListState()
@@ -436,72 +435,6 @@ fun ArtifyJamSheet(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 // Expandable Custom Server Settings
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
-                        .clickable { showAdvancedServer = !showAdvancedServer }
-                        .padding(vertical = 8.dp, horizontal = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Icon(Icons.Rounded.Settings, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text("Custom Server Settings", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Icon(
-                        if (showAdvancedServer) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-
-                AnimatedVisibility(visible = showAdvancedServer) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        OutlinedTextField(
-                            value = customServerUrlInput,
-                            onValueChange = { customServerUrlInput = it },
-                            label = { Text("WebSocket Server URL", fontSize = 12.sp) },
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(10.dp),
-                        )
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.End,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            TextButton(
-                                onClick = {
-                                    viewModel.resetServerUrl()
-                                    customServerUrlInput = JamRepository.DEFAULT_JAM_SERVER_WS
-                                    Toast.makeText(context, "Reset to default server", Toast.LENGTH_SHORT).show()
-                                },
-                            ) {
-                                Text("Reset Default", fontSize = 12.sp)
-                            }
-                            Spacer(Modifier.width(8.dp))
-                            Button(
-                                onClick = {
-                                    viewModel.setCustomServerUrl(customServerUrlInput)
-                                    Toast.makeText(context, "Server URL saved", Toast.LENGTH_SHORT).show()
-                                },
-                                shape = RoundedCornerShape(8.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                ),
-                            ) {
-                                Text("Save Server", fontSize = 12.sp)
-                            }
-                        }
-                    }
-                }
             } else {
                 // In Active Room State
                 Card(
@@ -547,18 +480,6 @@ fun ArtifyJamSheet(
                                 Text("Copy Code")
                             }
 
-                            Button(
-                                onClick = { viewModel.shareInvite(uiState.roomCode) },
-                                shape = RoundedCornerShape(10.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = LimeAccent,
-                                    contentColor = DarkTeal,
-                                ),
-                            ) {
-                                Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(Modifier.width(6.dp))
-                                Text("Share Invite", fontWeight = FontWeight.Bold)
-                            }
                         }
 
                         // Room Mode toggle (Host can live-toggle between Collaborative and Host-Only)
