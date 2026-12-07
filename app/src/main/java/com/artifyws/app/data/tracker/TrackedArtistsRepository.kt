@@ -67,7 +67,9 @@ class TrackedArtistsRepository @Inject constructor(
                 if (_artists.value.isNotEmpty() &&
                     System.currentTimeMillis() - rosterFetchedAt < ROSTER_TTL_MILLIS
                 ) return@runCatching
-                val body = fetch("$CATALOG_BASE/artists.json") ?: return@runCatching
+                // Hard bound: the roster can never hang the caller (ANR guard).
+                val body = withTimeoutOrNull(10_000L) { fetch("$CATALOG_BASE/artists.json") }
+                    ?: return@runCatching
                 val payload = JSONObject(body)
                 val array = payload.optJSONArray("artists") ?: JSONArray()
                 val parsed = (0 until array.length()).mapNotNull { index ->
@@ -100,6 +102,24 @@ class TrackedArtistsRepository @Inject constructor(
         val clean = normalize(name)
         return rosterByName[clean]
             ?: rosterByName.entries.firstOrNull { it.key.startsWith(clean) || clean.startsWith(it.key) }?.value
+    }
+
+    /**
+     * Roster search for the in-app ARTISTS tab: every artist the daily
+     * tracker recorded, matched case-insensitively — including artists
+     * YouTube Music's own search may omit (indie/regional channels).
+     */
+    suspend fun searchArtists(query: String, limit: Int = 20): List<TrackedArtist> {
+        if (rosterByName.isEmpty()) refresh()
+        val clean = normalize(query)
+        if (clean.isEmpty()) return emptyList()
+        return _artists.value
+            .filter { normalized ->
+                val name = normalize(normalized.name)
+                name.contains(clean) || clean.contains(name)
+            }
+            .sortedByDescending { it.songCount }
+            .take(limit)
     }
 
     /** Every recorded song of one tracked artist (from artists/<slug>.json). */

@@ -1392,6 +1392,20 @@ class InnerTubeMusicApi @Inject constructor(
                 }
             }
         }
+        // Coverage supplement: the songs filter hides video-only uploads and
+        // niche tracks. When it returned few results, merge the video-filter
+        // and unfiltered result sets (deduped) so EVERY upload matching the
+        // query is reachable, not just catalog songs.
+        if (results.size < limit / 2) {
+            val videos = runCatching { runSearch(VIDEO_SEARCH_FILTER) }.getOrDefault(emptyList())
+            val extra = if (videos.size < limit / 2) {
+                runCatching { runSearch(null) }.getOrDefault(emptyList())
+            } else {
+                emptyList()
+            }
+            results = (results + videos + extra).distinctBy { it.videoId }
+        }
+
         val candidates = if (results.isNotEmpty()) {
             results
         } else {
