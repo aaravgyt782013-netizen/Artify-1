@@ -55,19 +55,27 @@ jobs:
           set -o pipefail
           gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon 2>&1 | tee build-out.log
         working-directory: artify-multiplatform
-      - name: Publish build log to summary
+      - name: Report failure (readable via git)
         if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           {
             echo "### Gradle errors (grep)"
-            echo '```'
             grep -E "^e: |error:|FAILURE|What went wrong|Caused by" build-out.log | head -40 || true
-            echo '```'
+            echo ""
             echo "### Gradle output (tail)"
-            echo '```'
-            tail -120 build-out.log
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+            tail -150 build-out.log
+          } > failure-report.txt
+          B64=$(base64 -w0 failure-report.txt)
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}.log" \
+            -f message="mp failure report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
+            -f content="$B64" \
+            -f branch="ci-diagnosis" >/dev/null || \
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-$(date +%s).log" \
+            -f message="mp failure report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
+            -f content="$B64" \
+            -f branch="ci-diagnosis" >/dev/null
         working-directory: artify-multiplatform
       - name: Collect artifacts
         run: |
@@ -110,19 +118,27 @@ jobs:
           set -o pipefail
           gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon 2>&1 | tee build-out.log
         working-directory: artify-multiplatform
-      - name: Publish build log to summary
+      - name: Report failure (readable via git)
         if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           {
             echo "### Gradle errors (grep)"
-            echo '```'
             grep -E "^e: |error:|FAILURE|What went wrong|Caused by" build-out.log | head -40 || true
-            echo '```'
+            echo ""
             echo "### Gradle output (tail)"
-            echo '```'
-            tail -120 build-out.log
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+            tail -150 build-out.log
+          } > failure-report.txt
+          B64=$(base64 -w0 failure-report.txt)
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}.log" \
+            -f message="mp failure report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
+            -f content="$B64" \
+            -f branch="ci-diagnosis" >/dev/null || \
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-$(date +%s).log" \
+            -f message="mp failure report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
+            -f content="$B64" \
+            -f branch="ci-diagnosis" >/dev/null
         working-directory: artify-multiplatform
       - name: Collect artifacts
         run: |
@@ -163,19 +179,27 @@ jobs:
           gradle :composeApp:packageReleaseDistributionForCurrentOS --no-daemon 2>&1 | tee build-out.log
           gradle :composeApp:assembleXCFramework --no-daemon 2>&1 | tee -a build-out.log
         working-directory: artify-multiplatform
-      - name: Publish build log to summary
+      - name: Report failure (readable via git)
         if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           {
             echo "### Gradle errors (grep)"
-            echo '```'
             grep -E "^e: |error:|FAILURE|What went wrong|Caused by" build-out.log | head -40 || true
-            echo '```'
+            echo ""
             echo "### Gradle output (tail)"
-            echo '```'
-            tail -120 build-out.log
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+            tail -150 build-out.log
+          } > failure-report.txt
+          B64=$(base64 -w0 failure-report.txt)
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}.log" \
+            -f message="mp failure report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
+            -f content="$B64" \
+            -f branch="ci-diagnosis" >/dev/null || \
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-$(date +%s).log" \
+            -f message="mp failure report (${RUNNER_OS}, run ${GITHUB_RUN_ID})" \
+            -f content="$B64" \
+            -f branch="ci-diagnosis" >/dev/null
         working-directory: artify-multiplatform
       - name: Collect artifacts
         run: |
