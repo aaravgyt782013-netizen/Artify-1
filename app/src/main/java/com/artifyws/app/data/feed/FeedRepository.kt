@@ -1000,7 +1000,11 @@ class FeedRepository @Inject constructor(
 
     private companion object {
         val diskJson = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
-        const val NEW_ON_ARTIFY_CATALOG_URL = "https://artifyws.vercel.app/catalog/new-songs.json"
+        // Vercel's *.vercel.app domain is SSO-protected (the app gets an auth
+        // redirect instead of the file), so the catalog is read from the
+        // public GitHub repo — same JSON the daily tracker commits to main.
+        const val NEW_ON_ARTIFY_CATALOG_URL =
+            "https://raw.githubusercontent.com/aaravgyt782013-netizen/Artify-1/main/website/public/catalog/new-songs.json"
         const val NEW_ON_ARTIFY_TTL_MILLIS = 3 * 60 * 60 * 1000L
     }
 

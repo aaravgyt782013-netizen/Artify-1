@@ -1,14 +1,33 @@
 # Artify daily YouTube sources — one URL per line, # starts a comment.
 #
-# Supported: channel URLs (uploads feed), playlist URLs, and yt-dlp search
-# queries. "ytsearchdate:N:..." returns the N freshest YouTube uploads matching
-# the query, sorted by upload date — that is what surfaces brand-new songs.
+# Supported:
+#   ytsearchdate:N:query            N freshest YouTube uploads matching the
+#                                   query, sorted by upload date — surfaces
+#                                   brand-new songs the day they drop.
+#   https://www.youtube.com/@NAME   a channel — yt-dlp walks its uploads feed,
+#                                   so Artify gets EACH AND EVERY song of that
+#                                   channel (full archive in catalog/channels/).
+#   https://www.youtube.com/playlist?list=PLxxxx
+#                                   any playlist.
 #
-# Add the channels/playlists you want Artify to follow, for example:
-#   https://www.youtube.com/@CHANNELNAME
-#   https://www.youtube.com/playlist?list=PLxxxxxxxx
+# Optional per-line bound (limit how deep a channel sweep goes):
+#   https://www.youtube.com/@NAME | 1-10000
+# Channels default to the first 5000 uploads per run; raise the bound to go
+# deeper into a back catalog.
+#
+# >>> To make Artify follow an artist or label you love, just add their
+# >>> channel line below and the tracker will pick up every song they have
+# >>> ever uploaded (first sweep) and every new one they publish (daily).
 
 # --- Generic "new uploads" discovery (works out of the box) ---
-ytsearchdate:40:official music video
-ytsearchdate:40:official audio
-ytsearchdate:40:new song
+ytsearchdate:60:official music video
+ytsearchdate:60:official audio
+ytsearchdate:60:new song
+ytsearchdate:60:new hindi song
+ytsearchdate:60:new punjabi song
+
+# --- Music label channels (full catalogs) ---
+https://www.youtube.com/@tseries
+https://www.youtube.com/@VEVO
+https://www.youtube.com/@SonyMusicIndia
+https://www.youtube.com/@ZeeMusicCompany

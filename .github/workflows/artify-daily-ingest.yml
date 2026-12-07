@@ -1,9 +1,19 @@
 name: Daily yt-dlp catalog
 
 # Tracks new songs on YouTube daily via yt-dlp (metadata only — never
-# downloads media) and refreshes the "New on Artify" catalog the app fetches.
-# Starts running automatically once this workflow is merged; can also be
-# triggered manually from the Actions tab.
+# downloads media) and refreshes the Artify catalogs the app fetches:
+#   website/public/catalog/new-songs.json   — "New on Artify" shelf (app home)
+#   website/public/catalog/all-songs.json   — rolling archive of everything
+#   website/public/catalog/channels/*.json  — full per-channel archives
+# The workflow commits the catalogs to main; Vercel serves them, and the
+# auth API also exposes them at /api/tracker/songs (public GitHub raw).
+# Starts running automatically every day; can also be triggered manually
+# from the Actions tab ("Run workflow").
+#
+# Optional repo secrets:
+#   YTDLP_COOKIES — a Netscape-format cookies.txt exported from a logged-in
+#     YouTube session. Only needed if YouTube starts bot-blocking the runner
+#     (diagnostics in .github/ingest/last-run.json will show it).
 
 on:
   schedule:
@@ -21,28 +31,42 @@ jobs:
   ingest:
     name: Ingest new YouTube songs
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50
     steps:
       - name: Checkout code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Install yt-dlp
-        run: pip install --disable-pip-version-check yt-dlp
+        run: pip install --disable-pip-version-check --upgrade yt-dlp
 
       - name: Run daily ingest
         env:
-          # Keep GitHub from rate-limiting YouTube: no special config needed.
-          YT_DLP_COOKIES: ""
+          YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
         run: python3 .github/ingest/ingest.py
 
       - name: Commit refreshed catalog
         run: |
           git config user.name "artify-ingest-bot"
           git config user.email "actions@noreply.github.com"
-          if git diff --quiet -- website/public/catalog/new-songs.json .github/ingest/state.json; then
+          CHANGED=$(git status --porcelain -- website/public/catalog .github/ingest)
+          if [ -z "$CHANGED" ]; then
             echo "No new songs today — nothing to commit."
           else
-            git add website/public/catalog/new-songs.json .github/ingest/state.json
+            git add website/public/catalog .github/ingest/state.json .github/ingest/last-run.json
             git commit -m "Daily yt-dlp catalog refresh [skip ci]"
             git push origin HEAD
           fi
+
+      - name: Push ingest diagnostics to ci-diagnosis branch
+        if: always()
+        run: |
+          git config user.name "artify-ingest-bot"
+          git config user.email "actions@noreply.github.com"
+          git fetch origin ci-diagnosis --depth=1 || true
+          git worktree add /tmp/diag origin/ci-diagnosis 2>/dev/null || git worktree add /tmp/diag FETCH_HEAD
+          mkdir -p /tmp/diag/.github/ci-diagnosis
+          cp .github/ingest/last-run.json /tmp/diag/.github/ci-diagnosis/ingest-last-run.json
+          cd /tmp/diag
+          git add .github/ci-diagnosis/ingest-last-run.json
+          git diff --cached --quiet || git commit -m "Ingest diagnostics [skip ci]"
+          git push origin HEAD:ci-diagnosis
