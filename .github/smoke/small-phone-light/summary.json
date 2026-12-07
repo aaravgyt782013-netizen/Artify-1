@@ -8,7 +8,12 @@
       "height": 1920
     },
     {
-      "name": "small-phone-light-login-oauth-attempt",
+      "name": "small-phone-light-login-after-oauth",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "name": "small-phone-light-login-after-discord",
       "width": 1080,
       "height": 1920
     }
@@ -23,8 +28,11 @@
       "login_screen": "visible",
       "has_ytm_button": true,
       "has_discord_button": true
+    },
+    {
+      "profile": "small-phone-light",
+      "login_buttons_respond": "passed"
     }
   ],
-  "status": "failed",
-  "error": "login-discord-attempt: LastWave content is not visible"
+  "status": "passed"
 }
