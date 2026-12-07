@@ -57,8 +57,12 @@ class SearchRepository @Inject constructor(
     private val http: OkHttpClient,
     private val playlistRepository: PlaylistRepository,
     private val localOfflineRepository: LocalOfflineRepository,
+    private val trackedArtists: com.artifyws.app.data.tracker.TrackedArtistsRepository,
 ) {
     private val json = Json { ignoreUnknownKeys = true }
+
+    private fun normalizeName(name: String): String =
+        name.trim().lowercase().replace(Regex("\\s+"), " ")
     private val searchCache = object : LinkedHashMap<String, List<SearchResultItem>>(80, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<SearchResultItem>>?): Boolean {
             return size > 80
@@ -113,13 +117,32 @@ class SearchRepository @Inject constructor(
                 )
             }
             SearchTab.LOCAL -> searchLocal(trimmed)
-            SearchTab.ARTISTS -> innerTube.searchArtists(trimmed).map { artist ->
-                SearchResultItem(
-                    name = artist.name,
-                    artworkUrl = artist.artworkUrl,
-                    subtitle = artist.subtitle,
-                    entityId = artist.browseId,
-                )
+            SearchTab.ARTISTS -> {
+                val ytArtists = innerTube.searchArtists(trimmed).map { artist ->
+                    SearchResultItem(
+                        name = artist.name,
+                        artworkUrl = artist.artworkUrl,
+                        subtitle = artist.subtitle,
+                        entityId = artist.browseId,
+                    )
+                }
+                // Tracker roster: artists the daily yt-dlp ingest already
+                // recorded (with their full song archive) — surfaces indie and
+                // regional artists YouTube Music's search may omit.
+                val tracked = runCatching {
+                    trackedArtists.searchArtists(trimmed, 20)
+                }.getOrDefault(emptyList())
+                val seenNames = ytArtists.mapTo(HashSet()) { normalizeName(it.name) }
+                val trackedItems = tracked
+                    .filter { normalizeName(it.name) !in seenNames }
+                    .map { artist ->
+                        SearchResultItem(
+                            name = artist.name,
+                            artworkUrl = artist.avatarUrl,
+                            subtitle = "${artist.songCount} songs on Artify",
+                        )
+                    }
+                ytArtists + trackedItems
             }
             SearchTab.ALBUMS -> {
                 val albums = innerTube.searchAlbums(trimmed)

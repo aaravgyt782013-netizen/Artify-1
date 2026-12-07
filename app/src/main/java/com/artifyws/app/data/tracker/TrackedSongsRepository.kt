@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONArray
@@ -32,29 +33,33 @@ class TrackedSongsRepository @Inject constructor(
     suspend fun refresh() {
         withContext(Dispatchers.IO) {
             runCatching {
-                val request = Request.Builder()
-                    .url("$BASE_URL/tracker/songs?limit=150")
-                    .header("Accept", "application/json")
-                    .build()
-                client.newCall(request).execute().use { response ->
-                    check(response.isSuccessful) { "HTTP ${response.code}" }
-                    val body = response.body?.string().orEmpty()
-                    val array = JSONObject(body).optJSONArray("tracks") ?: JSONArray()
-                    val parsed = (0 until array.length()).mapNotNull { index ->
-                        val row = array.optJSONObject(index) ?: return@mapNotNull null
-                        val videoId = row.optString("videoId").trim()
-                        val title = row.optString("title").trim()
-                        if (videoId.isEmpty() || title.isEmpty()) return@mapNotNull null
-                        GeneratedTrack(
-                            name = title,
-                            artist = row.optString("artist", "").trim(),
-                            artworkUrl = row.optString("thumbnailUrl", "").takeIf { it.startsWith("https://") },
-                            url = "https://music.youtube.com/watch?v=$videoId",
-                            album = row.optString("album", "").takeIf { it.isNotBlank() },
-                            durationMs = row.optLong("durationMs", 0L).takeIf { it > 0 },
-                        )
+                // Hard bound so a cold Render instance can never stall the
+                // Discover screen (the caller's cache stays in place).
+                withTimeoutOrNull(12_000L) {
+                    val request = Request.Builder()
+                        .url("$BASE_URL/tracker/songs?limit=150")
+                        .header("Accept", "application/json")
+                        .build()
+                    client.newCall(request).execute().use { response ->
+                        check(response.isSuccessful) { "HTTP ${response.code}" }
+                        val body = response.body?.string().orEmpty()
+                        val array = JSONObject(body).optJSONArray("tracks") ?: JSONArray()
+                        val parsed = (0 until array.length()).mapNotNull { index ->
+                            val row = array.optJSONObject(index) ?: return@mapNotNull null
+                            val videoId = row.optString("videoId").trim()
+                            val title = row.optString("title").trim()
+                            if (videoId.isEmpty() || title.isEmpty()) return@mapNotNull null
+                            GeneratedTrack(
+                                name = title,
+                                artist = row.optString("artist", "").trim(),
+                                artworkUrl = row.optString("thumbnailUrl", "").takeIf { it.startsWith("https://") },
+                                url = "https://music.youtube.com/watch?v=$videoId",
+                                album = row.optString("album", "").takeIf { it.isNotBlank() },
+                                durationMs = row.optLong("durationMs", 0L).takeIf { it > 0 },
+                            )
+                        }
+                        _tracks.value = parsed
                     }
-                    _tracks.value = parsed
                 }
             }
         }
