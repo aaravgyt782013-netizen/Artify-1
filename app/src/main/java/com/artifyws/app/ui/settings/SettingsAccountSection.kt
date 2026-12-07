@@ -86,6 +86,7 @@ internal fun ArtifyAccountSection(
     val scope = rememberCoroutineScope()
     val accountState by accountViewModel.state.collectAsStateWithLifecycle()
     val profile by accountViewModel.profile.collectAsStateWithLifecycle()
+    val adminAccessPerms by accountViewModel.adminAccessPerms.collectAsStateWithLifecycle()
 
     var showEditDialog by remember { mutableStateOf(false) }
     var showDevicesDialog by remember { mutableStateOf(false) }
@@ -201,8 +202,11 @@ internal fun ArtifyAccountSection(
                 }
             }
             Spacer(Modifier.height(8.dp))
-            // Management: only for the admin account.
-            if (com.artifyws.app.data.admin.AdminGate.isAllowed(current.email)) {
+            // Management: the owner account, or anyone granted access via the
+            // admin Access tab (the panel itself then shows only their tabs).
+            if (com.artifyws.app.data.admin.AdminGate.isAllowed(current.email) ||
+                !adminAccessPerms.isNullOrEmpty()
+            ) {
                 SettingsGroup(rowCount = 1) { _, position ->
                     SettingsActionCard(
                         icon = Icons.Rounded.AdminPanelSettings,

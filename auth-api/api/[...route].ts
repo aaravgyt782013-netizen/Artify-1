@@ -279,7 +279,13 @@ async function adminAccessRemove(req: VercelRequest, res: VercelResponse) {
 
 /** A signed-in staff member's own effective permissions (for hiding UI). */
 async function adminAccessMe(req: VercelRequest, res: VercelResponse) {
-  const principal = await requirePermission(req, "stats");
+  // Any single permission counts — staff learn their exact grants here.
+  let allowed = false;
+  for (const p of ALL_ADMIN_PERMISSIONS) {
+    try { await requirePermission(req, p); allowed = true; break; } catch { /* try next */ }
+  }
+  if (!allowed) return json(res, 403, { error: "No admin access." });
+  const principal = await requirePermission(req, "access").catch(() => ({ kind: "user", email: null, isOwner: false }));
   const header = req.headers.authorization ?? "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
   let perms: AdminPermission[] = ALL_ADMIN_PERMISSIONS;

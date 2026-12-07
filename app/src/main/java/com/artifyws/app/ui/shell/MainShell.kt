@@ -230,7 +230,7 @@ class MainShellViewModel @Inject constructor(
         // (auto-update override) starts installing immediately too.
         viewModelScope.launch {
             while (true) {
-                kotlinx.coroutines.delay(15_000L)
+                kotlinx.coroutines.delay(8_000L)
                 if (sessionStore.token() != null) {
                     runCatching { remoteConfigRepository.refresh(sessionStore.token()) }
                     runCatching { appUpdateManager.evaluateOverride() }

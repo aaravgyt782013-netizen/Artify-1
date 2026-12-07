@@ -125,7 +125,21 @@ fun AdminPanelScreen(
 ) {
     val state by viewModel.state.collectAsState()
     var tab by remember { mutableStateOf(0) }
-    val tabs = listOf("Overview", "Users", "Texts", "Update", "Security", "Access")
+    // Tabs are filtered by the caller's permissions: owner accounts (admin
+    // token / ADMIN_EMAILS) get everything, granted staff see only their tabs.
+    data class AdminTabDef(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val perm: String?, val id: Int)
+    val allTabs = listOf(
+        AdminTabDef("Overview", Icons.Rounded.Dashboard, "stats", 0),
+        AdminTabDef("Users", Icons.Rounded.Group, "users", 1),
+        AdminTabDef("Texts", Icons.Rounded.TextFields, "texts", 2),
+        AdminTabDef("Update", Icons.Rounded.SystemUpdate, "updates", 3),
+        AdminTabDef("Security", Icons.Rounded.Key, "users", 4),
+        AdminTabDef("Access", Icons.Rounded.ManageAccounts, "access", 5),
+    )
+    val tabs = allTabs.filter { def ->
+        def.perm == null || state.iAmOwner || state.myPerms.contains(def.perm)
+    }
+    LaunchedEffect(tabs.size) { if (tab >= tabs.size) tab = 0 }
 
     Scaffold(
         topBar = {
@@ -147,25 +161,17 @@ fun AdminPanelScreen(
         Column(Modifier.padding(padding)) {
             AdminHero(state)
             ScrollableTabRow(selectedTabIndex = tab, edgePadding = 16.dp) {
-                val tabIcons = listOf(
-                    Icons.Rounded.Dashboard,
-                    Icons.Rounded.Group,
-                    Icons.Rounded.TextFields,
-                    Icons.Rounded.SystemUpdate,
-                    Icons.Rounded.Key,
-                    Icons.Rounded.ManageAccounts,
-                )
-                tabs.forEachIndexed { index, label ->
+                tabs.forEachIndexed { index, def ->
                     Tab(selected = tab == index, onClick = { tab = index }) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Icon(
-                                tabIcons[index],
+                                def.icon,
                                 contentDescription = null,
                                 modifier = Modifier.size(18.dp),
                                 tint = if (tab == index) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             Spacer(Modifier.height(4.dp))
-                            Text(label)
+                            Text(def.label)
                         }
                     }
                 }
@@ -183,7 +189,8 @@ fun AdminPanelScreen(
                 animationSpec = tween(220),
                 label = "adminTab",
             ) { activeTab ->
-                when (activeTab) {
+                val def = tabs.getOrElse(activeTab) { tabs.firstOrNull() ?: allTabs.first() }
+                when (def.id) {
                     0 -> OverviewTab(state, onGoToTab = { tab = it }, onRetry = viewModel::refreshStats)
                     1 -> UsersTab(state, viewModel)
                     2 -> TextsTab(state, viewModel)

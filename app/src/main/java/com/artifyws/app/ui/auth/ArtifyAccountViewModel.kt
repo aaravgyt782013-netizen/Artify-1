@@ -68,7 +68,27 @@ class ArtifyAccountViewModel @Inject constructor(
 
     val isSignedIn: Boolean get() = sessionStore.token() != null
 
+    /** Permissions granted via the admin Access tab (null = none / unknown). */
+    private val _adminAccessPerms = MutableStateFlow<List<String>?>(null)
+    val adminAccessPerms: StateFlow<List<String>?> = _adminAccessPerms.asStateFlow()
+
+    /** Owner email accounts pass locally; everyone else needs a remote grant. */
+    private fun loadAdminAccess() {
+        if (sessionStore.token() == null) return
+        viewModelScope.launch {
+            runCatching { api.adminAccessMe(sessionStore.token()!!) }
+                .onSuccess { json ->
+                    val perms = json.optJSONArray("perms")?.let { a ->
+                        (0 until a.length()).map { a.optString(it) }
+                    } ?: emptyList()
+                    _adminAccessPerms.value = perms
+                }
+                .onFailure { _adminAccessPerms.value = null }
+        }
+    }
+
     init {
+        loadAdminAccess()
         loadCachedProfile()
         refreshProfile(showError = false)
         // Surface a suspension reason (if any) directly on the login screen.

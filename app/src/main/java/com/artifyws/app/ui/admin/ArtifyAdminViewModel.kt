@@ -84,6 +84,10 @@ data class AdminUiState(
     val accessCallerIsOwner: Boolean = false,
     val accessPermissions: List<String> = emptyList(),
     val accessRoles: List<String> = emptyList(),
+    /** The signed-in staff member's own permissions (tab filtering). */
+    val myPerms: Set<String> = emptySet(),
+    val iAmOwner: Boolean = false,
+    val accessMeLoaded: Boolean = false,
 )
 
 @HiltViewModel
@@ -104,6 +108,30 @@ class ArtifyAdminViewModel @Inject constructor(
         refreshStats()
         searchUsers("")
         loadConfig()
+        loadAccessMe()
+    }
+
+    /** Which tabs may THIS caller see? Owner/token → everything. */
+    private fun loadAccessMe() {
+        viewModelScope.launch {
+            runCatching { api.adminAccessMe(token()) }
+                .onSuccess { json ->
+                    val perms = json.optJSONArray("perms")?.let { a ->
+                        (0 until a.length()).map { a.optString(it) }
+                    } ?: emptyList()
+                    _state.value = _state.value.copy(
+                        myPerms = perms.toSet(),
+                        iAmOwner = json.optBoolean("isOwner", false),
+                        accessMeLoaded = true,
+                    )
+                }
+                .onFailure {
+                    _state.value = _state.value.copy(
+                        iAmOwner = com.artifyws.app.data.admin.AdminGate.isAllowed(sessionStore.email()),
+                        accessMeLoaded = true,
+                    )
+                }
+        }
     }
 
     private fun token(): String = sessionStore.token() ?: ""
