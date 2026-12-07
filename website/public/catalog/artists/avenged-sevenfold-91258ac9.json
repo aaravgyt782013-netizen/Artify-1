@@ -1,0 +1,16 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Avenged Sevenfold",
+      "artwork": "https://i.ytimg.com/vi/mzX0rhF8buo/hqdefault.jpg",
+      "duration_seconds": 283,
+      "id": "mzX0rhF8buo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Dear God [Official Music Video]"
+    }
+  ],
+  "name": "Avenged Sevenfold",
+  "slug": "avenged-sevenfold-91258ac9"
+}

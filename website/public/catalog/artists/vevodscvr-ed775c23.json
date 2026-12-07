@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Josie Man",
+      "artwork": "https://i.ytimg.com/vi/6q809TG0pAI/hqdefault.jpg",
+      "duration_seconds": 193,
+      "id": "6q809TG0pAI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Grow (Live) | Vevo DSCVR"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Carter Faith",
+      "artwork": "https://i.ytimg.com/vi/z95SjZ8Wlu0/hqdefault.jpg",
+      "duration_seconds": 182,
+      "id": "z95SjZ8Wlu0",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Class Introduction (| Vevo DSCVR Artists to Watch 2027)"
+    }
+  ],
+  "name": "VevoDSCVR",
+  "slug": "vevodscvr-ed775c23"
+}

@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "T-Series and 3 more",
+      "artwork": "https://i.ytimg.com/vi/2pIRdpQhvpU/hqdefault.jpg",
+      "duration_seconds": 105,
+      "id": "2pIRdpQhvpU",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Daddy Cool (KING Version) | Shah Rukh Khan, Kareena | Sachin-Jigar, Arijit, Boney M, Shilpa, Kumaar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "T-Series and 3 more",
+      "artwork": "https://i.ytimg.com/vi/BPZkZpGMpXA/hqdefault.jpg",
+      "duration_seconds": 223,
+      "id": "BPZkZpGMpXA",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "KING: Tu Mil Jaaye | Shah Rukh Khan, Deepika | Sachin-Jigar, Arijit, Ed Sheeran, Madhubanti, Kumaar"
+    }
+  ],
+  "name": "T-Series and 3 more",
+  "slug": "t-series-and-3-more-d48c5d5a"
+}

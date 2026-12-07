@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Forever Contigo",
+      "artwork": "https://i.ytimg.com/vi/4YyN-m5boXY/hqdefault.jpg",
+      "duration_seconds": 148,
+      "id": "4YyN-m5boXY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Jack Hit (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Almost Said Forever",
+      "artwork": "https://i.ytimg.com/vi/FAbS7LY2-vo/hqdefault.jpg",
+      "duration_seconds": 148,
+      "id": "FAbS7LY2-vo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Jack Hit (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jack Hit",
+      "artwork": "https://i.ytimg.com/vi/FPmYT3Ze8v0/hqdefault.jpg",
+      "duration_seconds": 162,
+      "id": "FPmYT3Ze8v0",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Cuando Nadie Mira (Official Music Video)"
+    }
+  ],
+  "name": "Jack Hit and 2 more",
+  "slug": "jack-hit-and-2-more-3df3705c"
+}

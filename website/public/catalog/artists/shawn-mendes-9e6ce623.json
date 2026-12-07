@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shawn Mendes",
+      "artwork": "https://i.ytimg.com/vi/xXEx0DyIMks/hqdefault.jpg",
+      "duration_seconds": 218,
+      "id": "xXEx0DyIMks",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Imagination (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shawn Mendes",
+      "artwork": "https://i.ytimg.com/vi/lY2yjAdbvdQ/hqdefault.jpg",
+      "duration_seconds": 257,
+      "id": "lY2yjAdbvdQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Treat You Better"
+    }
+  ],
+  "name": "Shawn Mendes",
+  "slug": "shawn-mendes-9e6ce623"
+}

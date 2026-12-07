@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jhoom Rajasthan",
+      "artwork": "https://i.ytimg.com/vi/yrjDEU9F1bw/hqdefault.jpg",
+      "duration_seconds": 195,
+      "id": "yrjDEU9F1bw",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Bairi (Official Music Video) Virat, Miss Parul | Pradeep Solanki, Heena | New Rajasthani Song 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jhoom Rajasthan",
+      "artwork": "https://i.ytimg.com/vi/YKcxElFT1Ao/hqdefault.jpg",
+      "duration_seconds": 246,
+      "id": "YKcxElFT1Ao",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Badmashi (Official Music Video) Bintu Pabra ft. Shiva Choudhary | Pradeep Solanki | Virat"
+    }
+  ],
+  "name": "Jhoom Rajasthan",
+  "slug": "jhoom-rajasthan-bf88ea9b"
+}

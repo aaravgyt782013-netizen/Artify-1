@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "LNGSHOT",
+      "artwork": "https://i.ytimg.com/vi/URN8b_uSNYU/hqdefault.jpg",
+      "duration_seconds": 163,
+      "id": "URN8b_uSNYU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "'Up & Away' Official Audio"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "LNGSHOT",
+      "artwork": "https://i.ytimg.com/vi/ongNmY8Wsz8/hqdefault.jpg",
+      "duration_seconds": 189,
+      "id": "ongNmY8Wsz8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "'Wanna Go' Official Audio"
+    }
+  ],
+  "name": "LNGSHOT",
+  "slug": "lngshot-0ffc20e7"
+}

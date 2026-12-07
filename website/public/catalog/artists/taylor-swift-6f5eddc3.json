@@ -1,0 +1,61 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Taylor Swift",
+      "artwork": "https://i.ytimg.com/vi/u9raS7-NisU/hqdefault.jpg",
+      "duration_seconds": 295,
+      "id": "u9raS7-NisU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Daylight (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Taylor Swift",
+      "artwork": "https://i.ytimg.com/vi/ic8j13piAhQ/hqdefault.jpg",
+      "duration_seconds": 180,
+      "id": "ic8j13piAhQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Cruel Summer (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Taylor Swift",
+      "artwork": "https://i.ytimg.com/vi/b7QlX3yR2xs/hqdefault.jpg",
+      "duration_seconds": 354,
+      "id": "b7QlX3yR2xs",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Bejeweled (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Taylor Swift",
+      "artwork": "https://i.ytimg.com/vi/e-ORhEE9VVg/hqdefault.jpg",
+      "duration_seconds": 273,
+      "id": "e-ORhEE9VVg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Blank Space"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Taylor Swift",
+      "artwork": "https://i.ytimg.com/vi/ko70cExuzZM/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "ko70cExuzZM",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "The Fate of Ophelia (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Taylor Swift",
+      "artwork": "https://i.ytimg.com/vi/mw3kSNIxjqo/hqdefault.jpg",
+      "duration_seconds": 313,
+      "id": "mw3kSNIxjqo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Patient Zero (Official Music Video)"
+    }
+  ],
+  "name": "Taylor Swift",
+  "slug": "taylor-swift-6f5eddc3"
+}

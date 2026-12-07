@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kodak Black",
+      "artwork": "https://i.ytimg.com/vi/mjaayCARwro/hqdefault.jpg",
+      "duration_seconds": 226,
+      "id": "mjaayCARwro",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "ZEZE (feat. Travis Scott & Offset) [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kodak Black",
+      "artwork": "https://i.ytimg.com/vi/h1JreCVlW1Y/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "h1JreCVlW1Y",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "These Streets [Official Music Video]"
+    }
+  ],
+  "name": "Kodak Black",
+  "slug": "kodak-black-b9facf5b"
+}

@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "*NSYNC",
+      "artwork": "https://i.ytimg.com/vi/Eo-KmOd3i7s/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "Eo-KmOd3i7s",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Bye Bye Bye (Official Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "*NSYNC",
+      "artwork": "https://i.ytimg.com/vi/6thmPrTxBtI/hqdefault.jpg",
+      "duration_seconds": 265,
+      "id": "6thmPrTxBtI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "This I Promise You (Official Video)"
+    }
+  ],
+  "name": "*NSYNC",
+  "slug": "nsync-1da380bc"
+}

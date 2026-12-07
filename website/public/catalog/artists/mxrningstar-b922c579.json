@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "MORNINGSTAR",
+      "artwork": "https://i.ytimg.com/vi/5YOBKqew_B8/hqdefault.jpg",
+      "duration_seconds": 182,
+      "id": "5YOBKqew_B8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "24 ХАВАР (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "MORNINGSTAR",
+      "artwork": "https://i.ytimg.com/vi/zdM-slHFGGk/hqdefault.jpg",
+      "duration_seconds": 246,
+      "id": "zdM-slHFGGk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "BAYNTONY MAGTAAL (Official Audio)"
+    }
+  ],
+  "name": "mxrningstar",
+  "slug": "mxrningstar-b922c579"
+}

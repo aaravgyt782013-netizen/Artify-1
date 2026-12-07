@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lady Gaga",
+      "artwork": "https://i.ytimg.com/vi/LXuSOkf2M3c/hqdefault.jpg",
+      "duration_seconds": 224,
+      "id": "LXuSOkf2M3c",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Abracadabra (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lady Gaga, Bruno Mars",
+      "artwork": "https://i.ytimg.com/vi/kPa7bsKwL-c/hqdefault.jpg",
+      "duration_seconds": 253,
+      "id": "kPa7bsKwL-c",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Die With A Smile (Official Music Video)"
+    }
+  ],
+  "name": "Lady Gaga",
+  "slug": "lady-gaga-a864762b"
+}

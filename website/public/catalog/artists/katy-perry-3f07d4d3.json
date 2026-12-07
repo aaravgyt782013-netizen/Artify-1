@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/2kelRnwRA4w/hqdefault.jpg",
+      "duration_seconds": 238,
+      "id": "2kelRnwRA4w",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "bandaids (Official Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/CevxZvSJLk8/hqdefault.jpg",
+      "duration_seconds": 270,
+      "id": "CevxZvSJLk8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Roar"
+    }
+  ],
+  "name": "Katy Perry",
+  "slug": "katy-perry-3f07d4d3"
+}

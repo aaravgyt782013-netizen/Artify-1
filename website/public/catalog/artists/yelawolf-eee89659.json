@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yelawolf",
+      "artwork": "https://i.ytimg.com/vi/P52ywcwhIDM/hqdefault.jpg",
+      "duration_seconds": 186,
+      "id": "P52ywcwhIDM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Yelawolf – Arson feat. DJ Paul (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yelawolf",
+      "artwork": "https://i.ytimg.com/vi/gc_IeNAsr0c/hqdefault.jpg",
+      "duration_seconds": 181,
+      "id": "gc_IeNAsr0c",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Yelawolf – Ghost In The Waterwell (Official Audio)"
+    }
+  ],
+  "name": "Yelawolf",
+  "slug": "yelawolf-eee89659"
+}

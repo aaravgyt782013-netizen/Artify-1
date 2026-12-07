@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Amrit Maan",
+      "artwork": "https://i.ytimg.com/vi/dtrEVXSXNn0/hqdefault.jpg",
+      "duration_seconds": 159,
+      "id": "dtrEVXSXNn0",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "CARTIER : OFFICIAL VIDEO | AMRIT MAAN | DR ZEUS | LATEST PUNJABI SONGS 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Amrit Maan",
+      "artwork": "https://i.ytimg.com/vi/zxbDTgRivGI/hqdefault.jpg",
+      "duration_seconds": 171,
+      "id": "zxbDTgRivGI",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "GUTS : OFFICIAL VIDEO | AMRIT MAAN | DESI CREW | LATEST PUNJABI SONGS 2026"
+    }
+  ],
+  "name": "Amrit Maan",
+  "slug": "amrit-maan-980ccc3c"
+}

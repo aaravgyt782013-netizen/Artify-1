@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "bkho bain x Wink",
+      "artwork": "https://i.ytimg.com/vi/5TsquM4CxzU/hqdefault.jpg",
+      "duration_seconds": 104,
+      "id": "5TsquM4CxzU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "MMLTN (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "bkho bain x Wink",
+      "artwork": "https://i.ytimg.com/vi/BOPLj1oM45o/hqdefault.jpg",
+      "duration_seconds": 241,
+      "id": "BOPLj1oM45o",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "EXCUSES ft. Meemi (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "bkho bain x Wink",
+      "artwork": "https://i.ytimg.com/vi/09WzJsrxp20/hqdefault.jpg",
+      "duration_seconds": 129,
+      "id": "09WzJsrxp20",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "NPTTN (Official Audio)"
+    }
+  ],
+  "name": "bkho bain and w4wink",
+  "slug": "bkho-bain-and-w4wink-f08eac72"
+}

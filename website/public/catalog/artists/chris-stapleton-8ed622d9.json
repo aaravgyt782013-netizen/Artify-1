@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chris Stapleton",
+      "artwork": "https://i.ytimg.com/vi/8e7S8l4s1OM/hqdefault.jpg",
+      "duration_seconds": 214,
+      "id": "8e7S8l4s1OM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "You Should Probably Leave (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chris Stapleton",
+      "artwork": "https://i.ytimg.com/vi/-q-IjQE8nTY/hqdefault.jpg",
+      "duration_seconds": 374,
+      "id": "-q-IjQE8nTY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "White Horse (Official Music Video)"
+    }
+  ],
+  "name": "Chris Stapleton",
+  "slug": "chris-stapleton-8ed622d9"
+}

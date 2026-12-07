@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "CUTE MUNDA",
+      "artwork": "https://i.ytimg.com/vi/PDlw1Tn-PVk/hqdefault.jpg",
+      "duration_seconds": 234,
+      "id": "PDlw1Tn-PVk",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Sharry Mann (Full Video Song) | Parmish Verma | New Punjabi Songs"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "JAAN",
+      "artwork": "https://i.ytimg.com/vi/q5qGCiVV8y4/hqdefault.jpg",
+      "duration_seconds": 228,
+      "id": "q5qGCiVV8y4",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Happy Raikoti ( Official Video ) - Sara Gurpal - New Punjabi Songs"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lokdhun Punjabi",
+      "artwork": "https://i.ytimg.com/vi/N6no6NFtTJA/hqdefault.jpg",
+      "duration_seconds": 229,
+      "id": "N6no6NFtTJA",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Tere Ton Begair (Full Song) Parmish Verma | Manjit Sahota | Rocky Mental | Latest Punjabi Songs"
+    }
+  ],
+  "name": "Lokdhun Punjabi",
+  "slug": "lokdhun-punjabi-12a1d69b"
+}

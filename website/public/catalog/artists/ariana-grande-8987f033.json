@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ariana Grande",
+      "artwork": "https://i.ytimg.com/vi/82-jTNka3uc/hqdefault.jpg",
+      "duration_seconds": 301,
+      "id": "82-jTNka3uc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "hate that i made you love me (official music video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ariana Grande",
+      "artwork": "https://i.ytimg.com/vi/afSgBNwmZrQ/hqdefault.jpg",
+      "duration_seconds": 411,
+      "id": "afSgBNwmZrQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "petal"
+    }
+  ],
+  "name": "Ariana Grande",
+  "slug": "ariana-grande-8987f033"
+}

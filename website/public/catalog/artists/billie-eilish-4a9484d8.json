@@ -1,0 +1,16 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/V9PVRfjEBTI/hqdefault.jpg",
+      "duration_seconds": 231,
+      "id": "V9PVRfjEBTI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "BIRDS OF A FEATHER (Official Music Video)"
+    }
+  ],
+  "name": "Billie Eilish",
+  "slug": "billie-eilish-4a9484d8"
+}

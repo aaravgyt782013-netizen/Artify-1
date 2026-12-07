@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Weeknd",
+      "artwork": "https://i.ytimg.com/vi/fHI8X4OXluQ/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "fHI8X4OXluQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Blinding Lights (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Weeknd",
+      "artwork": "https://i.ytimg.com/vi/hX9S94XsySk/hqdefault.jpg",
+      "duration_seconds": 223,
+      "id": "hX9S94XsySk",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Hong Kong (feat. 王菲季候風) (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Weeknd, Madonna, Playboi Carti",
+      "artwork": "https://i.ytimg.com/vi/vt0i6nuqNEo/hqdefault.jpg",
+      "duration_seconds": 231,
+      "id": "vt0i6nuqNEo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Popular (Official Music Video)"
+    }
+  ],
+  "name": "The Weeknd",
+  "slug": "the-weeknd-01dbaf11"
+}

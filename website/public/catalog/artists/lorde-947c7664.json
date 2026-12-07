@@ -1,0 +1,16 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lorde",
+      "artwork": "https://i.ytimg.com/vi/pTcheoCpNuo/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "pTcheoCpNuo",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "David (Visualiser)"
+    }
+  ],
+  "name": "Lorde",
+  "slug": "lorde-947c7664"
+}

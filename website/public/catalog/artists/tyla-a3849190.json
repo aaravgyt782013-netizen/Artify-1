@@ -1,0 +1,43 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tyla",
+      "artwork": "https://i.ytimg.com/vi/YdrW1SJwiMs/hqdefault.jpg",
+      "duration_seconds": 191,
+      "id": "YdrW1SJwiMs",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "IS IT LOVE (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tyla",
+      "artwork": "https://i.ytimg.com/vi/SZpiiixlHWY/hqdefault.jpg",
+      "duration_seconds": 161,
+      "id": "SZpiiixlHWY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "IS IT (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tyla",
+      "artwork": "https://i.ytimg.com/vi/xiZUf98A1Ts/hqdefault.jpg",
+      "duration_seconds": 190,
+      "id": "xiZUf98A1Ts",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "CHANEL (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tyla",
+      "artwork": "https://i.ytimg.com/vi/rtwpk9rb1Dc/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "rtwpk9rb1Dc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "SHE DID IT AGAIN (Official Music Video) ft. Zara Larsson"
+    }
+  ],
+  "name": "Tyla",
+  "slug": "tyla-a3849190"
+}

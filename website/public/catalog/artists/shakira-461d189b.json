@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shakira",
+      "artwork": "https://i.ytimg.com/vi/vtsE5L3Powc/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "vtsE5L3Powc",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Moscas en la Casa (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shakira",
+      "artwork": "https://i.ytimg.com/vi/Ea655Ji3kKE/hqdefault.jpg",
+      "duration_seconds": 211,
+      "id": "Ea655Ji3kKE",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Si Te Vas (Official Audio)"
+    }
+  ],
+  "name": "Shakira",
+  "slug": "shakira-461d189b"
+}

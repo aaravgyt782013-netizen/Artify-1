@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "YRF",
+      "artwork": "https://i.ytimg.com/vi/q5HK8lXE_aE/hqdefault.jpg",
+      "duration_seconds": 175,
+      "id": "q5HK8lXE_aE",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Massacre Song | Music Video | ALPHA | Alia Bhatt, Sharvari | Rohansh & Abeer, Shilpa, Jonita, Kausar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "YRF",
+      "artwork": "https://i.ytimg.com/vi/8SYPKQMW_2Q/hqdefault.jpg",
+      "duration_seconds": 317,
+      "id": "8SYPKQMW_2Q",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Lyrical | Tum Ho Toh Song | Saiyaara | Ahaan, Aneet | Vishal Mishra, Hansika Pareek | Raj Shekhar"
+    }
+  ],
+  "name": "YRF",
+  "slug": "yrf-b698a3f7"
+}

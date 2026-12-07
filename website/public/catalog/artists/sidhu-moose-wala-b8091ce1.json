@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sidhu Moose Wala",
+      "artwork": "https://i.ytimg.com/vi/uKAPYLvDJFQ/hqdefault.jpg",
+      "duration_seconds": 130,
+      "id": "uKAPYLvDJFQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "0008 (Official Audio) Sidhu Moose Wala  |  Latest Punjabi Songs 2025"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sidhu Moose Wala",
+      "artwork": "https://i.ytimg.com/vi/n_FCrCQ6-bA/hqdefault.jpg",
+      "duration_seconds": 273,
+      "id": "n_FCrCQ6-bA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "295 (Official Audio) | Sidhu Moose Wala | The Kidd | Moosetape"
+    }
+  ],
+  "name": "Sidhu Moose Wala",
+  "slug": "sidhu-moose-wala-b8091ce1"
+}

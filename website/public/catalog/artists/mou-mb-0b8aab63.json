@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mou MB",
+      "artwork": "https://i.ytimg.com/vi/9gSVLXOrmBs/hqdefault.jpg",
+      "duration_seconds": 420,
+      "id": "9gSVLXOrmBs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Mou MB-Nhier Acie Joong(Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mou MB",
+      "artwork": "https://i.ytimg.com/vi/YeT2vYZBzSU/hqdefault.jpg",
+      "duration_seconds": 449,
+      "id": "YeT2vYZBzSU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Mou MB-Acin Ke Ngich (Official Audio)"
+    }
+  ],
+  "name": "Mou MB",
+  "slug": "mou-mb-0b8aab63"
+}

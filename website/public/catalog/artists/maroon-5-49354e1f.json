@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maroon 5",
+      "artwork": "https://i.ytimg.com/vi/KRaWnd3LJfs/hqdefault.jpg",
+      "duration_seconds": 280,
+      "id": "KRaWnd3LJfs",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Payphone ft. Wiz Khalifa (Explicit) (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maroon 5",
+      "artwork": "https://i.ytimg.com/vi/ANS9sSJA9Yc/hqdefault.jpg",
+      "duration_seconds": 379,
+      "id": "ANS9sSJA9Yc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Don't Wanna Know (Official Music Video)"
+    }
+  ],
+  "name": "Maroon 5",
+  "slug": "maroon-5-49354e1f"
+}

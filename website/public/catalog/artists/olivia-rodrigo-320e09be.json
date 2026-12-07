@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Olivia Rodrigo",
+      "artwork": "https://i.ytimg.com/vi/78wrful9cVU/hqdefault.jpg",
+      "duration_seconds": 251,
+      "id": "78wrful9cVU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "drop dead (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Olivia Rodrigo",
+      "artwork": "https://i.ytimg.com/vi/B402rKl4bUg/hqdefault.jpg",
+      "duration_seconds": 315,
+      "id": "B402rKl4bUg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "the cure (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Olivia Rodrigo",
+      "artwork": "https://i.ytimg.com/vi/Rt9tW3cMLhI/hqdefault.jpg",
+      "duration_seconds": 217,
+      "id": "Rt9tW3cMLhI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "stupid song (Official Music Video)"
+    }
+  ],
+  "name": "Olivia Rodrigo",
+  "slug": "olivia-rodrigo-320e09be"
+}

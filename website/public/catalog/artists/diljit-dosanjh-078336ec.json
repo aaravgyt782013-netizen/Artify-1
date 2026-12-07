@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Diljit Dosanjh",
+      "artwork": "https://i.ytimg.com/vi/staXTmRJVVM/hqdefault.jpg",
+      "duration_seconds": 171,
+      "id": "staXTmRJVVM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Diljit Dosanjh : Love Like This : Official Audio : Simar : ThiaraJxtt : Satta (I'm an Artist Bro)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Diljit Dosanjh",
+      "artwork": "https://i.ytimg.com/vi/i6Z8_0SsRqs/hqdefault.jpg",
+      "duration_seconds": 174,
+      "id": "i6Z8_0SsRqs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Diljit Dosanjh : Fizawan : Official Audio : Intense : Hizzy Hundal (I'm An Artist Bro)"
+    }
+  ],
+  "name": "Diljit Dosanjh",
+  "slug": "diljit-dosanjh-078336ec"
+}

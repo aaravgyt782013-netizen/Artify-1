@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Beatles",
+      "artwork": "https://i.ytimg.com/vi/PL0jp-uZ7a4g9rWBZQKwWE2IiFhQCGHL86/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "PL0jp-uZ7a4g9rWBZQKwWE2IiFhQCGHL86",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Official Music Videos"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Beatles",
+      "artwork": "https://i.ytimg.com/vi/KePvp0-hcn0/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "KePvp0-hcn0",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "In My Life (Official Music Video starring Owen Cooper)"
+    }
+  ],
+  "name": "The Beatles",
+  "slug": "the-beatles-ef3e2310"
+}

@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "A Boogie Wit Da Hoodie",
+      "artwork": "https://i.ytimg.com/vi/rvaJ7QlhH0g/hqdefault.jpg",
+      "duration_seconds": 210,
+      "id": "rvaJ7QlhH0g",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Drowning (feat. Kodak Black) [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "A Boogie Wit Da Hoodie",
+      "artwork": "https://i.ytimg.com/vi/DmNfT-B7nlA/hqdefault.jpg",
+      "duration_seconds": 180,
+      "id": "DmNfT-B7nlA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Look Back At It [Official Audio]"
+    }
+  ],
+  "name": "A Boogie Wit da Hoodie",
+  "slug": "a-boogie-wit-da-hoodie-87dbf5c0"
+}

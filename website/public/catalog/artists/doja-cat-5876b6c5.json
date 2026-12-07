@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Doja Cat",
+      "artwork": "https://i.ytimg.com/vi/KPjqtjvEgxY/hqdefault.jpg",
+      "duration_seconds": 221,
+      "id": "KPjqtjvEgxY",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Wine Pon You (Official Audio) ft. Konshens"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Doja Cat",
+      "artwork": "https://i.ytimg.com/vi/oqv35UZepIM/hqdefault.jpg",
+      "duration_seconds": 228,
+      "id": "oqv35UZepIM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Streets (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Doja Cat",
+      "artwork": "https://i.ytimg.com/vi/uAYG46w1SCA/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "uAYG46w1SCA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Say So (Official Audio)"
+    }
+  ],
+  "name": "Doja Cat",
+  "slug": "doja-cat-5876b6c5"
+}

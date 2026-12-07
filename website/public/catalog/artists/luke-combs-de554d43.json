@@ -1,0 +1,16 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Luke Combs",
+      "artwork": "https://i.ytimg.com/vi/mj4efhy6n0o/hqdefault.jpg",
+      "duration_seconds": 194,
+      "id": "mj4efhy6n0o",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "I Ain't No Cowboy (Official Studio Video)"
+    }
+  ],
+  "name": "Luke Combs",
+  "slug": "luke-combs-de554d43"
+}

@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Zara Larsson",
+      "artwork": "https://i.ytimg.com/vi/uvY8fdgezLQ/hqdefault.jpg",
+      "duration_seconds": 188,
+      "id": "uvY8fdgezLQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Midnight Sun (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Zara Larsson",
+      "artwork": "https://i.ytimg.com/vi/LB72Mbd88mU/hqdefault.jpg",
+      "duration_seconds": 194,
+      "id": "LB72Mbd88mU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Blue Moon (Official Music Video)"
+    }
+  ],
+  "name": "Zara Larsson",
+  "slug": "zara-larsson-8581bef4"
+}

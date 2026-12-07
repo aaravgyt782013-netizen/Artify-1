@@ -1,0 +1,16 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ed Sheeran",
+      "artwork": "https://i.ytimg.com/vi/JGwWNGJdvx8/hqdefault.jpg",
+      "duration_seconds": 264,
+      "id": "JGwWNGJdvx8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Shape of You (Official Music Video)"
+    }
+  ],
+  "name": "Ed Sheeran",
+  "slug": "ed-sheeran-f4b088f2"
+}

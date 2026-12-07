@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Elvis Presley",
+      "artwork": "https://i.ytimg.com/vi/RxOBOhRECoo/hqdefault.jpg",
+      "duration_seconds": 274,
+      "id": "RxOBOhRECoo",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Suspicious Minds (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Elvis Presley",
+      "artwork": "https://i.ytimg.com/vi/vGJTaP6anOU/hqdefault.jpg",
+      "duration_seconds": 181,
+      "id": "vGJTaP6anOU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Can't Help Falling In Love (Official Audio)"
+    }
+  ],
+  "name": "Elvis Presley",
+  "slug": "elvis-presley-8c379b58"
+}

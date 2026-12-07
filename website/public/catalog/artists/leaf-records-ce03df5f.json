@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Leaf Records",
+      "artwork": "https://i.ytimg.com/vi/P9X39CPVO14/hqdefault.jpg",
+      "duration_seconds": 234,
+      "id": "P9X39CPVO14",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Good Luck Charm (Official Song) Gulab Sidhu | Jasmeen Akhtar | Jang Dhillon | New Punjabi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Leaf Records",
+      "artwork": "https://i.ytimg.com/vi/Dol2IwugFds/hqdefault.jpg",
+      "duration_seconds": 178,
+      "id": "Dol2IwugFds",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "100% (Official Video) Lakhi Ghuman | Jang Dhillon | New Punjabi Songs | Latest Punjabi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Leaf Records",
+      "artwork": "https://i.ytimg.com/vi/tV56VpqdbIQ/hqdefault.jpg",
+      "duration_seconds": 163,
+      "id": "tV56VpqdbIQ",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Jee Karuga (Official Video) Kulwinder Sohi | Gaiphy | New Punjabi Songs | Latest Punjabi Songs 2026"
+    }
+  ],
+  "name": "Leaf Records",
+  "slug": "leaf-records-ce03df5f"
+}

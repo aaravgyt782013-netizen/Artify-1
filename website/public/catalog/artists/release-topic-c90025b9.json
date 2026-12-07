@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Release - Topic",
+      "artwork": "https://i.ytimg.com/vi/3fdLCED44-c/hqdefault.jpg",
+      "duration_seconds": 224,
+      "id": "3fdLCED44-c",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Got It Made"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Release - Topic",
+      "artwork": "https://i.ytimg.com/vi/03u5jRjmd1Y/hqdefault.jpg",
+      "duration_seconds": 212,
+      "id": "03u5jRjmd1Y",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "On Video"
+    }
+  ],
+  "name": "Release - Topic",
+  "slug": "release-topic-c90025b9"
+}

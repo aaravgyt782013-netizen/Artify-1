@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Korala Maan Music",
+      "artwork": "https://i.ytimg.com/vi/2J23QOUN9Es/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "2J23QOUN9Es",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "New Punjabi Songs | Shareek (Official Video) Korala Maan | R Nait | Latest Punjabi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Korala Maan Music",
+      "artwork": "https://i.ytimg.com/vi/ruvZSziPgUY/hqdefault.jpg",
+      "duration_seconds": 186,
+      "id": "ruvZSziPgUY",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Khush Kismat (Official Video) Korala Maan ft Sargi Maan | Mahi Sharma | Latest Punjabi Songs 2026"
+    }
+  ],
+  "name": "Korala Maan Music",
+  "slug": "korala-maan-music-948d47ff"
+}

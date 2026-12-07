@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jhené Aiko",
+      "artwork": "https://i.ytimg.com/vi/Sqhuk0iaq4k/hqdefault.jpg",
+      "duration_seconds": 124,
+      "id": "Sqhuk0iaq4k",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Ghost (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jhené Aiko",
+      "artwork": "https://i.ytimg.com/vi/QArBw68H-_Q/hqdefault.jpg",
+      "duration_seconds": 238,
+      "id": "QArBw68H-_Q",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "So Good feat. Kendrick Lamar (Official Audio)"
+    }
+  ],
+  "name": "Jhené Aiko",
+  "slug": "jhen-aiko-f58d894d"
+}

@@ -1,0 +1,43 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pooh Shiesty",
+      "artwork": "https://i.ytimg.com/vi/mx8U1C9W1hA/hqdefault.jpg",
+      "duration_seconds": 159,
+      "id": "mx8U1C9W1hA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Federal Reality [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pooh Shiesty",
+      "artwork": "https://i.ytimg.com/vi/2fzyU6OebXU/hqdefault.jpg",
+      "duration_seconds": 269,
+      "id": "2fzyU6OebXU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Trip [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pooh Shiesty",
+      "artwork": "https://i.ytimg.com/vi/fZJsmCJH-sw/hqdefault.jpg",
+      "duration_seconds": 201,
+      "id": "fZJsmCJH-sw",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "I'm Back [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pooh Shiesty",
+      "artwork": "https://i.ytimg.com/vi/o4OEg34SslQ/hqdefault.jpg",
+      "duration_seconds": 218,
+      "id": "o4OEg34SslQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Reap What You Sow [Official Audio]"
+    }
+  ],
+  "name": "Pooh Shiesty",
+  "slug": "pooh-shiesty-7c2ff6c7"
+}
