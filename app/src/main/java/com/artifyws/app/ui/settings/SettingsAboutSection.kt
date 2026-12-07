@@ -21,6 +21,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Vibration
 import com.artifyws.app.data.local.musicHapticsConfig
 import com.artifyws.app.playback.haptics.MusicHapticsConfig
@@ -716,7 +717,7 @@ internal fun MusicAdvancementOverlay(onDone: () -> Unit) {
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = androidx.compose.material.icons.Icons.Rounded.MusicNote,
+                            imageVector = Icons.Rounded.MusicNote,
                             contentDescription = "Music",
                             tint = Color(0xFFFFD83D),
                             modifier = Modifier.size(26.dp),
