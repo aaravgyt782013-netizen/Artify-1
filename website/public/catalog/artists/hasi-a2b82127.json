@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hasi",
+      "artwork": "https://i.ytimg.com/vi/0-37ZLG_9Ho/hqdefault.jpg",
+      "duration_seconds": 159,
+      "id": "0-37ZLG_9Ho",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Unplugged | Vanshika Gautam | Ami Mishra | Hamari Adhuri Kahani | Cover Culture"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hasi",
+      "artwork": "https://i.ytimg.com/vi/rfD9RgDg4uE/hqdefault.jpg",
+      "duration_seconds": 157,
+      "id": "rfD9RgDg4uE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Emraan Hashmi, Vidya Balan | Ami Mishra | Hamari Adhuri Kahani"
+    }
+  ],
+  "name": "Hasi",
+  "slug": "hasi-a2b82127"
+}

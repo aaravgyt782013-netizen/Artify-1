@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jo Tere Sang",
+      "artwork": "https://i.ytimg.com/vi/0IOkLntRMWo/hqdefault.jpg",
+      "duration_seconds": 287,
+      "id": "0IOkLntRMWo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Kunal K, Amrita| Mustafa Z, Jeet Gannguli | Blood Money"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jo Tere Sang",
+      "artwork": "https://i.ytimg.com/vi/Gtxkc-c9D8Y/hqdefault.jpg",
+      "duration_seconds": 292,
+      "id": "Gtxkc-c9D8Y",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Kunal Khemu, Amrita Puri | Blood Money | Mustafa Zahid"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jo Tere Sang",
+      "artwork": "https://i.ytimg.com/vi/ShPTaCJqeFo/hqdefault.jpg",
+      "duration_seconds": 290,
+      "id": "ShPTaCJqeFo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Blood Money | Kunal Khemu, Amrita Puri | Mustafa Zahid | Jeet Gannguli | 4K"
+    }
+  ],
+  "name": "Jo Tere Sang",
+  "slug": "jo-tere-sang-de0620f7"
+}

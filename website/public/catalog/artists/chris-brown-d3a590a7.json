@@ -4,6 +4,15 @@
     {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Chris Brown",
+      "artwork": "https://i.ytimg.com/vi/tysNRRr8dQA/hqdefault.jpg",
+      "duration_seconds": 241,
+      "id": "tysNRRr8dQA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Loyal (Vevo’s Guess The Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chris Brown",
       "artwork": "https://i.ytimg.com/vi/pmrTPAejtAw/hqdefault.jpg",
       "duration_seconds": 203,
       "id": "pmrTPAejtAw",

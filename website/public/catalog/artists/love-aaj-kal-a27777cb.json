@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Love Aaj Kal",
+      "artwork": "https://i.ytimg.com/vi/pDdMk_K1GSA/hqdefault.jpg",
+      "duration_seconds": 1569,
+      "id": "pDdMk_K1GSA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Song Jukebox | Pritam, Rahat Fateh Ali Khan, Sunidhi Chauhan | Saif & Deepika"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Love Aaj Kal",
+      "artwork": "https://i.ytimg.com/vi/ZyRc7jn2uNE/hqdefault.jpg",
+      "duration_seconds": 277,
+      "id": "ZyRc7jn2uNE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Mashup | Sara & Kartik | Pritam | DJ Kiran Kamath"
+    }
+  ],
+  "name": "Love Aaj Kal",
+  "slug": "love-aaj-kal-a27777cb"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kraj",
+      "artwork": "https://i.ytimg.com/vi/DqfIyDxOP0g/hqdefault.jpg",
+      "duration_seconds": 177,
+      "id": "DqfIyDxOP0g",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lambo Ride | Latest Punjabi Song 2018"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kraj",
+      "artwork": "https://i.ytimg.com/vi/dEFJPfno71I/hqdefault.jpg",
+      "duration_seconds": 229,
+      "id": "dEFJPfno71I",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Nakhra | Latest Punjabi Song 2018"
+    }
+  ],
+  "name": "Kraj",
+  "slug": "kraj-e6ab5f78"
+}

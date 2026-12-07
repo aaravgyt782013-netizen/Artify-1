@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "FERG",
+      "artwork": "https://i.ytimg.com/vi/vXz_x3JyzXw/hqdefault.jpg",
+      "duration_seconds": 140,
+      "id": "vXz_x3JyzXw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "“Plain Jane” Footnotes"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "FERG",
+      "artwork": "https://i.ytimg.com/vi/HZX-yzHqfEo/hqdefault.jpg",
+      "duration_seconds": 226,
+      "id": "HZX-yzHqfEo",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Let It Bang (Vevo Show & Tell)"
+    }
+  ],
+  "name": "FERG",
+  "slug": "ferg-649d6f73"
+}

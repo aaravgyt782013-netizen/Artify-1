@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bewaja Bewaja",
+      "artwork": "https://i.ytimg.com/vi/yFPeN8dbVFM/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "yFPeN8dbVFM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video Song | Sukhbir | Kumar | Switchh Movie | An Eros Now Original Film"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bewaja Bewaja",
+      "artwork": "https://i.ytimg.com/vi/fkCFyHODFLQ/hqdefault.jpg",
+      "duration_seconds": 209,
+      "id": "fkCFyHODFLQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Video Song | Sukhbir Singh | Switchh | An Eros Now Original Film"
+    }
+  ],
+  "name": "Bewaja Bewaja",
+  "slug": "bewaja-bewaja-847c7cab"
+}

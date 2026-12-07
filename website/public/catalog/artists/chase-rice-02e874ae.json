@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chase Rice",
+      "artwork": "https://i.ytimg.com/vi/pB1vgHvML7Y/hqdefault.jpg",
+      "duration_seconds": 215,
+      "id": "pB1vgHvML7Y",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "“Eyes On You” Live Performance & Meaning | Vevo"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chase Rice",
+      "artwork": "https://i.ytimg.com/vi/ON0XZPIs8nU/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "ON0XZPIs8nU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Dear Chase Rice"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chase Rice",
+      "artwork": "https://i.ytimg.com/vi/URhsn6nUUMg/hqdefault.jpg",
+      "duration_seconds": 68,
+      "id": "URhsn6nUUMg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chase Rice",
+      "artwork": "https://i.ytimg.com/vi/eoMA9Mz9LBQ/hqdefault.jpg",
+      "duration_seconds": 173,
+      "id": "eoMA9Mz9LBQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo News Interview"
+    }
+  ],
+  "name": "Chase Rice",
+  "slug": "chase-rice-02e874ae"
+}

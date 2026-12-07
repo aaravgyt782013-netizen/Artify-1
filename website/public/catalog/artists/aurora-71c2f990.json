@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "AURORA",
+      "artwork": "https://i.ytimg.com/vi/V4cnDWflf-w/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "V4cnDWflf-w",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "A Soul With No King (Live Performance)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "AURORA",
+      "artwork": "https://i.ytimg.com/vi/clswLrVeSbs/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "clswLrVeSbs",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Some Type of Skin (Live Performance)"
+    }
+  ],
+  "name": "AURORA",
+  "slug": "aurora-71c2f990"
+}

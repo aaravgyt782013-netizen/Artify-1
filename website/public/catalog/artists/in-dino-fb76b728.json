@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "In Dino",
+      "artwork": "https://i.ytimg.com/vi/5uxF-wvA48Q/hqdefault.jpg",
+      "duration_seconds": 398,
+      "id": "5uxF-wvA48Q",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Audio | Soham | Pritam | Sayeed Quadri | Life in a Metro"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "In Dino",
+      "artwork": "https://i.ytimg.com/vi/T86tTnNKMPQ/hqdefault.jpg",
+      "duration_seconds": 98,
+      "id": "T86tTnNKMPQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Acoustic | Parinay Jain | Aryan Nabar | Life in a Metro | Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "In Dino",
+      "artwork": "https://i.ytimg.com/vi/-LfQM9AT178/hqdefault.jpg",
+      "duration_seconds": 317,
+      "id": "-LfQM9AT178",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Reprise | Lyrical | Life in a Metro | Shilpa, Kangana, Konkana | Roop Kumar Rathod, Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "In Dino",
+      "artwork": "https://i.ytimg.com/vi/wuWGPFBgM_g/hqdefault.jpg",
+      "duration_seconds": 364,
+      "id": "wuWGPFBgM_g",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Shilpa Shetty, Kangana, Dharmendra | Life in a Metro | Soham, Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "In Dino",
+      "artwork": "https://i.ytimg.com/vi/0kzEcIx6CFc/hqdefault.jpg",
+      "duration_seconds": 254,
+      "id": "0kzEcIx6CFc",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Mohammed Irfan | Sony Music Refresh | Ajay Singha"
+    }
+  ],
+  "name": "In Dino",
+  "slug": "in-dino-fb76b728"
+}

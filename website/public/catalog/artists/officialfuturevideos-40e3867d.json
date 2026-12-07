@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@officialfuturevideos",
+      "artwork": "https://i.ytimg.com/vi/JArrl4yttac/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "JArrl4yttac",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "LOST MY DOG Hip-Hop Video Weekly"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@officialfuturevideos",
+      "artwork": "https://i.ytimg.com/vi/Z5-CD10txDE/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "Z5-CD10txDE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "BRAZZIER Hip-Hop Video Weekly"
+    }
+  ],
+  "name": "@officialfuturevideos",
+  "slug": "officialfuturevideos-40e3867d"
+}

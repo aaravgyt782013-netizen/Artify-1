@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lehra Do",
+      "artwork": "https://i.ytimg.com/vi/drUB2rn_Et8/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "drUB2rn_Et8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Audio | 83 | Ranveer Singh, Kabir Khan | Pritam, Arijit Singh, Kausar Munir"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lehra Do",
+      "artwork": "https://i.ytimg.com/vi/diT_XLLJiF8/hqdefault.jpg",
+      "duration_seconds": 221,
+      "id": "diT_XLLJiF8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | 83 | Ranveer Singh, Kabir Khan | Pritam, Arijit Singh, Kausar Munir"
+    }
+  ],
+  "name": "Lehra Do",
+  "slug": "lehra-do-a3f8a7da"
+}

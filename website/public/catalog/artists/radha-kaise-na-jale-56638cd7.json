@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Radha Kaise Na Jale",
+      "artwork": "https://i.ytimg.com/vi/vwHuoFa1JDw/hqdefault.jpg",
+      "duration_seconds": 336,
+      "id": "vwHuoFa1JDw",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Aamir Khan | Asha Bhosle, Udit Narayan | A.R. Rahman | Lagaan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Radha Kaise Na Jale",
+      "artwork": "https://i.ytimg.com/vi/BlYyNh0Yh08/hqdefault.jpg",
+      "duration_seconds": 341,
+      "id": "BlYyNh0Yh08",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Navratri Special | Aamir Khan | Asha B, Udit N | Lagaan"
+    }
+  ],
+  "name": "Radha Kaise Na Jale",
+  "slug": "radha-kaise-na-jale-56638cd7"
+}

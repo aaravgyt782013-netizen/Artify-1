@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Michael Bublé",
+      "artwork": "https://i.ytimg.com/vi/Dkq3LD-4pmM/hqdefault.jpg",
+      "duration_seconds": 122,
+      "id": "Dkq3LD-4pmM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Holly Jolly Christmas (Official Audio) [HD]"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Michael Bublé",
       "artwork": "https://i.ytimg.com/vi/QJ5DOWPGxwg/hqdefault.jpg",

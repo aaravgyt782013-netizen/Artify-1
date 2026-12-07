@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Eagles",
+      "artwork": "https://i.ytimg.com/vi/dkb811y4fkI/hqdefault.jpg",
+      "duration_seconds": 292,
+      "id": "dkb811y4fkI",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "One Of These Nights (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Eagles",
+      "artwork": "https://i.ytimg.com/vi/5igDtWadYms/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "5igDtWadYms",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Take it Easy (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Eagles",
       "artwork": "https://i.ytimg.com/vi/dLl4PZtxia8/hqdefault.jpg",

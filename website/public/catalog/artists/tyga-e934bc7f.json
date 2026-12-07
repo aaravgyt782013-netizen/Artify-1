@@ -4,6 +4,15 @@
     {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Tyga",
+      "artwork": "https://i.ytimg.com/vi/uIZ5fh9nDI8/hqdefault.jpg",
+      "duration_seconds": 257,
+      "id": "uIZ5fh9nDI8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Wait For A Minute (Vevo’s Guess The Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tyga",
       "artwork": "https://i.ytimg.com/vi/M-AB8GEp1Xo/hqdefault.jpg",
       "duration_seconds": 135,
       "id": "M-AB8GEp1Xo",

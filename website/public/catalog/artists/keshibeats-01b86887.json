@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@keshibeats",
+      "artwork": "https://i.ytimg.com/vi/GraFOv5Az6U/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "GraFOv5Az6U",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Texas (Live From Vevo Studios)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@keshibeats",
+      "artwork": "https://i.ytimg.com/vi/dQPhdHDmM8Y/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "dQPhdHDmM8Y",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Soft Spot | Live From Vevo Studios"
+    }
+  ],
+  "name": "@keshibeats",
+  "slug": "keshibeats-01b86887"
+}

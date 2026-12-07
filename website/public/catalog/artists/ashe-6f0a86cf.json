@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Ashe",
+      "artwork": "https://i.ytimg.com/vi/WQq98YPV8yk/hqdefault.jpg",
+      "duration_seconds": 202,
+      "id": "WQq98YPV8yk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Moral of the Story (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Ashe",
       "artwork": "https://i.ytimg.com/vi/DLV8FpyxZPQ/hqdefault.jpg",

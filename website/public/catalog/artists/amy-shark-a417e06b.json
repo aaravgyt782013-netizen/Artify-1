@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Amy Shark",
+      "artwork": "https://i.ytimg.com/vi/t3SXhtyvLUw/hqdefault.jpg",
+      "duration_seconds": 156,
+      "id": "t3SXhtyvLUw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Three Thoughts...On Perserverance"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Amy Shark",
+      "artwork": "https://i.ytimg.com/vi/kS25IYzfyBE/hqdefault.jpg",
+      "duration_seconds": 215,
+      "id": "kS25IYzfyBE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Adore (Vevo Show & Tell)"
+    }
+  ],
+  "name": "Amy Shark",
+  "slug": "amy-shark-a417e06b"
+}

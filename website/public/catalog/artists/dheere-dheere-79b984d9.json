@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dheere Dheere",
+      "artwork": "https://i.ytimg.com/vi/P3KTH369Tj8/hqdefault.jpg",
+      "duration_seconds": 421,
+      "id": "P3KTH369Tj8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Making | Udit Narayan x Shamir Tandon | Priyanka Bala | Ghazal | Zee Music Originals"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dheere Dheere",
+      "artwork": "https://i.ytimg.com/vi/fdNetcJPMIM/hqdefault.jpg",
+      "duration_seconds": 293,
+      "id": "fdNetcJPMIM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lofi Version | Udit Narayan x Shamir Tandon | Priyanka| Ghazal | Zee Music Originals"
+    }
+  ],
+  "name": "Dheere Dheere",
+  "slug": "dheere-dheere-79b984d9"
+}

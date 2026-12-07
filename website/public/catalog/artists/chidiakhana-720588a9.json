@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chidiakhana",
+      "artwork": "https://i.ytimg.com/vi/fXhx3KEeq2k/hqdefault.jpg",
+      "duration_seconds": 780,
+      "id": "fXhx3KEeq2k",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Ritvik Sahore, Avneet Kaur, Prashant N | Viveick Rajagopalan, Hruday"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chidiakhana",
+      "artwork": "https://i.ytimg.com/vi/GHqn5h4gI6U/hqdefault.jpg",
+      "duration_seconds": 149,
+      "id": "GHqn5h4gI6U",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Ritvik Sahore & Avneet Kaur | Manish Tiwary"
+    }
+  ],
+  "name": "Chidiakhana",
+  "slug": "chidiakhana-720588a9"
+}

@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Diwali",
+      "artwork": "https://i.ytimg.com/vi/-ihPZ4WjiVs/hqdefault.jpg",
+      "duration_seconds": 214,
+      "id": "-ihPZ4WjiVs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "8K Video | Apurva | Tara Sutaria & Dhairya Karwa | Vishal Mishra | Kaushal Kishore"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Diwali",
+      "artwork": "https://i.ytimg.com/vi/viuLlG9LeBM/hqdefault.jpg",
+      "duration_seconds": 211,
+      "id": "viuLlG9LeBM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Apurva | Tara Sutaria & Dhairya Karwa | Vishal Mishra | Kaushal Kishore | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Diwali",
+      "artwork": "https://i.ytimg.com/vi/gVrCNEiRypk/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "gVrCNEiRypk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Apurva | Tara Sutaria & Dhairya Karwa | Vishal Mishra | Kaushal Kishore"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Diwali",
+      "artwork": "https://i.ytimg.com/vi/aaKrd4-53ic/hqdefault.jpg",
+      "duration_seconds": 151,
+      "id": "aaKrd4-53ic",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Apurva | Tara Sutaria & Dhairya Karwa | Vishal Mishra | Kaushal Kishore"
+    }
+  ],
+  "name": "Diwali",
+  "slug": "diwali-ac86a3b9"
+}

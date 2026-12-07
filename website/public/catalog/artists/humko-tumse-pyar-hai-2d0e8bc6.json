@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Humko Tumse Pyar Hai",
+      "artwork": "https://i.ytimg.com/vi/Nygg40g0_k0/hqdefault.jpg",
+      "duration_seconds": 311,
+      "id": "Nygg40g0_k0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Jhankar Remix | Aamir Khan | Ajay Devgn | Anu Malik | Juhi Chawla | Ishq"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Humko Tumse Pyar Hai",
+      "artwork": "https://i.ytimg.com/vi/tzrQXmAhJN0/hqdefault.jpg",
+      "duration_seconds": 313,
+      "id": "tzrQXmAhJN0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Aamir Khan | Ajay Devgn | Ishq | Anu Malik | Abhijeet"
+    }
+  ],
+  "name": "Humko Tumse Pyar Hai",
+  "slug": "humko-tumse-pyar-hai-2d0e8bc6"
+}

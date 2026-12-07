@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "OMG 2",
+      "artwork": "https://i.ytimg.com/vi/-ZAEb-umok8/hqdefault.jpg",
+      "duration_seconds": 876,
+      "id": "-ZAEb-umok8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Akshay Kumar, Pankaj Tripathi, Yami Gautam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "OMG 2",
+      "artwork": "https://i.ytimg.com/vi/x-KtclLsK7Q/hqdefault.jpg",
+      "duration_seconds": 193,
+      "id": "x-KtclLsK7Q",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Akshay Kumar, Pankaj Tripathi, Yami Gautam | Amit Rai | 11th Aug"
+    }
+  ],
+  "name": "OMG 2",
+  "slug": "omg-2-944a6290"
+}

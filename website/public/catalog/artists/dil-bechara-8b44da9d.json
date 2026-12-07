@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dil Bechara",
+      "artwork": "https://i.ytimg.com/vi/-yUgUpWFT1E/hqdefault.jpg",
+      "duration_seconds": 170,
+      "id": "-yUgUpWFT1E",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Sushant Singh Rajput | Sanjana Sanghi | A. R. Rahman"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dil Bechara",
+      "artwork": "https://i.ytimg.com/vi/zX9decJVplU/hqdefault.jpg",
+      "duration_seconds": 168,
+      "id": "zX9decJVplU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Sushant Singh Rajput | Sanjana Sanghi | A. R. Rahman Hit Song"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dil Bechara",
+      "artwork": "https://i.ytimg.com/vi/8f6EPOKn6zg/hqdefault.jpg",
+      "duration_seconds": 174,
+      "id": "8f6EPOKn6zg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Maskhari | Official Video | Sushant, Sanjana | A.R. Rahman| Sunidhi, Hriday |Amitabh B"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dil Bechara",
+      "artwork": "https://i.ytimg.com/vi/Y7SuK09yw58/hqdefault.jpg",
+      "duration_seconds": 807,
+      "id": "Y7SuK09yw58",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "A musical tribute to Sushant Singh Rajput"
+    }
+  ],
+  "name": "Dil Bechara",
+  "slug": "dil-bechara-8b44da9d"
+}

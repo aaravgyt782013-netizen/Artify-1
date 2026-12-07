@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@folkbitchtrioforever",
+      "artwork": "https://i.ytimg.com/vi/bpRThI32l3A/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "bpRThI32l3A",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "God's A Different Sword | Live From Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@folkbitchtrioforever",
+      "artwork": "https://i.ytimg.com/vi/0vMowI1BooU/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "0vMowI1BooU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Foreign Bird | Live From Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@folkbitchtrioforever",
+      "artwork": "https://i.ytimg.com/vi/ZoXyVWIlZI8/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "ZoXyVWIlZI8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Actor DSCVR New Music"
+    }
+  ],
+  "name": "@folkbitchtrioforever",
+  "slug": "folkbitchtrioforever-e5232299"
+}

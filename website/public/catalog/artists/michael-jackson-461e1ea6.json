@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Michael Jackson",
+      "artwork": "https://i.ytimg.com/vi/Y_8mUx4VOmo/hqdefault.jpg",
+      "duration_seconds": 248,
+      "id": "Y_8mUx4VOmo",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Chicago (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Michael Jackson",
       "artwork": "https://i.ytimg.com/vi/TDVlDUAIz5k/hqdefault.jpg",

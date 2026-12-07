@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tumko Meri Kasam",
+      "artwork": "https://i.ytimg.com/vi/YzUP-V5-lhI/hqdefault.jpg",
+      "duration_seconds": 172,
+      "id": "YzUP-V5-lhI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Anupam Kher, Adah Sharma, Ishwak Singh, Esha Deol | 21st March"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tumko Meri Kasam",
+      "artwork": "https://i.ytimg.com/vi/SiaUOfVn33I/hqdefault.jpg",
+      "duration_seconds": 1512,
+      "id": "SiaUOfVn33I",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Anupam Kher, Adah Sharma, Ishwak Singh | Prateek Walia"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tumko Meri Kasam",
+      "artwork": "https://i.ytimg.com/vi/95mBCEbQG04/hqdefault.jpg",
+      "duration_seconds": 77,
+      "id": "95mBCEbQG04",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Teaser | Vikram Bhatt | Adah S, Anupam K, Ishwak S, Esha D | 21st March"
+    }
+  ],
+  "name": "Tumko Meri Kasam",
+  "slug": "tumko-meri-kasam-b9be5474"
+}

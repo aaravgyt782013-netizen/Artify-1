@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Newton",
+      "artwork": "https://i.ytimg.com/vi/H7RJZyZb1ug/hqdefault.jpg",
+      "duration_seconds": 208,
+      "id": "H7RJZyZb1ug",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Doctor G | Ayushmann Khurrana, Rakul Preet | Altamash Faridi, Amit T, Puneet S"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Newton",
+      "artwork": "https://i.ytimg.com/vi/RjEaCHLWNps/hqdefault.jpg",
+      "duration_seconds": 141,
+      "id": "RjEaCHLWNps",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Doctor G | Ayushmann Khurrana, Rakul Preet, Shefali Shah| Altamash Faridi, Amit T, Puneet S"
+    }
+  ],
+  "name": "Newton",
+  "slug": "newton-006b8c59"
+}

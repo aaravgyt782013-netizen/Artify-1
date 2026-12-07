@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Om Namah Shivaay",
+      "artwork": "https://i.ytimg.com/vi/yYQaesMuiaQ/hqdefault.jpg",
+      "duration_seconds": 110,
+      "id": "yYQaesMuiaQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Ram Setu | Akshay Kumar, Jacqueline | Krishna Das | Mahashivratri Special"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Om Namah Shivaay",
+      "artwork": "https://i.ytimg.com/vi/MfVR_FRiRaM/hqdefault.jpg",
+      "duration_seconds": 185,
+      "id": "MfVR_FRiRaM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Ram Setu | Akshay Kumar | Krishna Das | Dr. Zeus| Mahashivratri Special"
+    }
+  ],
+  "name": "Om Namah Shivaay",
+  "slug": "om-namah-shivaay-732d7002"
+}

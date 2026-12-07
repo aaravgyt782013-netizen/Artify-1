@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "PNB Rock",
+      "artwork": "https://i.ytimg.com/vi/FYp2dZy9dEs/hqdefault.jpg",
+      "duration_seconds": 122,
+      "id": "FYp2dZy9dEs",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "3X (Live at Vevo)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "PNB Rock",
+      "artwork": "https://i.ytimg.com/vi/PMjiHaB3Trg/hqdefault.jpg",
+      "duration_seconds": 186,
+      "id": "PMjiHaB3Trg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "WTS (Live at Vevo)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "PNB Rock",
+      "artwork": "https://i.ytimg.com/vi/CeAopmt0Vs4/hqdefault.jpg",
+      "duration_seconds": 207,
+      "id": "CeAopmt0Vs4",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Scrub (Live at Vevo)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "PNB Rock",
+      "artwork": "https://i.ytimg.com/vi/Ygq2DiMQHdg/hqdefault.jpg",
+      "duration_seconds": 960,
+      "id": "Ygq2DiMQHdg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Catch These Vibes (Live at Vevo)"
+    }
+  ],
+  "name": "PNB Rock",
+  "slug": "pnb-rock-b928ea90"
+}

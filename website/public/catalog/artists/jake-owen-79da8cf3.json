@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jake Owen",
+      "artwork": "https://i.ytimg.com/vi/lMaB8bxChC8/hqdefault.jpg",
+      "duration_seconds": 259,
+      "id": "lMaB8bxChC8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "“Made For You” Live Performance | Vevo"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jake Owen",
+      "artwork": "https://i.ytimg.com/vi/HQIvoCfoxdc/hqdefault.jpg",
+      "duration_seconds": 244,
+      "id": "HQIvoCfoxdc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "American Country Love Song (Vevo Show & Tell)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jake Owen",
+      "artwork": "https://i.ytimg.com/vi/k18nW4NP23I/hqdefault.jpg",
+      "duration_seconds": 71,
+      "id": "k18nW4NP23I",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jake Owen",
+      "artwork": "https://i.ytimg.com/vi/ElBS88DrRJs/hqdefault.jpg",
+      "duration_seconds": 159,
+      "id": "ElBS88DrRJs",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo News Interview"
+    }
+  ],
+  "name": "Jake Owen",
+  "slug": "jake-owen-79da8cf3"
+}

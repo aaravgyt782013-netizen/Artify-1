@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Challa (Main Lad Jaana)",
+      "artwork": "https://i.ytimg.com/vi/AAq6o9VP82U/hqdefault.jpg",
+      "duration_seconds": 215,
+      "id": "AAq6o9VP82U",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "8K Video | Vicky Kaushal | URI |  Yami Gautam | Shashwat Sachdev, Romy"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Challa (Main Lad Jaana)",
+      "artwork": "https://i.ytimg.com/vi/FgWzcoUL3vM/hqdefault.jpg",
+      "duration_seconds": 218,
+      "id": "FgWzcoUL3vM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | URI | Vicky Kaushal, Yami Gautam | Shashwat S, Romy & Vivek"
+    }
+  ],
+  "name": "Challa (Main Lad Jaana)",
+  "slug": "challa-main-lad-jaana-3d4cdca4"
+}

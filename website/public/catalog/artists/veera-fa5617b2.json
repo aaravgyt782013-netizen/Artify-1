@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Veera",
+      "artwork": "https://i.ytimg.com/vi/MW5n_cyA2MI/hqdefault.jpg",
+      "duration_seconds": 164,
+      "id": "MW5n_cyA2MI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Mama Mama Mayangadhe Tamil Video | Krishna | Leon James"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Veera",
+      "artwork": "https://i.ytimg.com/vi/J5qj4sTQIq0/hqdefault.jpg",
+      "duration_seconds": 115,
+      "id": "J5qj4sTQIq0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Tamil Trailer | Krishna, Iswarya Menon | Leon James"
+    }
+  ],
+  "name": "Veera",
+  "slug": "veera-fa5617b2"
+}

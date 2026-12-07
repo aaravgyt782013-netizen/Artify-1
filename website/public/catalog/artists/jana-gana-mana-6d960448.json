@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jana Gana Mana",
+      "artwork": "https://i.ytimg.com/vi/c45wXSGDGtk/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "c45wXSGDGtk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Azad Bharath | Shreyas Talpade, Roopa Iyer| Amruta Fadnavis, Gautham S"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jana Gana Mana",
+      "artwork": "https://i.ytimg.com/vi/5vKyj4bw1Vk/hqdefault.jpg",
+      "duration_seconds": 214,
+      "id": "5vKyj4bw1Vk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Azad Bharath | Shreyas Talpade, Roopa Iyer | Amruta Fadnavis, Gautham Srivatsaa"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jana Gana Mana",
+      "artwork": "https://i.ytimg.com/vi/g158NfVqlSw/hqdefault.jpg",
+      "duration_seconds": 246,
+      "id": "g158NfVqlSw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Major | Adivi Sesh, Saiee M Manjrekar, Sobhita D | Amit Mishra | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jana Gana Mana",
+      "artwork": "https://i.ytimg.com/vi/s6Gz1Yffbzw/hqdefault.jpg",
+      "duration_seconds": 130,
+      "id": "s6Gz1Yffbzw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Major | Adivi Sesh, Saiee M Manjrekar, Sobhita D | Amit Mishra, Sricharan P, Yash E"
+    }
+  ],
+  "name": "Jana Gana Mana",
+  "slug": "jana-gana-mana-6d960448"
+}

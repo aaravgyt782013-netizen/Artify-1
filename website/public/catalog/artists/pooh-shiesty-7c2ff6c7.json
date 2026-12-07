@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Pooh Shiesty",
+      "artwork": "https://i.ytimg.com/vi/Bky49HYAK5A/hqdefault.jpg",
+      "duration_seconds": 190,
+      "id": "Bky49HYAK5A",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "McLaren Truck [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Pooh Shiesty",
+      "artwork": "https://i.ytimg.com/vi/MPuK06zUIhc/hqdefault.jpg",
+      "duration_seconds": 372,
+      "id": "MPuK06zUIhc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "FDO [Official Music Video]"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Pooh Shiesty",
       "artwork": "https://i.ytimg.com/vi/mx8U1C9W1hA/hqdefault.jpg",

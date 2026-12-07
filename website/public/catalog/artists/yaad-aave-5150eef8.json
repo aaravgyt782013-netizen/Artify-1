@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yaad Aave",
+      "artwork": "https://i.ytimg.com/vi/zuxLEe0JyYA/hqdefault.jpg",
+      "duration_seconds": 236,
+      "id": "zuxLEe0JyYA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Murder Mubarak | Sara Ali Khan & Vijay Varma | Sachin-Jigar, Simran & Varun | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yaad Aave",
+      "artwork": "https://i.ytimg.com/vi/zoT0zM52NEQ/hqdefault.jpg",
+      "duration_seconds": 172,
+      "id": "zoT0zM52NEQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Murder Mubarak | Sara Ali Khan & Vijay Varma | Sachin-Jigar,Simran,Varun,The Rish,Priya"
+    }
+  ],
+  "name": "Yaad Aave",
+  "slug": "yaad-aave-5150eef8"
+}

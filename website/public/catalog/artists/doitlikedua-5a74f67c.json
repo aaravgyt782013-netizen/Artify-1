@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@doitlikedua",
+      "artwork": "https://i.ytimg.com/vi/acug1bWgLq8/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "acug1bWgLq8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "want | Live from Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@doitlikedua",
+      "artwork": "https://i.ytimg.com/vi/Ccl2U5nQ2Io/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "Ccl2U5nQ2Io",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "chi girl | Live from Vevo Studios"
+    }
+  ],
+  "name": "@doitlikedua",
+  "slug": "doitlikedua-5a74f67c"
+}

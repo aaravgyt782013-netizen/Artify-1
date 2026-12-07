@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dylan Gossett",
+      "artwork": "https://i.ytimg.com/vi/Iohz_gnTKEA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "Iohz_gnTKEA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Beneath Oak Trees (Live Performance)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dylan Gossett",
+      "artwork": "https://i.ytimg.com/vi/bv_esinQ-vk/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "bv_esinQ-vk",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Finally Stop Dreaming (Live Performance)"
+    }
+  ],
+  "name": "Dylan Gossett",
+  "slug": "dylan-gossett-389bbdbd"
+}

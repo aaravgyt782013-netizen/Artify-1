@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Addison Rae",
+      "artwork": "https://i.ytimg.com/vi/1PqtvPslHHw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "1PqtvPslHHw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Making of 'Diet Pepsi' (Vevo Footnotes)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Addison Rae",
+      "artwork": "https://i.ytimg.com/vi/Lhfrty-ixYY/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "Lhfrty-ixYY",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Diet Pepsi"
+    }
+  ],
+  "name": "Addison Rae",
+  "slug": "addison-rae-29b5a273"
+}

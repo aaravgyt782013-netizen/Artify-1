@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dekho Dekho Jaanam",
+      "artwork": "https://i.ytimg.com/vi/6Dh5_VhQOvo/hqdefault.jpg",
+      "duration_seconds": 320,
+      "id": "6Dh5_VhQOvo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Jhankar Remix | Udit Narayan, Alka Yagnik | Ajay D & Kajol | Anu Malik | Ishq"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dekho Dekho Jaanam",
+      "artwork": "https://i.ytimg.com/vi/s4SN8l6cNPs/hqdefault.jpg",
+      "duration_seconds": 318,
+      "id": "s4SN8l6cNPs",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Udit Narayan & Alka Yagnik | Ajay Devgn & Kajol | Ishq"
+    }
+  ],
+  "name": "Dekho Dekho Jaanam",
+  "slug": "dekho-dekho-jaanam-43c3c657"
+}

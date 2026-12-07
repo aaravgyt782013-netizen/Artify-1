@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "J Balvin",
+      "artwork": "https://i.ytimg.com/vi/GjzDEK-AG8Q/hqdefault.jpg",
+      "duration_seconds": 314,
+      "id": "GjzDEK-AG8Q",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "6 AM (Vevo Show & Tell)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "J Balvin",
+      "artwork": "https://i.ytimg.com/vi/IARM_WwKvVM/hqdefault.jpg",
+      "duration_seconds": 68,
+      "id": "IARM_WwKvVM",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    }
+  ],
+  "name": "J Balvin",
+  "slug": "j-balvin-3f9411c3"
+}

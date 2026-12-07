@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bandaa Singh Chaudhary",
+      "artwork": "https://i.ytimg.com/vi/LKKjFlbDyTU/hqdefault.jpg",
+      "duration_seconds": 66,
+      "id": "LKKjFlbDyTU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer 2 | Arshad Warsi | Meher Vij | Abhishek Saxena | 25th OCT"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bandaa Singh Chaudhary",
+      "artwork": "https://i.ytimg.com/vi/4noS-o_9q0o/hqdefault.jpg",
+      "duration_seconds": 93,
+      "id": "4noS-o_9q0o",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Arshad Warsi | Meher Vij | Abhishek Saxena |25th October"
+    }
+  ],
+  "name": "Bandaa Singh Chaudhary",
+  "slug": "bandaa-singh-chaudhary-9ffe74b1"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mann Lovely",
+      "artwork": "https://i.ytimg.com/vi/gNTLqEugVVQ/hqdefault.jpg",
+      "duration_seconds": 215,
+      "id": "gNTLqEugVVQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Tera Kya Hoga Lovely | Randeep H, Ileana D | Abhay J, Madhubanti, Amit T"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mann Lovely",
+      "artwork": "https://i.ytimg.com/vi/3AsxylyKLzw/hqdefault.jpg",
+      "duration_seconds": 138,
+      "id": "3AsxylyKLzw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Tera Kya Hoga Lovely | Randeep H, Ileana D | Abhay J, Madhubanti B, Amit T, Irshad K"
+    }
+  ],
+  "name": "Mann Lovely",
+  "slug": "mann-lovely-b775587c"
+}

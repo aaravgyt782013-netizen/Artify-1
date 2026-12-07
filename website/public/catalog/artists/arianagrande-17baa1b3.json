@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@ArianaGrande",
+      "artwork": "https://i.ytimg.com/vi/bTwqPPuHaqw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "bTwqPPuHaqw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "hate that i made you love me #ArianaGrande⁩"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@ArianaGrande",
+      "artwork": "https://i.ytimg.com/vi/kqT-u9xpSXU/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "kqT-u9xpSXU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "twilight zone"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@ArianaGrande",
+      "artwork": "https://i.ytimg.com/vi/38f6T-KCzDE/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "38f6T-KCzDE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "intro (end of the world) (live version)"
+    }
+  ],
+  "name": "@ArianaGrande",
+  "slug": "arianagrande-17baa1b3"
+}

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Dua Lipa",
+      "artwork": "https://i.ytimg.com/vi/TUVcZfQe-Kw/hqdefault.jpg",
+      "duration_seconds": 231,
+      "id": "TUVcZfQe-Kw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Levitating Featuring DaBaby (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Dua Lipa",
       "artwork": "https://i.ytimg.com/vi/OiC1rgCPmUQ/hqdefault.jpg",

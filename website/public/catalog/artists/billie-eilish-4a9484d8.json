@@ -2,6 +2,60 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/P4z1O3miesI/hqdefault.jpg",
+      "duration_seconds": 243,
+      "id": "P4z1O3miesI",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "listen before i go"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/b6WNdcZpDhQ/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "b6WNdcZpDhQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "when the party's over (Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/eRBCKVEuHNQ/hqdefault.jpg",
+      "duration_seconds": 149,
+      "id": "eRBCKVEuHNQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo Meets: Billie Ellish"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/tRsWAU1gzU0/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "tRsWAU1gzU0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "BIRDS OF A FEATHER | Pop Video Weekly"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/5iVD_ABZoRc/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "5iVD_ABZoRc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Making of 'CHIHIRO'"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/fJAuCYEcfes/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "fJAuCYEcfes",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "CHIHIRO"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Billie Eilish",
       "artwork": "https://i.ytimg.com/vi/V9PVRfjEBTI/hqdefault.jpg",

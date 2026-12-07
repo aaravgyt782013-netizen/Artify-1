@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@JanetJackson",
+      "artwork": "https://i.ytimg.com/vi/HiybJjIIbe4/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "HiybJjIIbe4",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Making of 'Someone to Call My Lover' | Vevo Footnotes"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@JanetJackson",
+      "artwork": "https://i.ytimg.com/vi/KBIyfNj46Qs/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "KBIyfNj46Qs",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Someone To Call My Lover"
+    }
+  ],
+  "name": "@JanetJackson",
+  "slug": "janetjackson-a218645b"
+}

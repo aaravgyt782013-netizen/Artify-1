@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Daddy Yankee",
+      "artwork": "https://i.ytimg.com/vi/Ed0OgO8eYbc/hqdefault.jpg",
+      "duration_seconds": 286,
+      "id": "Ed0OgO8eYbc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Sigueme–y-Te-Sigo (Vevo Show & Tell)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Daddy Yankee",
+      "artwork": "https://i.ytimg.com/vi/jzNk1ZxjMwE/hqdefault.jpg",
+      "duration_seconds": 126,
+      "id": "jzNk1ZxjMwE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "A.K.A. Daddy Yankee"
+    }
+  ],
+  "name": "Daddy Yankee",
+  "slug": "daddy-yankee-994b7ffa"
+}

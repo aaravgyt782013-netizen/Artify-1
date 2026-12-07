@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@demilovato",
+      "artwork": "https://i.ytimg.com/vi/jWD7JeB03vQ/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "jWD7JeB03vQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Kiss"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@demilovato",
+      "artwork": "https://i.ytimg.com/vi/h__ZOYWcgTw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "h__ZOYWcgTw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Fast"
+    }
+  ],
+  "name": "@demilovato",
+  "slug": "demilovato-df50fe51"
+}

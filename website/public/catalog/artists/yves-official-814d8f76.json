@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@YVES_OFFICIAL",
+      "artwork": "https://i.ytimg.com/vi/0Ds__AM4AjA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "0Ds__AM4AjA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Hashtag | Live from Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@YVES_OFFICIAL",
+      "artwork": "https://i.ytimg.com/vi/qs4ppMWvwWE/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "qs4ppMWvwWE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "see you in hell | Live from Vevo Studios"
+    }
+  ],
+  "name": "@YVES_OFFICIAL",
+  "slug": "yves-official-814d8f76"
+}

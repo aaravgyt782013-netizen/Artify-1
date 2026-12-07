@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Hard & Metal",
+      "artwork": "https://i.ytimg.com/vi/5G73JVdogHY/hqdefault.jpg",
+      "duration_seconds": 404,
+      "id": "5G73JVdogHY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "New Music Video Releases -  Nov 18, 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Hard & Metal",
+      "artwork": "https://i.ytimg.com/vi/RF-mqoseV2c/hqdefault.jpg",
+      "duration_seconds": 260,
+      "id": "RF-mqoseV2c",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "New Music Video Releases -  Dec 2, 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Hard & Metal",
+      "artwork": "https://i.ytimg.com/vi/aENY8rC3B_M/hqdefault.jpg",
+      "duration_seconds": 404,
+      "id": "aENY8rC3B_M",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "New Music Video Releases -  Nov 11, 2026"
+    }
+  ],
+  "name": "Hard & Metal",
+  "slug": "hard-metal-674bb950"
+}

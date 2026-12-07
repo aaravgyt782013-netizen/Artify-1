@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aaj Kal Zindagi",
+      "artwork": "https://i.ytimg.com/vi/F9qvBp3kZCM/hqdefault.jpg",
+      "duration_seconds": 254,
+      "id": "F9qvBp3kZCM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Audio | Shankar - Ehsaan - Loy | Javed Akhtar | Wake Up Sid!"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aaj Kal Zindagi",
+      "artwork": "https://i.ytimg.com/vi/4Hv7MAZLbYA/hqdefault.jpg",
+      "duration_seconds": 261,
+      "id": "4Hv7MAZLbYA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Lyrical | Ranbir Kapoor, Konkona Sen | Wake Up Sid | Shankar Mahadevan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aaj Kal Zindagi",
+      "artwork": "https://i.ytimg.com/vi/zzU2zpXldhU/hqdefault.jpg",
+      "duration_seconds": 129,
+      "id": "zzU2zpXldhU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lofi Flip | Wake Up Sid | Ranbir Kapoor | Konkana Sen | Shankar Ehsaan Loy"
+    }
+  ],
+  "name": "Aaj Kal Zindagi",
+  "slug": "aaj-kal-zindagi-a0597359"
+}

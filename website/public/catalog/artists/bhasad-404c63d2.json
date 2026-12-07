@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bhasad",
+      "artwork": "https://i.ytimg.com/vi/DtQCKJIOB2k/hqdefault.jpg",
+      "duration_seconds": 129,
+      "id": "DtQCKJIOB2k",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Darlings | Alia Bhatt, Shefali Shah, Vijay Varma | Mellow D"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bhasad",
+      "artwork": "https://i.ytimg.com/vi/eWFMXABElGM/hqdefault.jpg",
+      "duration_seconds": 105,
+      "id": "eWFMXABElGM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Darlings | Alia Bhatt, Shefali Shah, Vijay Varma | Mellow D"
+    }
+  ],
+  "name": "Bhasad",
+  "slug": "bhasad-404c63d2"
+}

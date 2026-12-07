@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@Selena Gomez @benny blanco",
+      "artwork": "https://i.ytimg.com/vi/BZF50Ms0Ggw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "BZF50Ms0Ggw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "I Said I Love You First... (Short Film) | Vevo Extended Play"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@Selena Gomez @benny blanco",
+      "artwork": "https://i.ytimg.com/vi/K7W8iJPDzBU/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "K7W8iJPDzBU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "I Said I Love You First... (Trailer) | Vevo Extended Play"
+    }
+  ],
+  "name": "@Selena Gomez @benny blanco",
+  "slug": "selena-gomez-benny-blanco-8b398b73"
+}

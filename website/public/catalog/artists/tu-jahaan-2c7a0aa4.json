@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tu Jahaan",
+      "artwork": "https://i.ytimg.com/vi/wG5YieJQZhk/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "wG5YieJQZhk",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Music Video | Dacoit | Adivi Sesh | Mrunal Thakur | Aditya Rikhari|Bheems Music"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tu Jahaan",
+      "artwork": "https://i.ytimg.com/vi/qfcv6noLi1M/hqdefault.jpg",
+      "duration_seconds": 240,
+      "id": "qfcv6noLi1M",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical | Dacoit | Adivi Sesh | Mrunal Thakur | Aditya Rikhari | Bheems Music"
+    }
+  ],
+  "name": "Tu Jahaan",
+  "slug": "tu-jahaan-2c7a0aa4"
+}

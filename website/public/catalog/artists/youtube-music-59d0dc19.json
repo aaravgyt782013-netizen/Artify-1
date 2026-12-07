@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "YouTube Music",
+      "artwork": "https://i.ytimg.com/vi/etNRZKM5p0g/hqdefault.jpg",
+      "duration_seconds": 119,
+      "id": "etNRZKM5p0g",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Meet the Foundry Class of 2025"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "YouTube Music",
       "artwork": "https://i.ytimg.com/vi/RDCLAK5uy_kt5FBmiCq0yT_X7QzsgBzT0QzoWZ-6UwI/hqdefault.jpg",

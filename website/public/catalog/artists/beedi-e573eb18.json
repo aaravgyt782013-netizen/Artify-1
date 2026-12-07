@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Beedi",
+      "artwork": "https://i.ytimg.com/vi/GqLuhbURO9s/hqdefault.jpg",
+      "duration_seconds": 353,
+      "id": "GqLuhbURO9s",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Bipasha B | Saif AK | Vivek | Sunidhi C | Sukhwinder | Vishal B | Omkara"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Beedi",
+      "artwork": "https://i.ytimg.com/vi/dmOXVnAVdKU/hqdefault.jpg",
+      "duration_seconds": 363,
+      "id": "dmOXVnAVdKU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Video Song | Vishal Bhardwaj | Omkara"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Beedi",
+      "artwork": "https://i.ytimg.com/vi/4uYrXKSLjmc/hqdefault.jpg",
+      "duration_seconds": 237,
+      "id": "4uYrXKSLjmc",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Remix by DJ Dalal | Vishal Bhardwaj | Sunidhi Chauhan | Omkara"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Beedi",
+      "artwork": "https://i.ytimg.com/vi/4a6P7iqR31Q/hqdefault.jpg",
+      "duration_seconds": 349,
+      "id": "4a6P7iqR31Q",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Sukhwinder Singh | Omkara"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Beedi",
+      "artwork": "https://i.ytimg.com/vi/uUPBMV3DAck/hqdefault.jpg",
+      "duration_seconds": 348,
+      "id": "uUPBMV3DAck",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Omkara | Bipasha Basu & Ajay Devgan, Saif Ali Khan, Vivek Oberoi"
+    }
+  ],
+  "name": "Beedi",
+  "slug": "beedi-e573eb18"
+}

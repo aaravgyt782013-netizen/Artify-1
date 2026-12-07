@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "BAHUT HUA SAMMAN",
+      "artwork": "https://i.ytimg.com/vi/-DZvw3f2LvQ/hqdefault.jpg",
+      "duration_seconds": 195,
+      "id": "-DZvw3f2LvQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Song With Lyrics | Mukkabaaz | Rachita Arora & Swaroop Khan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bahut Hua Samman",
+      "artwork": "https://i.ytimg.com/vi/KTQhRBQb84A/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "KTQhRBQb84A",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Song With Lyrics | Mukkabaaz  | Rachita  Arora & Swaroop Khan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bahut Hua Samman",
+      "artwork": "https://i.ytimg.com/vi/gM6ijjdzlxA/hqdefault.jpg",
+      "duration_seconds": 122,
+      "id": "gM6ijjdzlxA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Song | Mukkabaaz  | Rachita  Arora & Swaroop Khan"
+    }
+  ],
+  "name": "Bahut Hua Samman",
+  "slug": "bahut-hua-samman-c30824ad"
+}

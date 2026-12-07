@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "DHOOP",
+      "artwork": "https://i.ytimg.com/vi/BBxu5nHjhek/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "BBxu5nHjhek",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Deepika Padukone & Ranveer Singh | Goliyon Ki Raasleela Ram-leela"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhoop",
+      "artwork": "https://i.ytimg.com/vi/JwTOhoExvh8/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "JwTOhoExvh8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Deepika Padukone & Ranveer Singh"
+    }
+  ],
+  "name": "Dhoop",
+  "slug": "dhoop-364c6f33"
+}

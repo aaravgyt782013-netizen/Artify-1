@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhak Dhak",
+      "artwork": "https://i.ytimg.com/vi/_sLPK3R7r-k/hqdefault.jpg",
+      "duration_seconds": 214,
+      "id": "_sLPK3R7r-k",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Kartik, Sara Ali Khan | Love Aaj Kal | Akasa, Nikhita Gandhi | Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhak Dhak",
+      "artwork": "https://i.ytimg.com/vi/ZTwvjwQV5oY/hqdefault.jpg",
+      "duration_seconds": 1688,
+      "id": "ZTwvjwQV5oY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Ratna Pathak Shah, Dia Mirza, Fatima Sana Shaikh, Sanjana Sanghi"
+    }
+  ],
+  "name": "Dhak Dhak",
+  "slug": "dhak-dhak-2d5ecd34"
+}

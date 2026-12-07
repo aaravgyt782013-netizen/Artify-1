@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Lady Gaga",
+      "artwork": "https://i.ytimg.com/vi/tQHLIRCcfio/hqdefault.jpg",
+      "duration_seconds": 246,
+      "id": "tQHLIRCcfio",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Vanish Into You (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lady Gaga",
+      "artwork": "https://i.ytimg.com/vi/s16Tre5jLEw/hqdefault.jpg",
+      "duration_seconds": 373,
+      "id": "s16Tre5jLEw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Applause (Vevo’s Guess The Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Lady Gaga",
       "artwork": "https://i.ytimg.com/vi/LXuSOkf2M3c/hqdefault.jpg",

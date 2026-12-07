@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Call Me Bae",
+      "artwork": "https://i.ytimg.com/vi/kxiqxAnnuaE/hqdefault.jpg",
+      "duration_seconds": 590,
+      "id": "kxiqxAnnuaE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Jukebox | RUUH, JOH | Ananya Panday, Vir Das, Gurfateh Pirzada, Varun Sood"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Call Me Bae",
+      "artwork": "https://i.ytimg.com/vi/AiDFbH5nW1I/hqdefault.jpg",
+      "duration_seconds": 1704,
+      "id": "AiDFbH5nW1I",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Jukebox | Ananya Panday | Rochak Kohli, Ruuh, Abhijeet Srivastava"
+    }
+  ],
+  "name": "Call Me Bae",
+  "slug": "call-me-bae-bafdbe4e"
+}

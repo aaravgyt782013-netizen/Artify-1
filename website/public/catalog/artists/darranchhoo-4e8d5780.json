@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Darranchhoo",
+      "artwork": "https://i.ytimg.com/vi/wfvOCEbMoAc/hqdefault.jpg",
+      "duration_seconds": 123,
+      "id": "wfvOCEbMoAc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Karan Patel, Ashutosh Rana, Manoj Joshi, Smriti Kalra |Bharat Ratan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "DarranChhoo",
+      "artwork": "https://i.ytimg.com/vi/THFdKAMtFfQ/hqdefault.jpg",
+      "duration_seconds": 931,
+      "id": "THFdKAMtFfQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Karan Patel, Ashutosh Rana, Manoj Joshi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "DarranChhoo",
+      "artwork": "https://i.ytimg.com/vi/9E_6dLoXpm8/hqdefault.jpg",
+      "duration_seconds": 219,
+      "id": "9E_6dLoXpm8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track | Karan Patel | Nakash Aziz | Amjad Nadeem Aamir"
+    }
+  ],
+  "name": "DarranChhoo",
+  "slug": "darranchhoo-4e8d5780"
+}

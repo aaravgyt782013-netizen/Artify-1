@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "BulBula",
+      "artwork": "https://i.ytimg.com/vi/1WCHvVvQfTM/hqdefault.jpg",
+      "duration_seconds": 214,
+      "id": "1WCHvVvQfTM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Meri Nimmo | Anjali Patil | Paroma Dasgupta | Aanand L. Rai"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "BulBula",
+      "artwork": "https://i.ytimg.com/vi/mjcnM-H03mA/hqdefault.jpg",
+      "duration_seconds": 214,
+      "id": "mjcnM-H03mA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Meri Nimmo Movie 2018 | Anjali Patil | Paroma Dasgupta | Aanand L. Rai"
+    }
+  ],
+  "name": "BulBula",
+  "slug": "bulbula-7a8cd9b7"
+}

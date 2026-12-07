@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Harry Hudson",
+      "artwork": "https://i.ytimg.com/vi/0NWS4c2Wgpk/hqdefault.jpg",
+      "duration_seconds": 352,
+      "id": "0NWS4c2Wgpk",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"Can Cowboys Cry\" Footnotes"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Harry Hudson",
+      "artwork": "https://i.ytimg.com/vi/hfHlf5QpSSA/hqdefault.jpg",
+      "duration_seconds": 159,
+      "id": "hfHlf5QpSSA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo Meets: Harry Hudson"
+    }
+  ],
+  "name": "Harry Hudson",
+  "slug": "harry-hudson-4db6c4a3"
+}

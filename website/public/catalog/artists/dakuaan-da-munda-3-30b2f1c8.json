@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dakuaan Da Munda 3",
+      "artwork": "https://i.ytimg.com/vi/z-0s7HZod34/hqdefault.jpg",
+      "duration_seconds": 870,
+      "id": "z-0s7HZod34",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Dev Kharoud | Baani Sandhu"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dakuaan Da Munda 3",
+      "artwork": "https://i.ytimg.com/vi/pLvoGSWhCFc/hqdefault.jpg",
+      "duration_seconds": 166,
+      "id": "pLvoGSWhCFc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Teaser 2 | A Tribute to Sidhu Moosewala | Dev Kharoud & Baani Sandhu"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dakuaan Da Munda 3",
+      "artwork": "https://i.ytimg.com/vi/Usex-jXXMa8/hqdefault.jpg",
+      "duration_seconds": 83,
+      "id": "Usex-jXXMa8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Teaser | Dev Kharoud & Baani Sandhu | Happy Rode | 13th June 2025"
+    }
+  ],
+  "name": "Dakuaan Da Munda 3",
+  "slug": "dakuaan-da-munda-3-30b2f1c8"
+}

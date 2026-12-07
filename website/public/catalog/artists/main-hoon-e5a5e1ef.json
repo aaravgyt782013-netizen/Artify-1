@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Main Hoon",
+      "artwork": "https://i.ytimg.com/vi/8gAvMPWoYb4/hqdefault.jpg",
+      "duration_seconds": 233,
+      "id": "8gAvMPWoYb4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Tiger Shroff | Siddharth Mahadevan | Munna Michael l Tanishk Baagchi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Main Hoon",
+      "artwork": "https://i.ytimg.com/vi/XoKJf2ArzcI/hqdefault.jpg",
+      "duration_seconds": 223,
+      "id": "XoKJf2ArzcI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Video Song | Munna Michael | Tiger Shroff | Siddharth Mahadevan | Tanishk Baagchi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Main Hoon",
+      "artwork": "https://i.ytimg.com/vi/pEqVsg70Krc/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "pEqVsg70Krc",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Tiger Shroff & Nidhhi Agerwal | Munna Michael | Full song with Lyrics"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Main Hoon",
+      "artwork": "https://i.ytimg.com/vi/S4SHvqaJCrk/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "S4SHvqaJCrk",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Munna Michael | Tiger Shroff | Siddharth Mahadevan | Tanishk Baagchi"
+    }
+  ],
+  "name": "Main Hoon",
+  "slug": "main-hoon-e5a5e1ef"
+}

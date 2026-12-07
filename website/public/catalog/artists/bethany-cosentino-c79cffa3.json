@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bethany Cosentino",
+      "artwork": "https://i.ytimg.com/vi/J_cPmin3f8k/hqdefault.jpg",
+      "duration_seconds": 583,
+      "id": "J_cPmin3f8k",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Why I Vote Live: Female Empowerment and Equality"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bethany Cosentino",
+      "artwork": "https://i.ytimg.com/vi/LqNa0aLqAME/hqdefault.jpg",
+      "duration_seconds": 241,
+      "id": "LqNa0aLqAME",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Style Mix Designed by Nordstrom"
+    }
+  ],
+  "name": "Bethany Cosentino",
+  "slug": "bethany-cosentino-c79cffa3"
+}

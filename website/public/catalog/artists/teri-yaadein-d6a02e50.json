@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Teri Yaadein",
+      "artwork": "https://i.ytimg.com/vi/JSLE9U5x05s/hqdefault.jpg",
+      "duration_seconds": 234,
+      "id": "JSLE9U5x05s",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Desi Mix | Stebin Ben & Jasmin Bhasin | Sunny Inder | Kumaar | Zee Music Originals"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Teri Yaadein",
+      "artwork": "https://i.ytimg.com/vi/7qt3XrpfYS8/hqdefault.jpg",
+      "duration_seconds": 281,
+      "id": "7qt3XrpfYS8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Stebin Ben & Jasmin Bhasin | Sunny Inder | Kumaar | Love Songs 2023"
+    }
+  ],
+  "name": "Teri Yaadein",
+  "slug": "teri-yaadein-d6a02e50"
+}

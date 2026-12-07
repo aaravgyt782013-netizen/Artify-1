@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jencarlos",
+      "artwork": "https://i.ytimg.com/vi/1t1F3G-z8TY/hqdefault.jpg",
+      "duration_seconds": 259,
+      "id": "1t1F3G-z8TY",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Baby (Vevo Show & Tell)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jencarlos",
+      "artwork": "https://i.ytimg.com/vi/2jvJlUBobJs/hqdefault.jpg",
+      "duration_seconds": 69,
+      "id": "2jvJlUBobJs",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    }
+  ],
+  "name": "Jencarlos",
+  "slug": "jencarlos-9ff4bb29"
+}

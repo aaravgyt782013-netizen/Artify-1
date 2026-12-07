@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Imagine Dragons",
+      "artwork": "https://i.ytimg.com/vi/KCpCTRZgbXk/hqdefault.jpg",
+      "duration_seconds": 403,
+      "id": "KCpCTRZgbXk",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Into The Night (Vevo Tour Exposed)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Imagine Dragons",
+      "artwork": "https://i.ytimg.com/vi/TJ1RDC0qyd4/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "TJ1RDC0qyd4",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Eyes Closed (Live) | Vevo Extended Play"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Imagine Dragons",
+      "artwork": "https://i.ytimg.com/vi/24VHjdg29cA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "24VHjdg29cA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Don't Forget Me (Live) | Vevo Extended Play"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Imagine Dragons",
+      "artwork": "https://i.ytimg.com/vi/fIWZJiqGl08/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "fIWZJiqGl08",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Nice to Meet You"
+    }
+  ],
+  "name": "Imagine Dragons",
+  "slug": "imagine-dragons-3561608f"
+}

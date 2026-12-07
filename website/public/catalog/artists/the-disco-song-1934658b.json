@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Disco Song",
+      "artwork": "https://i.ytimg.com/vi/5EHUp_jtdn4/hqdefault.jpg",
+      "duration_seconds": 342,
+      "id": "5EHUp_jtdn4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Alia Bhatt, Sidharth, Varun | Vishal- Shekhar | Student Of The Year"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Disco Song",
+      "artwork": "https://i.ytimg.com/vi/zoxN6JVByIM/hqdefault.jpg",
+      "duration_seconds": 339,
+      "id": "zoxN6JVByIM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Alia, Varun, Sidharth | Benny Dayal | Sunidhi Chauhan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Disco Song",
+      "artwork": "https://i.ytimg.com/vi/FeTcYh1spU4/hqdefault.jpg",
+      "duration_seconds": 345,
+      "id": "FeTcYh1spU4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Lyrical | ‬Alia Bhatt, Siddharth M, Varun D | Sunidhi C, Benny D | SOTY"
+    }
+  ],
+  "name": "The Disco Song",
+  "slug": "the-disco-song-1934658b"
+}

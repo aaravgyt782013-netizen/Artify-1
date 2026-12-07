@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Thumkeshwari",
+      "artwork": "https://i.ytimg.com/vi/HtWjuucd5GY/hqdefault.jpg",
+      "duration_seconds": 178,
+      "id": "HtWjuucd5GY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Bhediya | Varun D, Kriti S, Shraddha K | Sachin-Jigar,Rashmeet,Ash,Amitabh"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Thumkeshwari",
+      "artwork": "https://i.ytimg.com/vi/Flp1cdip6Po/hqdefault.jpg",
+      "duration_seconds": 154,
+      "id": "Flp1cdip6Po",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Making | Bhediya | Varun Dhawan , Kriti Sanon, Shraddha Kapoor |Sachin-Jigar,AmitabhB"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Thumkeshwari",
+      "artwork": "https://i.ytimg.com/vi/UKA31XLzsNA/hqdefault.jpg",
+      "duration_seconds": 192,
+      "id": "UKA31XLzsNA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Bhediya | Varun Dhawan, Kriti S, Shraddha K | Sachin-Jigar,Rashmeet, Ash K, Amitabh B"
+    }
+  ],
+  "name": "Thumkeshwari",
+  "slug": "thumkeshwari-b78c9cb8"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chamak Challo Chel Chabeli",
+      "artwork": "https://i.ytimg.com/vi/FhJXFbvUdMo/hqdefault.jpg",
+      "duration_seconds": 261,
+      "id": "FhJXFbvUdMo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Akshay, Sonakshi | Kumar S, Shreya | Rowdy Rathore"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chamak Challo Chel Chabeli",
+      "artwork": "https://i.ytimg.com/vi/IroP2fpKxmg/hqdefault.jpg",
+      "duration_seconds": 309,
+      "id": "IroP2fpKxmg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Akshay Kumar, Sonakshi Sinha | Rowdy Rathore"
+    }
+  ],
+  "name": "Chamak Challo Chel Chabeli",
+  "slug": "chamak-challo-chel-chabeli-35e0ed78"
+}

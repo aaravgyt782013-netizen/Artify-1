@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rita Ora",
+      "artwork": "https://i.ytimg.com/vi/gdrTTWFknc0/hqdefault.jpg",
+      "duration_seconds": 307,
+      "id": "gdrTTWFknc0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Body On Me (Vevo Show & Tell)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rita Ora",
+      "artwork": "https://i.ytimg.com/vi/iA6otcMVoIo/hqdefault.jpg",
+      "duration_seconds": 320,
+      "id": "iA6otcMVoIo",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "I Will Never Let You Down (Vevo’s Guess The Video)"
+    }
+  ],
+  "name": "Rita Ora",
+  "slug": "rita-ora-1b06c058"
+}

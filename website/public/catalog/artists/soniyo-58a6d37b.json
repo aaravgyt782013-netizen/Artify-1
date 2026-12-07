@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Soniyo",
+      "artwork": "https://i.ytimg.com/vi/FDKCRr3dXeQ/hqdefault.jpg",
+      "duration_seconds": 332,
+      "id": "FDKCRr3dXeQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Audio | Sonu Nigam, Shreya Ghoshal | Raaz – The Mystery Continues"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Soniyo",
+      "artwork": "https://i.ytimg.com/vi/scn0s3MW0Ac/hqdefault.jpg",
+      "duration_seconds": 333,
+      "id": "scn0s3MW0Ac",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Raaz 2 | Kangana Ranaut | Adhyayan Suman | Sonu Nigam | Shreya Ghoshal"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Soniyo",
+      "artwork": "https://i.ytimg.com/vi/N57zVA-cRUM/hqdefault.jpg",
+      "duration_seconds": 330,
+      "id": "N57zVA-cRUM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Raaz 2 | Kangana Ranaut, Emraan H | Shreya Ghoshal,  Sonu Nigam | Kumaar | 4K"
+    }
+  ],
+  "name": "Soniyo",
+  "slug": "soniyo-58a6d37b"
+}

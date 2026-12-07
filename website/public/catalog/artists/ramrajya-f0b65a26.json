@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ramrajya",
+      "artwork": "https://i.ytimg.com/vi/MEc3iRwv5wI/hqdefault.jpg",
+      "duration_seconds": 1172,
+      "id": "MEc3iRwv5wI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Shobhita R, Amanpreet S, Rashi R, Mukhtar K, Mushtaq K | Asif Chandwani"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ramrajya",
+      "artwork": "https://i.ytimg.com/vi/i44t9ulIflM/hqdefault.jpg",
+      "duration_seconds": 348,
+      "id": "i44t9ulIflM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track | Rashi R, Shashwat P, Amanpreet S, Govind N | Kailash Kher | Asif Chandwani"
+    }
+  ],
+  "name": "Ramrajya",
+  "slug": "ramrajya-f0b65a26"
+}

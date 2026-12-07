@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishq Bulaava",
+      "artwork": "https://i.ytimg.com/vi/ttUC_0QU2-M/hqdefault.jpg",
+      "duration_seconds": 306,
+      "id": "ttUC_0QU2-M",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Parineeti & Sidharth | Sanam Puri, Shipra G | Hasee Toh Phasee"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishq Bulaava",
+      "artwork": "https://i.ytimg.com/vi/X34DrDohjYg/hqdefault.jpg",
+      "duration_seconds": 160,
+      "id": "X34DrDohjYg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Violin Version | Vishal-Shekhar | Kumaar | Hasee Toh Phasee"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishq Bulaava",
+      "artwork": "https://i.ytimg.com/vi/PcThvRYtpgQ/hqdefault.jpg",
+      "duration_seconds": 249,
+      "id": "PcThvRYtpgQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Parineeti C | Sidharth M | Hasee Toh Phasee | Hindi Romantic Song"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishq Bulaava",
+      "artwork": "https://i.ytimg.com/vi/Oo5tqEWm-jM/hqdefault.jpg",
+      "duration_seconds": 308,
+      "id": "Oo5tqEWm-jM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Song | Hasee Toh Phasee | Sidharth, Parineeti | Vishal, Shekhar | Love Songs"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishq Bulaava",
+      "artwork": "https://i.ytimg.com/vi/bGA-k_tzcmM/hqdefault.jpg",
+      "duration_seconds": 247,
+      "id": "bGA-k_tzcmM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Hasee Toh Phasee| Parineeti Chopra, Sidharth Malhotra | Sanam Puri, Shipra Goyal | 4K"
+    }
+  ],
+  "name": "Ishq Bulaava",
+  "slug": "ishq-bulaava-f7be2d15"
+}

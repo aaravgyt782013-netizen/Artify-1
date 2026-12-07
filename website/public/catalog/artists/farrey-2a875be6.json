@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Farrey",
+      "artwork": "https://i.ytimg.com/vi/j22iBIXXZn0/hqdefault.jpg",
+      "duration_seconds": 712,
+      "id": "j22iBIXXZn0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Alizeh, Prasanna Bisht, Sahil Mehta, Zeyn Shaw | Sachin-Jigar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Farrey",
+      "artwork": "https://i.ytimg.com/vi/I9XuRYJTue8/hqdefault.jpg",
+      "duration_seconds": 193,
+      "id": "I9XuRYJTue8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track | Alizeh, Prasanna, Sahil, Zeyn | MC Stan, Sachin-Jigar, Maanuni, Abhishek D"
+    }
+  ],
+  "name": "Farrey",
+  "slug": "farrey-2a875be6"
+}

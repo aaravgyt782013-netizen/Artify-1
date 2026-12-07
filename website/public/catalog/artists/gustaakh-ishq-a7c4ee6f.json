@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Gustaakh Ishq",
+      "artwork": "https://i.ytimg.com/vi/5uP5asW2NkY/hqdefault.jpg",
+      "duration_seconds": 1498,
+      "id": "5uP5asW2NkY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Naseeruddin Shah, Vijay Varma, Fatima S | Vishal Bhardwaj | Gulzar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Gustaakh Ishq",
+      "artwork": "https://i.ytimg.com/vi/_IKrJZpkLgk/hqdefault.jpg",
+      "duration_seconds": 154,
+      "id": "_IKrJZpkLgk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Naseeruddin Shah, Vijay Varma, Fatima Sana Shaikh, Sharib Hashmi"
+    }
+  ],
+  "name": "Gustaakh Ishq",
+  "slug": "gustaakh-ishq-a7c4ee6f"
+}

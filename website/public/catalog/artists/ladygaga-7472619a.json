@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@LadyGaga",
+      "artwork": "https://i.ytimg.com/vi/3c6DpjANC8U/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "3c6DpjANC8U",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Killah (Saturday Night Live)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@LadyGaga",
+      "artwork": "https://i.ytimg.com/vi/eccb-9JKawY/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "eccb-9JKawY",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Disease (The Antidote Live)"
+    }
+  ],
+  "name": "@LadyGaga",
+  "slug": "ladygaga-7472619a"
+}

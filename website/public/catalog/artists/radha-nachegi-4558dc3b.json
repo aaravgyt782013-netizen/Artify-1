@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Radha Nachegi",
+      "artwork": "https://i.ytimg.com/vi/5pbeCA0nBxA/hqdefault.jpg",
+      "duration_seconds": 325,
+      "id": "5pbeCA0nBxA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Tevar | Sonakshi Sinha | Manoj Bajpayee | Janmastami Dance Song"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Radha Nachegi",
+      "artwork": "https://i.ytimg.com/vi/8Zrcf1iDN94/hqdefault.jpg",
+      "duration_seconds": 388,
+      "id": "8Zrcf1iDN94",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Sonakshi Sinha | Tevar | Ritu Pathak, Shabab, Danish | Sajid-Wajid"
+    }
+  ],
+  "name": "Radha Nachegi",
+  "slug": "radha-nachegi-4558dc3b"
+}

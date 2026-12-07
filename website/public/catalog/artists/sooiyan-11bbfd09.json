@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sooiyan",
+      "artwork": "https://i.ytimg.com/vi/SvrgEAGIZbs/hqdefault.jpg",
+      "duration_seconds": 252,
+      "id": "SvrgEAGIZbs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Arijit Singh | Aditi Rao Hydari & Amit Sadh | Chinmayi Sripada | Guddu Rangeela  | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sooiyan",
+      "artwork": "https://i.ytimg.com/vi/FQus_OnP1s4/hqdefault.jpg",
+      "duration_seconds": 223,
+      "id": "FQus_OnP1s4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Arijit Singh | Aditi Rao Hydari & Amit Sadh | Chinmayi Sripada | Guddu Rangeela  | Lyrical"
+    }
+  ],
+  "name": "Sooiyan",
+  "slug": "sooiyan-11bbfd09"
+}

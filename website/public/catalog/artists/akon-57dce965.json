@@ -4,6 +4,15 @@
     {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Akon",
+      "artwork": "https://i.ytimg.com/vi/_Ftzw6jrlvw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "_Ftzw6jrlvw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Story Behind \"Smack That\""
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Akon",
       "artwork": "https://i.ytimg.com/vi/6EEW-9NDM5k/hqdefault.jpg",
       "duration_seconds": 264,
       "id": "6EEW-9NDM5k",

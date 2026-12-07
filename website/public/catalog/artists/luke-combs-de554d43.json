@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Luke Combs",
+      "artwork": "https://i.ytimg.com/vi/x10Eo-yoLTA/hqdefault.jpg",
+      "duration_seconds": 199,
+      "id": "x10Eo-yoLTA",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Be By You (Official Lyric Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Luke Combs",
+      "artwork": "https://i.ytimg.com/vi/RRRPTdrFUII/hqdefault.jpg",
+      "duration_seconds": 69,
+      "id": "RRRPTdrFUII",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 With"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Luke Combs",
       "artwork": "https://i.ytimg.com/vi/mj4efhy6n0o/hqdefault.jpg",

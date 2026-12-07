@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lucky Ali",
+      "artwork": "https://i.ytimg.com/vi/_KOVzFV2QjM/hqdefault.jpg",
+      "duration_seconds": 240,
+      "id": "_KOVzFV2QjM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Dekha Hai Aise Bhi | Official Lyrical Video | Sifar | Best of 90s Hit Hindi Songs"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lucky Ali",
+      "artwork": "https://i.ytimg.com/vi/zbERgmxjonQ/hqdefault.jpg",
+      "duration_seconds": 279,
+      "id": "zbERgmxjonQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Tere Mere Saath | Lyrical Video | 2000s Hit Hindi Song | Akki | Amol | Mohammed"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lucky Ali",
+      "artwork": "https://i.ytimg.com/vi/J5ldfSViFuI/hqdefault.jpg",
+      "duration_seconds": 191,
+      "id": "J5ldfSViFuI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "O Sanam (DJ NYK Lofi Remix)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lucky Ali",
+      "artwork": "https://i.ytimg.com/vi/Ys-VTcB1Qjg/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "Ys-VTcB1Qjg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "O Sanam forever in our hearts ❤️ #osanam #luckyali"
+    }
+  ],
+  "name": "Lucky Ali",
+  "slug": "lucky-ali-b6fc5a6c"
+}

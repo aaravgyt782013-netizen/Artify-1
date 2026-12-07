@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aashiq Hoon",
+      "artwork": "https://i.ytimg.com/vi/6IztnxftPIs/hqdefault.jpg",
+      "duration_seconds": 200,
+      "id": "6IztnxftPIs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Mohsin & Aneri | Raj Barman, Raees & Zain-Sam, Vikki N | Zee Music Originals"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aashiq Hoon",
+      "artwork": "https://i.ytimg.com/vi/uKL8IWJ5Yyo/hqdefault.jpg",
+      "duration_seconds": 254,
+      "id": "uKL8IWJ5Yyo",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Mohsin Khan, Aneri Vajani | Raj Barman, Raees & Zain-Sam, Vikki N| Zee Music Originals"
+    }
+  ],
+  "name": "Aashiq Hoon",
+  "slug": "aashiq-hoon-7b3b2550"
+}

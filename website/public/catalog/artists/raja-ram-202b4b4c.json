@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Raja Ram",
+      "artwork": "https://i.ytimg.com/vi/7DnVIXkqYbg/hqdefault.jpg",
+      "duration_seconds": 224,
+      "id": "7DnVIXkqYbg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | The Sabarmati Report | Vikrant Massey, Raashii, Ridhi | Kavita K, Suresh W"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Raja Ram",
+      "artwork": "https://i.ytimg.com/vi/FgmLUicgark/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "FgmLUicgark",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "The Sabarmati Report | Kavita Krishnamurthy & Suresh Wadkar | Ram Bhajan | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Raja Ram",
+      "artwork": "https://i.ytimg.com/vi/FHIIT9RGIq0/hqdefault.jpg",
+      "duration_seconds": 128,
+      "id": "FHIIT9RGIq0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "The Sabarmati Report | Vikrant Massey, Raashii K, Ridhi D | Kavita K, Suresh W, Kartik K"
+    }
+  ],
+  "name": "Raja Ram",
+  "slug": "raja-ram-202b4b4c"
+}

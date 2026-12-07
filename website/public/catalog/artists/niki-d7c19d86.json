@@ -4,6 +4,15 @@
     {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "NIKI",
+      "artwork": "https://i.ytimg.com/vi/fV73_lFLZyY/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "fV73_lFLZyY",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Tsunami | Live From Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "NIKI",
       "artwork": "https://i.ytimg.com/vi/BBpIV9A1PXc/hqdefault.jpg",
       "duration_seconds": 284,
       "id": "BBpIV9A1PXc",

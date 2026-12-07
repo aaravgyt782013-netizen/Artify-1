@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Charli xcx",
+      "artwork": "https://i.ytimg.com/vi/7rS67XFvUOI/hqdefault.jpg",
+      "duration_seconds": 185,
+      "id": "7rS67XFvUOI",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Official"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Charli XCX",
+      "artwork": "https://i.ytimg.com/vi/2TY-jHHBgko/hqdefault.jpg",
+      "duration_seconds": 125,
+      "id": "2TY-jHHBgko",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"Boys\" Footnotes"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Charli XCX",
+      "artwork": "https://i.ytimg.com/vi/hJEa3XTe4l0/hqdefault.jpg",
+      "duration_seconds": 376,
+      "id": "hJEa3XTe4l0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "New Shapes with Charli XCX and Lizzy Plapinger"
+    }
+  ],
+  "name": "Charli XCX",
+  "slug": "charli-xcx-c64bfeb8"
+}

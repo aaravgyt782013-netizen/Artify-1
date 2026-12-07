@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sawarne Lage",
+      "artwork": "https://i.ytimg.com/vi/vhvKVlcj6pI/hqdefault.jpg",
+      "duration_seconds": 98,
+      "id": "vhvKVlcj6pI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical | Mitron | Jubin Nautiyal | Tanishk Bagchi | Jackky Bhagnani | Kritika Kamra"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sawarne Lage",
+      "artwork": "https://i.ytimg.com/vi/uvgL1Lc3YXY/hqdefault.jpg",
+      "duration_seconds": 116,
+      "id": "uvgL1Lc3YXY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Remix | Sonali B | Mitron | The Dance Project"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sawarne Lage",
+      "artwork": "https://i.ytimg.com/vi/JVJcA7xCPuU/hqdefault.jpg",
+      "duration_seconds": 171,
+      "id": "JVJcA7xCPuU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Remix By DJ NYK | Mitron | Jackky Bhagnani | Kritika Kamra | Jubin Nautiyal"
+    }
+  ],
+  "name": "Sawarne Lage",
+  "slug": "sawarne-lage-4431cb68"
+}

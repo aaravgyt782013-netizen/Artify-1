@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yaariyaan",
+      "artwork": "https://i.ytimg.com/vi/_s34am0K5Ag/hqdefault.jpg",
+      "duration_seconds": 135,
+      "id": "_s34am0K5Ag",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Cocktail | Deepika Padukone, Saif Ali Khan, Diana Penty | Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yaariyaan",
+      "artwork": "https://i.ytimg.com/vi/ZonboD6N85o/hqdefault.jpg",
+      "duration_seconds": 366,
+      "id": "ZonboD6N85o",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Cocktail | Saif Ai Khan, Deepika P & Diana Penty | Mohan K, Shilpa Rao"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yaariyaan",
+      "artwork": "https://i.ytimg.com/vi/1bQyoVB9YAo/hqdefault.jpg",
+      "duration_seconds": 300,
+      "id": "1bQyoVB9YAo",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Match Of Life | Yash Mehta, Amit Mishra | Siddharth Sanjay | Shweta Tayal, Ravi Chopra"
+    }
+  ],
+  "name": "Yaariyaan",
+  "slug": "yaariyaan-4b07654e"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Albin Lee Meldau",
+      "artwork": "https://i.ytimg.com/vi/NiwWRgyccB0/hqdefault.jpg",
+      "duration_seconds": 271,
+      "id": "NiwWRgyccB0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "“I Need Your Love” Live Performance & Meaning | Vevo"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Albin Lee Meldau",
+      "artwork": "https://i.ytimg.com/vi/Os7b4bqKbbg/hqdefault.jpg",
+      "duration_seconds": 173,
+      "id": "Os7b4bqKbbg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo Meets: Albin Lee Meldau"
+    }
+  ],
+  "name": "Albin Lee Meldau",
+  "slug": "albin-lee-meldau-d34b5aca"
+}

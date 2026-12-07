@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tumhi Ho Bandhu",
+      "artwork": "https://i.ytimg.com/vi/fyno2GRGgVg/hqdefault.jpg",
+      "duration_seconds": 286,
+      "id": "fyno2GRGgVg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Saif Ai Khan, Deepika Padukone, Diana | Pritam | Cocktail"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tumhi Ho Bandhu",
+      "artwork": "https://i.ytimg.com/vi/K7aKsjuwoo8/hqdefault.jpg",
+      "duration_seconds": 283,
+      "id": "K7aKsjuwoo8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Saif Ai Khan, Deepika, Diana | Cocktail"
+    }
+  ],
+  "name": "Tumhi Ho Bandhu",
+  "slug": "tumhi-ho-bandhu-82db96e4"
+}

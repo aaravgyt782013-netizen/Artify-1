@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@alessiacara",
+      "artwork": "https://i.ytimg.com/vi/2l1kTt2ouis/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "2l1kTt2ouis",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Making of '(Isn't It) Obvious' (Vevo Footnotes)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@alessiacara",
+      "artwork": "https://i.ytimg.com/vi/DDp9B55TkN0/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "DDp9B55TkN0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "(Isn't It) Obvious"
+    }
+  ],
+  "name": "@alessiacara",
+  "slug": "alessiacara-0b466080"
+}

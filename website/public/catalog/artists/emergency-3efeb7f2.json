@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Emergency",
+      "artwork": "https://i.ytimg.com/vi/AeiJSGcYdZE/hqdefault.jpg",
+      "duration_seconds": 110,
+      "id": "AeiJSGcYdZE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer 2 | Kangana Ranaut, Anupam K, Shreyas T, Milind S | In Cinemas 17th JAN"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Emergency",
+      "artwork": "https://i.ytimg.com/vi/BhPgBdcXBVs/hqdefault.jpg",
+      "duration_seconds": 1132,
+      "id": "BhPgBdcXBVs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Kangana Ranaut, Anupam Kher, Shreyas Talpade | GV Prakash, Arko, Manoj M"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Emergency",
+      "artwork": "https://i.ytimg.com/vi/UZwHMnFv1l0/hqdefault.jpg",
+      "duration_seconds": 174,
+      "id": "UZwHMnFv1l0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Kangana Ranaut, Anupam K, Shreyas T, Milind S | In Cinemas 17th Jan"
+    }
+  ],
+  "name": "Emergency",
+  "slug": "emergency-3efeb7f2"
+}

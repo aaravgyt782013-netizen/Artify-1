@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishq Hai",
+      "artwork": "https://i.ytimg.com/vi/_5kMAXrlDjE/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "_5kMAXrlDjE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Samarth Jurel & Pari Prajapati | Abhay Jodhpurkar | Akshay Punse"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishq Hai",
+      "artwork": "https://i.ytimg.com/vi/wAVxher2460/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "wAVxher2460",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Shay | Kaushal Kishore"
+    }
+  ],
+  "name": "Ishq Hai",
+  "slug": "ishq-hai-0411bb55"
+}

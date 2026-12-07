@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shubhaarambh",
+      "artwork": "https://i.ytimg.com/vi/KyPkcnsVDJ0/hqdefault.jpg",
+      "duration_seconds": 236,
+      "id": "KyPkcnsVDJ0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Sushant Singh Rajput, Rajkummar Rao | Amit Trivedi | Kai Po Che!"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shubhaarambh",
+      "artwork": "https://i.ytimg.com/vi/22MO_iJIQoM/hqdefault.jpg",
+      "duration_seconds": 235,
+      "id": "22MO_iJIQoM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Navratri Song | Sushant Singh Rajput, Rajkummar R, Amit S | Amit T"
+    }
+  ],
+  "name": "Shubhaarambh",
+  "slug": "shubhaarambh-6cf639b2"
+}

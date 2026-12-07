@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "A. R. Rahman",
+      "artwork": "https://i.ytimg.com/vi/0SG3Mk2LGzM/hqdefault.jpg",
+      "duration_seconds": 345,
+      "id": "0SG3Mk2LGzM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Dheeme Dheeme | Audio Lyrical | Karisma Kapoor | Zubeidaa | Kavita Krishnamurthy"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "A. R. Rahman",
+      "artwork": "https://i.ytimg.com/vi/z4RvWbJlbPU/hqdefault.jpg",
+      "duration_seconds": 399,
+      "id": "z4RvWbJlbPU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Khwaja Mere Khwaja | 4K Music Video | Jodhaa Akbar | Hrithik Roshan | Aishwarya Rai"
+    }
+  ],
+  "name": "A. R. Rahman",
+  "slug": "a-r-rahman-220c7778"
+}

@@ -4,6 +4,15 @@
     {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Céline Dion",
+      "artwork": "https://i.ytimg.com/vi/voFLffwXgFU/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "voFLffwXgFU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Making of 'My Heart Will Go On' | Vevo Footnotes"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Céline Dion",
       "artwork": "https://i.ytimg.com/vi/HLeYvefzUFA/hqdefault.jpg",
       "duration_seconds": 329,
       "id": "HLeYvefzUFA",

@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mushkil Hai Apna Meil Priye",
+      "artwork": "https://i.ytimg.com/vi/ed4etcL_gI8/hqdefault.jpg",
+      "duration_seconds": 274,
+      "id": "ed4etcL_gI8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Song with Lyrics | Mukkabaaz | Anurag Kashyap"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mushkil Hai Apna Meil Priye",
+      "artwork": "https://i.ytimg.com/vi/oPx6OSYAp78/hqdefault.jpg",
+      "duration_seconds": 340,
+      "id": "oPx6OSYAp78",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Song | Rachita Arora | Mukkabaaz"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mushkil Hai Apna Meil Priye",
+      "artwork": "https://i.ytimg.com/vi/zpxckN0zbK8/hqdefault.jpg",
+      "duration_seconds": 167,
+      "id": "zpxckN0zbK8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Song | Mukkabaaz | Vineet, Zoya & Nawazuddin | Anurag Kashyap"
+    }
+  ],
+  "name": "Mushkil Hai Apna Meil Priye",
+  "slug": "mushkil-hai-apna-meil-priye-eaaa87e6"
+}

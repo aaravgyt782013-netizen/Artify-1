@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Raaton Ke Nazaare",
+      "artwork": "https://i.ytimg.com/vi/EvV3kFAORds/hqdefault.jpg",
+      "duration_seconds": 220,
+      "id": "EvV3kFAORds",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Madgaon Express | Nora, Divyenndu, Pratik, Avinash| Benny D, Shaarib T | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Raaton Ke Nazaare",
+      "artwork": "https://i.ytimg.com/vi/OAj7JEJlU3I/hqdefault.jpg",
+      "duration_seconds": 174,
+      "id": "OAj7JEJlU3I",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Madgaon Express | Nora F, Divyenndu, Pratik G, Avinash T| Benny D, Shaarib Toshi"
+    }
+  ],
+  "name": "Raaton Ke Nazaare",
+  "slug": "raaton-ke-nazaare-ad96b67c"
+}

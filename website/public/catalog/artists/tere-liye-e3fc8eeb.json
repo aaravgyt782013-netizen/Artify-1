@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tere Liye",
+      "artwork": "https://i.ytimg.com/vi/EODJ9in605E/hqdefault.jpg",
+      "duration_seconds": 338,
+      "id": "EODJ9in605E",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Song | Arjun Kapoor | Parineeti Chopra | Namaste England"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tere Liye",
+      "artwork": "https://i.ytimg.com/vi/H8kYPrKSuNI/hqdefault.jpg",
+      "duration_seconds": 147,
+      "id": "H8kYPrKSuNI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Remix By DJ Kiran Kamath | Namaste England | Arjun & Parineeti | Akanksha"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tere Liye",
+      "artwork": "https://i.ytimg.com/vi/JthilAJjjW8/hqdefault.jpg",
+      "duration_seconds": 182,
+      "id": "JthilAJjjW8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Namaste England | Arjun Kapoor | Parineeti Chopra | Akanksha Bhandari"
+    }
+  ],
+  "name": "Tere Liye",
+  "slug": "tere-liye-e3fc8eeb"
+}

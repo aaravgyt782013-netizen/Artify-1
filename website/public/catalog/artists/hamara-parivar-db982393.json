@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hamara Parivar",
+      "artwork": "https://i.ytimg.com/vi/q96Psnlzbg4/hqdefault.jpg",
+      "duration_seconds": 90,
+      "id": "q96Psnlzbg4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Aapke Sujhaav Ka Intezaar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hamara Parivar",
+      "artwork": "https://i.ytimg.com/vi/91ilk9kHEvc/hqdefault.jpg",
+      "duration_seconds": 90,
+      "id": "91ilk9kHEvc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Zee TV Ka Naya Daur!"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hamara Parivar",
+      "artwork": "https://i.ytimg.com/vi/nHMWX7QDGFY/hqdefault.jpg",
+      "duration_seconds": 90,
+      "id": "nHMWX7QDGFY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Miliye Poore Parivar Se"
+    }
+  ],
+  "name": "Hamara Parivar",
+  "slug": "hamara-parivar-db982393"
+}

@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Dove Cameron",
+      "artwork": "https://i.ytimg.com/vi/mGIwwEFtlTM/hqdefault.jpg",
+      "duration_seconds": 175,
+      "id": "mGIwwEFtlTM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "hands of man (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Dove Cameron",
+      "artwork": "https://i.ytimg.com/vi/uBsxPdCQVak/hqdefault.jpg",
+      "duration_seconds": 189,
+      "id": "uBsxPdCQVak",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "do the math (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Dove Cameron",
       "artwork": "https://i.ytimg.com/vi/Mhg6-cHqacY/hqdefault.jpg",

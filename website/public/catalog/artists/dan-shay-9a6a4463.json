@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dan + Shay",
+      "artwork": "https://i.ytimg.com/vi/vIkoR3poMTM/hqdefault.jpg",
+      "duration_seconds": 191,
+      "id": "vIkoR3poMTM",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"Tequila\" Live Performance | Vevo"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dan + Shay",
+      "artwork": "https://i.ytimg.com/vi/D6jTlHUlPEM/hqdefault.jpg",
+      "duration_seconds": 131,
+      "id": "D6jTlHUlPEM",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 With"
+    }
+  ],
+  "name": "Dan + Shay",
+  "slug": "dan-shay-9a6a4463"
+}

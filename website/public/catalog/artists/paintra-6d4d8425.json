@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Paintra",
+      "artwork": "https://i.ytimg.com/vi/-w9AvmknDkA/hqdefault.jpg",
+      "duration_seconds": 236,
+      "id": "-w9AvmknDkA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Divine | Nucleya | Vineet Kumar Singh | Mukkabaaz"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Paintra",
+      "artwork": "https://i.ytimg.com/vi/g5CYpAzSLoE/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "g5CYpAzSLoE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song with Dialogues | Nucleya | DIVINE | Mukkabaaz"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Paintra",
+      "artwork": "https://i.ytimg.com/vi/QFwjCYPQOSQ/hqdefault.jpg",
+      "duration_seconds": 128,
+      "id": "QFwjCYPQOSQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Song With Lyrics | Nucleya | Divine | Mukkabaaz"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Paintra",
+      "artwork": "https://i.ytimg.com/vi/_6Dda6gacFA/hqdefault.jpg",
+      "duration_seconds": 184,
+      "id": "_6Dda6gacFA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Song | Nucleya & Divine | Anurag Kashyap | Mukkabaaz"
+    }
+  ],
+  "name": "Paintra",
+  "slug": "paintra-6d4d8425"
+}

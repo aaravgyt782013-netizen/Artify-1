@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kudi Haryane Val Di",
+      "artwork": "https://i.ytimg.com/vi/rSByr1qRWwA/hqdefault.jpg",
+      "duration_seconds": 85,
+      "id": "rSByr1qRWwA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track | Ammy Virk & Sonam Bajwa | Komal Chaudhary, V Rakx, Happy Raikoti"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kudi Haryane Val Di",
+      "artwork": "https://i.ytimg.com/vi/pn6wn485bVY/hqdefault.jpg",
+      "duration_seconds": 930,
+      "id": "pn6wn485bVY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Ammy Virk & Sonam Bajwa | V Rakx, Avvy Sra, Gulshan Sharma"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kudi Haryane Val Di",
+      "artwork": "https://i.ytimg.com/vi/_o3SpnPMBQ4/hqdefault.jpg",
+      "duration_seconds": 116,
+      "id": "_o3SpnPMBQ4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track (Making) | Ammy Virk, Sonam Bajwa | Komal C, V Rakx, Happy R"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kudi Haryane Val Di",
+      "artwork": "https://i.ytimg.com/vi/4eLI7f9-7vo/hqdefault.jpg",
+      "duration_seconds": 177,
+      "id": "4eLI7f9-7vo",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track | Ammy Virk, Sonam Bajwa | Komal Chaudhary, V Rakx, Happy Raikoti"
+    }
+  ],
+  "name": "Kudi Haryane Val Di",
+  "slug": "kudi-haryane-val-di-e8bc52b4"
+}

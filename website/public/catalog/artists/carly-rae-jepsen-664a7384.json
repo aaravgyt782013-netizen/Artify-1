@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Carly Rae Jepsen",
+      "artwork": "https://i.ytimg.com/vi/6fjDoWKGFMw/hqdefault.jpg",
+      "duration_seconds": 315,
+      "id": "6fjDoWKGFMw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo GO Shows: Run Away With Me"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Carly Rae Jepsen",
+      "artwork": "https://i.ytimg.com/vi/lkSaWp89UkI/hqdefault.jpg",
+      "duration_seconds": 70,
+      "id": "lkSaWp89UkI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    }
+  ],
+  "name": "Carly Rae Jepsen",
+  "slug": "carly-rae-jepsen-664a7384"
+}

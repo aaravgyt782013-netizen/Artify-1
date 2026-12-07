@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jem and the Holograms",
+      "artwork": "https://i.ytimg.com/vi/C4SuAik26qE/hqdefault.jpg",
+      "duration_seconds": 69,
+      "id": "C4SuAik26qE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jem and the Holograms",
+      "artwork": "https://i.ytimg.com/vi/zv8kb4EtZU8/hqdefault.jpg",
+      "duration_seconds": 148,
+      "id": "zv8kb4EtZU8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Outrageous Styles of Jem and the Holograms"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jem and the Holograms",
+      "artwork": "https://i.ytimg.com/vi/qOKB6-QBdj0/hqdefault.jpg",
+      "duration_seconds": 233,
+      "id": "qOKB6-QBdj0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Introducing Jem and the Holograms"
+    }
+  ],
+  "name": "Jem and the Holograms",
+  "slug": "jem-and-the-holograms-7280fee7"
+}

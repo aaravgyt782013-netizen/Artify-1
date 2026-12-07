@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@Shaboozey",
+      "artwork": "https://i.ytimg.com/vi/rgvAzTNznlo/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "rgvAzTNznlo",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo Origin Stories | Pop Video Weekly"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@Shaboozey",
+      "artwork": "https://i.ytimg.com/vi/ZitT_ISbHYA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "ZitT_ISbHYA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo Origin Stories (Short Film)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@Shaboozey",
+      "artwork": "https://i.ytimg.com/vi/DKyXmMCFtso/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "DKyXmMCFtso",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo Origin Stories - Trailer"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@Shaboozey",
+      "artwork": "https://i.ytimg.com/vi/gJaO0PpKbpY/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "gJaO0PpKbpY",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Highway | Live From Vevo Studios"
+    }
+  ],
+  "name": "@Shaboozey",
+  "slug": "shaboozey-418054f2"
+}

@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "1920 Horrors of the Heart",
+      "artwork": "https://i.ytimg.com/vi/k9qmWZglh4o/hqdefault.jpg",
+      "duration_seconds": 110,
+      "id": "k9qmWZglh4o",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Promo 4 | Avika Gor, Mahesh B, Anand P, Vikram B, Krishna B"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "1920 Horrors of the Heart",
+      "artwork": "https://i.ytimg.com/vi/cLthAiz_PnQ/hqdefault.jpg",
+      "duration_seconds": 159,
+      "id": "cLthAiz_PnQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Mahesh B, Anand P, Vikram B, Avika G, Krishna B"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "1920 Horrors of the Heart",
+      "artwork": "https://i.ytimg.com/vi/ap7wcYHuFAI/hqdefault.jpg",
+      "duration_seconds": 72,
+      "id": "ap7wcYHuFAI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Teaser | Mahesh Bhatt, Vikram Bhatt | Avika Gor | Krishna Bhatt"
+    }
+  ],
+  "name": "1920 Horrors of the Heart",
+  "slug": "1920-horrors-of-the-heart-da75a710"
+}

@@ -2,6 +2,51 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Future",
+      "artwork": "https://i.ytimg.com/vi/owxHUouEIBU/hqdefault.jpg",
+      "duration_seconds": 151,
+      "id": "owxHUouEIBU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "California Girls (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Future",
+      "artwork": "https://i.ytimg.com/vi/xAaM3Y8btfA/hqdefault.jpg",
+      "duration_seconds": 122,
+      "id": "xAaM3Y8btfA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "A.K.A. Future"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Future",
+      "artwork": "https://i.ytimg.com/vi/5kluvTwf83g/hqdefault.jpg",
+      "duration_seconds": 253,
+      "id": "5kluvTwf83g",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Move That Dope (Vevo’s Guess The Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Future",
+      "artwork": "https://i.ytimg.com/vi/YThWkZzQfxI/hqdefault.jpg",
+      "duration_seconds": 177,
+      "id": "YThWkZzQfxI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo News Interview"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Future",
+      "artwork": "https://i.ytimg.com/vi/SBsDgkHs8ro/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "SBsDgkHs8ro",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "TOO FAST"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Future, Metro Boomin, Kendrick Lamar",
       "artwork": "https://i.ytimg.com/vi/N9bKBAA22Go/hqdefault.jpg",

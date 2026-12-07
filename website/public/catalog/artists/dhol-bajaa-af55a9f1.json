@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhol Bajaa",
+      "artwork": "https://i.ytimg.com/vi/c_UMeW3vKh0/hqdefault.jpg",
+      "duration_seconds": 247,
+      "id": "c_UMeW3vKh0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Darshan Raval, Prakriti Giri | Warina Hussain | Navratri Dance Song"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhol Bajaa",
+      "artwork": "https://i.ytimg.com/vi/2oQ8SlJ-TEQ/hqdefault.jpg",
+      "duration_seconds": 228,
+      "id": "2oQ8SlJ-TEQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical | Navratri Special Song | Darshan Raval | Warina Hussain | Prakriti Giri"
+    }
+  ],
+  "name": "Dhol Bajaa",
+  "slug": "dhol-bajaa-af55a9f1"
+}

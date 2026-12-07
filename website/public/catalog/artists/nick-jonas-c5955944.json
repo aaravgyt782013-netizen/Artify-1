@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nick Jonas",
+      "artwork": "https://i.ytimg.com/vi/w8P_AmA9f_s/hqdefault.jpg",
+      "duration_seconds": 273,
+      "id": "w8P_AmA9f_s",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Dear Nick Jonas"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nick Jonas",
+      "artwork": "https://i.ytimg.com/vi/006gOSmXS7A/hqdefault.jpg",
+      "duration_seconds": 255,
+      "id": "006gOSmXS7A",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Close (Vevo Show & Tell)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nick Jonas",
+      "artwork": "https://i.ytimg.com/vi/bscWsOs4X7M/hqdefault.jpg",
+      "duration_seconds": 173,
+      "id": "bscWsOs4X7M",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "ASK:REPLY"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nick Jonas",
+      "artwork": "https://i.ytimg.com/vi/RMowCjjFanM/hqdefault.jpg",
+      "duration_seconds": 66,
+      "id": "RMowCjjFanM",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nick Jonas",
+      "artwork": "https://i.ytimg.com/vi/_PuPsOitz4I/hqdefault.jpg",
+      "duration_seconds": 273,
+      "id": "_PuPsOitz4I",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "ASK:REPLY"
+    }
+  ],
+  "name": "Nick Jonas",
+  "slug": "nick-jonas-c5955944"
+}

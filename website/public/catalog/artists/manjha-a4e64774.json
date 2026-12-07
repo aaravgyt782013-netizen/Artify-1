@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Manjha",
+      "artwork": "https://i.ytimg.com/vi/Bc8wfswPxJc/hqdefault.jpg",
+      "duration_seconds": 333,
+      "id": "Bc8wfswPxJc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Middle-Class Love | Prit K, Kavya T, Eisha S | Himesh R, Raj Barman, Shakeel A"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Manjha",
+      "artwork": "https://i.ytimg.com/vi/Wrohh9KzOa0/hqdefault.jpg",
+      "duration_seconds": 328,
+      "id": "Wrohh9KzOa0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Middle-Class Love | Prit Kamani, Kavya Thapar, Eisha Singh | Himesh R, Raj Barman"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Manjha",
+      "artwork": "https://i.ytimg.com/vi/TyWcHRaOgFE/hqdefault.jpg",
+      "duration_seconds": 173,
+      "id": "TyWcHRaOgFE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Middle-Class Love | Prit Kamani, Kavya Thapar, Eisha Singh| Himesh R, Raj Barman | 16th sep"
+    }
+  ],
+  "name": "Manjha",
+  "slug": "manjha-a4e64774"
+}

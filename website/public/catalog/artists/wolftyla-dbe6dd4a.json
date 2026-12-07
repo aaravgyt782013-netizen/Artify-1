@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Wolftyla",
+      "artwork": "https://i.ytimg.com/vi/MfXeA3sENGw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "MfXeA3sENGw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "wish | Live From Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Wolftyla",
+      "artwork": "https://i.ytimg.com/vi/ZTlj6iASyUA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "ZTlj6iASyUA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "you (꿈) | Live From Vevo Studios"
+    }
+  ],
+  "name": "Wolftyla",
+  "slug": "wolftyla-dbe6dd4a"
+}

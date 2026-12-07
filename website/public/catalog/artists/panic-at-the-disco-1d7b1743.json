@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Panic! At The Disco",
+      "artwork": "https://i.ytimg.com/vi/6i7hIUegbQs/hqdefault.jpg",
+      "duration_seconds": 161,
+      "id": "6i7hIUegbQs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "King Of The Clouds (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Panic! At The Disco",
       "artwork": "https://i.ytimg.com/vi/KuliCkN2oic/hqdefault.jpg",

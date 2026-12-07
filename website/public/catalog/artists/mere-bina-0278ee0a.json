@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mere Bina",
+      "artwork": "https://i.ytimg.com/vi/jNApc96BLkQ/hqdefault.jpg",
+      "duration_seconds": 271,
+      "id": "jNApc96BLkQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Vocals Only | Nikhil D'Souza | Emraan Hashmi, Neha Sharma | Pritam | Crook"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mere Bina",
+      "artwork": "https://i.ytimg.com/vi/S-naxae4KP4/hqdefault.jpg",
+      "duration_seconds": 176,
+      "id": "S-naxae4KP4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Recreated | Karan Michael | Romantic Cover Song"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mere Bina",
+      "artwork": "https://i.ytimg.com/vi/eaylDzP0NPg/hqdefault.jpg",
+      "duration_seconds": 296,
+      "id": "eaylDzP0NPg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Emraan Hashmi, Neha Sharma | Nikhil D'Souza | Pritam | Crook"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mere Bina",
+      "artwork": "https://i.ytimg.com/vi/Y1l9oWW9X7I/hqdefault.jpg",
+      "duration_seconds": 288,
+      "id": "Y1l9oWW9X7I",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Crook | 4K Music Video | Emraan Hashmi, Neha S | Nikhil D'Souza | Pritam | Mukesh Bhatt"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mere Bina",
+      "artwork": "https://i.ytimg.com/vi/CBPhXOji_iI/hqdefault.jpg",
+      "duration_seconds": 256,
+      "id": "CBPhXOji_iI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Gurrie Gill | Mandeep Gujjar, Sruishty Mann | Ankit Saainraj"
+    }
+  ],
+  "name": "Mere Bina",
+  "slug": "mere-bina-0278ee0a"
+}

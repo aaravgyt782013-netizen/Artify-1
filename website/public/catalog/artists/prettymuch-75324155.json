@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "PRETTYMUCH",
+      "artwork": "https://i.ytimg.com/vi/DVal7rXf_Xw/hqdefault.jpg",
+      "duration_seconds": 149,
+      "id": "DVal7rXf_Xw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Setting The Mood with PRETTYMUCH"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "PRETTYMUCH",
+      "artwork": "https://i.ytimg.com/vi/Ys34pBY8Yqs/hqdefault.jpg",
+      "duration_seconds": 159,
+      "id": "Ys34pBY8Yqs",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "PRETTYMUCH Superlatives"
+    }
+  ],
+  "name": "PRETTYMUCH",
+  "slug": "prettymuch-75324155"
+}

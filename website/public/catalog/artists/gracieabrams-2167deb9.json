@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@GracieAbrams",
+      "artwork": "https://i.ytimg.com/vi/Hxew1moG-oA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "Hxew1moG-oA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Secret of Us (Short Film) | Vevo Extended Play"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@GracieAbrams",
+      "artwork": "https://i.ytimg.com/vi/XeEras2Tm84/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "XeEras2Tm84",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Free Now (Live) | Vevo Extended Play"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@GracieAbrams",
+      "artwork": "https://i.ytimg.com/vi/tM2_9Y0ZD5I/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "tM2_9Y0ZD5I",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "I Knew It, I Know You (Live) | Vevo Extended Play"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@GracieAbrams",
+      "artwork": "https://i.ytimg.com/vi/ftRXti3xvdk/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "ftRXti3xvdk",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "I Love You, I'm Sorry (Live) | Vevo Extended Play"
+    }
+  ],
+  "name": "@GracieAbrams",
+  "slug": "gracieabrams-2167deb9"
+}

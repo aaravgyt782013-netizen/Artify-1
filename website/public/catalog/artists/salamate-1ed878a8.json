@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Salamate",
+      "artwork": "https://i.ytimg.com/vi/AwNE7LCL0dY/hqdefault.jpg",
+      "duration_seconds": 228,
+      "id": "AwNE7LCL0dY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Music Video | Online Blues | Rocky | Manoj Yadav | Amrutavarshini"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Salamate",
+      "artwork": "https://i.ytimg.com/vi/aEXfC_rygfI/hqdefault.jpg",
+      "duration_seconds": 316,
+      "id": "aEXfC_rygfI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Online Blues | Rocky | Manoj Yadav | Amrutavarshini | Official Music Video"
+    }
+  ],
+  "name": "Salamate",
+  "slug": "salamate-1ed878a8"
+}

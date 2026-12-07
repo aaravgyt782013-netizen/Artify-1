@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dheere Dheere Tumse Pyaar Hogaya",
+      "artwork": "https://i.ytimg.com/vi/7rItsPcfDBs/hqdefault.jpg",
+      "duration_seconds": 301,
+      "id": "7rItsPcfDBs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Mohsin, Smriti| Stebin,Vivek,Kumaar|Zee Music Originals"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dheere Dheere Tumse Pyaar Hogaya",
+      "artwork": "https://i.ytimg.com/vi/1Z1CUlUHuN4/hqdefault.jpg",
+      "duration_seconds": 301,
+      "id": "1Z1CUlUHuN4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Mohsin & Smriti | Stebin Ben, Vivek, Kumaar | Zee Music Originals"
+    }
+  ],
+  "name": "Dheere Dheere Tumse Pyaar Hogaya",
+  "slug": "dheere-dheere-tumse-pyaar-hogaya-3be73909"
+}

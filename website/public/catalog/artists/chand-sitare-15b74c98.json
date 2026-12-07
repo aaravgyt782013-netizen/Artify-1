@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chand Sitare",
+      "artwork": "https://i.ytimg.com/vi/6wdW2nRndn0/hqdefault.jpg",
+      "duration_seconds": 322,
+      "id": "6wdW2nRndn0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "8K Video | Kaho Naa Pyaar Hai | Hrithik Roshan & Ameesha | Kumar Sanu | Rajesh Roshan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chand Sitare",
+      "artwork": "https://i.ytimg.com/vi/a6SCEu_fEKM/hqdefault.jpg",
+      "duration_seconds": 322,
+      "id": "a6SCEu_fEKM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Kaho Naa Pyaar Hai | Hrithik Roshan & Ameesha Patel | Kumar Sanu | Rajesh Roshan"
+    }
+  ],
+  "name": "Chand Sitare",
+  "slug": "chand-sitare-15b74c98"
+}

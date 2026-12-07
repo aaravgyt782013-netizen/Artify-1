@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Gauraiya Live",
+      "artwork": "https://i.ytimg.com/vi/22CssldDWDE/hqdefault.jpg",
+      "duration_seconds": 1096,
+      "id": "22CssldDWDE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Seema Saini, Onkar Das Manik Puri, Pankaj Jha, Ada Singh, Vinay Jha"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Gauraiya Live",
+      "artwork": "https://i.ytimg.com/vi/bmPQ2zNBRdU/hqdefault.jpg",
+      "duration_seconds": 146,
+      "id": "bmPQ2zNBRdU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Seema Saini | Gabriel Vats | Omkar |Narendra| Vinay |Ada| Rahul R"
+    }
+  ],
+  "name": "Gauraiya Live",
+  "slug": "gauraiya-live-72e9ba98"
+}

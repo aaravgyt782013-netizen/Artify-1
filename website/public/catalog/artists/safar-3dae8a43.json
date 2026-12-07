@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "SAFAR",
+      "artwork": "https://i.ytimg.com/vi/VA6Tc3dsz-4/hqdefault.jpg",
+      "duration_seconds": 224,
+      "id": "VA6Tc3dsz-4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Jab Harry Met Sejal | Anushka Sharma | Shah Rukh Khan | Pritam | Arijit Singh | 4K"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "SAFAR",
+      "artwork": "https://i.ytimg.com/vi/xORB1S9YvP8/hqdefault.jpg",
+      "duration_seconds": 294,
+      "id": "xORB1S9YvP8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Jab Harry Met Sejal | Anushka Sharma | Shah Rukh Khan | Pritam | Arijit Singh | Imtiaz Ali"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Safar",
+      "artwork": "https://i.ytimg.com/vi/itllxY1E5Fk/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "itllxY1E5Fk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Kirti Jain | Suri"
+    }
+  ],
+  "name": "Safar",
+  "slug": "safar-3dae8a43"
+}

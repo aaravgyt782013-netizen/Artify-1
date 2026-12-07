@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "The Beatles",
+      "artwork": "https://i.ytimg.com/vi/CGj85pVzRJs/hqdefault.jpg",
+      "duration_seconds": 243,
+      "id": "CGj85pVzRJs",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "The Beatles - Let It Be (Official Music Video) [Remastered 2015]"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "The Beatles",
       "artwork": "https://i.ytimg.com/vi/PL0jp-uZ7a4g9rWBZQKwWE2IiFhQCGHL86/hqdefault.jpg",

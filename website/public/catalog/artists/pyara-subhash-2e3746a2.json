@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pyara Subhash",
+      "artwork": "https://i.ytimg.com/vi/AuTedKXRhtY/hqdefault.jpg",
+      "duration_seconds": 181,
+      "id": "AuTedKXRhtY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Azad Bharath | Shreyas Talpade | Gautham S, Badari P, Anuradha B"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pyara Subhash",
+      "artwork": "https://i.ytimg.com/vi/vEwC3e_btn0/hqdefault.jpg",
+      "duration_seconds": 186,
+      "id": "vEwC3e_btn0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Azad Bharath | Shreyas Talpade | Gautham Srivatsaa | Badari Prasad & Anuradha Bhat"
+    }
+  ],
+  "name": "Pyara Subhash",
+  "slug": "pyara-subhash-2e3746a2"
+}

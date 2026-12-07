@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Beyoncé",
+      "artwork": "https://i.ytimg.com/vi/RXrhqhW2kiU/hqdefault.jpg",
+      "duration_seconds": 250,
+      "id": "RXrhqhW2kiU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "BROWN SKIN GIRL (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Beyoncé",
+      "artwork": "https://i.ytimg.com/vi/5-KHYU5ShJ8/hqdefault.jpg",
+      "duration_seconds": 324,
+      "id": "5-KHYU5ShJ8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "7/11 (Vevo’s Do It YourSelfie)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Beyoncé",
+      "artwork": "https://i.ytimg.com/vi/bNol_TUdEt4/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "bNol_TUdEt4",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "'COWBOY CARTER' Album | Pop Video Weekly"
+    }
+  ],
+  "name": "Beyoncé",
+  "slug": "beyonc-f4803ddd"
+}

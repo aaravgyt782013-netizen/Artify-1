@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhuan Dhuan",
+      "artwork": "https://i.ytimg.com/vi/OhocX2hYE_g/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "OhocX2hYE_g",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Swanand Kirkire | Bhopal : A Prayer For Rain | Rajpal Yadav, Tannishtha C | Full Audio"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhuan Dhuan",
+      "artwork": "https://i.ytimg.com/vi/eCXqMHPlaoE/hqdefault.jpg",
+      "duration_seconds": 217,
+      "id": "eCXqMHPlaoE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Tridha Choudhury & Pranav Vatsa | Nakash Aziz | Vivian Richard"
+    }
+  ],
+  "name": "Dhuan Dhuan",
+  "slug": "dhuan-dhuan-02cad91b"
+}

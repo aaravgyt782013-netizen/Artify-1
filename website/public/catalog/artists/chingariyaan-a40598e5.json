@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chingariyaan",
+      "artwork": "https://i.ytimg.com/vi/ga4Kri9oA1M/hqdefault.jpg",
+      "duration_seconds": 156,
+      "id": "ga4Kri9oA1M",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Toxic (Hindi) | Rocking Star Yash, Kiara Advani | Vishal Mishra, Jonita Gandhi, Raj S"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chingariyaan",
+      "artwork": "https://i.ytimg.com/vi/woFdax1MicQ/hqdefault.jpg",
+      "duration_seconds": 188,
+      "id": "woFdax1MicQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Toxic | Rocking Star Yash, Kiara Advani | Vishal Mishra, Jonita Gandhi, Raj Shekhar"
+    }
+  ],
+  "name": "Chingariyaan",
+  "slug": "chingariyaan-a40598e5"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Main Parwaana",
+      "artwork": "https://i.ytimg.com/vi/BDKjWnPZYPQ/hqdefault.jpg",
+      "duration_seconds": 322,
+      "id": "BDKjWnPZYPQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Pippa | Ishaan & Leysan | Arijit Singh | A. R. Rahman | Shellee"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Main Parwaana",
+      "artwork": "https://i.ytimg.com/vi/we_U_WNM4Zk/hqdefault.jpg",
+      "duration_seconds": 170,
+      "id": "we_U_WNM4Zk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Pippa | Ishaan | Arijit Singh | A. R. Rahman | Shellee"
+    }
+  ],
+  "name": "Main Parwaana",
+  "slug": "main-parwaana-fa2d3a4e"
+}

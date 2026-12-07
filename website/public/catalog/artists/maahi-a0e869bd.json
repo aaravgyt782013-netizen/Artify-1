@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maahi",
+      "artwork": "https://i.ytimg.com/vi/a1aE3iHIDhM/hqdefault.jpg",
+      "duration_seconds": 329,
+      "id": "a1aE3iHIDhM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Emraan Hashmi | Kangana Ranaut | Raaz 2 | Shaarib Toshi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maahi",
+      "artwork": "https://i.ytimg.com/vi/G-CBwdL4pZU/hqdefault.jpg",
+      "duration_seconds": 309,
+      "id": "G-CBwdL4pZU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Emraan Hashmi | Kangana Ranaut | Raaz 2 | Shaarib Toshi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maahi",
+      "artwork": "https://i.ytimg.com/vi/axiK8JE-fwQ/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "axiK8JE-fwQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lofi Flip | Toshi Shabri | Raaz | Emraan Hashmi | Kangana | Lofi songs hindi | Silent Ocean"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maahi",
+      "artwork": "https://i.ytimg.com/vi/Sd34fi620TY/hqdefault.jpg",
+      "duration_seconds": 330,
+      "id": "Sd34fi620TY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyric Video | Raaz 2 | Emraan Hashmi | Kangana Ranaut | Toshi & Sharib Sabri | Mohit Suri"
+    }
+  ],
+  "name": "Maahi",
+  "slug": "maahi-a0e869bd"
+}

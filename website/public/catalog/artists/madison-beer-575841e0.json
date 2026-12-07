@@ -4,6 +4,15 @@
     {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Madison Beer",
+      "artwork": "https://i.ytimg.com/vi/8DUQyCGiThM/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "8DUQyCGiThM",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "15 MINUTES"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Madison Beer",
       "artwork": "https://i.ytimg.com/vi/XFR7v5ix5hU/hqdefault.jpg",
       "duration_seconds": 256,
       "id": "XFR7v5ix5hU",

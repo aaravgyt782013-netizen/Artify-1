@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Happy Birthday",
+      "artwork": "https://i.ytimg.com/vi/MNhKgf0yU0Q/hqdefault.jpg",
+      "duration_seconds": 189,
+      "id": "MNhKgf0yU0Q",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Goodbye | Amitabh Bachchan, Rashmika M | Abhijeet S, Amit T, Swanand K"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Happy Birthday",
+      "artwork": "https://i.ytimg.com/vi/xVf-7mDNFQc/hqdefault.jpg",
+      "duration_seconds": 130,
+      "id": "xVf-7mDNFQc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Goodbye | Amitabh Bachchan, Rashmika M, Neena G | Abhijeet S, Amit T, Swanand K"
+    }
+  ],
+  "name": "Happy Birthday",
+  "slug": "happy-birthday-5c16fbb0"
+}

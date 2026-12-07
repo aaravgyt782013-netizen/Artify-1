@@ -4,6 +4,15 @@
     {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Post Malone",
+      "artwork": "https://i.ytimg.com/vi/xCo7GGBz52M/hqdefault.jpg",
+      "duration_seconds": 69,
+      "id": "xCo7GGBz52M",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Post Malone",
       "artwork": "https://i.ytimg.com/vi/WABOrIYhR94/hqdefault.jpg",
       "duration_seconds": 198,
       "id": "WABOrIYhR94",

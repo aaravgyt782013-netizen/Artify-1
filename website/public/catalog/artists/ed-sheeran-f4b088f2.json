@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Ed Sheeran",
+      "artwork": "https://i.ytimg.com/vi/2Vv-BfVoq4g/hqdefault.jpg",
+      "duration_seconds": 282,
+      "id": "2Vv-BfVoq4g",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Perfect (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ed Sheeran",
+      "artwork": "https://i.ytimg.com/vi/uPvARJW_iVI/hqdefault.jpg",
+      "duration_seconds": 278,
+      "id": "uPvARJW_iVI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Shape of You (Live from the 59th Grammy Awards)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Ed Sheeran",
       "artwork": "https://i.ytimg.com/vi/JGwWNGJdvx8/hqdefault.jpg",

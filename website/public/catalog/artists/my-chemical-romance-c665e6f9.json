@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "My Chemical Romance",
+      "artwork": "https://i.ytimg.com/vi/pyi0ZfuIIvo/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "pyi0ZfuIIvo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "I Don't Love You [Official Music Video] [HD]"
+    }
+  ],
+  "name": "My Chemical Romance",
+  "slug": "my-chemical-romance-c665e6f9"
+}

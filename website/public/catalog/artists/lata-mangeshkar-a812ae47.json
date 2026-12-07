@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lata Mangeshkar",
+      "artwork": "https://i.ytimg.com/vi/fmn3CLn7Pv4/hqdefault.jpg",
+      "duration_seconds": 259,
+      "id": "fmn3CLn7Pv4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Agar Tum Na Hote | Audio Lyrical | Rajesh Khanna, Rekha | R. D. Burman"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lata Mangeshkar",
+      "artwork": "https://i.ytimg.com/vi/eqnBCxCCaNw/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "eqnBCxCCaNw",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Dil Hoom Hoom Kare (Audio Lyrical) | Dimple Kapadia | Bhupen Hazarika | Rudaali"
+    }
+  ],
+  "name": "Lata Mangeshkar",
+  "slug": "lata-mangeshkar-a812ae47"
+}

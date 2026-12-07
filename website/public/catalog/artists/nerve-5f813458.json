@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nerve",
+      "artwork": "https://i.ytimg.com/vi/ua_OiuSeF2M/hqdefault.jpg",
+      "duration_seconds": 139,
+      "id": "ua_OiuSeF2M",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Theme Music | Rupsha Mukhopadhyay, Akshay Arun, Ananya Guha | Megh Banerjee"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nerve",
+      "artwork": "https://i.ytimg.com/vi/gqUlJEOMezQ/hqdefault.jpg",
+      "duration_seconds": 644,
+      "id": "gqUlJEOMezQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Rupsha Mukhopadhyay, Akshay Arun | Amit Mitra"
+    }
+  ],
+  "name": "Nerve",
+  "slug": "nerve-5f813458"
+}

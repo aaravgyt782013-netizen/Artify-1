@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Saawan Ki Boondein",
+      "artwork": "https://i.ytimg.com/vi/o2nK5ZKUZMI/hqdefault.jpg",
+      "duration_seconds": 336,
+      "id": "o2nK5ZKUZMI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Raj Barman | Mohsin Khan, Priyanka Khera | Rashid Khan | Zee Music Originals"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Saawan Ki Boondein",
+      "artwork": "https://i.ytimg.com/vi/JEuph-Ojwow/hqdefault.jpg",
+      "duration_seconds": 336,
+      "id": "JEuph-Ojwow",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Mohsin Khan, Priyanka Khera| Stebin Ben, Rashid K|Zee Music Originals"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Saawan Ki Boondein",
+      "artwork": "https://i.ytimg.com/vi/2r7fRPM6N5c/hqdefault.jpg",
+      "duration_seconds": 260,
+      "id": "2r7fRPM6N5c",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Mohsin Khan & Priyanka Khera | Stebin Ben | Rashid Khan | Zee Music Originals"
+    }
+  ],
+  "name": "Saawan Ki Boondein",
+  "slug": "saawan-ki-boondein-d9c30ae4"
+}

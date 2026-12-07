@@ -4,6 +4,24 @@
     {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Empire Of The Sun",
+      "artwork": "https://i.ytimg.com/vi/4IXmntJOXjE/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "4IXmntJOXjE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Music On The Radio"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Empire Of The Sun",
+      "artwork": "https://i.ytimg.com/vi/D31u5sj8oSU/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "D31u5sj8oSU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Making of 'Changes' (Vevo Footnotes)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Empire Of The Sun",
       "artwork": "https://i.ytimg.com/vi/hN5X4kGhAtU/hqdefault.jpg",
       "duration_seconds": 312,
       "id": "hN5X4kGhAtU",

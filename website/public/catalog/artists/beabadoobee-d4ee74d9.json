@@ -4,6 +4,15 @@
     {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "beabadoobee",
+      "artwork": "https://i.ytimg.com/vi/YDv-XtLqWFw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "YDv-XtLqWFw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Beaches"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "beabadoobee",
       "artwork": "https://i.ytimg.com/vi/HwtEBQiuX-c/hqdefault.jpg",
       "duration_seconds": 178,
       "id": "HwtEBQiuX-c",

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Godday Godday Chaa 2",
+      "artwork": "https://i.ytimg.com/vi/vRqQCSHK7rE/hqdefault.jpg",
+      "duration_seconds": 1203,
+      "id": "vRqQCSHK7rE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Ammy Virk, Tania, Gurjazz, Nikeet Dhillon"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Godday Godday Chaa 2",
+      "artwork": "https://i.ytimg.com/vi/JyuQkMRg32U/hqdefault.jpg",
+      "duration_seconds": 197,
+      "id": "JyuQkMRg32U",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Ammy Virk, Tania, Gitaj, Gurjazz | Vijay Arora | 21st Oct"
+    }
+  ],
+  "name": "Godday Godday Chaa 2",
+  "slug": "godday-godday-chaa-2-4b6bdc8e"
+}

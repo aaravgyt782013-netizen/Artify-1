@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ghar More Pardesiya",
+      "artwork": "https://i.ytimg.com/vi/3HNni_FzSaM/hqdefault.jpg",
+      "duration_seconds": 633,
+      "id": "3HNni_FzSaM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "8K Video | Kalank | Varun, Alia, Madhuri | Shreya Ghoshal, Vaishali | Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ghar More Pardesiya",
+      "artwork": "https://i.ytimg.com/vi/b5WF7yZcc1w/hqdefault.jpg",
+      "duration_seconds": 329,
+      "id": "b5WF7yZcc1w",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Kalank | Varun, Alia & Madhuri | Shreya & Vaishali | Pritam| Amitabh"
+    }
+  ],
+  "name": "Ghar More Pardesiya",
+  "slug": "ghar-more-pardesiya-ad1722be"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mann Mohanaa",
+      "artwork": "https://i.ytimg.com/vi/DJJdcApFfQ8/hqdefault.jpg",
+      "duration_seconds": 416,
+      "id": "DJJdcApFfQ8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Jodhaa Akbar | Hrithik, Aishwarya | Bela Shende | A.R. Rahman Hits"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mann Mohanaa",
+      "artwork": "https://i.ytimg.com/vi/G6NlEJSRMQ8/hqdefault.jpg",
+      "duration_seconds": 359,
+      "id": "G6NlEJSRMQ8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "4K Music Video | Jodhaa Akbar | A. R. Rahman | Hrithik & Aishwarya Rai | Love Hits"
+    }
+  ],
+  "name": "Mann Mohanaa",
+  "slug": "mann-mohanaa-aba1aab8"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Broods",
+      "artwork": "https://i.ytimg.com/vi/u936zjRi04U/hqdefault.jpg",
+      "duration_seconds": 268,
+      "id": "u936zjRi04U",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Bandmates"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Broods",
+      "artwork": "https://i.ytimg.com/vi/zTlxDEOZGsk/hqdefault.jpg",
+      "duration_seconds": 127,
+      "id": "zTlxDEOZGsk",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    }
+  ],
+  "name": "Broods",
+  "slug": "broods-59288093"
+}

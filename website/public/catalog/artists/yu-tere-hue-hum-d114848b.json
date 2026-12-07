@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yu Tere Hue Hum",
+      "artwork": "https://i.ytimg.com/vi/oEvcZ3CSn2s/hqdefault.jpg",
+      "duration_seconds": 295,
+      "id": "oEvcZ3CSn2s",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Jubin Nautiyal & Palak Muchhal | Mithoon | Salaam Venky | Vishal & Aneet | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yu Tere Hue Hum",
+      "artwork": "https://i.ytimg.com/vi/kOEs6Ggs5xA/hqdefault.jpg",
+      "duration_seconds": 285,
+      "id": "kOEs6Ggs5xA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Salaam Venky | Kajol, Vishal J, Aneet P | Mithoon, Jubin N, Palak M"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yu Tere Hue Hum",
+      "artwork": "https://i.ytimg.com/vi/siMKmP0e2Ew/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "siMKmP0e2Ew",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Salaam Venky | Kajol, Vishal Jethwa, Aneet P| Mithoon,Jubin Nautiyal,Palak Muchhal"
+    }
+  ],
+  "name": "Yu Tere Hue Hum",
+  "slug": "yu-tere-hue-hum-d114848b"
+}

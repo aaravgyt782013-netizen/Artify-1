@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shiva Theme",
+      "artwork": "https://i.ytimg.com/vi/FodfSxye2D0/hqdefault.jpg",
+      "duration_seconds": 197,
+      "id": "FodfSxye2D0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical | Ranbir Kapoor, Alia Bhatt | Brahmāstra | Mahakumbh Special | Har Har Mahadev"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shiva Theme",
+      "artwork": "https://i.ytimg.com/vi/hMxvcD4L8r0/hqdefault.jpg",
+      "duration_seconds": 87,
+      "id": "hMxvcD4L8r0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Brahmāstra | Amitabh B | Ranbir Kapoor | Alia Bhatt | Pritam | Amitabh | Javed, Prasun"
+    }
+  ],
+  "name": "Shiva Theme",
+  "slug": "shiva-theme-9097b7c9"
+}

@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "City Slums",
+      "artwork": "https://i.ytimg.com/vi/VCd83MO4yNc/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "VCd83MO4yNc",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Raja Kumari ft. DIVINE"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "City Slums",
+      "artwork": "https://i.ytimg.com/vi/dc_BetW9zZE/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "dc_BetW9zZE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Raja Kumari ft. DIVINE | Official Video | 4K | @viviandivine | #viralvideo 🎶🌆🔥"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "City Slums",
+      "artwork": "https://i.ytimg.com/vi/qxsQe2EAk40/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "qxsQe2EAk40",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Raja Kumari ft. DIVINE | Official Video"
+    }
+  ],
+  "name": "City Slums",
+  "slug": "city-slums-985e6527"
+}

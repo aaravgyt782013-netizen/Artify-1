@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Alice In Chains",
+      "artwork": "https://i.ytimg.com/vi/LDOApsYhtrk/hqdefault.jpg",
+      "duration_seconds": 420,
+      "id": "LDOApsYhtrk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Rotten Apple (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Alice In Chains",
       "artwork": "https://i.ytimg.com/vi/IPTHlmhtg8s/hqdefault.jpg",

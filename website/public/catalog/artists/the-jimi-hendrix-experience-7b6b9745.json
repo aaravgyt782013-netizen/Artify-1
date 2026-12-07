@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "The Jimi Hendrix Experience",
+      "artwork": "https://i.ytimg.com/vi/WGoDaYjdfSg/hqdefault.jpg",
+      "duration_seconds": 173,
+      "id": "WGoDaYjdfSg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Purple Haze (Official Audio)"
+    }
+  ],
+  "name": "The Jimi Hendrix Experience",
+  "slug": "the-jimi-hendrix-experience-7b6b9745"
+}

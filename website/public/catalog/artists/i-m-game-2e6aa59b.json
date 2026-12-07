@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "I'M GAME",
+      "artwork": "https://i.ytimg.com/vi/nRlbH7eLefQ/hqdefault.jpg",
+      "duration_seconds": 105,
+      "id": "nRlbH7eLefQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer 2 (Hindi) | Dulquer Salmaan | Kayadu Lohar | Samyuktha | Nahas Hidhayath"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "I'm Game",
+      "artwork": "https://i.ytimg.com/vi/xFablBpxJnU/hqdefault.jpg",
+      "duration_seconds": 733,
+      "id": "xFablBpxJnU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Audio Jukebox | Dulquer Salmaan | Kayadu Lohar | Samyuktha Viswanathan | Jakes Bejoy"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "I'M GAME",
+      "artwork": "https://i.ytimg.com/vi/G2aaDEXNq20/hqdefault.jpg",
+      "duration_seconds": 177,
+      "id": "G2aaDEXNq20",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer (Hindi) | Dulquer Salmaan | Kayadu Lohar | Samyuktha | Nahas Hidhayath"
+    }
+  ],
+  "name": "I'M GAME",
+  "slug": "i-m-game-2e6aa59b"
+}

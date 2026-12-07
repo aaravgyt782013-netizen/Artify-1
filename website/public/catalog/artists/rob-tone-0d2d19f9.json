@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rob $tone",
+      "artwork": "https://i.ytimg.com/vi/05iP93-O1Q0/hqdefault.jpg",
+      "duration_seconds": 62,
+      "id": "05iP93-O1Q0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "First and Only"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rob $tone",
+      "artwork": "https://i.ytimg.com/vi/TQFQ1-mvQQM/hqdefault.jpg",
+      "duration_seconds": 304,
+      "id": "TQFQ1-mvQQM",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Hot Wieners & Coffee Milk in Providence"
+    }
+  ],
+  "name": "Rob $tone",
+  "slug": "rob-tone-0d2d19f9"
+}

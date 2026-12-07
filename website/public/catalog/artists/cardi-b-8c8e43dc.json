@@ -2,6 +2,33 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Cardi B",
+      "artwork": "https://i.ytimg.com/vi/v-ovw3_PWCY/hqdefault.jpg",
+      "duration_seconds": 147,
+      "id": "v-ovw3_PWCY",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "ErrTime (feat. Latto) [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Cardi B",
+      "artwork": "https://i.ytimg.com/vi/-8NI3AmJNFA/hqdefault.jpg",
+      "duration_seconds": 268,
+      "id": "-8NI3AmJNFA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Dead (feat. Summer Walker) [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Cardi B",
+      "artwork": "https://i.ytimg.com/vi/QTbQMfWxZu8/hqdefault.jpg",
+      "duration_seconds": 207,
+      "id": "QTbQMfWxZu8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Outside [Official Audio]"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Cardi B",
       "artwork": "https://i.ytimg.com/vi/VbokQ9N6rt8/hqdefault.jpg",

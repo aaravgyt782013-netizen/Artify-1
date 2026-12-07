@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Smashup #444 (Full Audio Song)",
+      "artwork": "https://i.ytimg.com/vi/4J0HrV2zxug/hqdefault.jpg",
+      "duration_seconds": 255,
+      "id": "4J0HrV2zxug",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "DJ Ashrafi & DJ Kedar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Smashup #444 (Full Audio Song)",
+      "artwork": "https://i.ytimg.com/vi/gGv3Go6jtc0/hqdefault.jpg",
+      "duration_seconds": 242,
+      "id": "gGv3Go6jtc0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "DJ Ashrafi & DJ Kedar"
+    }
+  ],
+  "name": "Smashup #444 (Full Audio Song)",
+  "slug": "smashup-444-full-audio-song-b68e0c91"
+}

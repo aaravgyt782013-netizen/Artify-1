@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chhatriwali",
+      "artwork": "https://i.ytimg.com/vi/9tBQX9Z779w/hqdefault.jpg",
+      "duration_seconds": 165,
+      "id": "9tBQX9Z779w",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track | Rakul Preet, Sumeet Vyas | Sunidhi Chauhan | Rohan Rohan | Tejas Deoskar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chhatriwali",
+      "artwork": "https://i.ytimg.com/vi/HJuqVsFNMSY/hqdefault.jpg",
+      "duration_seconds": 872,
+      "id": "HJuqVsFNMSY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Rakul Preet Singh | Rohan Rohan, Akhil Sachdeva, Sumeet B, Durgesh R"
+    }
+  ],
+  "name": "Chhatriwali",
+  "slug": "chhatriwali-89047a2d"
+}

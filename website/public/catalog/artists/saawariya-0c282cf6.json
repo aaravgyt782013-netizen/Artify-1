@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Saawariya",
+      "artwork": "https://i.ytimg.com/vi/tUzmvGuWwOE/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "tUzmvGuWwOE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Aastha Gill | Kumar Sanu | Arjun Bijlani"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Saawariya",
+      "artwork": "https://i.ytimg.com/vi/Y5299jOaKQ4/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "Y5299jOaKQ4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Lyrical Video | Aastha Gill | Kumar Sanu | Arjun Bijlani"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Saawariya",
+      "artwork": "https://i.ytimg.com/vi/iaPspFY-7_k/hqdefault.jpg",
+      "duration_seconds": 292,
+      "id": "iaPspFY-7_k",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Behind The Scenes | Kumar Sanu | Aastha Gill | Arjun Bijlani"
+    }
+  ],
+  "name": "Saawariya",
+  "slug": "saawariya-0c282cf6"
+}

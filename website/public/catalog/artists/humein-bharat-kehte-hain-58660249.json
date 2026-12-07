@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Humein Bharat Kehte Hain",
+      "artwork": "https://i.ytimg.com/vi/LJvDR0wYoAg/hqdefault.jpg",
+      "duration_seconds": 255,
+      "id": "LJvDR0wYoAg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Audio | Hotel Mumbai | Dev Patel | Anupam Kher | Stebin Ben"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Humein Bharat Kehte Hain",
+      "artwork": "https://i.ytimg.com/vi/_c3JbDHi89M/hqdefault.jpg",
+      "duration_seconds": 253,
+      "id": "_c3JbDHi89M",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Hotel Mumbai | Dev P, Anupam K| Stebin Ben, Sunny Inder, Kumaar"
+    }
+  ],
+  "name": "Humein Bharat Kehte Hain",
+  "slug": "humein-bharat-kehte-hain-58660249"
+}

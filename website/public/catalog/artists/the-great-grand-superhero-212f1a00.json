@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Great Grand Superhero",
+      "artwork": "https://i.ytimg.com/vi/RchwnosCR-8/hqdefault.jpg",
+      "duration_seconds": 585,
+      "id": "RchwnosCR-8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Jackie Shroff | Prateik S. P"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Great Grand Superhero",
+      "artwork": "https://i.ytimg.com/vi/HKcC1I2DAyE/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "HKcC1I2DAyE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Aliens Ka Aagman | Official Trailer | Jackie S. | Prateik S. P. | May 29"
+    }
+  ],
+  "name": "The Great Grand Superhero",
+  "slug": "the-great-grand-superhero-212f1a00"
+}

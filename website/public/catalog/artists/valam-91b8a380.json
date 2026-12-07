@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Valam",
+      "artwork": "https://i.ytimg.com/vi/hzuKbnGA49E/hqdefault.jpg",
+      "duration_seconds": 167,
+      "id": "hzuKbnGA49E",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Rajkummar Rao, Mouni | Arijit Singh, Priya Saraiya | Made In China"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Valam",
+      "artwork": "https://i.ytimg.com/vi/tQsIFoAzzRs/hqdefault.jpg",
+      "duration_seconds": 164,
+      "id": "tQsIFoAzzRs",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Made In China | Arijit Singh, Priya Saraiya | Rajkummar Rao & Mouni Roy | Sachin - Jigar"
+    }
+  ],
+  "name": "Valam",
+  "slug": "valam-91b8a380"
+}

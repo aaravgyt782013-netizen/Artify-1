@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Green Day",
+      "artwork": "https://i.ytimg.com/vi/Soa3gO7tL-c/hqdefault.jpg",
+      "duration_seconds": 288,
+      "id": "Soa3gO7tL-c",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Boulevard Of Broken Dreams [Official Music Video] [4K Upgrade]"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Green Day",
       "artwork": "https://i.ytimg.com/vi/hBvJyi3fbtA/hqdefault.jpg",

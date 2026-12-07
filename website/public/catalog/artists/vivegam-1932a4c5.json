@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Vivegam",
+      "artwork": "https://i.ytimg.com/vi/cOtb78Vpc_A/hqdefault.jpg",
+      "duration_seconds": 110,
+      "id": "cOtb78Vpc_A",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Never Give Up Video - Anirudh | Ajith Kumar | Siva | Raja Kumari"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Vivegam",
+      "artwork": "https://i.ytimg.com/vi/yJkg0iMSa0w/hqdefault.jpg",
+      "duration_seconds": 109,
+      "id": "yJkg0iMSa0w",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Kadhalaada Reprise Tamil Video - Anirudh | Ajith Kumar | Siva"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Vivegam",
+      "artwork": "https://i.ytimg.com/vi/QgHOdg0Z8rI/hqdefault.jpg",
+      "duration_seconds": 147,
+      "id": "QgHOdg0Z8rI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Kadhalaada Reprise Tamil Lyric - Anirudh | Ajith Kumar | Siva"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Vivegam",
+      "artwork": "https://i.ytimg.com/vi/9Nz2aQP3to0/hqdefault.jpg",
+      "duration_seconds": 90,
+      "id": "9Nz2aQP3to0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "AK Theme Music Ready to Rage - Anirudh | Ajith Kumar | Siva"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Vivegam",
+      "artwork": "https://i.ytimg.com/vi/bbZZQHa1i7I/hqdefault.jpg",
+      "duration_seconds": 295,
+      "id": "bbZZQHa1i7I",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Album Preview | Ajith Kumar | Siva | Anirudh Ravichander"
+    }
+  ],
+  "name": "Vivegam",
+  "slug": "vivegam-1932a4c5"
+}

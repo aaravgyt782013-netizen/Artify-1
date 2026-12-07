@@ -2,6 +2,33 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Gracie Abrams",
+      "artwork": "https://i.ytimg.com/vi/jFCTQ68gxoY/hqdefault.jpg",
+      "duration_seconds": 197,
+      "id": "jFCTQ68gxoY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Hit the Wall (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Gracie Abrams",
+      "artwork": "https://i.ytimg.com/vi/pwSH8uiQsAo/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "pwSH8uiQsAo",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Making of 'Look At My Life' | Vevo Footnotes"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Gracie Abrams",
+      "artwork": "https://i.ytimg.com/vi/33WB3M54l38/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "33WB3M54l38",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Making of 'Risk'"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Gracie Abrams",
       "artwork": "https://i.ytimg.com/vi/TOrvSefxrNg/hqdefault.jpg",

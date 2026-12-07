@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maheroo Maheroo",
+      "artwork": "https://i.ytimg.com/vi/mLJiNE3LJ6E/hqdefault.jpg",
+      "duration_seconds": 281,
+      "id": "mLJiNE3LJ6E",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "8K Video | Shreya Ghoshal | Sharman Joshi, Shweta K | Super Nani | Sanjeev Darshan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maheroo Maheroo",
+      "artwork": "https://i.ytimg.com/vi/i5Eycd5vWrk/hqdefault.jpg",
+      "duration_seconds": 289,
+      "id": "i5Eycd5vWrk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Super Nani | Sharman Joshi, Shweta K | Shreya Ghoshal | Sanjeev Darshan"
+    }
+  ],
+  "name": "Maheroo Maheroo",
+  "slug": "maheroo-maheroo-c737fb5b"
+}

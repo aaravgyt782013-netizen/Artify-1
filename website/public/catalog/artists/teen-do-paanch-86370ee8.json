@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Teen Do Paanch",
+      "artwork": "https://i.ytimg.com/vi/fBtGKOzsOhI/hqdefault.jpg",
+      "duration_seconds": 476,
+      "id": "fBtGKOzsOhI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Shreyas Talpade & Bidita Bag"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Teen Do Paanch",
+      "artwork": "https://i.ytimg.com/vi/skA2evysYQU/hqdefault.jpg",
+      "duration_seconds": 137,
+      "id": "skA2evysYQU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track | Shreyas Talpade, Bidita Bag | Amit Kumar"
+    }
+  ],
+  "name": "Teen Do Paanch",
+  "slug": "teen-do-paanch-86370ee8"
+}

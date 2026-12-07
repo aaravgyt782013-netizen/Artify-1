@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "American Hip-Hop & Soul",
+      "artwork": "https://i.ytimg.com/vi/dsL2x-_kP0k/hqdefault.jpg",
+      "duration_seconds": 308,
+      "id": "dsL2x-_kP0k",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "New Music Videos -  Nov 10, 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "American Hip-Hop & Soul",
+      "artwork": "https://i.ytimg.com/vi/TvJe4Wnl6fc/hqdefault.jpg",
+      "duration_seconds": 389,
+      "id": "TvJe4Wnl6fc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "New Music Videos -  Nov 24, 2026"
+    }
+  ],
+  "name": "American Hip-Hop & Soul",
+  "slug": "american-hip-hop-soul-65a61076"
+}

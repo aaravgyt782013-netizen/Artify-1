@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Deewangi Mein Hosh Kahan",
+      "artwork": "https://i.ytimg.com/vi/e6v12Ea4lvU/hqdefault.jpg",
+      "duration_seconds": 245,
+      "id": "e6v12Ea4lvU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Raj Barman | Savii B & Nitin G | Ritesh Bhoyar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Deewangi Mein Hosh Kahan",
+      "artwork": "https://i.ytimg.com/vi/vA5XEqH25s8/hqdefault.jpg",
+      "duration_seconds": 245,
+      "id": "vA5XEqH25s8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Raj Barman | Anirban Das & Mainak Majumder | Ritesh Bhoyar"
+    }
+  ],
+  "name": "Deewangi Mein Hosh Kahan",
+  "slug": "deewangi-mein-hosh-kahan-a721c30f"
+}

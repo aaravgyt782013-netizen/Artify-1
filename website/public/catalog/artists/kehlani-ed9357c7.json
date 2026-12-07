@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Kehlani",
+      "artwork": "https://i.ytimg.com/vi/uLwhofSqbAs/hqdefault.jpg",
+      "duration_seconds": 163,
+      "id": "uLwhofSqbAs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Sweet Nuthins (feat. Leon Thomas) [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Kehlani",
+      "artwork": "https://i.ytimg.com/vi/TT7eJ9Y9gTQ/hqdefault.jpg",
+      "duration_seconds": 249,
+      "id": "TT7eJ9Y9gTQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Oooh (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Kehlani",
       "artwork": "https://i.ytimg.com/vi/wvM1JqMuoUQ/hqdefault.jpg",

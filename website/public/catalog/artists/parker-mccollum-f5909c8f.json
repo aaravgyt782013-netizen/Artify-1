@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Parker McCollum",
+      "artwork": "https://i.ytimg.com/vi/i583Sy5gxkQ/hqdefault.jpg",
+      "duration_seconds": 234,
+      "id": "i583Sy5gxkQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Killin' Me (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Parker McCollum",
+      "artwork": "https://i.ytimg.com/vi/NB1e4a01PXU/hqdefault.jpg",
+      "duration_seconds": 328,
+      "id": "NB1e4a01PXU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "What Kinda Man (Official Music Video)"
+    }
+  ],
+  "name": "Parker McCollum",
+  "slug": "parker-mccollum-f5909c8f"
+}

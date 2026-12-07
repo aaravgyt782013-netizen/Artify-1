@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Olivia O'Brien",
+      "artwork": "https://i.ytimg.com/vi/uL72FQyxYJA/hqdefault.jpg",
+      "duration_seconds": 223,
+      "id": "uL72FQyxYJA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"No Love\" and the Napa Valley Fires"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Olivia O'Brien",
+      "artwork": "https://i.ytimg.com/vi/GUEtaDCvWK8/hqdefault.jpg",
+      "duration_seconds": 68,
+      "id": "GUEtaDCvWK8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Olivia O'Brien",
+      "artwork": "https://i.ytimg.com/vi/CSuVDGdKX-s/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "CSuVDGdKX-s",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "here, alone, again (Live Performance)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Olivia O'Brien",
+      "artwork": "https://i.ytimg.com/vi/vv1Tf0qpyTg/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "vv1Tf0qpyTg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "blip (Live Performance)"
+    }
+  ],
+  "name": "Olivia O'Brien",
+  "slug": "olivia-o-brien-01dd3744"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maisie Peters",
+      "artwork": "https://i.ytimg.com/vi/LIm9pVrzx4Y/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "LIm9pVrzx4Y",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "My Regards | Live from Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maisie Peters",
+      "artwork": "https://i.ytimg.com/vi/Jc-GliV40pY/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "Jc-GliV40pY",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Questions | Live from Vevo Studios"
+    }
+  ],
+  "name": "Maisie Peters",
+  "slug": "maisie-peters-9c3e8bbb"
+}

@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Janam Janam",
+      "artwork": "https://i.ytimg.com/vi/YRhl1DUxOzQ/hqdefault.jpg",
+      "duration_seconds": 268,
+      "id": "YRhl1DUxOzQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Slowed + Reverb | Arijit Singh | Shah Rukh Khan, Kajol | Pritam | Dilwale"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Janam Janam",
+      "artwork": "https://i.ytimg.com/vi/ZU0J41ThFWo/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "ZU0J41ThFWo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Shahrukh Khan, Kajol | Arijit Singh, Antara Mitra | Dilwale"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Janam Janam",
+      "artwork": "https://i.ytimg.com/vi/MK5Pqk5czuI/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "MK5Pqk5czuI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Song | Dilwale | Shah Rukh Khan | Kajol | Arijit Singh | Antara Mitra | Pritam"
+    }
+  ],
+  "name": "Janam Janam",
+  "slug": "janam-janam-a36fb892"
+}

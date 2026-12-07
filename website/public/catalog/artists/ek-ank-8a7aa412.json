@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ek Ank",
+      "artwork": "https://i.ytimg.com/vi/rFXkOFyWqsw/hqdefault.jpg",
+      "duration_seconds": 147,
+      "id": "rFXkOFyWqsw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Yajuvendra & Preety Shukla"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ek Ank",
+      "artwork": "https://i.ytimg.com/vi/uiiuPf-NCJ8/hqdefault.jpg",
+      "duration_seconds": 76,
+      "id": "uiiuPf-NCJ8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Teaser | Yajuvendra & Preety Shukla"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ek Ank",
+      "artwork": "https://i.ytimg.com/vi/NT7UnqKcqT8/hqdefault.jpg",
+      "duration_seconds": 796,
+      "id": "NT7UnqKcqT8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Yajuvendra & Preety Shukla | Palak Muchhal, Sonu Nigam, Papon & Puneet Avasthi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ek Ank",
+      "artwork": "https://i.ytimg.com/vi/eo90vN-56T4/hqdefault.jpg",
+      "duration_seconds": 256,
+      "id": "eo90vN-56T4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Song | Sonu Nigam | Yajuvendra & Preety Shukla | Puneet Avasthi & Nitesh Srivastava"
+    }
+  ],
+  "name": "Ek Ank",
+  "slug": "ek-ank-8a7aa412"
+}

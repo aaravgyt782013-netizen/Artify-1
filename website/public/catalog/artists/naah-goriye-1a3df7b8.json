@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Naah Goriye",
+      "artwork": "https://i.ytimg.com/vi/Q5iiHJ8ThlE/hqdefault.jpg",
+      "duration_seconds": 184,
+      "id": "Q5iiHJ8ThlE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Ayushmann Khurrana, Sonam Bajwa | Harrdy Sandhu | B Praak | Bala"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Naah Goriye",
+      "artwork": "https://i.ytimg.com/vi/nnSCmKv_3HI/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "nnSCmKv_3HI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Ayushmann Khurrana | Sonam Bajwa | Harrdy Sandhu | B Praak | Jaani"
+    }
+  ],
+  "name": "Naah Goriye",
+  "slug": "naah-goriye-1a3df7b8"
+}

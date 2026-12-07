@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bewafai Nu Salaam",
+      "artwork": "https://i.ytimg.com/vi/Gi4yOc6qV_4/hqdefault.jpg",
+      "duration_seconds": 248,
+      "id": "Gi4yOc6qV_4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Mohsin Khan, Uditi S| Raj Barman, Sachin G, Kumaar| Zee Music Originals| Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bewafai Nu Salaam",
+      "artwork": "https://i.ytimg.com/vi/fuEonGITHUQ/hqdefault.jpg",
+      "duration_seconds": 248,
+      "id": "fuEonGITHUQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Mohsin Khan, Uditi Singh | Raj Barman, Sachin Gupta, Kumaar| Zee Music Originals"
+    }
+  ],
+  "name": "Bewafai Nu Salaam",
+  "slug": "bewafai-nu-salaam-bfb7ee5a"
+}

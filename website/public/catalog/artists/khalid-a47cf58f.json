@@ -4,6 +4,24 @@
     {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Khalid",
+      "artwork": "https://i.ytimg.com/vi/KdGQu7JRcXw/hqdefault.jpg",
+      "duration_seconds": 1687,
+      "id": "KdGQu7JRcXw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Full Live Set from #VevoHalloween 2017"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Khalid",
+      "artwork": "https://i.ytimg.com/vi/udBNgoHRkqE/hqdefault.jpg",
+      "duration_seconds": 284,
+      "id": "udBNgoHRkqE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"Young Dumb & Broke\" Footnotes"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Khalid",
       "artwork": "https://i.ytimg.com/vi/2e9diL0xTN4/hqdefault.jpg",
       "duration_seconds": 257,
       "id": "2e9diL0xTN4",

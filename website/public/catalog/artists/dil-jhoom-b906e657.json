@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dil Jhoom",
+      "artwork": "https://i.ytimg.com/vi/2ilZMj7Cxvk/hqdefault.jpg",
+      "duration_seconds": 316,
+      "id": "2ilZMj7Cxvk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "8K Video | Gadar 2 | Vishal Mishra | Sunny Deol, Utkarsh Sharma, Simratt K | Mithoon"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dil Jhoom",
+      "artwork": "https://i.ytimg.com/vi/zU_UAehMrpE/hqdefault.jpg",
+      "duration_seconds": 316,
+      "id": "zU_UAehMrpE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Vishal Mishra | Gadar 2 | Sunny Deol, Utkarsh Sharma, Simratt K | Mithoon, Sayeed Quadri"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dil Jhoom",
+      "artwork": "https://i.ytimg.com/vi/N0TAYP_3-Vo/hqdefault.jpg",
+      "duration_seconds": 319,
+      "id": "N0TAYP_3-Vo",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Audio | Gadar 2 | Arijit Singh | Sunny Deol, Ameesha Patel | Mithoon, Sayeed Quadri"
+    }
+  ],
+  "name": "Dil Jhoom",
+  "slug": "dil-jhoom-b906e657"
+}

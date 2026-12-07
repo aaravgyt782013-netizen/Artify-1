@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yung Gravy",
+      "artwork": "https://i.ytimg.com/vi/xuQtrPv_yxo/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "xuQtrPv_yxo",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Making of 'Clementine'"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yung Gravy",
+      "artwork": "https://i.ytimg.com/vi/zSctZEspUJ0/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "zSctZEspUJ0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Clementine"
+    }
+  ],
+  "name": "Yung Gravy",
+  "slug": "yung-gravy-a2d314bb"
+}

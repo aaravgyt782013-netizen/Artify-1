@@ -2,6 +2,51 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Olivia Rodrigo",
+      "artwork": "https://i.ytimg.com/vi/gsZauX8gwxo/hqdefault.jpg",
+      "duration_seconds": 293,
+      "id": "gsZauX8gwxo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "expectations (feat. Chappell Roan) (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Olivia Rodrigo",
+      "artwork": "https://i.ytimg.com/vi/pF5HaLnz1mw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "pF5HaLnz1mw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "expectations (feat. Chappell Roan) (remix/VEVO Footnotes)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Olivia Rodrigo",
+      "artwork": "https://i.ytimg.com/vi/bIsg2_fIkQE/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "bIsg2_fIkQE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Making of 'obsessed' (Vevo Footnotes)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Olivia Rodrigo",
+      "artwork": "https://i.ytimg.com/vi/ZIdp2X51qzA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "ZIdp2X51qzA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "get him back! (Official Live Performance)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Olivia Rodrigo",
+      "artwork": "https://i.ytimg.com/vi/LM2qRJuAeUg/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "LM2qRJuAeUg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "all-american bitch (Official Live Performance)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Olivia Rodrigo",
       "artwork": "https://i.ytimg.com/vi/78wrful9cVU/hqdefault.jpg",

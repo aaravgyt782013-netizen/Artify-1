@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "O Ri O Sanwariya",
+      "artwork": "https://i.ytimg.com/vi/xdJ0rsxDZwM/hqdefault.jpg",
+      "duration_seconds": 295,
+      "id": "xdJ0rsxDZwM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Bhooth Bangla | Akshay Kumar, Tabu, Wamiqa | Pritam, Javed, Shreya"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "O Ri O Sanwariya",
+      "artwork": "https://i.ytimg.com/vi/kuGicJA8hwU/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "kuGicJA8hwU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Bhooth Bangla | Akshay Kumar, Tabu, Wamiqa G | Pritam, Javed Ali, Shreya Ghoshal"
+    }
+  ],
+  "name": "O Ri O Sanwariya",
+  "slug": "o-ri-o-sanwariya-95b0ab73"
+}

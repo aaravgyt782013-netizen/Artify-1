@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tere Bin Kya",
+      "artwork": "https://i.ytimg.com/vi/3-GFd4-7nww/hqdefault.jpg",
+      "duration_seconds": 203,
+      "id": "3-GFd4-7nww",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Nikamma | Abhimanyu D, Shirley Setia | Dev N, Shruti R, Gourov D, Kumaar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tere Bin Kya",
+      "artwork": "https://i.ytimg.com/vi/a5JXiuLaTG4/hqdefault.jpg",
+      "duration_seconds": 173,
+      "id": "a5JXiuLaTG4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Nikamma | Abhimanyu Dassani, Shirley Setia | Dev Negi, Shruti Rane, Gourov D, Kumaar"
+    }
+  ],
+  "name": "Tere Bin Kya",
+  "slug": "tere-bin-kya-efb193a2"
+}

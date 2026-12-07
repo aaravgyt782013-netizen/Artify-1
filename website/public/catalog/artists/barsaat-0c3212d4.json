@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Barsaat",
+      "artwork": "https://i.ytimg.com/vi/A2fI8oVAhfA/hqdefault.jpg",
+      "duration_seconds": 207,
+      "id": "A2fI8oVAhfA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Music Video | Rohit Asthana, Keshui Upadhyaya & Jatin | Rohit Raja"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Barsaat",
+      "artwork": "https://i.ytimg.com/vi/mUky_t-BFN0/hqdefault.jpg",
+      "duration_seconds": 245,
+      "id": "mUky_t-BFN0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Priyanka Charan, Amardeep Phogat & Avinash Mishra | Danish Alfaaz"
+    }
+  ],
+  "name": "Barsaat",
+  "slug": "barsaat-0c3212d4"
+}

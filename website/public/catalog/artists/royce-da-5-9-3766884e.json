@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Royce da 5'9\"",
+      "artwork": "https://i.ytimg.com/vi/KsH_PVQlEiE/hqdefault.jpg",
+      "duration_seconds": 143,
+      "id": "KsH_PVQlEiE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"Caterpillar\" Footnotes ft. Eminem"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Royce da 5'9\"",
+      "artwork": "https://i.ytimg.com/vi/mICIMmvPYj8/hqdefault.jpg",
+      "duration_seconds": 146,
+      "id": "mICIMmvPYj8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Rhyme and Reason: Boom"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Royce da 5'9\"",
+      "artwork": "https://i.ytimg.com/vi/5KkQ4Agaugg/hqdefault.jpg",
+      "duration_seconds": 114,
+      "id": "5KkQ4Agaugg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Rhyme and Reason: Tabernacle"
+    }
+  ],
+  "name": "Royce da 5'9\"",
+  "slug": "royce-da-5-9-3766884e"
+}

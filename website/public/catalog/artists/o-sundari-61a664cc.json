@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "O Sundari",
+      "artwork": "https://i.ytimg.com/vi/drnMa0LEuzk/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "drnMa0LEuzk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Bhooth Bangla | Akshay Kumar, Wamiqa, Mithila | Vishal Mishra,Nakash,Antara"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "O Sundari",
+      "artwork": "https://i.ytimg.com/vi/3j1eQkqn2tk/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "3j1eQkqn2tk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Bhooth Bangla | Akshay Kumar, Wamiqa, Mithila | Vishal Mishra, Nakash, Antara | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "O Sundari",
+      "artwork": "https://i.ytimg.com/vi/YHs3INiIqE4/hqdefault.jpg",
+      "duration_seconds": 226,
+      "id": "YHs3INiIqE4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Bhooth Bangla | Akshay Kumar, Wamiqa Gabbi, Mithila | Vishal Mishra, Nakash A, Antara M"
+    }
+  ],
+  "name": "O Sundari",
+  "slug": "o-sundari-61a664cc"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Student Of The Year",
+      "artwork": "https://i.ytimg.com/vi/eElMcBTCWS8/hqdefault.jpg",
+      "duration_seconds": 1376,
+      "id": "eElMcBTCWS8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "After Dark | Official Audio Jukebox | Shanaya Kapoor"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Student Of The Year",
+      "artwork": "https://i.ytimg.com/vi/5VV-5rwafoQ/hqdefault.jpg",
+      "duration_seconds": 1726,
+      "id": "5VV-5rwafoQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Jukebox | Alia Bhatt, Sidharath Malhotra, Varun Dhawan 🌟🎤🎵"
+    }
+  ],
+  "name": "Student Of The Year",
+  "slug": "student-of-the-year-e019c7c7"
+}

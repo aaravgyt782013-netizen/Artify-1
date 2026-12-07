@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jumanji",
+      "artwork": "https://i.ytimg.com/vi/fwJqZduKfDU/hqdefault.jpg",
+      "duration_seconds": 155,
+      "id": "fwJqZduKfDU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Welcome to the Jungle Tamil Trailer | Dwayne Johnson, Jack Black, Kevin Hart,"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jumanji",
+      "artwork": "https://i.ytimg.com/vi/dHDVpUn0pS8/hqdefault.jpg",
+      "duration_seconds": 127,
+      "id": "dHDVpUn0pS8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Welcome to the Jungle Telugu Trailer | Dwayne Johnson, Jack Black, Kevin Hart,"
+    }
+  ],
+  "name": "Jumanji",
+  "slug": "jumanji-7d954620"
+}

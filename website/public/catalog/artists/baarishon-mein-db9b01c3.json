@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Baarishon Mein",
+      "artwork": "https://i.ytimg.com/vi/rinhUkXEThA/hqdefault.jpg",
+      "duration_seconds": 224,
+      "id": "rinhUkXEThA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Darshan Raval | Malvika Sharma | Romantic Rain Song"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Baarishon Mein",
+      "artwork": "https://i.ytimg.com/vi/4xfzQQMJ2cE/hqdefault.jpg",
+      "duration_seconds": 219,
+      "id": "4xfzQQMJ2cE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Rishabh Srivastava | Syed Amir Hussain"
+    }
+  ],
+  "name": "Baarishon Mein",
+  "slug": "baarishon-mein-db9b01c3"
+}

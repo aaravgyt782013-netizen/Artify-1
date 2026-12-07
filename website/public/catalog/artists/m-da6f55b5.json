@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "MØ",
+      "artwork": "https://i.ytimg.com/vi/JlUylILUwvQ/hqdefault.jpg",
+      "duration_seconds": 128,
+      "id": "JlUylILUwvQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "MØ on the Art of the Music Video"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "MØ",
+      "artwork": "https://i.ytimg.com/vi/yo-waC06nqc/hqdefault.jpg",
+      "duration_seconds": 488,
+      "id": "yo-waC06nqc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Deal Breakers & Day Drinking: A Dream Date with MØ"
+    }
+  ],
+  "name": "MØ",
+  "slug": "m-da6f55b5"
+}

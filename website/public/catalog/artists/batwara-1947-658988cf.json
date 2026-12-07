@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Batwara 1947",
+      "artwork": "https://i.ytimg.com/vi/9-0l8PFBePQ/hqdefault.jpg",
+      "duration_seconds": 1408,
+      "id": "9-0l8PFBePQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Shabana Azmi, Sunny Deol, Preity Zinta | AR Rahman, Javed Akhtar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Batwara 1947",
+      "artwork": "https://i.ytimg.com/vi/V8sxdTuOpog/hqdefault.jpg",
+      "duration_seconds": 180,
+      "id": "V8sxdTuOpog",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Shabana Azmi, Sunny Deol, Preity Zinta, Ali Fazal | 14th Aug 2026"
+    }
+  ],
+  "name": "Batwara 1947",
+  "slug": "batwara-1947-658988cf"
+}

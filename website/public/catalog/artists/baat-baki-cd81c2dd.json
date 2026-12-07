@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Baat Baki",
+      "artwork": "https://i.ytimg.com/vi/ci9Ni6zge0A/hqdefault.jpg",
+      "duration_seconds": 119,
+      "id": "ci9Ni6zge0A",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Song | Bawri Chhori | Aahana Kumara | Yamini Santhanam | Eros Now Music"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Baat Baki",
+      "artwork": "https://i.ytimg.com/vi/N1VCJMkKoBo/hqdefault.jpg",
+      "duration_seconds": 134,
+      "id": "N1VCJMkKoBo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Video Song | Bawri Chhori | Aahana Kumara | Yamini Santhanam | Eros Now Music"
+    }
+  ],
+  "name": "Baat Baki",
+  "slug": "baat-baki-cd81c2dd"
+}

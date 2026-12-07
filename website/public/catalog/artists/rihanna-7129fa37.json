@@ -4,6 +4,15 @@
     {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Rihanna",
+      "artwork": "https://i.ytimg.com/vi/a01VG_sg8Tw/hqdefault.jpg",
+      "duration_seconds": 384,
+      "id": "a01VG_sg8Tw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Super Fan Showdown (#VevoSFS)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rihanna",
       "artwork": "https://i.ytimg.com/vi/CvBfHwUxHIk/hqdefault.jpg",
       "duration_seconds": 255,
       "id": "CvBfHwUxHIk",

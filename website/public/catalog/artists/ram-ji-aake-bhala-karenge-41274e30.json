@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ram Ji Aake Bhala Karenge",
+      "artwork": "https://i.ytimg.com/vi/pcvTeMSE1BA/hqdefault.jpg",
+      "duration_seconds": 244,
+      "id": "pcvTeMSE1BA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Bhooth Bangla | Akshay Kumar | Pritam, Armaan Malik, Aarvan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ram Ji Aake Bhala Karenge",
+      "artwork": "https://i.ytimg.com/vi/tmcvCdox9pw/hqdefault.jpg",
+      "duration_seconds": 71,
+      "id": "tmcvCdox9pw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Making | Bhooth Bangla | Akshay Kumar | Pritam, Armaan Malik, Aarvan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ram Ji Aake Bhala Karenge",
+      "artwork": "https://i.ytimg.com/vi/larFemoPP80/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "larFemoPP80",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Bhooth Bangla | Akshay Kumar | Pritam, Armaan Malik, Aarvan"
+    }
+  ],
+  "name": "Ram Ji Aake Bhala Karenge",
+  "slug": "ram-ji-aake-bhala-karenge-41274e30"
+}
