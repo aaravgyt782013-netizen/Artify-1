@@ -2,23 +2,30 @@
 """Artify daily YouTube catalog ingest (yt-dlp).
 
 Runs yt-dlp (metadata only, never downloads media) against the sources listed
-in sources.txt, extracts every song's metadata (id, title, artist, duration,
-artwork) and merges it into the catalogs under website/public/catalog/:
+in sources.txt and refreshes the catalogs under website/public/catalog/:
 
-  new-songs.json               newest finds across all sources (the app's
-                               "New on Artify" shelf reads this)
-  all-songs.json               rolling archive of everything ever tracked
-  channels/<slug>.json         FULL per-source archive - this is how Artify
-                               ends up with each and every song of a channel
+  new-songs.json        newest finds across all sources (the app's "New on
+                        Artify" shelf reads this)
+  all-songs.json        rolling archive of everything ever tracked
+  artists.json          ARTIST ROSTER - every artist the tracker has seen,
+                        with avatar + song count (the app's Discover screen
+                        lists new artists from this)
+  artists/<slug>.json   FULL per-artist archive - each and every song by that
+                        artist (the app's artist page playlist reads this)
+
+When a song is uploaded the tracker records id/title/artist/duration/artwork
+and files it under its artist automatically; when a NEW artist uploads, a new
+entry appears in artists.json and a new artists/<slug>.json archive is born -
+the app then shows the artist with all its info and a playlist of all songs.
 
 Incremental: state.json remembers already-ingested videoIds so each run only
-adds genuinely NEW uploads. The workflow commits the updated catalogs when
-they changed; Vercel serves them from /catalog/....
+adds genuinely NEW uploads. The workflow commits the catalogs when they
+changed; Vercel serves them from /catalog/....
 
-Reliability rules (v2):
-  - A missing duration NEVER permanently skips a video (the old behavior made
-    the catalog fill with nothing: flat search/channel entries often carry no
-    duration). Unknown-duration items are kept and simply re-checked later.
+Reliability rules (v3):
+  - A missing duration NEVER permanently skips a video (flat search/channel
+    entries often carry no duration). Unknown-duration items are kept and
+    re-checked later.
   - Every source is retried once on empty results.
   - A run that collects ZERO rows exits with code 2 so CI fails loudly
     instead of silently "succeeding" with an empty catalog forever.
@@ -41,11 +48,13 @@ LAST_RUN_FILE = ROOT / ".github" / "ingest" / "last-run.json"
 CATALOG_DIR = ROOT / "website" / "public" / "catalog"
 NEW_SONGS_FILE = CATALOG_DIR / "new-songs.json"
 ALL_SONGS_FILE = CATALOG_DIR / "all-songs.json"
-CHANNELS_DIR = CATALOG_DIR / "channels"
+ARTISTS_ROSTER_FILE = CATALOG_DIR / "artists.json"
+ARTISTS_DIR = CATALOG_DIR / "artists"
 
 CATALOG_MAX = 150            # newest entries kept in the "New on Artify" shelf
 ALL_SONGS_MAX = 5000         # rolling archive of everything tracked
-CHANNEL_ARCHIVE_MAX = 20000  # full per-channel archive ("every song")
+ARTIST_ARCHIVE_MAX = 20000   # full per-artist archive ("every song")
+ROSTER_MAX = 500             # artists listed in artists.json
 SEEN_MAX = 100000            # rolling memory of already-ingested videoIds
 MIN_DURATION = 60            # skip obvious shorts / snippets (when known)
 MAX_DURATION = 1800          # skip streams and full albums as single items
@@ -53,6 +62,7 @@ PER_SOURCE_NEW_CAP = 50      # max fresh items one source may add to new-songs
 PER_SOURCE_ALL_CAP = 500     # max fresh items one source may add to all-songs
 CHANNEL_DEFAULT_BOUND = 5000 # default --playlist-items bound for channel URLs
 SOURCE_TIMEOUT = 1200        # seconds per source (big channels need minutes)
+AVATAR_TIMEOUT = 240         # seconds per channel-avatar metadata call
 
 FIELDS = "{id}\t{title}\t{duration}\t{channel}"
 
@@ -72,20 +82,23 @@ def save_json(path: Path, data) -> None:
         fh.write("\n")
 
 
+def norm_name(name: str) -> str:
+    return re.sub(r"\s+", " ", name.strip()).casefold()
+
+
+def slugify(name: str) -> str:
+    base = re.sub(r"[^A-Za-z0-9]+", "-", name).strip("-").lower()
+    base = base[:48].strip("-") or "artist"
+    digest = hashlib.sha1(name.strip().encode("utf-8")).hexdigest()[:8]
+    return f"{base}-{digest}"
+
+
 def source_kind(source: str) -> str:
     if "/@" in source or "/channel/" in source or "/c/" in source or "/user/" in source:
         return "channel"
     if "playlist?list=" in source or source.startswith("PL") or source.startswith("UU"):
         return "playlist"
     return "search"
-
-
-def source_slug(source: str) -> str:
-    """Stable filesystem-safe slug for a source line."""
-    base = re.sub(r"[^A-Za-z0-9]+", "-", source).strip("-").lower()
-    base = base[:48].strip("-") or "source"
-    digest = hashlib.sha1(source.encode("utf-8")).hexdigest()[:8]
-    return f"{base}-{digest}"
 
 
 def parse_source(line: str) -> tuple[str, str | None]:
@@ -165,6 +178,30 @@ def extract_rows(source: dict) -> tuple[list[dict], str]:
     return [], error_excerpt
 
 
+def channel_avatar(url: str) -> tuple[str | None, str | None]:
+    """(channel_name, avatar_url) from a channel page's playlist metadata."""
+    cmd = [
+        "yt-dlp", "--flat-playlist", "--playlist-items", "0",
+        "--no-warnings", "--quiet", "--skip-download", "-J", "--", url,
+    ]
+    try:
+        output = subprocess.run(cmd, capture_output=True, text=True, timeout=AVATAR_TIMEOUT, check=False)
+    except subprocess.TimeoutExpired:
+        return None, None
+    if not output.stdout.strip():
+        return None, None
+    try:
+        doc = json.loads(output.stdout.strip().splitlines()[-1])
+    except ValueError:
+        return None, None
+    name = doc.get("title") or doc.get("channel") or doc.get("uploader")
+    thumbs = doc.get("thumbnails") or []
+    avatar = None
+    if thumbs and isinstance(thumbs[-1], dict):
+        avatar = thumbs[-1].get("url")
+    return (name.strip() if isinstance(name, str) else None), avatar
+
+
 def split_artist(title: str, channel: str) -> tuple[str, str]:
     """'Artist - Song Title' is YouTube's dominant music convention."""
     if " - " in title:
@@ -186,6 +223,36 @@ def make_item(video_id: str, title: str, duration, channel: str, source_url: str
         "source": source_url,
         "added_at": now,
     }
+
+
+def rebuild_roster(now: str, avatars: dict[str, str]) -> list[dict]:
+    """artists.json from every artist archive on disk (newest activity first).
+
+    Also backfills each archive's avatar from the freshly fetched channel
+    metadata (an avatar discovered in a later run still reaches artists whose
+    files were created earlier).
+    """
+    roster = []
+    if ARTISTS_DIR.is_dir():
+        for path in sorted(ARTISTS_DIR.glob("*.json")):
+            doc = load_json(path, {})
+            items = doc.get("items", [])
+            if not items:
+                continue
+            name = doc.get("name") or items[0].get("artist") or "Unknown artist"
+            fresh_avatar = avatars.get(norm_name(name))
+            if fresh_avatar and fresh_avatar != doc.get("avatar"):
+                doc["avatar"] = fresh_avatar
+                save_json(path, doc)
+            roster.append({
+                "slug": doc.get("slug") or path.stem,
+                "name": name,
+                "avatar": doc.get("avatar"),
+                "song_count": len(items),
+                "last_added": items[0].get("added_at") or now,
+            })
+    roster.sort(key=lambda e: e["last_added"], reverse=True)
+    return roster[:ROSTER_MAX]
 
 
 def main() -> int:
@@ -210,8 +277,9 @@ def main() -> int:
         save_json(LAST_RUN_FILE, diagnostics)
         return 2
 
-    state = load_json(STATE_FILE, {"seen": []})
+    state = load_json(STATE_FILE, {"seen": [], "avatars": {}})
     seen = set(state.get("seen", []))
+    avatars: dict[str, str] = dict(state.get("avatars", {}))
 
     new_catalog = load_json(NEW_SONGS_FILE, {"generated_at": None, "items": []})
     new_items = list(new_catalog.get("items", []))
@@ -222,25 +290,39 @@ def main() -> int:
     all_existing = {item.get("id") for item in all_items}
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    added_new_by_source = {}
-    added_all_by_source = {}
-    archive_cache: dict[str, dict] = {}  # slug -> archive doc (loaded once, saved once)
 
-    def archive_for(slug: str, url: str) -> dict:
-        if slug not in archive_cache:
-            archive_cache[slug] = load_json(
-                CHANNELS_DIR / f"{slug}.json", {"source": url, "items": []}
-            )
-            archive_cache[slug]["source"] = url
-        return archive_cache[slug]
+    # Fresh avatar metadata for followed channels (cached in state.json).
+    avatar_updates = {}
+    for source in sources:
+        if source["kind"] != "channel":
+            continue
+        name, avatar = channel_avatar(source["url"])
+        if name and avatar:
+            avatar_updates[norm_name(name)] = avatar
+    if avatar_updates:
+        avatars.update(avatar_updates)
+        print(f"avatars refreshed: {len(avatar_updates)}")
+
+    # Per-artist archives touched this run (loaded once, saved once).
+    artist_cache: dict[str, dict] = {}  # norm_name -> archive doc
+
+    def artist_for(name: str) -> dict:
+        key = norm_name(name or "Unknown artist")
+        if key not in artist_cache:
+            display = (name or "Unknown artist").strip()[:120]
+            slug = slugify(display)
+            doc = load_json(ARTISTS_DIR / f"{slug}.json", {})
+            doc.setdefault("slug", slug)
+            doc["name"] = display
+            doc.setdefault("items", [])
+            artist_cache[key] = doc
+        return artist_cache[key]
 
     for source in sources:
         rows, error_excerpt = extract_rows(source)
         added_new_here = 0
         added_all_here = 0
         skipped_duration = 0
-        archive = archive_for(source_slug(source["url"]), source["url"])
-        archive_ids = {i.get("id") for i in archive.get("items", [])}
         for row in rows:
             video_id = row["id"]
             if not video_id or not row["title"] or video_id in seen:
@@ -260,13 +342,14 @@ def main() -> int:
                 all_items.insert(0, item)
                 all_existing.add(video_id)
                 added_all_here += 1
+            artist_name = row["channel"] or item["artist"]
+            archive = artist_for(artist_name)
+            archive_ids = {i.get("id") for i in archive.get("items", [])}
             if video_id not in archive_ids:
-                archive.setdefault("items", []).insert(0, item)
+                archive["items"].insert(0, item)
                 archive_ids.add(video_id)
-        slug = source_slug(source["url"])
-        archive_cache[slug]["items"] = archive["items"][:CHANNEL_ARCHIVE_MAX]
-        added_new_by_source[source["url"]] = added_new_here
-        added_all_by_source[source["url"]] = added_all_here
+                key = norm_name(artist_name or "Unknown artist")
+                archive["avatar"] = avatars.get(key) or archive.get("avatar")
         diagnostics["sources"].append({
             "source": source["url"],
             "kind": source["kind"],
@@ -281,12 +364,22 @@ def main() -> int:
         diagnostics["totals"]["added"] += added_new_here
         print(f"{source['url']}: {len(rows)} rows, {added_new_here} new (shelf), {added_all_here} archived")
 
-    for slug, archive in archive_cache.items():
-        save_json(CHANNELS_DIR / f"{slug}.json", archive)
+    # Flush per-artist archives (dedupe + cap).
+    for doc in artist_cache.values():
+        seen_artist_ids = set()
+        unique_items = []
+        for item in doc["items"]:
+            if item.get("id") and item["id"] not in seen_artist_ids:
+                seen_artist_ids.add(item["id"])
+                unique_items.append(item)
+        doc["items"] = unique_items[:ARTIST_ARCHIVE_MAX]
+        save_json(ARTISTS_DIR / f"{doc['slug']}.json", doc)
 
+    roster = rebuild_roster(now, avatars)
     diagnostics["totals"]["catalog_sizes"] = {
         "new_songs": len(new_items[:CATALOG_MAX]),
         "all_songs": len(all_items[:ALL_SONGS_MAX]),
+        "artists": len(roster),
         "seen": len(seen),
     }
 
@@ -310,16 +403,17 @@ def main() -> int:
         return 2
 
     state["seen"] = list(seen)[-SEEN_MAX:]
+    state["avatars"] = avatars
     if new_changed or all_changed:
-        new_catalog = {"generated_at": now, "items": new_items[:CATALOG_MAX]}
-        all_catalog = {"generated_at": now, "items": all_items[:ALL_SONGS_MAX]}
-        save_json(NEW_SONGS_FILE, new_catalog)
-        save_json(ALL_SONGS_FILE, all_catalog)
+        save_json(NEW_SONGS_FILE, {"generated_at": now, "items": new_items[:CATALOG_MAX]})
+        save_json(ALL_SONGS_FILE, {"generated_at": now, "items": all_items[:ALL_SONGS_MAX]})
+        save_json(ARTISTS_ROSTER_FILE, {"generated_at": now, "artists": roster})
         save_json(STATE_FILE, state)
-        print(f"catalog updated: +{diagnostics['totals']['added']} new songs")
+        print(f"catalog updated: +{diagnostics['totals']['added']} new songs, {len(roster)} artists")
     else:
         print(f"catalog unchanged ({len(new_items)} items, 0 new)")
         save_json(STATE_FILE, state)
+        save_json(ARTISTS_ROSTER_FILE, {"generated_at": now, "artists": roster})
     return 0
 
 

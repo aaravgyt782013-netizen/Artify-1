@@ -774,6 +774,58 @@ async function trackerSongs(req: VercelRequest, res: VercelResponse) {
   return json(res, 200, { tracks });
 }
 
+// Artist roster from the daily yt-dlp ingest (catalog/artists.json): every
+// artist the tracker recorded, with avatar + song count. A new upload by a
+// new artist adds a new entry here automatically.
+async function trackerArtists(req: VercelRequest, res: VercelResponse) {
+  const items = await catalogItems();
+  const slugToMeta = new Map<string, { avatar: unknown; song_count: number; last_added: unknown }>();
+  for (const item of items) {
+    const source = typeof item.source === "string" ? item.source : "";
+    const artist = typeof item.artist === "string" ? item.artist : "";
+    if (!artist) continue;
+    const slug = `${artist.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "artist"}`;
+    const meta = slugToMeta.get(slug);
+    if (meta) {
+      meta.song_count += 1;
+    } else {
+      slugToMeta.set(slug, { avatar: item.artwork ?? null, song_count: 1, last_added: item.added_at ?? null });
+    }
+    void source;
+  }
+  // The authoritative roster (with real channel avatars + full counts) lives
+  // in catalog/artists.json; fetch it the same way catalogItems fetches
+  // new-songs.json.
+  let roster: Array<Record<string, unknown>> = [];
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    const response = await fetch(
+      NEW_SONGS_RAW_URL.replace("new-songs.json", "artists.json"),
+      { signal: controller.signal, headers: { "User-Agent": "artify-auth-api", Accept: "application/json" } },
+    );
+    clearTimeout(timer);
+    if (response.ok) {
+      const payload: unknown = await response.json();
+      const artists = (payload as { artists?: unknown }).artists;
+      if (Array.isArray(artists)) roster = artists as Array<Record<string, unknown>>;
+    }
+  } catch {
+    // fall through to the songs-derived approximation
+  }
+  const artists =
+    roster.length > 0
+      ? roster
+      : Array.from(slugToMeta.entries()).map(([slug, meta]) => ({
+          slug,
+          name: slug,
+          avatar: meta.avatar,
+          song_count: meta.song_count,
+          last_added: meta.last_added,
+        }));
+  return json(res, 200, { artists });
+}
+
 // ---- Admin APK hosting ------------------------------------------------------
 // The admin panel uploads the release APK directly (no external file host).
 // A 35-40 MB APK cannot arrive as one request: buffering it whole OOMs the
@@ -1707,6 +1759,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (route === "auth/sessions/revoke" && req.method === "POST") return await revokeOwnSessions(req, res);
     if (route === "tracker/ingest" && req.method === "POST") return await trackerIngest(req, res);
     if (route === "tracker/songs" && req.method === "GET") return await trackerSongs(req, res);
+    if (route === "tracker/artists" && req.method === "GET") return await trackerArtists(req, res);
     if (route === "auth/admin/apk/init" && req.method === "POST") return await adminApkUploadInit(req, res);
     if (route === "auth/admin/apk/chunk" && req.method === "POST") return await adminApkUploadChunk(req, res);
     if (route === "auth/admin/apk/finalize" && req.method === "POST") return await adminApkUploadFinalize(req, res);

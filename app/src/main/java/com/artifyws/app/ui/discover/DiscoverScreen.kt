@@ -31,6 +31,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.BookmarkAdd
 import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Shuffle
@@ -122,7 +123,11 @@ private fun shimmerBrush(): () -> Brush {
 }
 
 @Composable
-fun DiscoverScreen(onBack: () -> Unit = {}, viewModel: DiscoverViewModel = hiltViewModel()) {
+fun DiscoverScreen(
+    onBack: () -> Unit = {},
+    onOpenArtist: (String) -> Unit = {},
+    viewModel: DiscoverViewModel = hiltViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val musicPlayer = LocalMusicPlayer.current
     val playbackState by musicPlayer.listPlaybackState.collectAsStateWithLifecycle()
@@ -142,6 +147,8 @@ fun DiscoverScreen(onBack: () -> Unit = {}, viewModel: DiscoverViewModel = hiltV
         val index = trackedTracks.indexOfFirst { it.key == track.key }.coerceAtLeast(0)
         musicPlayer.playDiscoverQueue(trackedQueue, index)
     }
+    // Artists the daily tracker discovered (a new upload creates a new artist).
+    val trackedArtists by viewModel.trackedArtists.collectAsStateWithLifecycle()
 
     val shouldLoadMore by remember(listState, state.tracks.size) {
         derivedStateOf {
@@ -250,6 +257,29 @@ fun DiscoverScreen(onBack: () -> Unit = {}, viewModel: DiscoverViewModel = hiltV
                                             track = track,
                                             onPlay = { playFromTracked(track) },
                                             modifier = Modifier.width(148.dp),
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                        if (trackedArtists.isNotEmpty()) {
+                            item(key = "tracked_artists_header", contentType = "tracked_artists_header") {
+                                com.artifyws.app.ui.common.BrandSectionHeader("New artists on Artify")
+                            }
+                            item(key = "tracked_artists_row", contentType = "tracked_artists_row") {
+                                LazyRow(
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    itemsIndexed(
+                                        trackedArtists.take(30),
+                                        key = { _, artist -> "tracked_artist_${artist.slug}" },
+                                        contentType = { _, _ -> "tracked_artist" },
+                                    ) { _, artist ->
+                                        TrackedArtistCard(
+                                            artist = artist,
+                                            onOpen = { onOpenArtist(artist.name) },
+                                            modifier = Modifier.width(120.dp),
                                         )
                                     }
                                 }
@@ -396,6 +426,38 @@ private fun TrackedSongCard(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/** Cover-first card for an artist the daily tracker discovered. */
+@Composable
+private fun TrackedArtistCard(
+    artist: com.artifyws.app.data.tracker.TrackedArtist,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.clip(RoundedCornerShape(18.dp)).clickable(onClick = onOpen),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        ArtworkImage(
+            name = artist.name,
+            artist = "Artist",
+            embeddedUrl = artist.avatarUrl,
+            fallbackIcon = Icons.Rounded.Person,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(120.dp)
+                .clip(androidx.compose.foundation.shape.CircleShape),
+        )
+        Text(
+            artist.name,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 8.dp),
         )
     }
 }
