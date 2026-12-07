@@ -1,13 +1,24 @@
-# Daily YouTube Music tracker for Artify.
+# YouTube Music chart tracker (Data API based) for Artify.
 #
-# Scrapes YouTube's music section once a day (chart of the most popular
-# music videos per region via the Data API + yt-dlp metadata enrichment,
-# with a yt-dlp-only fallback when no API key is configured) and publishes
-# the batch to the auth API, which stores the catalog the app reads.
+# NOTE: the daily schedule is DISABLED. This workflow posts to the auth API's
+# /api/tracker/ingest, which needs the TRACKER_TOKEN repo secret (value =
+# the Render ADMIN_TOKEN env var). Until that secret is set in
+# GitHub → Settings → Secrets and variables → Actions, every scheduled run
+# fails, so it only runs when dispatched manually now.
+#
+# The main daily tracker is "Daily yt-dlp catalog" (artify-daily-ingest.yml),
+# which needs no secrets and feeds both the app home shelf ("New on Artify")
+# and the Discover screen (the auth API merges that catalog into
+# /api/tracker/songs automatically).
+#
+# To re-enable charts once TRACKER_TOKEN (and optionally YOUTUBE_API_KEY)
+# are set, add the schedule block back:
+#   schedule:
+#     - cron: '30 3 * * *'
 #
 # Required repo secrets (Settings -> Secrets and variables -> Actions):
 #   TRACKER_TOKEN or ADMIN_TOKEN - bearer token for /api/tracker/ingest
-#                                   (same value as the Render ADMIN_TOKEN env var)
+#                                  (same value as the Render ADMIN_TOKEN env var)
 # Optional:
 #   YOUTUBE_API_KEY - enables the primary music-chart source (recommended)
 #   REGIONS         - comma list, default "US,IN,GB"
@@ -15,9 +26,6 @@
 name: Music Tracker
 
 on:
-  schedule:
-    # Daily 03:30 UTC (after the auth API keep-warm window; Render is awake).
-    - cron: '30 3 * * *'
   workflow_dispatch:
     inputs:
       regions:

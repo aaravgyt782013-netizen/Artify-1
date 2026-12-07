@@ -689,6 +689,38 @@ async function trackerIngest(req: VercelRequest, res: VercelResponse) {
   return json(res, 200, { ok: true, saved });
 }
 
+// ---- "New on Artify" catalog (from the daily yt-dlp ingest) ----------------
+// The daily ingest workflow (artify-daily-ingest.yml) commits
+// website/public/catalog/new-songs.json to this repo. Vercel's *.vercel.app
+// domain is SSO-protected by default, so the app cannot fetch the file from
+// there — instead the catalog is read from public GitHub raw and served
+// through the API below (tracker/songs), which the app already calls.
+const NEW_SONGS_RAW_URL =
+  "https://raw.githubusercontent.com/aaravgyt782013-netizen/Artify-1/main/website/public/catalog/new-songs.json";
+
+let catalogCache: { at: number; items: Array<Record<string, unknown>> } | null = null;
+
+async function catalogItems(): Promise<Array<Record<string, unknown>>> {
+  if (catalogCache && Date.now() - catalogCache.at < 10 * 60 * 1000) return catalogCache.items;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    const response = await fetch(NEW_SONGS_RAW_URL, {
+      signal: controller.signal,
+      headers: { "User-Agent": "artify-auth-api", Accept: "application/json" },
+    });
+    clearTimeout(timer);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const payload: unknown = await response.json();
+    const items = (payload as { items?: unknown }).items;
+    const list = Array.isArray(items) ? (items as Array<Record<string, unknown>>) : [];
+    catalogCache = { at: Date.now(), items: list };
+    return list;
+  } catch {
+    return catalogCache?.items ?? [];
+  }
+}
+
 async function trackerSongs(req: VercelRequest, res: VercelResponse) {
   await ensureTrackedSongsTable();
   const limitRaw = Number(req.query.limit ?? 150);
@@ -700,20 +732,46 @@ async function trackerSongs(req: VercelRequest, res: VercelResponse) {
         FROM tracked_songs WHERE first_seen_at > ${after}::timestamptz ORDER BY first_seen_at DESC, chart_rank ASC LIMIT ${limit}`
     : await sql`SELECT video_id, title, artist, album, duration_ms, thumbnail_url, source, chart_rank, region, first_seen_at
         FROM tracked_songs ORDER BY first_seen_at DESC, chart_rank ASC LIMIT ${limit}`) as unknown as Array<Record<string, unknown>>;
-  return json(res, 200, {
-    tracks: rows.map((r) => ({
-      videoId: r.video_id,
-      title: r.title,
-      artist: r.artist ?? "",
-      album: r.album ?? null,
-      durationMs: r.duration_ms ?? null,
-      thumbnailUrl: r.thumbnail_url ?? null,
-      source: r.source,
-      chartRank: r.chart_rank ?? null,
-      region: r.region ?? null,
-      firstSeenAt: r.first_seen_at,
-    })),
+  const mapRow = (r: Record<string, unknown>) => ({
+    videoId: r.video_id,
+    title: r.title,
+    artist: r.artist ?? "",
+    album: r.album ?? null,
+    durationMs: r.duration_ms ?? null,
+    thumbnailUrl: r.thumbnail_url ?? null,
+    source: r.source,
+    chartRank: r.chart_rank ?? null,
+    region: r.region ?? null,
+    firstSeenAt: r.first_seen_at,
   });
+  const tracks = rows.map(mapRow);
+  if (tracks.length < limit) {
+    const seenIds = new Set(tracks.map((t) => String(t.videoId)));
+    const items = await catalogItems();
+    for (const item of items) {
+      if (tracks.length >= limit) break;
+      const videoId = typeof item.id === "string" ? item.id.trim() : "";
+      const title = typeof item.title === "string" ? item.title.trim() : "";
+      if (!videoId || !title || seenIds.has(videoId)) continue;
+      seenIds.add(videoId);
+      tracks.push({
+        videoId,
+        title,
+        artist: typeof item.artist === "string" ? item.artist : "",
+        album: null,
+        durationMs:
+          typeof item.duration_seconds === "number" && item.duration_seconds > 0
+            ? Math.round(item.duration_seconds * 1000)
+            : null,
+        thumbnailUrl: typeof item.artwork === "string" && item.artwork.startsWith("https://") ? item.artwork : null,
+        source: "yt_catalog",
+        chartRank: null,
+        region: null,
+        firstSeenAt: typeof item.added_at === "string" ? item.added_at : null,
+      });
+    }
+  }
+  return json(res, 200, { tracks });
 }
 
 // ---- Admin APK hosting ------------------------------------------------------
