@@ -215,7 +215,7 @@ fun JamScreen(
                                     fontWeight = FontWeight.Bold,
                                 )
                             }
-                                            },
+                                        }
                     },
                 )
                 },
