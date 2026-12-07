@@ -519,8 +519,12 @@ internal fun AboutCard(
     versionName: String,
     appIcon: AppIcon = AppIcon.DEFAULT,
     autoUpdated: Boolean = false,
+    onUnlockAdvancement: () -> Unit = {},
 ) {
     val context = LocalContext.current
+    // Music advancement: tap the logo a few times to unlock it — the
+    // screen-top toast itself is rendered by the Settings root overlay.
+    var logoTaps by remember { mutableIntStateOf(0) }
     Card(
         shape = CardOuterShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -543,7 +547,11 @@ internal fun AboutCard(
                     // background color + the bars vector, both plain
                     // resources) reproduces it exactly without touching the
                     // adaptive icon resource at all.
-                    .background(colorResource(appIcon.backgroundRes)),
+                    .background(colorResource(appIcon.backgroundRes))
+                    .clickable {
+                        logoTaps++
+                        if (logoTaps % 3 == 0) onUnlockAdvancement()
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -555,6 +563,13 @@ internal fun AboutCard(
             }
             Spacer(Modifier.height(14.dp))
             Text("Aaravune", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            // Splash on its own line below the name (never overlaps the pill
+            // or badge rows), still yellow, tilted and pulsing.
+            MusicSplashText(
+                modifier = Modifier
+                    .padding(top = 6.dp)
+                    .graphicsLayer { rotationZ = -12f },
+            )
             Spacer(Modifier.height(8.dp))
             Surface(
                 shape = ExpressivePillShape,
@@ -602,7 +617,7 @@ internal fun AboutCard(
 }
 
 /** Artify's official social links — used across Settings, About and the drawer. */
-internal const val ARTIFY_INSTAGRAM_URL = "https://www.instagram.com/aaravg782013.exe?knvt=d3U4MDl4amp3Ynoz"
+internal const val ARTIFY_INSTAGRAM_URL = "https://www.instagram.com/1aarav.exe1?hvrq=d3U4MDl4amp3Ynoz"
 internal const val ARTIFY_DISCORD_URL = "https://discord.gg/v5Y9nTGRfe"
 
 /** OEM Settings/browser components are optional and occasionally broken on
@@ -621,3 +636,154 @@ internal fun startActivitySafely(context: android.content.Context, intent: Inten
     }
 }
 
+/**
+ * The music advancement toast, rendered at the TOP OF THE SCREEN by the
+ * Settings root (see SettingsScreen): slides down, glows gold while visible,
+ * then slides back up. Auto-dismisses. A music note takes the place of the
+ * old game-block icon.
+ */
+@Composable
+internal fun MusicAdvancementOverlay(onDone: () -> Unit) {
+    var visible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(120L)
+        visible = true
+        kotlinx.coroutines.delay(2_900L)
+        visible = false
+        kotlinx.coroutines.delay(280L)
+        onDone()
+    }
+    // Window-level dialog so the toast really slides from the TOP OF THE
+    // SCREEN; the dim is zeroed so nothing behind is blocked or darkened.
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = { /* auto-dismisses; not user-closable early */ },
+        properties = androidx.compose.ui.window.DialogProperties(
+            usePlatformDefaultWidth = false,
+            dismissOnBackPress = false,
+            dismissOnClickOutside = false,
+            decorFitsSystemWindows = false,
+        ),
+    ) {
+        val view = androidx.compose.ui.platform.LocalView.current
+        if (!view.isInEditMode) {
+            (view.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window?.setDimAmount(0f)
+        }
+        Box(
+            Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            androidx.compose.animation.AnimatedVisibility(
+                visible = visible,
+                enter = androidx.compose.animation.slideInVertically(
+                    animationSpec = tween(420),
+                ) { fullHeight -> -fullHeight } + androidx.compose.animation.fadeIn(tween(180)),
+                exit = androidx.compose.animation.slideOutVertically(
+                    animationSpec = tween(260),
+                ) { fullHeight -> -fullHeight } + androidx.compose.animation.fadeOut(tween(220)),
+            ) {
+            // Pulsing golden glow around the plaque.
+            val glow by rememberInfiniteTransition(label = "musicGlow").animateFloat(
+                initialValue = 0.45f,
+                targetValue = 1f,
+                animationSpec = infiniteRepeatable(
+                    animation = tween(650),
+                    repeatMode = RepeatMode.Reverse,
+                ),
+                label = "musicGlow",
+            )
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = Color(0xFF212121),
+                border = androidx.compose.foundation.BorderStroke(
+                    2.dp,
+                    Color(0xFFFFD83D).copy(alpha = glow),
+                ),
+                shadowElevation = 10.dp,
+                modifier = Modifier.padding(top = 44.dp),
+            ) {
+                Row(
+                    Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    // Music note on a golden disc.
+                    Box(
+                        Modifier
+                            .size(38.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFFFFD83D).copy(alpha = 0.16f))
+                            .border(1.dp, Color(0xFFFFD83D).copy(alpha = glow), CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = androidx.compose.material.icons.Icons.Rounded.MusicNote,
+                            contentDescription = "Music",
+                            tint = Color(0xFFFFD83D),
+                            modifier = Modifier.size(26.dp),
+                        )
+                    }
+                    Column {
+                        Text(
+                            "AARAVUNE",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 1.5.sp,
+                            color = Color(0xFFFFFF55),
+                        )
+                        Text(
+                            "Your Universe, Unmuted.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.White,
+                        )
+                    }
+                }
+            }
+        }
+        }
+    }
+}
+
+/**
+ * The Aaravune signature: a small yellow italic splash text, tilted and
+ * gently pulsing, tacked onto the app name. Tap it for another line.
+ * Pure easter egg — no settings, no persistence.
+ */
+@Composable
+internal fun MusicSplashText(modifier: Modifier = Modifier) {
+    val lines = remember {
+        listOf(
+            "Feel Every Frequency",
+            "Beyond the Sound",
+            "Every Beat Has a Story",
+            "Own Your Sound",
+            "The Future Sounds Like You.",
+        )
+    }
+    var index by remember { mutableIntStateOf((lines.indices).random()) }
+    val pulse by rememberInfiniteTransition(label = "splashPulse").animateFloat(
+        initialValue = 1f,
+        targetValue = 1.08f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(320, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "splashPulse",
+    )
+    androidx.compose.material3.Text(
+        text = lines[index],
+        style = MaterialTheme.typography.labelMedium,
+        fontStyle = FontStyle.Italic,
+        fontWeight = FontWeight.Bold,
+        color = Color(0xFFFFF555),
+        maxLines = 1,
+        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+        modifier = modifier
+            .graphicsLayer {
+                scaleX = pulse
+                scaleY = pulse
+            }
+            .clip(RoundedCornerShape(6.dp))
+            .clickable { index = (lines.indices).filter { it != index }.random() }
+            .padding(horizontal = 8.dp, vertical = 2.dp),
+    )
+}

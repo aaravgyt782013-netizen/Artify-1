@@ -618,6 +618,13 @@ fun SettingsScreen(
         }
         BackHandler(enabled = searchQuery.isNotBlank() || isSearchBarVisible || activeTab != null, onBack = handleBack)
 
+        // Music advancement: unlocked by tapping the About logo; the toast
+        // slides from the top of the screen with a golden glow.
+        var musicAdvancement by remember { mutableStateOf(false) }
+        if (musicAdvancement) {
+            MusicAdvancementOverlay(onDone = { musicAdvancement = false })
+        }
+
         GlassHeaderLayout(
             Modifier
                 .fillMaxSize()
@@ -2609,6 +2616,7 @@ fun SettingsScreen(
                         versionName = appVersionName(context),
                         appIcon = theme?.appIcon ?: AppIcon.DEFAULT,
                         autoUpdated = viewModel.isAutoApplied(),
+                        onUnlockAdvancement = { musicAdvancement = true },
                     )
 
                     Spacer(Modifier.height(10.dp))

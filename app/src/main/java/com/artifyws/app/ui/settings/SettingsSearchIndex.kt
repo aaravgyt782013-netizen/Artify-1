@@ -1566,9 +1566,9 @@ object SettingsSearchIndex {
                 SettingsEntry(
                     id = "about.telegram_support",
                     title = "Instagram — Updates & Support",
-                    subtitle = "Follow @aaravg782013.exe on Instagram for app news, beta builds, and support",
+                    subtitle = "Follow @1aarav.exe1 on Instagram for app news, beta builds, and support",
                     keywords = listOf(
-                        "instagram", "support", "community", "social", "aaravg782013", "help",
+                        "instagram", "support", "community", "social", "1aarav.exe1", "help",
                         "updates channel", "news"
                     ),
                     icon = Icons.AutoMirrored.Rounded.Send,
