@@ -1,8 +1,30 @@
 {
   "package": "com.artifyws.app",
   "requested_profile": "small-phone-dark",
-  "screenshots": [],
-  "checks": [],
+  "screenshots": [
+    {
+      "name": "small-phone-dark-login",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "name": "small-phone-dark-login-oauth-attempt",
+      "width": 1080,
+      "height": 1920
+    }
+  ],
+  "checks": [
+    {
+      "profile": "small-phone-dark",
+      "launch_mode": "login"
+    },
+    {
+      "profile": "small-phone-dark",
+      "login_screen": "visible",
+      "has_ytm_button": true,
+      "has_discord_button": true
+    }
+  ],
   "status": "failed",
-  "error": "UI element did not appear: Search"
+  "error": "login-discord-attempt: LastWave content is not visible"
 }
