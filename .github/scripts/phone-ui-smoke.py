@@ -390,8 +390,15 @@ def main():
         report["error"] = str(exc)
         try:
             (args.out / "failure.png").write_bytes(command("exec-out", "screencap", "-p", binary=True))
-            raw, _ = hierarchy()
-            (args.out / "failure.xml").write_text(raw)
+        except Exception:
+            pass
+        try:
+            _, root = hierarchy()
+            (args.out / "failure.xml").write_text(root)
+        except Exception:
+            pass
+        try:
+            (args.out / "failure-logcat.txt").write_text(command("logcat", "-d", "-v", "brief"))
         except Exception:
             pass
         raise

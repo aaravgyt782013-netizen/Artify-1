@@ -40,10 +40,18 @@ on:
         description: Run the 5-profile phone emulator UI smoke (ANR/crash detection)
         type: boolean
         default: false
+      phone_smoke_only:
+        description: Run the phone UI smoke using an existing phone APK artifact
+        type: boolean
+        default: false
+      phone_apk_run_id:
+        description: Actions run ID containing the Artify-v*-APK artifact (required for phone smoke-only)
+        type: string
+        required: false
 
 jobs:
   build:
-    if: ${{ github.event_name != 'workflow_dispatch' || (!inputs.tv_smoke_only && !inputs.wear_only) }}
+    if: ${{ github.event_name != 'workflow_dispatch' || (!inputs.tv_smoke_only && !inputs.wear_only && !inputs.phone_smoke_only) }}
     name: Build Release APK
     runs-on: ubuntu-latest
     env:
@@ -160,7 +168,7 @@ jobs:
   phone-ui-smoke:
     name: UI smoke (${{ matrix.profile }})
     needs: build
-    if: ${{ (github.ref_name == 'feature/music-recommendations-chip' || (github.event_name == 'workflow_dispatch' && inputs.run_phone_smoke)) && needs.build.result == 'success' }}
+    if: ${{ always() && needs.build.result != 'failure' && needs.build.result != 'cancelled' && (github.ref_name == 'feature/music-recommendations-chip' || (github.event_name == 'workflow_dispatch' && (inputs.run_phone_smoke || inputs.phone_smoke_only))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -190,6 +198,7 @@ jobs:
           pattern: Artify-v*-APK
           path: phone-apk
           merge-multiple: true
+          run_id: ${{ inputs.phone_apk_run_id || github.run_id }}
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -210,16 +219,18 @@ jobs:
         run: |
           git config user.name "artify-check-bot"
           git config user.email "actions@noreply.github.com"
+          D="smoke-$PROFILE-$(date +%s)"
+          mkdir -p /tmp/smokediag-out/$D
+          for f in summary.json failure.png failure.xml failure-logcat.txt logcat.txt; do
+            [ -f "phone-ui-smoke/$f" ] && cp "phone-ui-smoke/$f" /tmp/smokediag-out/$D/ || true
+          done
           git fetch origin ci-diagnosis --depth=1 || true
-          git worktree add /tmp/smokediag origin/ci-diagnosis 2>/dev/null || git worktree add /tmp/smokediag FETCH_HEAD
-          D=.github/ci-diagnosis/smoke-$PROFILE
-          mkdir -p /tmp/smokediag/$D
-          cp phone-ui-smoke/summary.json /tmp/smokediag/$D/summary.json 2>/dev/null || true
-          tail -c 200000 phone-ui-smoke/logcat.txt > /tmp/smokediag/$D/logcat-tail.txt 2>/dev/null || true
+          git worktree add /tmp/smokediag origin/ci-diagnosis || git worktree add /tmp/smokediag FETCH_HEAD || true
+          cp -r /tmp/smokediag-out/* /tmp/smokediag/.github/ci-diagnosis/ || true
           cd /tmp/smokediag
-          git add -f $D
-          git diff --cached --quiet || git commit -m "Phone smoke report ($PROFILE)"
-          git push origin HEAD:ci-diagnosis
+          git add -f .github/ci-diagnosis || true
+          git diff --cached --quiet || git commit -m "Phone smoke report ($PROFILE)" || true
+          git push origin HEAD:ci-diagnosis || echo "report push failed (non-fatal)"
         env:
           PROFILE: ${{ matrix.profile }}
 
