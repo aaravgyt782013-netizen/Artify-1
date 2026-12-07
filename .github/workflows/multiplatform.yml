@@ -124,25 +124,35 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -o pipefail
           shopt -s nullglob
           FILES=(dist/*)
           if [ ${#FILES[@]} -eq 0 ]; then
-            echo "NO ARTIFACTS PRODUCED — see Collect artifacts output" >&2
+            echo "NO ARTIFACTS PRODUCED" >&2
             exit 1
           fi
           ls -la dist
-          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
-            --title "Aaravune for Desktop & iOS — v1" \
-            --notes "First desktop + iOS builds of Aaravune." || true | tee publish-out.log
-          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber 2>&1 | tee -a publish-out.log || \
-            { sleep 20; gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber 2>&1 | tee -a publish-out.log || true; }
-          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets,tagName --jq '{tag: .tagName, assets: [.assets[] | .name]}' 2>&1 | tee -a publish-out.log || true
-          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-publish-$(date +%s).txt" \
-            -f message="mp publish report (${RUNNER_OS})" \
-            -f content="$(base64 -w0 publish-out.log 2>/dev/null || echo IFNyZWQ=)" \
-            -f branch="ci-diagnosis" >/dev/null || true
+          REL_ID=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" --jq .id 2>/dev/null)
+          if [ -z "$REL_ID" ]; then
+            REL_ID=$(gh api --method POST "repos/$GITHUB_REPOSITORY/releases" \
+              -f tag_name="$RELEASE_TAG" \
+              -f name="Aaravune for Desktop & iOS — v1" \
+              -f body="First desktop + iOS builds of Aaravune." --jq .id)
+          fi
+          echo "release id: $REL_ID"
+          for f in "${FILES[@]}"; do
+            NAME=$(basename "$f")
+            CODE=$(curl -sS -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" \
+              --data-binary @"$f" \
+              "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$REL_ID/assets?name=$NAME" \
+              -o "/tmp/upload-$NAME.json" -w "%{http_code}" || echo "curl-error")
+            echo "asset $NAME -> HTTP $CODE"
+          done
+          echo "=== final asset state ==="
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" --jq '.assets[] | "\(.name) \(.size)"'
           exit 0
+
 
   desktop-windows:
     if: ${{ github.event_name == 'push' || inputs.desktop }}
@@ -238,25 +248,35 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -o pipefail
           shopt -s nullglob
           FILES=(dist/*)
           if [ ${#FILES[@]} -eq 0 ]; then
-            echo "NO ARTIFACTS PRODUCED — see Collect artifacts output" >&2
+            echo "NO ARTIFACTS PRODUCED" >&2
             exit 1
           fi
           ls -la dist
-          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
-            --title "Aaravune for Desktop & iOS — v1" \
-            --notes "First desktop + iOS builds of Aaravune." || true | tee publish-out.log
-          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber 2>&1 | tee -a publish-out.log || \
-            { sleep 20; gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber 2>&1 | tee -a publish-out.log || true; }
-          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets,tagName --jq '{tag: .tagName, assets: [.assets[] | .name]}' 2>&1 | tee -a publish-out.log || true
-          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-publish-$(date +%s).txt" \
-            -f message="mp publish report (${RUNNER_OS})" \
-            -f content="$(base64 -w0 publish-out.log 2>/dev/null || echo IFNyZWQ=)" \
-            -f branch="ci-diagnosis" >/dev/null || true
+          REL_ID=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" --jq .id 2>/dev/null)
+          if [ -z "$REL_ID" ]; then
+            REL_ID=$(gh api --method POST "repos/$GITHUB_REPOSITORY/releases" \
+              -f tag_name="$RELEASE_TAG" \
+              -f name="Aaravune for Desktop & iOS — v1" \
+              -f body="First desktop + iOS builds of Aaravune." --jq .id)
+          fi
+          echo "release id: $REL_ID"
+          for f in "${FILES[@]}"; do
+            NAME=$(basename "$f")
+            CODE=$(curl -sS -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" \
+              --data-binary @"$f" \
+              "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$REL_ID/assets?name=$NAME" \
+              -o "/tmp/upload-$NAME.json" -w "%{http_code}" || echo "curl-error")
+            echo "asset $NAME -> HTTP $CODE"
+          done
+          echo "=== final asset state ==="
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" --jq '.assets[] | "\(.name) \(.size)"'
           exit 0
+
 
   ios:
     if: ${{ github.event_name == 'push' || inputs.ios }}
@@ -350,22 +370,32 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -o pipefail
           shopt -s nullglob
           FILES=(dist/*)
           if [ ${#FILES[@]} -eq 0 ]; then
-            echo "NO ARTIFACTS PRODUCED — see Collect artifacts output" >&2
+            echo "NO ARTIFACTS PRODUCED" >&2
             exit 1
           fi
           ls -la dist
-          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
-            --title "Aaravune for Desktop & iOS — v1" \
-            --notes "First desktop + iOS builds of Aaravune." || true | tee publish-out.log
-          gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber 2>&1 | tee -a publish-out.log || \
-            { sleep 20; gh release upload "$RELEASE_TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber 2>&1 | tee -a publish-out.log || true; }
-          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets,tagName --jq '{tag: .tagName, assets: [.assets[] | .name]}' 2>&1 | tee -a publish-out.log || true
-          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/mp-${RUNNER_OS}-publish-$(date +%s).txt" \
-            -f message="mp publish report (${RUNNER_OS})" \
-            -f content="$(base64 -w0 publish-out.log 2>/dev/null || echo IFNyZWQ=)" \
-            -f branch="ci-diagnosis" >/dev/null || true
+          REL_ID=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" --jq .id 2>/dev/null)
+          if [ -z "$REL_ID" ]; then
+            REL_ID=$(gh api --method POST "repos/$GITHUB_REPOSITORY/releases" \
+              -f tag_name="$RELEASE_TAG" \
+              -f name="Aaravune for Desktop & iOS — v1" \
+              -f body="First desktop + iOS builds of Aaravune." --jq .id)
+          fi
+          echo "release id: $REL_ID"
+          for f in "${FILES[@]}"; do
+            NAME=$(basename "$f")
+            CODE=$(curl -sS -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" \
+              --data-binary @"$f" \
+              "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$REL_ID/assets?name=$NAME" \
+              -o "/tmp/upload-$NAME.json" -w "%{http_code}" || echo "curl-error")
+            echo "asset $NAME -> HTTP $CODE"
+          done
+          echo "=== final asset state ==="
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" --jq '.assets[] | "\(.name) \(.size)"'
           exit 0
+
