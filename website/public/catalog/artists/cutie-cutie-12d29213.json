@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Cutie Cutie",
+      "artwork": "https://i.ytimg.com/vi/pPFrJRNCA4Q/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "pPFrJRNCA4Q",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Goodluck Jerry | Janhvi Kapoor, Deepak Dobriyal| Nakash A, Parag C, Raj S"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Cutie Cutie",
+      "artwork": "https://i.ytimg.com/vi/TBqnyAflnsc/hqdefault.jpg",
+      "duration_seconds": 175,
+      "id": "TBqnyAflnsc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Goodluck Jerry | Janhvi Kapoor, Deepak Dobriyal| Nakash Aziz,Parag Chhabra,Raj Shekhar"
+    }
+  ],
+  "name": "Cutie Cutie",
+  "slug": "cutie-cutie-12d29213"
+}

@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Networker",
+      "artwork": "https://i.ytimg.com/vi/PJWibSn3EMk/hqdefault.jpg",
+      "duration_seconds": 679,
+      "id": "PJWibSn3EMk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Vikram Kochhar, Durgesh Kumar, Atul Srivastava"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Networker",
+      "artwork": "https://i.ytimg.com/vi/hJbKhr-rGcI/hqdefault.jpg",
+      "duration_seconds": 149,
+      "id": "hJbKhr-rGcI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Vikram Kochhar | Durgesh Kumar | Ishtiyak Khan | Vindhya Tiwari"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Networker",
+      "artwork": "https://i.ytimg.com/vi/9Wdh4a5ouVs/hqdefault.jpg",
+      "duration_seconds": 85,
+      "id": "9Wdh4a5ouVs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Teaser | Vikram Kochhar | Durgesh Kumar | Ishtiyak Khan | Vindhya Tiwari"
+    }
+  ],
+  "name": "The Networker",
+  "slug": "the-networker-039cb9cd"
+}

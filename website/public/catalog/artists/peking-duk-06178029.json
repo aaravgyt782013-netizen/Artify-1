@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Peking Duk",
+      "artwork": "https://i.ytimg.com/vi/f1ma8Jhetbw/hqdefault.jpg",
+      "duration_seconds": 73,
+      "id": "f1ma8Jhetbw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with Peking Duk"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Peking Duk",
+      "artwork": "https://i.ytimg.com/vi/jTp7I5a4_ec/hqdefault.jpg",
+      "duration_seconds": 238,
+      "id": "jTp7I5a4_ec",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Stranger ft. Elliphant (Vevo Show & Tell)"
+    }
+  ],
+  "name": "Peking Duk",
+  "slug": "peking-duk-06178029"
+}

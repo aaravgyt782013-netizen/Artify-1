@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ae Dil Hai Mushkil",
+      "artwork": "https://i.ytimg.com/vi/zxCiPrXGWAs/hqdefault.jpg",
+      "duration_seconds": 138,
+      "id": "zxCiPrXGWAs",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Title Track | Acoustic Cover | Parinay Jain | Aryan Nabar | Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ae Dil Hai Mushkil",
+      "artwork": "https://i.ytimg.com/vi/ekQKl4JyFEQ/hqdefault.jpg",
+      "duration_seconds": 307,
+      "id": "ekQKl4JyFEQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "4k Music Video | Ranbir Kapoor | Anushka Sharma | Aishwarya Rai Bachchan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ae Dil Hai Mushkil",
+      "artwork": "https://i.ytimg.com/vi/d-RqMKxLHN4/hqdefault.jpg",
+      "duration_seconds": 1236,
+      "id": "d-RqMKxLHN4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Jukebox – Ranbir Kapoor | Anushka Sharma | Aishwarya Rai Bachchan |Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ae Dil Hai Mushkil",
+      "artwork": "https://i.ytimg.com/vi/P9JwsWz5Adk/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "P9JwsWz5Adk",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "💔🎧 | Ranbir Kapoor | Anushka Sharma | New 2023 #shortsvideo #trendingshorts"
+    }
+  ],
+  "name": "Ae Dil Hai Mushkil",
+  "slug": "ae-dil-hai-mushkil-2f7e79f8"
+}

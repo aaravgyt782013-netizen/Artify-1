@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Abki Baarish Mein",
+      "artwork": "https://i.ytimg.com/vi/Anp6IwnUoKU/hqdefault.jpg",
+      "duration_seconds": 229,
+      "id": "Anp6IwnUoKU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Paras Arora, Sanchi R | Raj Barman, Sakshi Holkar, Amjad Nadeem Aamir | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Abki Baarish Mein",
+      "artwork": "https://i.ytimg.com/vi/KhBCHZlPn90/hqdefault.jpg",
+      "duration_seconds": 243,
+      "id": "KhBCHZlPn90",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Paras A, Sanchi R| Raj Barman, Sakshi H, Amjad Nadeem Aamir| Baarish songs 2024"
+    }
+  ],
+  "name": "Abki Baarish Mein",
+  "slug": "abki-baarish-mein-1f7f77fe"
+}

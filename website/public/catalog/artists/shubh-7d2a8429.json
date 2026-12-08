@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "No Love (Official Audio)",
+      "artwork": "https://i.ytimg.com/vi/6RrEQJNZwPQ/hqdefault.jpg",
+      "duration_seconds": 171,
+      "id": "6RrEQJNZwPQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Shubh"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shubh",
+      "artwork": "https://i.ytimg.com/vi/zdz8swOQUqw/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "zdz8swOQUqw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Never Left (Official Music Video)"
+    }
+  ],
+  "name": "SHUBH",
+  "slug": "shubh-7d2a8429"
+}

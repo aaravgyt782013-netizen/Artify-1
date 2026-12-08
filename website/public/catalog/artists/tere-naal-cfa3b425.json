@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tere Naal",
+      "artwork": "https://i.ytimg.com/vi/jX48PnQzDis/hqdefault.jpg",
+      "duration_seconds": 218,
+      "id": "jX48PnQzDis",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Maahi Nayyar | Shaily Kashyap | Vizhell | Sam | Amit Rastogi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tere Naal",
+      "artwork": "https://i.ytimg.com/vi/aegf12NNsjQ/hqdefault.jpg",
+      "duration_seconds": 279,
+      "id": "aegf12NNsjQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Ilzaam | Rajashri Bag | Rajat Ghosh"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tere Naal",
+      "artwork": "https://i.ytimg.com/vi/DaXWGsYBIQA/hqdefault.jpg",
+      "duration_seconds": 256,
+      "id": "DaXWGsYBIQA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Sidharth Shukla | Broken But Beautiful 3 | Akhil Sachdeva | Lyrical Video"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tere Naal",
+      "artwork": "https://i.ytimg.com/vi/5w160PjKYDs/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "5w160PjKYDs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Papon & RaaGini Kavathekar | Dony - RaaGini"
+    }
+  ],
+  "name": "Tere Naal",
+  "slug": "tere-naal-cfa3b425"
+}

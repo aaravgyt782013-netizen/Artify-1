@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "O Sweetie Sweetie",
+      "artwork": "https://i.ytimg.com/vi/kBXSF3-RPuo/hqdefault.jpg",
+      "duration_seconds": 208,
+      "id": "kBXSF3-RPuo",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Doctor G | Ayushmann Khurrana, Rakul Preet | Amit Trivedi | Raj Shekhar| Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "O Sweetie Sweetie",
+      "artwork": "https://i.ytimg.com/vi/2vD6HJhal3Y/hqdefault.jpg",
+      "duration_seconds": 177,
+      "id": "2vD6HJhal3Y",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Doctor G | Ayushmann Khurrana & Rakul Preet | Amit Trivedi | Raj Shekhar"
+    }
+  ],
+  "name": "O Sweetie Sweetie",
+  "slug": "o-sweetie-sweetie-59660ac5"
+}

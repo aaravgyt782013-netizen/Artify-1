@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mohit Ladhotiya",
+      "artwork": "https://i.ytimg.com/vi/-GNp71ZtIjo/hqdefault.jpg",
+      "duration_seconds": 184,
+      "id": "-GNp71ZtIjo",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Bau ji 2 (Official Video) Mohit Ladhotiya ft. Nidhi Negi | Mackey Muzic | New Haryanvi Song 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mohit Ladhotiya",
+      "artwork": "https://i.ytimg.com/vi/waA0XNRUEiA/hqdefault.jpg",
+      "duration_seconds": 165,
+      "id": "waA0XNRUEiA",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Signature (Official Video) Mohit Ladhotiya ft. Nidhi Negi | New Haryanvi Song 2026"
+    }
+  ],
+  "name": "Mohit Ladhotiya",
+  "slug": "mohit-ladhotiya-d69a0ffd"
+}

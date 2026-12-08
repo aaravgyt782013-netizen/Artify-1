@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Luke Bryan",
+      "artwork": "https://i.ytimg.com/vi/6ZL79a0g7wM/hqdefault.jpg",
+      "duration_seconds": 217,
+      "id": "6ZL79a0g7wM",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Most People Are Good – Vevo Live at CMA Awards 2017"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Luke Bryan",
+      "artwork": "https://i.ytimg.com/vi/0bcAIQ3c2xE/hqdefault.jpg",
+      "duration_seconds": 709,
+      "id": "0bcAIQ3c2xE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo Live at CMA Awards 2017 - Luke Bryan"
+    }
+  ],
+  "name": "Luke Bryan",
+  "slug": "luke-bryan-ba96d23b"
+}

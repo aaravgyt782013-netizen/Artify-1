@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Neera Nagin",
+      "artwork": "https://i.ytimg.com/vi/ODHXJ0xN744/hqdefault.jpg",
+      "duration_seconds": 266,
+      "id": "ODHXJ0xN744",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Azad Bharath | Roopa Iyer | Gautham S, Swaroop Khan, Sameer Anjaan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Neera Nagin",
+      "artwork": "https://i.ytimg.com/vi/fFzv8kEuLng/hqdefault.jpg",
+      "duration_seconds": 269,
+      "id": "fFzv8kEuLng",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Azad Bharath | Roopa Iyer | Gautham Srivatsaa | Swaroop Khan | Sameer Anjaan"
+    }
+  ],
+  "name": "Neera Nagin",
+  "slug": "neera-nagin-d27451f8"
+}

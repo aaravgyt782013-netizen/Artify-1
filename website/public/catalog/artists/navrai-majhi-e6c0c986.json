@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Navrai Majhi",
+      "artwork": "https://i.ytimg.com/vi/DviUJZYuwiQ/hqdefault.jpg",
+      "duration_seconds": 141,
+      "id": "DviUJZYuwiQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Sridevi | Sunidhi Chauhan, Swanand Kirkire | English Vinglish"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Navrai Majhi",
+      "artwork": "https://i.ytimg.com/vi/bfam02NlPBQ/hqdefault.jpg",
+      "duration_seconds": 267,
+      "id": "bfam02NlPBQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Lyrical Video | Sridevi | English Vinglish| Sunidhi Chauhan, Swanand Kirkire"
+    }
+  ],
+  "name": "Navrai Majhi",
+  "slug": "navrai-majhi-e6c0c986"
+}

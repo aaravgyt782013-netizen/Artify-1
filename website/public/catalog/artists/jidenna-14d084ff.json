@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jidenna",
+      "artwork": "https://i.ytimg.com/vi/qndFcxopKwc/hqdefault.jpg",
+      "duration_seconds": 137,
+      "id": "qndFcxopKwc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Jidenna on The Chief, Moonlight and Immigration"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jidenna",
+      "artwork": "https://i.ytimg.com/vi/9B1dW4euHew/hqdefault.jpg",
+      "duration_seconds": 292,
+      "id": "9B1dW4euHew",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Classic Man (Vevo Show & Tell)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jidenna",
+      "artwork": "https://i.ytimg.com/vi/OMBw-k1pTUs/hqdefault.jpg",
+      "duration_seconds": 71,
+      "id": "OMBw-k1pTUs",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jidenna",
+      "artwork": "https://i.ytimg.com/vi/gD9jmb-SAm8/hqdefault.jpg",
+      "duration_seconds": 80,
+      "id": "gD9jmb-SAm8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Rhyme and Reason: Classic Man"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jidenna",
+      "artwork": "https://i.ytimg.com/vi/WdGSB3UdPmc/hqdefault.jpg",
+      "duration_seconds": 147,
+      "id": "WdGSB3UdPmc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Rhyme and Reason: Long Live the Chief"
+    }
+  ],
+  "name": "Jidenna",
+  "slug": "jidenna-14d084ff"
+}

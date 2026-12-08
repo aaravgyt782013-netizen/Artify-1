@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Acting Ka Bhoot",
+      "artwork": "https://i.ytimg.com/vi/16Gvx3RT258/hqdefault.jpg",
+      "duration_seconds": 762,
+      "id": "16Gvx3RT258",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Aham Sharma & Rajni Katiyar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Acting Ka Bhoot",
+      "artwork": "https://i.ytimg.com/vi/VJpxAl6fAuQ/hqdefault.jpg",
+      "duration_seconds": 90,
+      "id": "VJpxAl6fAuQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Rajni Katiyar & Aham Sharma"
+    }
+  ],
+  "name": "Acting Ka Bhoot",
+  "slug": "acting-ka-bhoot-ca8c7191"
+}

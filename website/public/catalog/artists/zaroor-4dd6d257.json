@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Zaroor",
+      "artwork": "https://i.ytimg.com/vi/C9j1aEP1kxc/hqdefault.jpg",
+      "duration_seconds": 176,
+      "id": "C9j1aEP1kxc",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Audio | Aparshakti Khurana | Savi Kahlon | Trending Romantic Songs"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Zaroor",
+      "artwork": "https://i.ytimg.com/vi/ik2WAM_IcDE/hqdefault.jpg",
+      "duration_seconds": 135,
+      "id": "ik2WAM_IcDE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "(Reprise) Karan Michael | Aparshakti Khurana | Savi Kahlon | Cover Culture"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Zaroor",
+      "artwork": "https://i.ytimg.com/vi/JSDorYRTJjQ/hqdefault.jpg",
+      "duration_seconds": 185,
+      "id": "JSDorYRTJjQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Aparshakti Khurana X Savi Kahlon | Official Lyric Video | Instagram Viral Song"
+    }
+  ],
+  "name": "Zaroor",
+  "slug": "zaroor-4dd6d257"
+}

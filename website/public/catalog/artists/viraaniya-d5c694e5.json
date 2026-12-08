@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Viraaniya",
+      "artwork": "https://i.ytimg.com/vi/VV9jThY8fzg/hqdefault.jpg",
+      "duration_seconds": 342,
+      "id": "VV9jThY8fzg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Akshay Kumar, Katrina Kaif | Himesh Reshammiya | Namastey London"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "VIRAANIYA",
+      "artwork": "https://i.ytimg.com/vi/-m5zImb8rh0/hqdefault.jpg",
+      "duration_seconds": 263,
+      "id": "-m5zImb8rh0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Remix | Namastey London | Akshay Kumar, Katrina Kaif"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "VIRAANIYA",
+      "artwork": "https://i.ytimg.com/vi/sloT-vfBVbI/hqdefault.jpg",
+      "duration_seconds": 260,
+      "id": "sloT-vfBVbI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "MEHFIL MIX | Namastey London | Akshay Kumar & Katrina Kaif"
+    }
+  ],
+  "name": "VIRAANIYA",
+  "slug": "viraaniya-d5c694e5"
+}

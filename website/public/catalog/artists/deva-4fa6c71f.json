@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Deva",
+      "artwork": "https://i.ytimg.com/vi/dgrpV0aX8Pc/hqdefault.jpg",
+      "duration_seconds": 656,
+      "id": "dgrpV0aX8Pc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Shahid Kapoor & Pooja Hegde | Vishal Mishra | Jakes Bejoy"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Deva",
+      "artwork": "https://i.ytimg.com/vi/euPfzdX-fv0/hqdefault.jpg",
+      "duration_seconds": 80,
+      "id": "euPfzdX-fv0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Advance Bookings Open l Shahid Kapoor | Pooja Hegde | Rosshan Andrrews | In Cinemas 31st Jan"
+    }
+  ],
+  "name": "Deva",
+  "slug": "deva-4fa6c71f"
+}

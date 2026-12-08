@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tyrese",
+      "artwork": "https://i.ytimg.com/vi/0nP_P94S81E/hqdefault.jpg",
+      "duration_seconds": 269,
+      "id": "0nP_P94S81E",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Let It Roll (Presented by Autotrader)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tyrese",
+      "artwork": "https://i.ytimg.com/vi/KvUjha9gDrE/hqdefault.jpg",
+      "duration_seconds": 69,
+      "id": "KvUjha9gDrE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    }
+  ],
+  "name": "Tyrese",
+  "slug": "tyrese-1b875c09"
+}

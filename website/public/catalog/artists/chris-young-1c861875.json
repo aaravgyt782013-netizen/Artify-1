@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chris Young",
+      "artwork": "https://i.ytimg.com/vi/_jFYcLhEGTo/hqdefault.jpg",
+      "duration_seconds": 293,
+      "id": "_jFYcLhEGTo",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "ASK:REPLY"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chris Young",
+      "artwork": "https://i.ytimg.com/vi/IX2EGn7NQI4/hqdefault.jpg",
+      "duration_seconds": 198,
+      "id": "IX2EGn7NQI4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "I'm Comin' Over (Official Lyric Video)"
+    }
+  ],
+  "name": "Chris Young",
+  "slug": "chris-young-1c861875"
+}

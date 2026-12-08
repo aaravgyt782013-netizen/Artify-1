@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Vairii",
+      "artwork": "https://i.ytimg.com/vi/tHGJnSh6z-w/hqdefault.jpg",
+      "duration_seconds": 76,
+      "id": "tHGJnSh6z-w",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "What Are You Talking Lady?  Song Teaser | Anthony Daasan | Shankar, Neha"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Vairii",
+      "artwork": "https://i.ytimg.com/vi/DiCgxyFxnbA/hqdefault.jpg",
+      "duration_seconds": 69,
+      "id": "DiCgxyFxnbA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Tamil Teaser | Shankar | Anthony Daasan | Vijay Tesingu"
+    }
+  ],
+  "name": "Vairii",
+  "slug": "vairii-f2e55dde"
+}

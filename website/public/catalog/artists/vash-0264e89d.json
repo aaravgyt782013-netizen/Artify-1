@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Vash",
+      "artwork": "https://i.ytimg.com/vi/z4TfnLBkA7s/hqdefault.jpg",
+      "duration_seconds": 847,
+      "id": "z4TfnLBkA7s",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Ganga Mamgai | Mukhtar Sahota | Ajay Garg"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Vash",
+      "artwork": "https://i.ytimg.com/vi/pgwFuHy4RyQ/hqdefault.jpg",
+      "duration_seconds": 188,
+      "id": "pgwFuHy4RyQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track | Shalmali Kholgade | Mukhtar Sahota | Ajay Garg | Ganga Mamgai |Jagmeet Samundri"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Vash",
+      "artwork": "https://i.ytimg.com/vi/SQPYAgvyNB8/hqdefault.jpg",
+      "duration_seconds": 152,
+      "id": "SQPYAgvyNB8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Ganga Mamgai |  | Mukhtar Sahota | Jagmeet Samundri | 21st July 2023"
+    }
+  ],
+  "name": "Vash",
+  "slug": "vash-0264e89d"
+}

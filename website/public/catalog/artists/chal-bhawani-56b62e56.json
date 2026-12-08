@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chal Bhawani",
+      "artwork": "https://i.ytimg.com/vi/rhBx5_JiUkY/hqdefault.jpg",
+      "duration_seconds": 220,
+      "id": "rhBx5_JiUkY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | THE VVAAN | Sidharth Malhotra | Yash Narvekar | Aniket | Durga Mata Song"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chal Bhawani",
+      "artwork": "https://i.ytimg.com/vi/6VPAF-KVc3Y/hqdefault.jpg",
+      "duration_seconds": 219,
+      "id": "6VPAF-KVc3Y",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "THE VVAAN | Durga Mata Song | Sidharth Malhotra | Yash Narvekar | Aniket Shukla"
+    }
+  ],
+  "name": "Chal Bhawani",
+  "slug": "chal-bhawani-56b62e56"
+}

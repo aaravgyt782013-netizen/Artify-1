@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Breakup Song",
+      "artwork": "https://i.ytimg.com/vi/qMA4nffVjI8/hqdefault.jpg",
+      "duration_seconds": 236,
+      "id": "qMA4nffVjI8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Desi Mix | Lyrical Song | Ranbir, Anushka | Arijit Singh, Badshah, Jonita, Nakash"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Breakup Song",
+      "artwork": "https://i.ytimg.com/vi/7tGgxIDBA5I/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "7tGgxIDBA5I",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "ADHM|Ranbir, Anushka|@Musicrooyt|  @badshahlive |Jonita, Nakash|Pritam|4K"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Breakup Song",
+      "artwork": "https://i.ytimg.com/vi/fayZbD-M_sU/hqdefault.jpg",
+      "duration_seconds": 158,
+      "id": "fayZbD-M_sU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Hip hop Kathak mix | Gauahar Khan | Badshah | The Dance Project"
+    }
+  ],
+  "name": "The Breakup Song",
+  "slug": "the-breakup-song-18b3d696"
+}

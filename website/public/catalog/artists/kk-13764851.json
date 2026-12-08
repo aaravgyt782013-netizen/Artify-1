@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "KK",
+      "artwork": "https://i.ytimg.com/vi/Sd7GTv6jDRY/hqdefault.jpg",
+      "duration_seconds": 252,
+      "id": "Sd7GTv6jDRY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "O Meri Jaan | Only Vocals | Life in a Metro | Pritam | Calming Music | Soulful Voice"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "KK",
+      "artwork": "https://i.ytimg.com/vi/t3ZlCLTyP-0/hqdefault.jpg",
+      "duration_seconds": 252,
+      "id": "t3ZlCLTyP-0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Mat Aazma Re | Audio Lyrical | Randeep Hooda | Aditi Rao | Pritam | Sayeed Quadri | Murder 3"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "KK",
+      "artwork": "https://i.ytimg.com/vi/SSlEOLjpRW8/hqdefault.jpg",
+      "duration_seconds": 365,
+      "id": "SSlEOLjpRW8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Pyaar Ke Pal | HD Music Video | Leslie Lewis | Mehboob | Dekho HD"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "KK",
+      "artwork": "https://i.ytimg.com/vi/Do7ubB7-foo/hqdefault.jpg",
+      "duration_seconds": 305,
+      "id": "Do7ubB7-foo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Tujhi Mein | Audio Lyrical | Emraan Hashmi | Neha Sharma | Crook | Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "KK",
+      "artwork": "https://i.ytimg.com/vi/Hkf-fHeJhH4/hqdefault.jpg",
+      "duration_seconds": 303,
+      "id": "Hkf-fHeJhH4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "O Meri Jaan | Audio Lyrical | Tum Mile | Emraan Hashmi, Soha Ali Khan | Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "KK",
+      "artwork": "https://i.ytimg.com/vi/CaEJ5_zdgFg/hqdefault.jpg",
+      "duration_seconds": 379,
+      "id": "CaEJ5_zdgFg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Kaisa Ye Raaz Hai | Lyrical Video | Emraan Hashmi | Kangana Ranaut | Pranay M. Rijia"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "KK",
+      "artwork": "https://i.ytimg.com/vi/P3689xipmxk/hqdefault.jpg",
+      "duration_seconds": 297,
+      "id": "P3689xipmxk",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Aur Tanha | Lyrical Video | Kartik Aaryan | Sara Ali Khan | Love Aaj Kal | Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "KK",
+      "artwork": "https://i.ytimg.com/vi/HLGxI6WIHuI/hqdefault.jpg",
+      "duration_seconds": 365,
+      "id": "HLGxI6WIHuI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Pyaar Ke Pal | Official Audio Song | Leslie Lewis | Mehboob | Evergreen Hindi Song"
+    }
+  ],
+  "name": "KK",
+  "slug": "kk-13764851"
+}

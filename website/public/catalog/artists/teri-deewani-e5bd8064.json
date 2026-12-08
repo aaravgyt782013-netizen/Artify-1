@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Teri Deewani",
+      "artwork": "https://i.ytimg.com/vi/ooniFNGm3DQ/hqdefault.jpg",
+      "duration_seconds": 154,
+      "id": "ooniFNGm3DQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Phonk Remix | Kailash Kher | Paresh & Naresh | Kailasa"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Teri Deewani",
+      "artwork": "https://i.ytimg.com/vi/jWyc6AjRN_8/hqdefault.jpg",
+      "duration_seconds": 77,
+      "id": "jWyc6AjRN_8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Kailash Kher | Trending Version | 1 Min Music Video | Kailasa | Paresh | Naresh"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Teri Deewani",
+      "artwork": "https://i.ytimg.com/vi/zGpW0amQVqc/hqdefault.jpg",
+      "duration_seconds": 268,
+      "id": "zGpW0amQVqc",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Swaraag | Folk-Fusion"
+    }
+  ],
+  "name": "Teri Deewani",
+  "slug": "teri-deewani-e5bd8064"
+}

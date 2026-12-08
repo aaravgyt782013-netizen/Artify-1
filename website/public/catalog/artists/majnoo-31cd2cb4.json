@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Majnoo",
+      "artwork": "https://i.ytimg.com/vi/FWxmdQZ1XN4/hqdefault.jpg",
+      "duration_seconds": 1365,
+      "id": "FWxmdQZ1XN4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Preeth Baath, Kiran Shergill | Gurmeet Singh"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Majnoo",
+      "artwork": "https://i.ytimg.com/vi/4GllAeDwExQ/hqdefault.jpg",
+      "duration_seconds": 199,
+      "id": "4GllAeDwExQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Preet Baath, Kiran Shergill, Sabby Suri, Nirmal Rishi | Suzad Iqbal Khan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Majnoo",
+      "artwork": "https://i.ytimg.com/vi/2TE_UtS38AQ/hqdefault.jpg",
+      "duration_seconds": 73,
+      "id": "2TE_UtS38AQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Teaser | Preet Baath, Kiran Shergill, Sabby Suri, Nirmal Rishi | Suzad Iqbal Khan"
+    }
+  ],
+  "name": "Majnoo",
+  "slug": "majnoo-31cd2cb4"
+}

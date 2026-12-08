@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mehrama",
+      "artwork": "https://i.ytimg.com/vi/fgUMNtCXquM/hqdefault.jpg",
+      "duration_seconds": 337,
+      "id": "fgUMNtCXquM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "(Extended) Lyrical Audio | Love Aaj Kal | Kartik | Sara | Pritam | Darshan Raval | Antara"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mehrama",
+      "artwork": "https://i.ytimg.com/vi/12X8weoB120/hqdefault.jpg",
+      "duration_seconds": 259,
+      "id": "12X8weoB120",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Song | Love Aaj Kal | Kartik, Sara | Darshan Raval | Antara Mitra | Pritam Hits"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mehrama",
+      "artwork": "https://i.ytimg.com/vi/HYUpNJJELeE/hqdefault.jpg",
+      "duration_seconds": 195,
+      "id": "HYUpNJJELeE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Love Aaj Kal | Kartik | Sara | Pritam | Darshan Raval | Antara"
+    }
+  ],
+  "name": "Mehrama",
+  "slug": "mehrama-b67264e2"
+}

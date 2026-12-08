@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Killer Killer",
+      "artwork": "https://i.ytimg.com/vi/e1xb3rwuLXU/hqdefault.jpg",
+      "duration_seconds": 176,
+      "id": "e1xb3rwuLXU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Murder Mubarak | Sara Ali Khan, Vijay Varma| Sachin-Jigar, Raghav, Asees K | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Killer Killer",
+      "artwork": "https://i.ytimg.com/vi/iAJVYuZKe78/hqdefault.jpg",
+      "duration_seconds": 201,
+      "id": "iAJVYuZKe78",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Murder Mubarak | Sara Ali Khan, Vijay Varma| Sachin-Jigar, Raghav, Asees K, Priya S"
+    }
+  ],
+  "name": "Killer Killer",
+  "slug": "killer-killer-a4a78ecc"
+}

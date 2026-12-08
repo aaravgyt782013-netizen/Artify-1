@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Akelli",
+      "artwork": "https://i.ytimg.com/vi/th6HnQ4xe-g/hqdefault.jpg",
+      "duration_seconds": 840,
+      "id": "th6HnQ4xe-g",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Nushrratt Bharuccha, Tsahi Halevi, Amir Boutrous & Nishant Dahiya"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Akelli",
+      "artwork": "https://i.ytimg.com/vi/HEXTEC-xqWA/hqdefault.jpg",
+      "duration_seconds": 140,
+      "id": "HEXTEC-xqWA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Nushrratt Bharuccha | 25th August"
+    }
+  ],
+  "name": "Akelli",
+  "slug": "akelli-5b7d1f04"
+}

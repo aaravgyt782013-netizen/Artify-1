@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dilruba",
+      "artwork": "https://i.ytimg.com/vi/5ugZABHrAVM/hqdefault.jpg",
+      "duration_seconds": 327,
+      "id": "5ugZABHrAVM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Katrina Kaif | Himesh Reshammiya | Alisha Chinai | Namastey London"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dilruba",
+      "artwork": "https://i.ytimg.com/vi/2lZm1ehRv3c/hqdefault.jpg",
+      "duration_seconds": 329,
+      "id": "2lZm1ehRv3c",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Namastey London | Akshay Kumar & Katrina Kaif"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "DILRUBA",
+      "artwork": "https://i.ytimg.com/vi/alEz8ROPGFg/hqdefault.jpg",
+      "duration_seconds": 309,
+      "id": "alEz8ROPGFg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Remix Audio Song | Namastey London | Akshay Kumar & Katrina Kaif"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dilruba",
+      "artwork": "https://i.ytimg.com/vi/ASX0ptkdTQY/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "ASX0ptkdTQY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Affection | Akanksha Bhadoriya & Atul Gautam | Atul Gautam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dilruba",
+      "artwork": "https://i.ytimg.com/vi/jarZ7qjA9xY/hqdefault.jpg",
+      "duration_seconds": 154,
+      "id": "jarZ7qjA9xY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Aa Bhi Ja O Piya | Dev Sharma, Smriti Kashyap | Rahul Pandey | Ashutosh Singh | S K Sachin"
+    }
+  ],
+  "name": "Dilruba",
+  "slug": "dilruba-09197fd8"
+}

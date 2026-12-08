@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dekhte Dekhte",
+      "artwork": "https://i.ytimg.com/vi/p3XrROBODqQ/hqdefault.jpg",
+      "duration_seconds": 279,
+      "id": "p3XrROBODqQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Deedar Kaur x Vivek Kar | Kumaar | Zee Music Originals | Love Song"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dekhte Dekhte",
+      "artwork": "https://i.ytimg.com/vi/LQHV8f1r1SE/hqdefault.jpg",
+      "duration_seconds": 237,
+      "id": "LQHV8f1r1SE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Albert Lepcha | Vivek Kar & Kumaar | A Zee Music Co x ZeeTV Collab"
+    }
+  ],
+  "name": "Dekhte Dekhte",
+  "slug": "dekhte-dekhte-dce6406c"
+}

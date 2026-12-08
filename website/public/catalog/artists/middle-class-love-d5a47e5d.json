@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Middle-Class Love",
+      "artwork": "https://i.ytimg.com/vi/ndQlqyG1tn4/hqdefault.jpg",
+      "duration_seconds": 1665,
+      "id": "ndQlqyG1tn4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Prit Kamani, Kavya Thapar, Eisha Singh | Himesh Reshammiya"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Middle-Class Love",
+      "artwork": "https://i.ytimg.com/vi/cNa4C5Y3eC0/hqdefault.jpg",
+      "duration_seconds": 168,
+      "id": "cNa4C5Y3eC0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Trailer | Prit K, Kavya T, Eisha S | Ratnaa S | Anubhav S | Himesh R | 16th Sept"
+    }
+  ],
+  "name": "Middle-Class Love",
+  "slug": "middle-class-love-d5a47e5d"
+}

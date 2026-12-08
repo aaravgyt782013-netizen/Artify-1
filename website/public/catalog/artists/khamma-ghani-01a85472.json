@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Khamma Ghani",
+      "artwork": "https://i.ytimg.com/vi/hSja2-9RI2c/hqdefault.jpg",
+      "duration_seconds": 190,
+      "id": "hSja2-9RI2c",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Dono | Rajveer Deol & Paloma | Shivam M, Shreya Ghoshal | SEL | Irshad K"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Khamma Ghani",
+      "artwork": "https://i.ytimg.com/vi/R11asleXrow/hqdefault.jpg",
+      "duration_seconds": 165,
+      "id": "R11asleXrow",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Dono | Rajveer Deol, Paloma | Shivam M, Shreya Ghoshal | Shankar Ehsaan Loy, Irshad K"
+    }
+  ],
+  "name": "Khamma Ghani",
+  "slug": "khamma-ghani-01a85472"
+}

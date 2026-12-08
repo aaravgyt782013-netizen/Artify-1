@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jazz Grik",
+      "artwork": "https://i.ytimg.com/vi/knGIHhS6uCc/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "knGIHhS6uCc",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Kami | B Praak | Sargun Mehta | New Punjabi Song 2026 | New Punjabi hit | B Praak New Song 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jazz Grik",
+      "artwork": "https://i.ytimg.com/vi/O7mlcUsTSwg/hqdefault.jpg",
+      "duration_seconds": 151,
+      "id": "O7mlcUsTSwg",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Peed | B Praak | New Punjabi Song 2026 | B Praak New Song 2026 | New Punjabi hit | New Sad Song 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jazz Grik",
+      "artwork": "https://i.ytimg.com/vi/ZvF0rS4Ph4w/hqdefault.jpg",
+      "duration_seconds": 151,
+      "id": "ZvF0rS4Ph4w",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Meri Jaan | B Praak | New Punjabi Song 2026 | B Praak New Song 2026 | New Punjabi hit | New Sad Song"
+    }
+  ],
+  "name": "Jazz Grik",
+  "slug": "jazz-grik-6c5c1d12"
+}

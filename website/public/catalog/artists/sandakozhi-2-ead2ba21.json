@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sandakozhi 2",
+      "artwork": "https://i.ytimg.com/vi/jLfHcOwl6Xc/hqdefault.jpg",
+      "duration_seconds": 1224,
+      "id": "jLfHcOwl6Xc",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Juke Box (Tamil) | Vishal, Keerthi Suresh | Yuvanshankar Raja | Lingusamy"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sandakozhi 2",
+      "artwork": "https://i.ytimg.com/vi/NeUOfz1uZ5k/hqdefault.jpg",
+      "duration_seconds": 86,
+      "id": "NeUOfz1uZ5k",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Album Preview | Vishal, Keerthi Suresh | Yuvanshankar Raja | Lingusamy"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sandakozhi 2",
+      "artwork": "https://i.ytimg.com/vi/wJCS-Iq4T4g/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "wJCS-Iq4T4g",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Sengarattan Paaraiyula Tamil Lyric | Vishal | Yuvanshankar Raja, N Lingusamy"
+    }
+  ],
+  "name": "Sandakozhi 2",
+  "slug": "sandakozhi-2-ead2ba21"
+}

@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Love In Kalimpong",
+      "artwork": "https://i.ytimg.com/vi/KZZdmVLRDkY/hqdefault.jpg",
+      "duration_seconds": 664,
+      "id": "KZZdmVLRDkY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Raghav Diwan, Rajeswari Chakraborty | Eshan Sharma"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Love In Kalimpong",
+      "artwork": "https://i.ytimg.com/vi/QkTBQTuqzf4/hqdefault.jpg",
+      "duration_seconds": 1562,
+      "id": "QkTBQTuqzf4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Short Film | Raghav Diwan, Rajeswari Chakraborty | Nishith Dhimant Shah"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Love In Kalimpong",
+      "artwork": "https://i.ytimg.com/vi/Klu6O84CWKA/hqdefault.jpg",
+      "duration_seconds": 102,
+      "id": "Klu6O84CWKA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Raghav Diwan, Rajeswari Chakraborty, Nishith Dhimant Shah"
+    }
+  ],
+  "name": "Love In Kalimpong",
+  "slug": "love-in-kalimpong-723ec1be"
+}

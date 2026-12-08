@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jaden Smith",
+      "artwork": "https://i.ytimg.com/vi/NSSXf2EdUkM/hqdefault.jpg",
+      "duration_seconds": 320,
+      "id": "NSSXf2EdUkM",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The World According To Jaden Smith"
+    }
+  ],
+  "name": "Jaden Smith",
+  "slug": "jaden-smith-e7a85489"
+}

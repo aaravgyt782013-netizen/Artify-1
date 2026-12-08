@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "AANAN FAANAN",
+      "artwork": "https://i.ytimg.com/vi/F8hSXDFa54c/hqdefault.jpg",
+      "duration_seconds": 439,
+      "id": "F8hSXDFa54c",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "MEHFIL MIX | Namastey London | Akshay Kumar, Katrina Kaif"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aanan Faanan",
+      "artwork": "https://i.ytimg.com/vi/wrG_yBW96xU/hqdefault.jpg",
+      "duration_seconds": 361,
+      "id": "wrG_yBW96xU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song - Namastey London - Akshay Kumar & Katrina Kaif"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "AANAN FAANAN",
+      "artwork": "https://i.ytimg.com/vi/wgqvlwSvgRg/hqdefault.jpg",
+      "duration_seconds": 296,
+      "id": "wgqvlwSvgRg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Remix Audio Song | Namastey London | Akshay Kumar & Katrina Kaif"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aanan Faanan",
+      "artwork": "https://i.ytimg.com/vi/sxQTxV5opZI/hqdefault.jpg",
+      "duration_seconds": 361,
+      "id": "sxQTxV5opZI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Himesh Reshammiya | Jayesh Gandhi | Akriti Kakkar | Namastey London"
+    }
+  ],
+  "name": "Aanan Faanan",
+  "slug": "aanan-faanan-f39207d0"
+}

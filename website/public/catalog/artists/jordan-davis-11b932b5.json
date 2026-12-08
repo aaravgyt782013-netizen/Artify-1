@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Jordan Davis",
+      "artwork": "https://i.ytimg.com/vi/Vku3zNk8zNg/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "Vku3zNk8zNg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Turn This Truck Around (Official Audio Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jordan Davis",
+      "artwork": "https://i.ytimg.com/vi/PAMk6JOaAvI/hqdefault.jpg",
+      "duration_seconds": 68,
+      "id": "PAMk6JOaAvI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 With Jordan Davis"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jordan Davis",
+      "artwork": "https://i.ytimg.com/vi/O3q6o-lEDR8/hqdefault.jpg",
+      "duration_seconds": 133,
+      "id": "O3q6o-lEDR8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo Meets: Jordan Davis"
+    }
+  ],
+  "name": "Jordan Davis",
+  "slug": "jordan-davis-11b932b5"
+}

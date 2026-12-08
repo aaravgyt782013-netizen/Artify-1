@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Gulmohar",
+      "artwork": "https://i.ytimg.com/vi/vjjxye5FVYg/hqdefault.jpg",
+      "duration_seconds": 972,
+      "id": "vjjxye5FVYg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Manoj Bajpayee & Sharmila Tagore | Siddhartha Khosla, Alan Demoss, Shellee"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Gulmohar",
+      "artwork": "https://i.ytimg.com/vi/pzArgviB4Gg/hqdefault.jpg",
+      "duration_seconds": 190,
+      "id": "pzArgviB4Gg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Atithi Bhooto Bhava | Shahid M | Jackie S, Pratik Gandhi, Sharmin | Hardik G | Prasad S"
+    }
+  ],
+  "name": "Gulmohar",
+  "slug": "gulmohar-c12c33ee"
+}

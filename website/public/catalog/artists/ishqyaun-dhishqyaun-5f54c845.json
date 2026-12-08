@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishqyaun Dhishqyaun",
+      "artwork": "https://i.ytimg.com/vi/0HBrTfjgND8/hqdefault.jpg",
+      "duration_seconds": 167,
+      "id": "0HBrTfjgND8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Ranveer, Deepika | Sanjay Leela B | Aditya N | Ram-Leela"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishqyaun Dhishqyaun",
+      "artwork": "https://i.ytimg.com/vi/f8ph0d2nlOY/hqdefault.jpg",
+      "duration_seconds": 293,
+      "id": "f8ph0d2nlOY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Deepika Padukone, Ranveer Singh | Ram-leela | Aditya Narayan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "ISHQYAUN DHISHQYAUN",
+      "artwork": "https://i.ytimg.com/vi/NGWbAYGbhAY/hqdefault.jpg",
+      "duration_seconds": 291,
+      "id": "NGWbAYGbhAY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Deepika Padukone & Ranveer Singh | Ram-leela"
+    }
+  ],
+  "name": "ISHQYAUN DHISHQYAUN",
+  "slug": "ishqyaun-dhishqyaun-5f54c845"
+}

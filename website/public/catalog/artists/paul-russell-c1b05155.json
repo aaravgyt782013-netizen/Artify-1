@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Paul Russell",
+      "artwork": "https://i.ytimg.com/vi/e7vRzDfwkiw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "e7vRzDfwkiw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Lil Boo Thang | Live From Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Paul Russell",
+      "artwork": "https://i.ytimg.com/vi/t0O4BB13_eo/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "t0O4BB13_eo",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Eat Pray Love | Live From Vevo Studios"
+    }
+  ],
+  "name": "Paul Russell",
+  "slug": "paul-russell-c1b05155"
+}

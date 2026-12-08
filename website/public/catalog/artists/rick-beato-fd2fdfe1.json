@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rick Beato",
+      "artwork": "https://i.ytimg.com/vi/CgnpNLk59PY/hqdefault.jpg",
+      "duration_seconds": 514,
+      "id": "CgnpNLk59PY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "It's Worse Than You Think: The TRUTH About Why New Artists Fail"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rick Beato",
+      "artwork": "https://i.ytimg.com/vi/l93JOUJZEoA/hqdefault.jpg",
+      "duration_seconds": 551,
+      "id": "l93JOUJZEoA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "How Do People NOT Know This About Pop Music?"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rick Beato",
+      "artwork": "https://i.ytimg.com/vi/1bZ0OSEViyo/hqdefault.jpg",
+      "duration_seconds": 762,
+      "id": "1bZ0OSEViyo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "The Real Reason Why Music Is Getting Worse"
+    }
+  ],
+  "name": "Rick Beato",
+  "slug": "rick-beato-fd2fdfe1"
+}

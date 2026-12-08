@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Cody Simpson",
+      "artwork": "https://i.ytimg.com/vi/V2xeJES5M5k/hqdefault.jpg",
+      "duration_seconds": 257,
+      "id": "V2xeJES5M5k",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "ASK:REPLY"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Cody Simpson",
+      "artwork": "https://i.ytimg.com/vi/oDkdtLRlTP8/hqdefault.jpg",
+      "duration_seconds": 160,
+      "id": "oDkdtLRlTP8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Whisper Challenge (Valentine’s Day Edition)"
+    }
+  ],
+  "name": "Cody Simpson",
+  "slug": "cody-simpson-d775d182"
+}

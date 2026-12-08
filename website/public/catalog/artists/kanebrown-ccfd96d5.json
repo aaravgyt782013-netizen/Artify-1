@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@KaneBrown",
+      "artwork": "https://i.ytimg.com/vi/WlkopqbU3zo/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "WlkopqbU3zo",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The High Road (Short Film) | Vevo Extended Play"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@KaneBrown",
+      "artwork": "https://i.ytimg.com/vi/s7VBh11O8og/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "s7VBh11O8og",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "I Am (Live) | Vevo Extended Play"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@KaneBrown",
+      "artwork": "https://i.ytimg.com/vi/oWS1rkpqimg/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "oWS1rkpqimg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Gorgeous (Live) | Vevo Extended Play"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@KaneBrown",
+      "artwork": "https://i.ytimg.com/vi/CP8puOdytHQ/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "CP8puOdytHQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "3 (Live) | Vevo Extended Play"
+    }
+  ],
+  "name": "@KaneBrown",
+  "slug": "kanebrown-ccfd96d5"
+}

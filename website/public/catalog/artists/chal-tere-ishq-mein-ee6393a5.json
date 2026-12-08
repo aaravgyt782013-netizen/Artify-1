@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chal Tere Ishq Mein",
+      "artwork": "https://i.ytimg.com/vi/poHjh5v2OHQ/hqdefault.jpg",
+      "duration_seconds": 394,
+      "id": "poHjh5v2OHQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "8K Video | Gadar 2 | Utkarsh S, Simratt | Vishal Mishra, Mithoon, Neeti Mohan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chal Tere Ishq Mein",
+      "artwork": "https://i.ytimg.com/vi/yN33dSIJDE8/hqdefault.jpg",
+      "duration_seconds": 321,
+      "id": "yN33dSIJDE8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "(Male)| Mithoon x Vishal Mishra | Gadar 2 l Utkarsh Sharma,Simratt |Sayeed Q"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chal Tere Ishq Mein",
+      "artwork": "https://i.ytimg.com/vi/vCDWUcQzQnE/hqdefault.jpg",
+      "duration_seconds": 384,
+      "id": "vCDWUcQzQnE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Audio | Gadar 2 | Sunny Deol, Ameesha Patel | Vishal M, Mithoon , Neeti"
+    }
+  ],
+  "name": "Chal Tere Ishq Mein",
+  "slug": "chal-tere-ishq-mein-ee6393a5"
+}

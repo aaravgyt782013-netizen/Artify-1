@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Evanescence",
+      "artwork": "https://i.ytimg.com/vi/PJGpsL_XYQI/hqdefault.jpg",
+      "duration_seconds": 229,
+      "id": "PJGpsL_XYQI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Lithium (Official HD Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Evanescence",
+      "artwork": "https://i.ytimg.com/vi/3YxaaGgTQYM/hqdefault.jpg",
+      "duration_seconds": 254,
+      "id": "3YxaaGgTQYM",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Bring Me To Life (Official HD Music Video) ft. Paul McCoy"
+    }
+  ],
+  "name": "Evanescence",
+  "slug": "evanescence-c19a3a32"
+}

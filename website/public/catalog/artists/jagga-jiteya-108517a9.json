@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jagga Jiteya",
+      "artwork": "https://i.ytimg.com/vi/7U5YZWH1IfI/hqdefault.jpg",
+      "duration_seconds": 199,
+      "id": "7U5YZWH1IfI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "8K Video | URI | Vicky Kaushal & Yami Gautam | Daler Mehndi, Dee MC, Shashwat Sachdev"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jagga Jiteya",
+      "artwork": "https://i.ytimg.com/vi/_d5fP57qc34/hqdefault.jpg",
+      "duration_seconds": 201,
+      "id": "_d5fP57qc34",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Audio | URI | Vicky Kaushal, Yami Gautam| Daler Mehndi, Dee MC, Shashwat Sachdev"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jagga Jiteya",
+      "artwork": "https://i.ytimg.com/vi/EVtDmioTM8o/hqdefault.jpg",
+      "duration_seconds": 199,
+      "id": "EVtDmioTM8o",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | URI | Vicky Kaushal & Yami Gautam | Daler Mehndi, Dee MC & Shashwat Sachdev"
+    }
+  ],
+  "name": "Jagga Jiteya",
+  "slug": "jagga-jiteya-108517a9"
+}

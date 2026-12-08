@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mariah Carey",
+      "artwork": "https://i.ytimg.com/vi/OsyxFkYZ-aU/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "OsyxFkYZ-aU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Santa Claus Is Comin' to Town (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mariah Carey",
+      "artwork": "https://i.ytimg.com/vi/bM9UGg1FINk/hqdefault.jpg",
+      "duration_seconds": 269,
+      "id": "bM9UGg1FINk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "O Holy Night (Official Audio)"
+    }
+  ],
+  "name": "Mariah Carey",
+  "slug": "mariah-carey-64dbbfb7"
+}

@@ -1,0 +1,43 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Cage The Elephant",
+      "artwork": "https://i.ytimg.com/vi/td8_Hhi4UAg/hqdefault.jpg",
+      "duration_seconds": 253,
+      "id": "td8_Hhi4UAg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Trouble (Vevo Show & Tell)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Cage The Elephant",
+      "artwork": "https://i.ytimg.com/vi/Rt25r_03tzc/hqdefault.jpg",
+      "duration_seconds": 263,
+      "id": "Rt25r_03tzc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Return to Slim's (Small Clubs, Big Stories Presented by Chevy Small Cars)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Cage The Elephant",
+      "artwork": "https://i.ytimg.com/vi/75_0UzBfZlA/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "75_0UzBfZlA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Trouble (Small Clubs, Big Stories Presented by Chevy Small Cars)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Cage The Elephant",
+      "artwork": "https://i.ytimg.com/vi/g8ARJgfVYJM/hqdefault.jpg",
+      "duration_seconds": 198,
+      "id": "g8ARJgfVYJM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Make It Easy (Official Audio)"
+    }
+  ],
+  "name": "Cage The Elephant",
+  "slug": "cage-the-elephant-9bd332f6"
+}

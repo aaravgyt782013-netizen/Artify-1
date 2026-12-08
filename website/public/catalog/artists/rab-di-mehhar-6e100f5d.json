@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rab Di Mehhar",
+      "artwork": "https://i.ytimg.com/vi/gbkNQMhT-2w/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "gbkNQMhT-2w",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track | Ajay Sarkaria, Kashish Rai, Dheeraj Kumar | Oye Kunaal"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rab Di Mehhar",
+      "artwork": "https://i.ytimg.com/vi/60jQOizb4Wk/hqdefault.jpg",
+      "duration_seconds": 1139,
+      "id": "60jQOizb4Wk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Ajay Sarkaria, Kashish Rai & Dheeraj Kumar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rab Di Mehhar",
+      "artwork": "https://i.ytimg.com/vi/MbnBp29cnIQ/hqdefault.jpg",
+      "duration_seconds": 175,
+      "id": "MbnBp29cnIQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Ajay Sarkaria, Kashish Rai & Dheeraj Kumar"
+    }
+  ],
+  "name": "Rab Di Mehhar",
+  "slug": "rab-di-mehhar-6e100f5d"
+}

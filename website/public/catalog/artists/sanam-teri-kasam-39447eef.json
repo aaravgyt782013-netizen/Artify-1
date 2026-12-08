@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sanam Teri Kasam",
+      "artwork": "https://i.ytimg.com/vi/w4voCJU9_6E/hqdefault.jpg",
+      "duration_seconds": 127,
+      "id": "w4voCJU9_6E",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Unplugged | Himesh Reshammiya | Sameer Anjaan | Cover Culture"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sanam Teri Kasam",
+      "artwork": "https://i.ytimg.com/vi/3N-ShXh6FOI/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "3N-ShXh6FOI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Harshvardhan Rane | Himesh Reshammiya | Ankit Tiwari, Palak M"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sanam Teri Kasam",
+      "artwork": "https://i.ytimg.com/vi/kKljXVVkgS4/hqdefault.jpg",
+      "duration_seconds": 322,
+      "id": "kKljXVVkgS4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Himesh Reshammiya | Ankit Tiwari, Palak M  | Harshvardhan, Mawra"
+    }
+  ],
+  "name": "Sanam Teri Kasam",
+  "slug": "sanam-teri-kasam-39447eef"
+}

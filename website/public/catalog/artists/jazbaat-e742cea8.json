@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jazbaat",
+      "artwork": "https://i.ytimg.com/vi/2xQ8P5udDNQ/hqdefault.jpg",
+      "duration_seconds": 267,
+      "id": "2xQ8P5udDNQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Pippa | Ishaan & Mrunal Thakur | A. R. Rahman, Jubin Nautiyal, Shilpa Rao"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jazbaat",
+      "artwork": "https://i.ytimg.com/vi/N1rBJUsDxDE/hqdefault.jpg",
+      "duration_seconds": 317,
+      "id": "N1rBJUsDxDE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Rubina Sheikh & Azam Ali Mukarram"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jazbaat",
+      "artwork": "https://i.ytimg.com/vi/swXiEtsWn6c/hqdefault.jpg",
+      "duration_seconds": 189,
+      "id": "swXiEtsWn6c",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Pippa | Ishaan & Mrunal Thakur | A. R. Rahman | Jubin Nautiyal & Shilpa Rao | Shellee"
+    }
+  ],
+  "name": "Jazbaat",
+  "slug": "jazbaat-e742cea8"
+}

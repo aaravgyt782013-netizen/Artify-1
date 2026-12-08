@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tujhse Pyaar Hai",
+      "artwork": "https://i.ytimg.com/vi/e385ItulXzU/hqdefault.jpg",
+      "duration_seconds": 194,
+      "id": "e385ItulXzU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Apurva | Tara Sutaria & Dhairya Karwa | Vishal Mishra"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tujhse Pyaar Hai",
+      "artwork": "https://i.ytimg.com/vi/4nfKW2tRHlc/hqdefault.jpg",
+      "duration_seconds": 157,
+      "id": "4nfKW2tRHlc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Apurva | Tara Sutaria & Dhairya Karwa | Vishal Mishra"
+    }
+  ],
+  "name": "Tujhse Pyaar Hai",
+  "slug": "tujhse-pyaar-hai-8afc4ce2"
+}

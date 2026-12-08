@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Phooli",
+      "artwork": "https://i.ytimg.com/vi/uUXdBGHOp_U/hqdefault.jpg",
+      "duration_seconds": 1043,
+      "id": "uUXdBGHOp_U",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Avinash Dhyani, Riya Baluni, Rishi Raj Bhatt, Vijay Bhatt"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Phooli",
+      "artwork": "https://i.ytimg.com/vi/k6e-YLBDQQM/hqdefault.jpg",
+      "duration_seconds": 154,
+      "id": "k6e-YLBDQQM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Avinash Dhyani, Riya Baluni, Suruchi Saklani & Rishi Raj Bhatt"
+    }
+  ],
+  "name": "Phooli",
+  "slug": "phooli-67e8d5a2"
+}

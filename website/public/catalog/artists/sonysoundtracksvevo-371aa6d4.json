@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "SonySoundtracksVEVO",
+      "artwork": "https://i.ytimg.com/vi/TwTisN4XbH4/hqdefault.jpg",
+      "duration_seconds": 291,
+      "id": "TwTisN4XbH4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "You're Not Going Home | Outer Range: Season 2 (Prime Video Original Series Soundtrack)"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "SonySoundtracksVEVO",
+      "artwork": "https://i.ytimg.com/vi/2srtEycerAk/hqdefault.jpg",
+      "duration_seconds": 133,
+      "id": "2srtEycerAk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Somebody Got Shot | We Grown Now (Original Motion Picture Soundtrack)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "John Williams",
+      "artwork": "https://i.ytimg.com/vi/RGqVS6ONO4Y/hqdefault.jpg",
+      "duration_seconds": 87,
+      "id": "RGqVS6ONO4Y",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Carol of the Bells (Official Audio)"
+    }
+  ],
+  "name": "SonySoundtracksVEVO",
+  "slug": "sonysoundtracksvevo-371aa6d4"
+}

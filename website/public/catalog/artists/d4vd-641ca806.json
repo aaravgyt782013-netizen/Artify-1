@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@d4vd",
+      "artwork": "https://i.ytimg.com/vi/6JPWwpdDkLc/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "6JPWwpdDkLc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Friend Again | Live from Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@d4vd",
+      "artwork": "https://i.ytimg.com/vi/gWg1lSN4amg/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "gWg1lSN4amg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "One More Dance"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@d4vd",
+      "artwork": "https://i.ytimg.com/vi/5xdAddckN38/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "5xdAddckN38",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Where'd It Go Wrong?"
+    }
+  ],
+  "name": "@d4vd",
+  "slug": "d4vd-641ca806"
+}

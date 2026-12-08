@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "PHD",
+      "artwork": "https://i.ytimg.com/vi/sGFd6ybKEyA/hqdefault.jpg",
+      "duration_seconds": 717,
+      "id": "sGFd6ybKEyA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Pyar Hai Drama - Full Album | Harish Verma, Heera Sohal, Nisha Bano, Baninder Bunny, Himanshi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "PHD",
+      "artwork": "https://i.ytimg.com/vi/ow5Yw04u9zU/hqdefault.jpg",
+      "duration_seconds": 138,
+      "id": "ow5Yw04u9zU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Pyar Hai Drama - Title Track | Harish Verma, Heera Sohal | Master Saleem | Em Singh"
+    }
+  ],
+  "name": "PHD",
+  "slug": "phd-c88877dd"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Apurva",
+      "artwork": "https://i.ytimg.com/vi/NpPKm-10IxA/hqdefault.jpg",
+      "duration_seconds": 609,
+      "id": "NpPKm-10IxA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Tara Sutaria, Abhishek B, Dhairya K, Rajpal Y | Vishal Mishra, Kaushal Kishore"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Apurva",
+      "artwork": "https://i.ytimg.com/vi/RxtER-1zzf0/hqdefault.jpg",
+      "duration_seconds": 145,
+      "id": "RxtER-1zzf0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Tara Sutaria | Abhishek Banerjee | Rajpal Yadav | 15th November"
+    }
+  ],
+  "name": "Apurva",
+  "slug": "apurva-843d0c93"
+}

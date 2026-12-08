@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kahani Rubberband Ki",
+      "artwork": "https://i.ytimg.com/vi/vjqDEthXP7s/hqdefault.jpg",
+      "duration_seconds": 668,
+      "id": "vjqDEthXP7s",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Pratik Gandhi, Avika Gor, Manish Raisinghan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kahani Rubberband Ki",
+      "artwork": "https://i.ytimg.com/vi/yJk3fee0o4Y/hqdefault.jpg",
+      "duration_seconds": 136,
+      "id": "yJk3fee0o4Y",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Pratik Gandhi, Avika Gor, Manish, Aruna Irani | Sarika S"
+    }
+  ],
+  "name": "Kahani Rubberband Ki",
+  "slug": "kahani-rubberband-ki-69f47a5f"
+}

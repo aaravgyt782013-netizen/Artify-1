@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Music World",
+      "artwork": "https://i.ytimg.com/vi/wwgqKOgOECU/hqdefault.jpg",
+      "duration_seconds": 207,
+      "id": "wwgqKOgOECU",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Itna Pyar Tumhe Karna Hai | New Song 2026 | New Hindi Song | Hindi Love Song | Official Video"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Music World",
+      "artwork": "https://i.ytimg.com/vi/mkixRAXNfik/hqdefault.jpg",
+      "duration_seconds": 180,
+      "id": "mkixRAXNfik",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "New Song 2025 | New Hindi Song | Mein Ishq Tera | Siddharth Malhotra | Kriti Sanon | Romantic Song"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Music World",
+      "artwork": "https://i.ytimg.com/vi/zjhQslZo79g/hqdefault.jpg",
+      "duration_seconds": 198,
+      "id": "zjhQslZo79g",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Teri Mohabbat Mein | New Song 2026 | New Hindi Song | Hindi Love Song | Official Video | Song New"
+    }
+  ],
+  "name": "Music World",
+  "slug": "music-world-982196f3"
+}

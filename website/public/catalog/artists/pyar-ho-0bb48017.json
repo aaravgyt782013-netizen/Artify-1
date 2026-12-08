@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pyar Ho",
+      "artwork": "https://i.ytimg.com/vi/PCV10fMeTDU/hqdefault.jpg",
+      "duration_seconds": 178,
+      "id": "PCV10fMeTDU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Video Song | Munna Michael | Tiger Shroff & Nidhhi Agerwal | Vishal & Sunidhi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pyar Ho",
+      "artwork": "https://i.ytimg.com/vi/6cC5gSJ_WmI/hqdefault.jpg",
+      "duration_seconds": 246,
+      "id": "6cC5gSJ_WmI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Vishal Mishra | Sunidhi Chauhan | Munna Michael"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pyar Ho",
+      "artwork": "https://i.ytimg.com/vi/sKlo8bCSHM8/hqdefault.jpg",
+      "duration_seconds": 130,
+      "id": "sKlo8bCSHM8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Unplugged | Vishal Mishra | Sunidhi Chauhan | Munna Michael"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pyar Ho",
+      "artwork": "https://i.ytimg.com/vi/KP57okhJX-I/hqdefault.jpg",
+      "duration_seconds": 246,
+      "id": "KP57okhJX-I",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Song with Lyrics | Vishal Mishra | Sunidhi Chauhan | Munna Michael"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pyar Ho",
+      "artwork": "https://i.ytimg.com/vi/19Q9l85Feqw/hqdefault.jpg",
+      "duration_seconds": 177,
+      "id": "19Q9l85Feqw",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Song | Munna Michael | Tiger Shroff & Nidhhi Agerwal | Vishal & Sunidhi"
+    }
+  ],
+  "name": "Pyar Ho",
+  "slug": "pyar-ho-0bb48017"
+}

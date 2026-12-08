@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Years & Years",
+      "artwork": "https://i.ytimg.com/vi/nQohAZZUJ5E/hqdefault.jpg",
+      "duration_seconds": 240,
+      "id": "nQohAZZUJ5E",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Years & Years Talk New Single \"Sanctify\""
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Years & Years",
+      "artwork": "https://i.ytimg.com/vi/-su0L4XzPiw/hqdefault.jpg",
+      "duration_seconds": 66,
+      "id": "-su0L4XzPiw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    }
+  ],
+  "name": "Years & Years",
+  "slug": "years-years-f864ad9b"
+}

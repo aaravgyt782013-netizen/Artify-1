@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Awkwafina",
+      "artwork": "https://i.ytimg.com/vi/o6YiqrS2K6w/hqdefault.jpg",
+      "duration_seconds": 285,
+      "id": "o6YiqrS2K6w",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The World According To Awkwafina"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Awkwafina",
+      "artwork": "https://i.ytimg.com/vi/penJoTe5iJ4/hqdefault.jpg",
+      "duration_seconds": 234,
+      "id": "penJoTe5iJ4",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Dear Awkwafina"
+    }
+  ],
+  "name": "Awkwafina",
+  "slug": "awkwafina-f17f139b"
+}

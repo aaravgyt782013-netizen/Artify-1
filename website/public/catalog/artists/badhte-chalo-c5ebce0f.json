@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Badhte Chalo",
+      "artwork": "https://i.ytimg.com/vi/pM2K5UNN6CE/hqdefault.jpg",
+      "duration_seconds": 246,
+      "id": "pM2K5UNN6CE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Sam Bahadur | Vicky Kaushal | Shankar M, Vishal D, Divya | SEL | Gulzar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Badhte Chalo",
+      "artwork": "https://i.ytimg.com/vi/pAzu7b4mm1U/hqdefault.jpg",
+      "duration_seconds": 165,
+      "id": "pAzu7b4mm1U",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Sam Bahadur | Vicky Kaushal & Fatima S | Shankar M, Vishal D, Divya K | SEL | Gulzar"
+    }
+  ],
+  "name": "Badhte Chalo",
+  "slug": "badhte-chalo-c5ebce0f"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jind Meriye",
+      "artwork": "https://i.ytimg.com/vi/O-tOAE4gPI8/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "O-tOAE4gPI8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "LoFi Mix | Jersey | Shahid Kapoor, Mrunal Thakur | DJ Raahul Pai, DJ Saquib"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jind Meriye",
+      "artwork": "https://i.ytimg.com/vi/spZUXAeXuOc/hqdefault.jpg",
+      "duration_seconds": 259,
+      "id": "spZUXAeXuOc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Jersey | Shahid Kapoor, Mrunal Thakur | Sachet-Parampara, Shellee | Gowtam T"
+    }
+  ],
+  "name": "Jind Meriye",
+  "slug": "jind-meriye-b833860f"
+}

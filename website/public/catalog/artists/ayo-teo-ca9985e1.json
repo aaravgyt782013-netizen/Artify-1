@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ayo & Teo",
+      "artwork": "https://i.ytimg.com/vi/24UYbpKo_lE/hqdefault.jpg",
+      "duration_seconds": 84,
+      "id": "24UYbpKo_lE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"Ay3\" Footnotes"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ayo & Teo",
+      "artwork": "https://i.ytimg.com/vi/0qGIFunYPf4/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "0qGIFunYPf4",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Ayo & Teo Dance Challenge"
+    }
+  ],
+  "name": "Ayo & Teo",
+  "slug": "ayo-teo-ca9985e1"
+}

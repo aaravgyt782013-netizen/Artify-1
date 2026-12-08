@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dance Like",
+      "artwork": "https://i.ytimg.com/vi/FSfsI-vq0os/hqdefault.jpg",
+      "duration_seconds": 176,
+      "id": "FSfsI-vq0os",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Harrdy Sandhu | Lauren Gottlieb | Jaani | B Praak"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dance Like",
+      "artwork": "https://i.ytimg.com/vi/vtpo-TykatI/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "vtpo-TykatI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Harrdy Sandhu | Dance Cover #Shorts #DanceLike #HarrdySandhu"
+    }
+  ],
+  "name": "Dance Like",
+  "slug": "dance-like-faf1c3ec"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pani Da Rang",
+      "artwork": "https://i.ytimg.com/vi/vR2hdGS3AIE/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "vR2hdGS3AIE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Synthwave Remix (Visualiser) | Ayushmann Khurrana | Rochak Kohli | Vicky Donor"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pani Da Rang",
+      "artwork": "https://i.ytimg.com/vi/zRzD3-a9_qc/hqdefault.jpg",
+      "duration_seconds": 238,
+      "id": "zRzD3-a9_qc",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Vicky Donor | Ayushmann Khurrana | Yami Gautam | Rochak Kohli"
+    }
+  ],
+  "name": "Pani Da Rang",
+  "slug": "pani-da-rang-ab688f3a"
+}

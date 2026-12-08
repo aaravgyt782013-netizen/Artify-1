@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Lainey Wilson",
+      "artwork": "https://i.ytimg.com/vi/kvfHSKojdiI/hqdefault.jpg",
+      "duration_seconds": 301,
+      "id": "kvfHSKojdiI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Wildflowers and Wild Horses (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Lainey Wilson",
+      "artwork": "https://i.ytimg.com/vi/rNReepITjN0/hqdefault.jpg",
+      "duration_seconds": 208,
+      "id": "rNReepITjN0",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Heart Like A Truck (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Lainey Wilson",
+      "artwork": "https://i.ytimg.com/vi/m1zFk58Dohw/hqdefault.jpg",
+      "duration_seconds": 245,
+      "id": "m1zFk58Dohw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "4x4xU (Official Music Video)"
+    }
+  ],
+  "name": "Lainey Wilson",
+  "slug": "lainey-wilson-590fd956"
+}

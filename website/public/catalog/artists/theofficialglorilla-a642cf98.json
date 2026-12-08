@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@theofficialGloRilla",
+      "artwork": "https://i.ytimg.com/vi/_3EQepe8bPA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "_3EQepe8bPA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "WHATCHU KNO ABOUT ME/LET HER COOK (SNL)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@theofficialGloRilla",
+      "artwork": "https://i.ytimg.com/vi/TmWUmzdyexA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "TmWUmzdyexA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "TGIF"
+    }
+  ],
+  "name": "@theofficialGloRilla",
+  "slug": "theofficialglorilla-a642cf98"
+}

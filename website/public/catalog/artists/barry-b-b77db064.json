@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Barry B",
+      "artwork": "https://i.ytimg.com/vi/5wDxXajskDA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "5wDxXajskDA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Class Introduction (Vevo DSCVR Artists to Watch 2027)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Barry B",
+      "artwork": "https://i.ytimg.com/vi/2zEMUEZXH0A/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "2zEMUEZXH0A",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vivir para siempre (Vevo DSCVR Artists to Watch 2027)"
+    }
+  ],
+  "name": "Barry B",
+  "slug": "barry-b-b77db064"
+}

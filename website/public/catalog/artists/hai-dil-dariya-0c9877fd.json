@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hai Dil Dariya",
+      "artwork": "https://i.ytimg.com/vi/OZCwB8g8Skw/hqdefault.jpg",
+      "duration_seconds": 271,
+      "id": "OZCwB8g8Skw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Love Sitara | Sobhita D, Rajeev, Sonali | Sangeet, Siddharth Haldipur"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hai Dil Dariya",
+      "artwork": "https://i.ytimg.com/vi/6K0TPOXz_GY/hqdefault.jpg",
+      "duration_seconds": 136,
+      "id": "6K0TPOXz_GY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Love Sitara | Sobhita D, Rajeev S, Sonali K | Sangeet & Siddharth Haldipur, Rashmin"
+    }
+  ],
+  "name": "Hai Dil Dariya",
+  "slug": "hai-dil-dariya-0c9877fd"
+}

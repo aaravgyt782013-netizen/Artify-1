@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Murtaza Qizilbash",
+      "artwork": "https://i.ytimg.com/vi/0enmMyV1Q48/hqdefault.jpg",
+      "duration_seconds": 259,
+      "id": "0enmMyV1Q48",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Murtaza Qizilbash | Tum | Official Audio"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Murtaza Qizilbash",
+      "artwork": "https://i.ytimg.com/vi/tvcaYU7uofY/hqdefault.jpg",
+      "duration_seconds": 276,
+      "id": "tvcaYU7uofY",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Murtaza Qizilbash | Hum | Official Audio"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Murtaza Qizilbash",
+      "artwork": "https://i.ytimg.com/vi/ZUQoFmTUw08/hqdefault.jpg",
+      "duration_seconds": 245,
+      "id": "ZUQoFmTUw08",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Murtaza Qizilbash | Bhool | Official Audio"
+    }
+  ],
+  "name": "Murtaza Qizilbash",
+  "slug": "murtaza-qizilbash-393f38b9"
+}

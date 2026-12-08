@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kya",
+      "artwork": "https://i.ytimg.com/vi/_mVxFIp46Bc/hqdefault.jpg",
+      "duration_seconds": 234,
+      "id": "_mVxFIp46Bc",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Song | Emraan Hashmi | Neha Sharma | Crook | Neeraj Shridhar | Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kya",
+      "artwork": "https://i.ytimg.com/vi/Nl8jRJJIySE/hqdefault.jpg",
+      "duration_seconds": 226,
+      "id": "Nl8jRJJIySE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Emraan Hashmi, Neha Sharma | Crook | Neeraj Shridhar | Pritam"
+    }
+  ],
+  "name": "Kya",
+  "slug": "kya-2b2893e9"
+}

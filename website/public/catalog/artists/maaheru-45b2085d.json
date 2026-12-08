@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maaheru",
+      "artwork": "https://i.ytimg.com/vi/_jfSvexDoq8/hqdefault.jpg",
+      "duration_seconds": 255,
+      "id": "_jfSvexDoq8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Shalmali Kholgade Version | Behind The Scenes | Inn Galiyon Mein | Javed, Vivaan, Avantika"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maaheru",
+      "artwork": "https://i.ytimg.com/vi/vikKYdJeESw/hqdefault.jpg",
+      "duration_seconds": 256,
+      "id": "vikKYdJeESw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Javed Ali Version | Behind The Scenes | Inn Galiyon Mein | Javed J, Vivaan S, Avantika"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maaheru",
+      "artwork": "https://i.ytimg.com/vi/3PZjgxT8KIQ/hqdefault.jpg",
+      "duration_seconds": 136,
+      "id": "3PZjgxT8KIQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Behind The Scenes | Inn Galiyon Mein | Shalmali Kholgade & Javed Ali | Saurabh Kalsi"
+    }
+  ],
+  "name": "Maaheru",
+  "slug": "maaheru-45b2085d"
+}

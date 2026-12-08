@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hypnotize",
+      "artwork": "https://i.ytimg.com/vi/vYYtGGW_LSY/hqdefault.jpg",
+      "duration_seconds": 197,
+      "id": "vYYtGGW_LSY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Middle-Class Love | Prit K, Kavya T | Himesh R, Dev N, Akasa, Aasa, Mayur P"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hypnotize",
+      "artwork": "https://i.ytimg.com/vi/4hO_vWQiZ8k/hqdefault.jpg",
+      "duration_seconds": 156,
+      "id": "4hO_vWQiZ8k",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Middle-Class Love | Prit Kamani, Kavya Thapar | Himesh R, Dev N, Akasa, Aasa | 16th Sept"
+    }
+  ],
+  "name": "Hypnotize",
+  "slug": "hypnotize-baadbb85"
+}

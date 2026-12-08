@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Phoonk De",
+      "artwork": "https://i.ytimg.com/vi/K9r6msRRSG8/hqdefault.jpg",
+      "duration_seconds": 322,
+      "id": "K9r6msRRSG8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | No Smoking | John Abraham & Paresh Rawal"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Phoonk De",
+      "artwork": "https://i.ytimg.com/vi/hYLkLMwUpCU/hqdefault.jpg",
+      "duration_seconds": 324,
+      "id": "hYLkLMwUpCU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | No Smoking | John Abraham & Paresh Rawal"
+    }
+  ],
+  "name": "Phoonk De",
+  "slug": "phoonk-de-29031ee9"
+}

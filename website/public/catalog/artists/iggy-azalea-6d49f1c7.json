@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Iggy Azalea",
+      "artwork": "https://i.ytimg.com/vi/f9BRER0CZk4/hqdefault.jpg",
+      "duration_seconds": 279,
+      "id": "f9BRER0CZk4",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Dear Iggy Azalea"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Iggy Azalea",
+      "artwork": "https://i.ytimg.com/vi/Ep_rnTTG_Mg/hqdefault.jpg",
+      "duration_seconds": 293,
+      "id": "Ep_rnTTG_Mg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Black Widow (Vevo’s Do It YourSelfie)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Iggy Azalea",
+      "artwork": "https://i.ytimg.com/vi/cDbDjsBpYO8/hqdefault.jpg",
+      "duration_seconds": 358,
+      "id": "cDbDjsBpYO8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Work (Vevo’s Guess The Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Iggy Azalea",
+      "artwork": "https://i.ytimg.com/vi/8JIUKkVnebs/hqdefault.jpg",
+      "duration_seconds": 298,
+      "id": "8JIUKkVnebs",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Super Fan Showdown (#VevoSFS)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Iggy Azalea",
+      "artwork": "https://i.ytimg.com/vi/ZOqnVuxN3Hg/hqdefault.jpg",
+      "duration_seconds": 166,
+      "id": "ZOqnVuxN3Hg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "A.K.A. Iggy Azalea"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Iggy Azalea",
+      "artwork": "https://i.ytimg.com/vi/CcK9Q9rLcbU/hqdefault.jpg",
+      "duration_seconds": 330,
+      "id": "CcK9Q9rLcbU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Fancy (Vevo’s Guess The Video)"
+    }
+  ],
+  "name": "Iggy Azalea",
+  "slug": "iggy-azalea-6d49f1c7"
+}

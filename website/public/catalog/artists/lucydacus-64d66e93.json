@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@lucydacus",
+      "artwork": "https://i.ytimg.com/vi/eF-IO3E6vNw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "eF-IO3E6vNw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Talk | Live from Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@lucydacus",
+      "artwork": "https://i.ytimg.com/vi/mBZV2rlYi4Y/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "mBZV2rlYi4Y",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Best Guess | Live From Vevo Studios"
+    }
+  ],
+  "name": "@lucydacus",
+  "slug": "lucydacus-64d66e93"
+}

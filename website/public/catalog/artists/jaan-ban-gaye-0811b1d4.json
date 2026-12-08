@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jaan Ban Gaye",
+      "artwork": "https://i.ytimg.com/vi/PW3rXy878C8/hqdefault.jpg",
+      "duration_seconds": 211,
+      "id": "PW3rXy878C8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "LoFi Mix | Khuda Haafiz | Vidyut Jammwal, Shivaleeka Oberoi | DJ Nitish Gulyani"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jaan Ban Gaye",
+      "artwork": "https://i.ytimg.com/vi/J9kLRh2zzXQ/hqdefault.jpg",
+      "duration_seconds": 201,
+      "id": "J9kLRh2zzXQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "LoFi Mix | Khuda Haafiz | Vidyut Jammwal, Shivaleeka O | DJ Raahul Pai & Deejay Rax"
+    }
+  ],
+  "name": "Jaan Ban Gaye",
+  "slug": "jaan-ban-gaye-0811b1d4"
+}

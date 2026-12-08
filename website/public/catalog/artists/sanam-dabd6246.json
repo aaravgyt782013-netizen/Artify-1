@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sanam",
+      "artwork": "https://i.ytimg.com/vi/fIywFRp0y_A/hqdefault.jpg",
+      "duration_seconds": 220,
+      "id": "fIywFRp0y_A",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Main Hoon (Video Lyrical)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sanam",
+      "artwork": "https://i.ytimg.com/vi/8Nr8mr-REgQ/hqdefault.jpg",
+      "duration_seconds": 248,
+      "id": "8Nr8mr-REgQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Suraj Raj Gupta & Upasana Rath | Amarjeet Jaikar | Ratan Rawani"
+    }
+  ],
+  "name": "Sanam",
+  "slug": "sanam-dabd6246"
+}

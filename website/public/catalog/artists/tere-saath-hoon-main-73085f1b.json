@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tere Saath Hoon Main",
+      "artwork": "https://i.ytimg.com/vi/k95CL2Ba4gM/hqdefault.jpg",
+      "duration_seconds": 353,
+      "id": "k95CL2Ba4gM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Audio | Raksha Bandhan | Akshay Kumar,Bhumi P| Nihal T,Himesh R,Irshad K"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tere Saath Hoon Main",
+      "artwork": "https://i.ytimg.com/vi/jqGCLjO7qiA/hqdefault.jpg",
+      "duration_seconds": 357,
+      "id": "jqGCLjO7qiA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Raksha Bandhan | Akshay Kumar, Bhumi P| Nihal T, Himesh R, Irshad K"
+    }
+  ],
+  "name": "Tere Saath Hoon Main",
+  "slug": "tere-saath-hoon-main-73085f1b"
+}

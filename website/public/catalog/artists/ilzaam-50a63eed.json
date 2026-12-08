@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ilzaam",
+      "artwork": "https://i.ytimg.com/vi/MgrKkGBBL_s/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "MgrKkGBBL_s",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track | Lyrical | Rajashri Bag | Rajat Ghosh"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ilzaam",
+      "artwork": "https://i.ytimg.com/vi/vDl_KP1RrBg/hqdefault.jpg",
+      "duration_seconds": 1657,
+      "id": "vDl_KP1RrBg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Rajashri Bag | Raj Barman | Zyra Nargolwala | Rajat Ghosh"
+    }
+  ],
+  "name": "Ilzaam",
+  "slug": "ilzaam-50a63eed"
+}

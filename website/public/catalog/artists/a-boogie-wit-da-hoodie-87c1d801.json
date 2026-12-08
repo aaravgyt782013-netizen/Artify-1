@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "A Boogie Wit Da Hoodie",
+      "artwork": "https://i.ytimg.com/vi/TRWeA3MRCcc/hqdefault.jpg",
+      "duration_seconds": 932,
+      "id": "TRWeA3MRCcc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Bigger Artist (Live at Vevo)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "A Boogie Wit Da Hoodie",
+      "artwork": "https://i.ytimg.com/vi/cqM7U6dLsVw/hqdefault.jpg",
+      "duration_seconds": 115,
+      "id": "cqM7U6dLsVw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Beast Mode (Live at Vevo)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "A Boogie Wit Da Hoodie",
+      "artwork": "https://i.ytimg.com/vi/8tYhcOe51VM/hqdefault.jpg",
+      "duration_seconds": 210,
+      "id": "8tYhcOe51VM",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Say A (Live at Vevo)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "A Boogie Wit Da Hoodie",
+      "artwork": "https://i.ytimg.com/vi/9TThXJjYP5c/hqdefault.jpg",
+      "duration_seconds": 140,
+      "id": "9TThXJjYP5c",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Drowning (Live at Vevo)"
+    }
+  ],
+  "name": "A Boogie Wit Da Hoodie",
+  "slug": "a-boogie-wit-da-hoodie-87c1d801"
+}

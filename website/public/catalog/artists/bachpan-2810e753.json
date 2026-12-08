@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bachpan",
+      "artwork": "https://i.ytimg.com/vi/aMxPAnp29uE/hqdefault.jpg",
+      "duration_seconds": 187,
+      "id": "aMxPAnp29uE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Song With Lyrics | Ayushmann Khurrana | Abhinav Bansal | Toffee Short Film"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bachpan",
+      "artwork": "https://i.ytimg.com/vi/kH9r6dmKn0o/hqdefault.jpg",
+      "duration_seconds": 229,
+      "id": "kH9r6dmKn0o",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Song | Ayushmann Khurrana | Abhinav Bansal | Toffee Short Film | ErosNow"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bachpan",
+      "artwork": "https://i.ytimg.com/vi/mAuY08MnGJ4/hqdefault.jpg",
+      "duration_seconds": 195,
+      "id": "mAuY08MnGJ4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Song | Ayushmann Khurrana | Abhinav Bansal | Toffee Short Film | ErosNow Originals"
+    }
+  ],
+  "name": "Bachpan",
+  "slug": "bachpan-2810e753"
+}

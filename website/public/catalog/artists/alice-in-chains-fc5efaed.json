@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Alice In Chains",
+      "artwork": "https://i.ytimg.com/vi/LDOApsYhtrk/hqdefault.jpg",
+      "duration_seconds": 420,
+      "id": "LDOApsYhtrk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Rotten Apple (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Alice In Chains",
+      "artwork": "https://i.ytimg.com/vi/IPTHlmhtg8s/hqdefault.jpg",
+      "duration_seconds": 363,
+      "id": "IPTHlmhtg8s",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Rain When I Die (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Alice In Chains",
+      "artwork": "https://i.ytimg.com/vi/G23iLGhh9lo/hqdefault.jpg",
+      "duration_seconds": 261,
+      "id": "G23iLGhh9lo",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Nutshell (Official Audio)"
+    }
+  ],
+  "name": "Alice In Chains",
+  "slug": "alice-in-chains-fc5efaed"
+}

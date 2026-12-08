@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lavaste",
+      "artwork": "https://i.ytimg.com/vi/zVGh1p8b5ds/hqdefault.jpg",
+      "duration_seconds": 656,
+      "id": "zVGh1p8b5ds",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Omkar Kapoor, Manoj Joshi, Brijendra Kala"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lavaste",
+      "artwork": "https://i.ytimg.com/vi/KjK06CxurgA/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "KjK06CxurgA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Omkar Kapoor, Manoj Joshi & Brijendra Kala"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lavaste",
+      "artwork": "https://i.ytimg.com/vi/s_bzVRzq80k/hqdefault.jpg",
+      "duration_seconds": 67,
+      "id": "s_bzVRzq80k",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Teaser | Omkar Kapoor, Manoj Joshi & Brijendra Kala"
+    }
+  ],
+  "name": "Lavaste",
+  "slug": "lavaste-5410c118"
+}

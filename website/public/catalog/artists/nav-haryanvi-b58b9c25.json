@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nav Haryanvi",
+      "artwork": "https://i.ytimg.com/vi/-0xC0qo9Tgg/hqdefault.jpg",
+      "duration_seconds": 211,
+      "id": "-0xC0qo9Tgg",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "You & Me (Official Video) Khasa Aala Chahar, Komal Chaudhary | Preeti Kakas | New Haryanvi Song 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nav Haryanvi",
+      "artwork": "https://i.ytimg.com/vi/ixCItqPy52o/hqdefault.jpg",
+      "duration_seconds": 197,
+      "id": "ixCItqPy52o",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Kaun Marvana (Official Video) Masoom Sharma | Priyam | Shivani Yadav | New Haryanvi Song 2026"
+    }
+  ],
+  "name": "Nav Haryanvi",
+  "slug": "nav-haryanvi-b58b9c25"
+}

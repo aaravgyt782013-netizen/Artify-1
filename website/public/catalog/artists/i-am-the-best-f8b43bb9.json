@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "I Am the Best",
+      "artwork": "https://i.ytimg.com/vi/uQ5iqDeKVuY/hqdefault.jpg",
+      "duration_seconds": 260,
+      "id": "uQ5iqDeKVuY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Shah Rukh Khan | Abhijeet Bhattacharya | Phir Bhi Dil Hai Hindustani"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "I Am The Best",
+      "artwork": "https://i.ytimg.com/vi/2psAnf-Y3Hs/hqdefault.jpg",
+      "duration_seconds": 249,
+      "id": "2psAnf-Y3Hs",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Shah Rukh Khan | Abhijeet | Phir Bhi Dil Hai Hindustani"
+    }
+  ],
+  "name": "I Am The Best",
+  "slug": "i-am-the-best-f8b43bb9"
+}

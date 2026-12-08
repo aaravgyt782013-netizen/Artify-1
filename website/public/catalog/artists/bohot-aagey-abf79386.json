@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bohot Aagey",
+      "artwork": "https://i.ytimg.com/vi/oFawUA98okc/hqdefault.jpg",
+      "duration_seconds": 160,
+      "id": "oFawUA98okc",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Music Video | @buildingpanther | Nikhil – Swapnil"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bohot Aagey",
+      "artwork": "https://i.ytimg.com/vi/QrNKvU962sA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "QrNKvU962sA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Music Video @buildingpanther #shortsvideo #songstatus"
+    }
+  ],
+  "name": "Bohot Aagey",
+  "slug": "bohot-aagey-abf79386"
+}

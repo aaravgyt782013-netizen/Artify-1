@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "DJ Zinhle & Nayvee Womculo & Young Stunna",
+      "artwork": "https://i.ytimg.com/vi/KtOeap2K9bM/hqdefault.jpg",
+      "duration_seconds": 391,
+      "id": "KtOeap2K9bM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Nayvee's Prayer (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dj Zinhle, Nayvee Womculo & Young Stunna",
+      "artwork": "https://i.ytimg.com/vi/D0IkxC3KJJg/hqdefault.jpg",
+      "duration_seconds": 306,
+      "id": "D0IkxC3KJJg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Nayvee's Prayer (Official Music Video)"
+    }
+  ],
+  "name": "DJ ZINHLE and Nayvee Womculo",
+  "slug": "dj-zinhle-and-nayvee-womculo-6ba4cf87"
+}

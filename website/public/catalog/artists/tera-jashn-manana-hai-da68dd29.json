@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tera Jashn Manana Hai",
+      "artwork": "https://i.ytimg.com/vi/LKFmoKkwBwA/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "LKFmoKkwBwA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Love Sitara | Sobhita, Rajeev| Armaan Malik,Sangeet & Siddharth"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tera Jashn Manana Hai",
+      "artwork": "https://i.ytimg.com/vi/_GzYCpoEwEo/hqdefault.jpg",
+      "duration_seconds": 120,
+      "id": "_GzYCpoEwEo",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Love Sitara | Sobhita D, Rajeev S| Armaan Malik,Sangeet & Siddharth Haldipur"
+    }
+  ],
+  "name": "Tera Jashn Manana Hai",
+  "slug": "tera-jashn-manana-hai-da68dd29"
+}

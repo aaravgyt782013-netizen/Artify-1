@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Disco Balma",
+      "artwork": "https://i.ytimg.com/vi/jN1bMa2cACc/hqdefault.jpg",
+      "duration_seconds": 186,
+      "id": "jN1bMa2cACc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Mouni Roy | Asees Kaur | Sachin - Jigar | Mellow D | IP Singh | Full Audio"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Disco Balma",
+      "artwork": "https://i.ytimg.com/vi/DCmK6SSYysU/hqdefault.jpg",
+      "duration_seconds": 182,
+      "id": "DCmK6SSYysU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Mouni Roy | Asees Kaur, Mellow D, Sachin-Jigar, IP Singh|Zee Music Originals"
+    }
+  ],
+  "name": "Disco Balma",
+  "slug": "disco-balma-36bdb234"
+}

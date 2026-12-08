@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aye Zindagi Gale Lagaa Le",
+      "artwork": "https://i.ytimg.com/vi/8JcVtLY22KE/hqdefault.jpg",
+      "duration_seconds": 305,
+      "id": "8JcVtLY22KE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Jhankar Remix | Suresh Wadkar | Ilaiyaraaja | Gulzar | Sadma"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aye Zindagi Gale Lagaa Le",
+      "artwork": "https://i.ytimg.com/vi/BkUcvcz0f_g/hqdefault.jpg",
+      "duration_seconds": 219,
+      "id": "BkUcvcz0f_g",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Abhay Jodhpurkar | Sony Music Refresh | Ajay Singha"
+    }
+  ],
+  "name": "Aye Zindagi Gale Lagaa Le",
+  "slug": "aye-zindagi-gale-lagaa-le-43ecb1b0"
+}

@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sky High Music",
+      "artwork": "https://i.ytimg.com/vi/0LCQPI8E9lA/hqdefault.jpg",
+      "duration_seconds": 228,
+      "id": "0LCQPI8E9lA",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Ram Bachaye (Official Video) | Shiva Choudhary, Sompal | Arvind Beniwal | New Haryanvi Song 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sky High Music",
+      "artwork": "https://i.ytimg.com/vi/9DsfE0U4kV0/hqdefault.jpg",
+      "duration_seconds": 226,
+      "id": "9DsfE0U4kV0",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Ram Bachaye (Official Video) Shiva Choudhary | Jatin Pruthi | Sompal Assaniya|New Haryanvi Song 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sky High Music",
+      "artwork": "https://i.ytimg.com/vi/egp_t5UcCzM/hqdefault.jpg",
+      "duration_seconds": 200,
+      "id": "egp_t5UcCzM",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "By Face (Official Video) Shiva Choudhary | Maani Bhat | Mahi Dhaka | Latest Haryanvi Song 2026"
+    }
+  ],
+  "name": "Sky High Music",
+  "slug": "sky-high-music-c9582cfb"
+}

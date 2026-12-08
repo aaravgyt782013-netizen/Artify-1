@@ -1,0 +1,43 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Why Don't We",
+      "artwork": "https://i.ytimg.com/vi/U-XR3MBre8k/hqdefault.jpg",
+      "duration_seconds": 140,
+      "id": "U-XR3MBre8k",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "These Girls (Live on the Honda Stage at the Hammerstein Ballroom)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Why Don't We",
+      "artwork": "https://i.ytimg.com/vi/0IxmcUr2F8M/hqdefault.jpg",
+      "duration_seconds": 142,
+      "id": "0IxmcUr2F8M",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Something Different (Live on the Honda Stage at the Hammerstein Ballroom)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Why Don't We",
+      "artwork": "https://i.ytimg.com/vi/GMt5f5LiPD8/hqdefault.jpg",
+      "duration_seconds": 120,
+      "id": "GMt5f5LiPD8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Nobody Gotta Know (Live on the Honda Stage at the Hammerstein Ballroom)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "8 Letters",
+      "artwork": "https://i.ytimg.com/vi/C3DlM19x4RQ/hqdefault.jpg",
+      "duration_seconds": 192,
+      "id": "C3DlM19x4RQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Why Don't We [Official Music Video]"
+    }
+  ],
+  "name": "Why Don't We",
+  "slug": "why-don-t-we-8882b8af"
+}

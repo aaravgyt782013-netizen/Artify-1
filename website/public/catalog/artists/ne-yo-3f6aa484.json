@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "NE-YO",
+      "artwork": "https://i.ytimg.com/vi/B_6J06t7qYI/hqdefault.jpg",
+      "duration_seconds": 405,
+      "id": "B_6J06t7qYI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Ne-Yo & Ty Dolla $ign Talk Dr. Dre, Genre Bending And New Music"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ne-Yo",
+      "artwork": "https://i.ytimg.com/vi/IA1zyL45KfM/hqdefault.jpg",
+      "duration_seconds": 174,
+      "id": "IA1zyL45KfM",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "A.K.A. Ne-Yo"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ne-Yo",
+      "artwork": "https://i.ytimg.com/vi/6t019aWsLEw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "6t019aWsLEw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "2 Million Secrets (Live) | Vevo Studio Performance"
+    }
+  ],
+  "name": "Ne-Yo",
+  "slug": "ne-yo-3f6aa484"
+}

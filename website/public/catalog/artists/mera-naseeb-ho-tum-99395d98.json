@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mera Naseeb Ho Tum",
+      "artwork": "https://i.ytimg.com/vi/0f51kSCwK_4/hqdefault.jpg",
+      "duration_seconds": 287,
+      "id": "0f51kSCwK_4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Judaa Hoke Bhi | Stebin Ben, Amjad Nadeem & Chote Baba, Shakeel Azmi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mera Naseeb Ho Tum",
+      "artwork": "https://i.ytimg.com/vi/qADiM0WJLKo/hqdefault.jpg",
+      "duration_seconds": 282,
+      "id": "qADiM0WJLKo",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Judaa Hoke Bhi | Stebin Ben, Amjad Nadeem & Chote Baba , Shakeel A"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mera Naseeb Ho Tum",
+      "artwork": "https://i.ytimg.com/vi/WoWUnVbW2gM/hqdefault.jpg",
+      "duration_seconds": 197,
+      "id": "WoWUnVbW2gM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Judaa Hoke Bhi | Akshay O,Aindrita R| Stebin Ben, Amjad Nadeem Aamir, Shakeel A"
+    }
+  ],
+  "name": "Mera Naseeb Ho Tum",
+  "slug": "mera-naseeb-ho-tum-99395d98"
+}

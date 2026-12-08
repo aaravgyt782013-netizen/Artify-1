@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chonch Ladhiyaan",
+      "artwork": "https://i.ytimg.com/vi/h-vsMpxvKP4/hqdefault.jpg",
+      "duration_seconds": 296,
+      "id": "h-vsMpxvKP4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Abhishek Bachchan, Taapsee Pannu | Amit Trivedi | Manmarziyaan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chonch Ladhiyaan",
+      "artwork": "https://i.ytimg.com/vi/YhLEorLIKto/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "YhLEorLIKto",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Video Song | Amit Trivedi | Harshdeep Kaur | Jazim Sharma | Manmarziyaan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chonch Ladhiyaan",
+      "artwork": "https://i.ytimg.com/vi/Vc_UxAS_HBs/hqdefault.jpg",
+      "duration_seconds": 168,
+      "id": "Vc_UxAS_HBs",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Song | Amit Trivedi | Harshdeep Kaur & Jazim Sharma | Manmarziyaan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chonch Ladhiyaan",
+      "artwork": "https://i.ytimg.com/vi/Ef73WqQNsfU/hqdefault.jpg",
+      "duration_seconds": 296,
+      "id": "Ef73WqQNsfU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Audio Song | Amit Trivedi | Harshdeep Kaur & Jazim Sharma | Manmarziyaan"
+    }
+  ],
+  "name": "Chonch Ladhiyaan",
+  "slug": "chonch-ladhiyaan-0f37ba9b"
+}

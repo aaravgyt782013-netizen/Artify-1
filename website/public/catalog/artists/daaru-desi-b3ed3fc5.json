@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Daaru Desi",
+      "artwork": "https://i.ytimg.com/vi/yGDnKfrPTdU/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "yGDnKfrPTdU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Cocktail | Saif Ali Khan | Deepika | Pritam | Diana Penty"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Daaru Desi",
+      "artwork": "https://i.ytimg.com/vi/fC_Lt5dQRlU/hqdefault.jpg",
+      "duration_seconds": 270,
+      "id": "fC_Lt5dQRlU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Saif Ali Khan | Deepika | Diana Penty | Cocktail in Cinemas on 30th May"
+    }
+  ],
+  "name": "Daaru Desi",
+  "slug": "daaru-desi-b3ed3fc5"
+}

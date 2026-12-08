@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Huntrix",
+      "artwork": "https://i.ytimg.com/vi/ydI4JNHsRuk/hqdefault.jpg",
+      "duration_seconds": 251,
+      "id": "ydI4JNHsRuk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "What It Sounds Like (Lyrics) KPop Demon Hunters"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "HUNTRIX",
+      "artwork": "https://i.ytimg.com/vi/9Zf_5iyXRvA/hqdefault.jpg",
+      "duration_seconds": 250,
+      "id": "9Zf_5iyXRvA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "What It Sounds Like (Lyrics) KPop Demon Hunters"
+    }
+  ],
+  "name": "HUNTRIX",
+  "slug": "huntrix-50a182d8"
+}

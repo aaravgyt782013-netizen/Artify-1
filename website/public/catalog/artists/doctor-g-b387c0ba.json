@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Doctor G",
+      "artwork": "https://i.ytimg.com/vi/LnaNAYP5Lbk/hqdefault.jpg",
+      "duration_seconds": 1618,
+      "id": "LnaNAYP5Lbk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Ayushmann Khurrana, Rakul Preet | Amit Trivedi, Amjad Nadeem Aamir, Sultan S"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Doctor G",
+      "artwork": "https://i.ytimg.com/vi/H42M6qfsjTk/hqdefault.jpg",
+      "duration_seconds": 176,
+      "id": "H42M6qfsjTk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Ayushmann K, Rakul P, Shefali S| Anubhuti Kashyap| In Cinemas 14th Oct"
+    }
+  ],
+  "name": "Doctor G",
+  "slug": "doctor-g-b387c0ba"
+}

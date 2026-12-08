@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Arlo Parks",
+      "artwork": "https://i.ytimg.com/vi/n_oiQSMaGNw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "n_oiQSMaGNw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Purple Phase (Live Performance)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Arlo Parks",
+      "artwork": "https://i.ytimg.com/vi/zZsw1o9tQLY/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "zZsw1o9tQLY",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Devotion (Live Performance)"
+    }
+  ],
+  "name": "Arlo Parks",
+  "slug": "arlo-parks-d718d2ae"
+}

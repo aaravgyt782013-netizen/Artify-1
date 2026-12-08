@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The 1975",
+      "artwork": "https://i.ytimg.com/vi/zE5IWWe2nOQ/hqdefault.jpg",
+      "duration_seconds": 237,
+      "id": "zE5IWWe2nOQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Love Me (Vevo Show & Tell)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The 1975",
+      "artwork": "https://i.ytimg.com/vi/sftIrBqxhRc/hqdefault.jpg",
+      "duration_seconds": 164,
+      "id": "sftIrBqxhRc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo All Access: The 1975"
+    }
+  ],
+  "name": "The 1975",
+  "slug": "the-1975-d33c6072"
+}

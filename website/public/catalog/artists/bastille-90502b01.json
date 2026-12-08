@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bastille",
+      "artwork": "https://i.ytimg.com/vi/SxUMVn654v0/hqdefault.jpg",
+      "duration_seconds": 349,
+      "id": "SxUMVn654v0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Bad Blood: The Last Stand (Vevo Tour Exposed)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bastille",
+      "artwork": "https://i.ytimg.com/vi/-6jRxWG8268/hqdefault.jpg",
+      "duration_seconds": 308,
+      "id": "-6jRxWG8268",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "ASK:REPLY"
+    }
+  ],
+  "name": "Bastille",
+  "slug": "bastille-90502b01"
+}

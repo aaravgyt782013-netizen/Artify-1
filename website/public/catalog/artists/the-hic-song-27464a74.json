@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Hic Song",
+      "artwork": "https://i.ytimg.com/vi/iMIk_AHsu9Y/hqdefault.jpg",
+      "duration_seconds": 221,
+      "id": "iMIk_AHsu9Y",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Goodbye | Rashmika Mandanna | Amit Trivedi, Sharvi Y, Rupali M, Vikas B"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Hic Song",
+      "artwork": "https://i.ytimg.com/vi/n6SWedHhvOs/hqdefault.jpg",
+      "duration_seconds": 156,
+      "id": "n6SWedHhvOs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Goodbye | Rashmika Mandanna | Amit Trivedi, Sharvi Yadav, Rupali Moghe, Vikas Bahl"
+    }
+  ],
+  "name": "The Hic Song",
+  "slug": "the-hic-song-27464a74"
+}

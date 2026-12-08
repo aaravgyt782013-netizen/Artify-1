@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "8 A.M. Metro",
+      "artwork": "https://i.ytimg.com/vi/lm3xox7XFe8/hqdefault.jpg",
+      "duration_seconds": 263,
+      "id": "lm3xox7XFe8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Gulzar's Poems | Narrated by Saiyami Kher and Saurabh| Gulshan Devaiah | Mark K Robin"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "8 A.M. Metro",
+      "artwork": "https://i.ytimg.com/vi/Sf6l492kclQ/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "Sf6l492kclQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Trailer | Gulshan Devaiah, Saiyami Kher | Raj R | Mark K Robin | May 19"
+    }
+  ],
+  "name": "8 A.M. Metro",
+  "slug": "8-a-m-metro-fb7cfc5f"
+}

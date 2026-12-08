@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hey Ganaraya",
+      "artwork": "https://i.ytimg.com/vi/pofz31_t8Vs/hqdefault.jpg",
+      "duration_seconds": 172,
+      "id": "pofz31_t8Vs",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Music Video | Neeti Mohan, Suhit Abhyankar | Ganpati Bappa Morya 🙏"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hey Ganaraya",
+      "artwork": "https://i.ytimg.com/vi/I_0LKp_lcaA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "I_0LKp_lcaA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Music Video | Neeti Mohan #ganeshchaturthi #neetimohan #ganeshaarti #shorts"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hey Ganaraya",
+      "artwork": "https://i.ytimg.com/vi/EhzHk-bBpn4/hqdefault.jpg",
+      "duration_seconds": 285,
+      "id": "EhzHk-bBpn4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "8K Video | Varun Dhawan & Shraddha Kapoor | Divya Kumar | ABCD 2 | Ganpati Bappa Song"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hey Ganaraya",
+      "artwork": "https://i.ytimg.com/vi/Jy6yHFECcgE/hqdefault.jpg",
+      "duration_seconds": 301,
+      "id": "Jy6yHFECcgE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Audio | ABCD 2 | Varun Dhawan & Shraddha Kapoor | Divya Kumar | Sachin - Jigar"
+    }
+  ],
+  "name": "Hey Ganaraya",
+  "slug": "hey-ganaraya-f6886d7c"
+}

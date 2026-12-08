@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@the.absolutely",
+      "artwork": "https://i.ytimg.com/vi/MIIU8LkK94s/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "MIIU8LkK94s",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "24 Hours | Live From Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@the.absolutely",
+      "artwork": "https://i.ytimg.com/vi/Vn7kLZEmf5k/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "Vn7kLZEmf5k",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "I Just Don't Know You Yet | Live From Vevo Studios"
+    }
+  ],
+  "name": "@the.absolutely",
+  "slug": "the-absolutely-dc29fa7c"
+}

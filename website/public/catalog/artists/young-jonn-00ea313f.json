@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@Young Jonn",
+      "artwork": "https://i.ytimg.com/vi/VeCWzy8ES4Y/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "VeCWzy8ES4Y",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Go Shawty | Vevo ctrl"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@Young Jonn",
+      "artwork": "https://i.ytimg.com/vi/VLGZqOJvIxE/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "VLGZqOJvIxE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Cash Flow | Vevo ctrl"
+    }
+  ],
+  "name": "@Young Jonn",
+  "slug": "young-jonn-00ea313f"
+}

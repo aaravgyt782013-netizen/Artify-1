@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kip Moore",
+      "artwork": "https://i.ytimg.com/vi/n_GYAJCUrNc/hqdefault.jpg",
+      "duration_seconds": 226,
+      "id": "n_GYAJCUrNc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Running For You: Live on the Beach (Presented by Corona Extra)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kip Moore",
+      "artwork": "https://i.ytimg.com/vi/WwyaKyFn8LQ/hqdefault.jpg",
+      "duration_seconds": 65,
+      "id": "WwyaKyFn8LQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kip Moore",
+      "artwork": "https://i.ytimg.com/vi/NzSi1nsltAI/hqdefault.jpg",
+      "duration_seconds": 254,
+      "id": "NzSi1nsltAI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "ASK:REPLY"
+    }
+  ],
+  "name": "Kip Moore",
+  "slug": "kip-moore-5ee8ccfd"
+}

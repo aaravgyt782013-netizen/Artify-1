@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Deewana Hai Dekho",
+      "artwork": "https://i.ytimg.com/vi/BoiGlQtf0P0/hqdefault.jpg",
+      "duration_seconds": 325,
+      "id": "BoiGlQtf0P0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Kareena Kapoor, Hrithik Roshan | K3G | Alka Yagnik, Sonu N"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Deewana Hai Dekho",
+      "artwork": "https://i.ytimg.com/vi/ZgqlTakrWUo/hqdefault.jpg",
+      "duration_seconds": 350,
+      "id": "ZgqlTakrWUo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | K3G | Kareena Kapoor, Hrithik Roshan | Alka Yagnik, Sonu Nigam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Deewana Hai Dekho",
+      "artwork": "https://i.ytimg.com/vi/IAhLbFDj8IA/hqdefault.jpg",
+      "duration_seconds": 323,
+      "id": "IAhLbFDj8IA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "4K Video | K3G | Hrithik Roshan, Kareena Kapoor | Alka Yagnik | Sonu Nigam"
+    }
+  ],
+  "name": "Deewana Hai Dekho",
+  "slug": "deewana-hai-dekho-7df54f58"
+}

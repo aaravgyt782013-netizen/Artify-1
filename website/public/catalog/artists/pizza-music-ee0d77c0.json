@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dilruba Dilnasheen",
+      "artwork": "https://i.ytimg.com/vi/S7fvDSjgQPw/hqdefault.jpg",
+      "duration_seconds": 165,
+      "id": "S7fvDSjgQPw",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Rito Riba (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Toosii",
+      "artwork": "https://i.ytimg.com/vi/0qZNnYPU3Mw/hqdefault.jpg",
+      "duration_seconds": 207,
+      "id": "0qZNnYPU3Mw",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Favorite Song (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Morgan Wallen",
+      "artwork": "https://i.ytimg.com/vi/ADrRAX77hrg/hqdefault.jpg",
+      "duration_seconds": 203,
+      "id": "ADrRAX77hrg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Lies Lies Lies (Lyrics)"
+    }
+  ],
+  "name": "Pizza Music",
+  "slug": "pizza-music-ee0d77c0"
+}

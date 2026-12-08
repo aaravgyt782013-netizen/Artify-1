@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kabhi Khushi Kabhie Gham",
+      "artwork": "https://i.ytimg.com/vi/_aOn4zbYMQM/hqdefault.jpg",
+      "duration_seconds": 318,
+      "id": "_aOn4zbYMQM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Video | Lata Mangeshkar | Shah Rukh K | Rani M | Amitabh B | Jaya B"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kabhi Khushi Kabhie Gham",
+      "artwork": "https://i.ytimg.com/vi/2N7-GZpLlC0/hqdefault.jpg",
+      "duration_seconds": 315,
+      "id": "2N7-GZpLlC0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Title Track | Shah Rukh Khan | Lata Mangeshkar | 4K Video"
+    }
+  ],
+  "name": "Kabhi Khushi Kabhie Gham",
+  "slug": "kabhi-khushi-kabhie-gham-8bf1c43e"
+}

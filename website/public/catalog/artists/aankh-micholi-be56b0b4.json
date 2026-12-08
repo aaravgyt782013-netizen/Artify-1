@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aankh Micholi",
+      "artwork": "https://i.ytimg.com/vi/avEfWovzGNQ/hqdefault.jpg",
+      "duration_seconds": 127,
+      "id": "avEfWovzGNQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track | Abhimanyu, Mrunal T, Paresh R, Sharman J | Mika Singh, Sachin-Jigar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aankh Micholi",
+      "artwork": "https://i.ytimg.com/vi/HweR9A-JYAE/hqdefault.jpg",
+      "duration_seconds": 887,
+      "id": "HweR9A-JYAE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Abhimanyu, Mrunal Thakur, Paresh Rawal, Sharman Joshi | Sachin-Jigar"
+    }
+  ],
+  "name": "Aankh Micholi",
+  "slug": "aankh-micholi-be56b0b4"
+}

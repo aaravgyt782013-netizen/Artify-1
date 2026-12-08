@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Various Artists",
+      "artwork": "https://i.ytimg.com/vi/n2wZdbQTtA0/hqdefault.jpg",
+      "duration_seconds": 212,
+      "id": "n2wZdbQTtA0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "VEVO News: Happy Holidays"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Various Artists",
+      "artwork": "https://i.ytimg.com/vi/S0NfzmgNvSA/hqdefault.jpg",
+      "duration_seconds": 513,
+      "id": "S0NfzmgNvSA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "We Are The World 25 for Haiti"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Various Artists",
+      "artwork": "https://i.ytimg.com/vi/6oXtClr0aKs/hqdefault.jpg",
+      "duration_seconds": 66,
+      "id": "6oXtClr0aKs",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "We Are The World 25 for Haiti  (Behind the Scenes, Pt. 1)"
+    }
+  ],
+  "name": "Various Artists",
+  "slug": "various-artists-56ba15c3"
+}

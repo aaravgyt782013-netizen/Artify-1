@@ -1,0 +1,43 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Metro Boomin",
+      "artwork": "https://i.ytimg.com/vi/D5d5xinZI3E/hqdefault.jpg",
+      "duration_seconds": 120,
+      "id": "D5d5xinZI3E",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Calling (Spider-Man: Across the Spider-Verse)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Metro Boomin",
+      "artwork": "https://i.ytimg.com/vi/iWDxMpLvaUE/hqdefault.jpg",
+      "duration_seconds": 220,
+      "id": "iWDxMpLvaUE",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Calling (Spider-Man: Across the Spider-Verse)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Metro Boomin, NAV, A Boogie wit da Hoodie, Swae Lee",
+      "artwork": "https://i.ytimg.com/vi/o3FNw1NyUCg/hqdefault.jpg",
+      "duration_seconds": 220,
+      "id": "o3FNw1NyUCg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Calling (Official Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Metro Boomin, Travis Scott, Young Thug",
+      "artwork": "https://i.ytimg.com/vi/-Ox17Va_Iao/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "-Ox17Va_Iao",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Trance (Official Music Video)"
+    }
+  ],
+  "name": "Metro Boomin",
+  "slug": "metro-boomin-23ec440e"
+}

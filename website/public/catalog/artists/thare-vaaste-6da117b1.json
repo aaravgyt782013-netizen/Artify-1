@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Thare Vaaste",
+      "artwork": "https://i.ytimg.com/vi/hRmoLKUP0b4/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "hRmoLKUP0b4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Audio | PARMANU:The Story Of Pokhran | John Abraham |Divya Kumar |Sachin - Jigar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Thare Vaaste",
+      "artwork": "https://i.ytimg.com/vi/-SCPn2_dpFk/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "-SCPn2_dpFk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | PARMANU | John Abraham & Diana Penty | Divya Kumar | Sachin-Jigar | Vayu"
+    }
+  ],
+  "name": "Thare Vaaste",
+  "slug": "thare-vaaste-6da117b1"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Roz Roz (Official)",
+      "artwork": "https://i.ytimg.com/vi/sfA0hYIQzDg/hqdefault.jpg",
+      "duration_seconds": 109,
+      "id": "sfA0hYIQzDg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Trending Version | 1 Min Music | The Yellow Diary ft. Shilpa Rao|Isha Talwar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Roz Roz (Official)",
+      "artwork": "https://i.ytimg.com/vi/xOsZj48vXGA/hqdefault.jpg",
+      "duration_seconds": 183,
+      "id": "xOsZj48vXGA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "The Yellow Diary ft. Shilpa Rao | Isha Talwar | Arjun Menon |Romantic Song 2021"
+    }
+  ],
+  "name": "Roz Roz (Official)",
+  "slug": "roz-roz-official-462ecda6"
+}

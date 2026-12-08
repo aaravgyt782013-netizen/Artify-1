@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "PHURRR",
+      "artwork": "https://i.ytimg.com/vi/keWKuFn8AGM/hqdefault.jpg",
+      "duration_seconds": 169,
+      "id": "keWKuFn8AGM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Shah Rukh Khan, Anushka Sharma | Diplo & Pritam | Jab Harry Met Sejal"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "PHURRR",
+      "artwork": "https://i.ytimg.com/vi/rimh_oo6Gbo/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "rimh_oo6Gbo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Diplo & Pritam | Dance Cover #shorts #diploma #dance"
+    }
+  ],
+  "name": "PHURRR",
+  "slug": "phurrr-3f7128e8"
+}

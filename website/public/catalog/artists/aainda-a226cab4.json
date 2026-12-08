@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aainda",
+      "artwork": "https://i.ytimg.com/vi/HDicKZkMfT4/hqdefault.jpg",
+      "duration_seconds": 246,
+      "id": "HDicKZkMfT4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Lyric Video | Arko | Latest Hit"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aainda",
+      "artwork": "https://i.ytimg.com/vi/Im6DjD5S9g4/hqdefault.jpg",
+      "duration_seconds": 254,
+      "id": "Im6DjD5S9g4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Video | Arko | Riteish Deshmukh | Madalina Bellariu | Latest Hit Song 2017"
+    }
+  ],
+  "name": "Aainda",
+  "slug": "aainda-a226cab4"
+}

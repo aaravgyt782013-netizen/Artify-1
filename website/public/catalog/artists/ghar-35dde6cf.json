@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ghar",
+      "artwork": "https://i.ytimg.com/vi/99lQocQOv78/hqdefault.jpg",
+      "duration_seconds": 223,
+      "id": "99lQocQOv78",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Shah Rukh Khan, Anushka | Jab Harry Met Sejal | Mohit Chauhan, Nikhita Gandhi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ghar",
+      "artwork": "https://i.ytimg.com/vi/Z4Qaz54cz1w/hqdefault.jpg",
+      "duration_seconds": 119,
+      "id": "Z4Qaz54cz1w",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Remix by DJ Shilpi Sharma | Anushka | Shah Rukh | Pritam | Imtiaz Ali"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ghar",
+      "artwork": "https://i.ytimg.com/vi/B8QqL_bNUVA/hqdefault.jpg",
+      "duration_seconds": 309,
+      "id": "B8QqL_bNUVA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Arko | Aditya Roy Kapur & Sanjana Sanghi"
+    }
+  ],
+  "name": "Ghar",
+  "slug": "ghar-35dde6cf"
+}

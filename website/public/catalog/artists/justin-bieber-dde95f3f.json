@@ -1,0 +1,52 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Justin Bieber",
+      "artwork": "https://i.ytimg.com/vi/LUjn3RpkcKY/hqdefault.jpg",
+      "duration_seconds": 184,
+      "id": "LUjn3RpkcKY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Mistletoe (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Justin Bieber",
+      "artwork": "https://i.ytimg.com/vi/3UMH_qWsEAk/hqdefault.jpg",
+      "duration_seconds": 271,
+      "id": "3UMH_qWsEAk",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Reactions to Justin Bieber’s “Intentions” ft. Quavo | Watch This (Vevo)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Justin Bieber",
+      "artwork": "https://i.ytimg.com/vi/6JuaD57Hquc/hqdefault.jpg",
+      "duration_seconds": 507,
+      "id": "6JuaD57Hquc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Sorry (Vevo’s Do It YourSelfie)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Justin Bieber",
+      "artwork": "https://i.ytimg.com/vi/VSYNOS3TPD8/hqdefault.jpg",
+      "duration_seconds": 363,
+      "id": "VSYNOS3TPD8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Super Fan Showdown (#VevoSFS)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Justin Bieber",
+      "artwork": "https://i.ytimg.com/vi/Ys7-6_t7OEQ/hqdefault.jpg",
+      "duration_seconds": 293,
+      "id": "Ys7-6_t7OEQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Beauty And A Beat (Official Music Video) ft. Nicki Minaj"
+    }
+  ],
+  "name": "Justin Bieber",
+  "slug": "justin-bieber-dde95f3f"
+}

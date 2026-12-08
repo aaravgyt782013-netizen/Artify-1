@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Darmiyaan",
+      "artwork": "https://i.ytimg.com/vi/fT-zJn5iCEQ/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "fT-zJn5iCEQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video| Karan Verma, Shruti Chauhan| Bhavya Raj, Ishaan Nigam, Nisa Shetty"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Darmiyaan",
+      "artwork": "https://i.ytimg.com/vi/uPAySMJtItU/hqdefault.jpg",
+      "duration_seconds": 245,
+      "id": "uPAySMJtItU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Ashika Kundnani & Vishwas Saraf | Onkaar Harman"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Darmiyaan",
+      "artwork": "https://i.ytimg.com/vi/_e9gkWBYsCg/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "_e9gkWBYsCg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Prateeksha Srivastava | Himanshu Kohli"
+    }
+  ],
+  "name": "Darmiyaan",
+  "slug": "darmiyaan-52aa5b45"
+}

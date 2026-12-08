@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Channa Ve Assi Marjawange",
+      "artwork": "https://i.ytimg.com/vi/k5r16o9TyvU/hqdefault.jpg",
+      "duration_seconds": 300,
+      "id": "k5r16o9TyvU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full | Mission Majnu | Sidharth Malhotra & Rashmika M | Raj B, Raghav S"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Channa Ve Assi Marjawange",
+      "artwork": "https://i.ytimg.com/vi/QniH09apMFY/hqdefault.jpg",
+      "duration_seconds": 300,
+      "id": "QniH09apMFY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Reprise | Mission Majnu | Sidharth M & Rashmika M | Jyotica T, Raghav S"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Channa Ve Assi Marjawange",
+      "artwork": "https://i.ytimg.com/vi/SwGPuCDC3yQ/hqdefault.jpg",
+      "duration_seconds": 162,
+      "id": "SwGPuCDC3yQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Mission Majnu | Sidharth Malhotra, Rashmika M | Raj B, Raghav S, Rohit S"
+    }
+  ],
+  "name": "Channa Ve Assi Marjawange",
+  "slug": "channa-ve-assi-marjawange-97569e1c"
+}

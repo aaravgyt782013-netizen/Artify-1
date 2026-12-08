@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Haal",
+      "artwork": "https://i.ytimg.com/vi/uat6sSyE1b4/hqdefault.jpg",
+      "duration_seconds": 332,
+      "id": "uat6sSyE1b4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "E - Dil (Female) Instrumental Song | Sanam Teri Kasam | Harshvardhan Rane & Mawra Hocane"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Haal",
+      "artwork": "https://i.ytimg.com/vi/MkSBczYKGTk/hqdefault.jpg",
+      "duration_seconds": 341,
+      "id": "MkSBczYKGTk",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "E - Dil (Male) Instrumental Song | Sanam Teri Kasam | Harshvardhan Rane & Mawra Hocane"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Haal",
+      "artwork": "https://i.ytimg.com/vi/3RF1eu1E1K4/hqdefault.jpg",
+      "duration_seconds": 332,
+      "id": "3RF1eu1E1K4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "E - Dil (Female) Instrumental Song | Sanam Teri Kasam | Harshvardhan Rane & Mawra Hocane"
+    }
+  ],
+  "name": "Haal",
+  "slug": "haal-25422a53"
+}

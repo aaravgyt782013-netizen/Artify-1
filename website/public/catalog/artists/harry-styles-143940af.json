@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Harry Styles",
+      "artwork": "https://i.ytimg.com/vi/rA_eCxPay7E/hqdefault.jpg",
+      "duration_seconds": 314,
+      "id": "rA_eCxPay7E",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Aperture (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Harry Styles",
+      "artwork": "https://i.ytimg.com/vi/M4qX5wzx-wY/hqdefault.jpg",
+      "duration_seconds": 257,
+      "id": "M4qX5wzx-wY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Coming Up Roses (Official Video)"
+    }
+  ],
+  "name": "Harry Styles",
+  "slug": "harry-styles-143940af"
+}

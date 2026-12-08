@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rehna Kol",
+      "artwork": "https://i.ytimg.com/vi/eZx7QMOYp2Y/hqdefault.jpg",
+      "duration_seconds": 236,
+      "id": "eZx7QMOYp2Y",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Loveyapa | Khushi Kapoor, Junaid Khan |Jubin N, Zahrah SK |Mellow D, Tanishk B | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rehna Kol",
+      "artwork": "https://i.ytimg.com/vi/OTUpZk4Uiik/hqdefault.jpg",
+      "duration_seconds": 184,
+      "id": "OTUpZk4Uiik",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Loveyapa |Khushi Kapoor,Junaid Khan |Jubin Nautiyal, Zahrah SK |Mellow D, Tanishk Bagchi"
+    }
+  ],
+  "name": "Rehna Kol",
+  "slug": "rehna-kol-6a412196"
+}

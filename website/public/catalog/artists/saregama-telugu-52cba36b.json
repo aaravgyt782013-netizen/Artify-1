@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yeshanagula",
+      "artwork": "https://i.ytimg.com/vi/aM7ZcE-Q1o4/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "aM7ZcE-Q1o4",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Video Song | The Paradise | Nani | Keerthy Suresh | Anirudh Ravichander | Srikanth"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bhaja Govindam",
+      "artwork": "https://i.ytimg.com/vi/41QvzxRhQrc/hqdefault.jpg",
+      "duration_seconds": 175,
+      "id": "41QvzxRhQrc",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Lyrical | Reality | Kiran Abbavaram | Bheems Ceciroleo | Vaikom Vijayalakshmi"
+    }
+  ],
+  "name": "Saregama Telugu",
+  "slug": "saregama-telugu-52cba36b"
+}

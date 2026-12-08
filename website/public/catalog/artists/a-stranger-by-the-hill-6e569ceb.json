@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "A Stranger By The Hill",
+      "artwork": "https://i.ytimg.com/vi/KHq4N_fr4p0/hqdefault.jpg",
+      "duration_seconds": 514,
+      "id": "KHq4N_fr4p0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Dishant Gulliya, Purvi Mundada & Tenzin Noora"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "A Stranger By the Hill",
+      "artwork": "https://i.ytimg.com/vi/P-7Nx2L0Hgc/hqdefault.jpg",
+      "duration_seconds": 136,
+      "id": "P-7Nx2L0Hgc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Dishant Gulliya, Purvi Mundada & Tenzin Noora"
+    }
+  ],
+  "name": "A Stranger By the Hill",
+  "slug": "a-stranger-by-the-hill-6e569ceb"
+}

@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shukran Allah",
+      "artwork": "https://i.ytimg.com/vi/0eSVgD2V2AQ/hqdefault.jpg",
+      "duration_seconds": 289,
+      "id": "0eSVgD2V2AQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Sonu Nigam | Shreya Ghoshal | Salim-Sulaiman  | Kurbaan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shukran Allah",
+      "artwork": "https://i.ytimg.com/vi/ELIQ9o7U-rE/hqdefault.jpg",
+      "duration_seconds": 62,
+      "id": "ELIQ9o7U-rE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Times Of Music | Abhay Jodhpurkar | Salim-Sulaiman | Pyarelal"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shukran Allah",
+      "artwork": "https://i.ytimg.com/vi/NfRUq7tLAeY/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "NfRUq7tLAeY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "A Melody of Love ❤️🎵 #shukranallah #romanticlovesong"
+    }
+  ],
+  "name": "Shukran Allah",
+  "slug": "shukran-allah-9b6f8658"
+}

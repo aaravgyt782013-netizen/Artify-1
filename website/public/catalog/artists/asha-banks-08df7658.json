@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Asha Banks",
+      "artwork": "https://i.ytimg.com/vi/EI4GwrxB8Eg/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "EI4GwrxB8Eg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Class Introduction (Vevo DSCVR Artists to Watch 2027)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Asha Banks",
+      "artwork": "https://i.ytimg.com/vi/dfhS2X_9VgI/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "dfhS2X_9VgI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Edgeways (Vevo DSCVR Artists to Watch 2027)"
+    }
+  ],
+  "name": "Asha Banks",
+  "slug": "asha-banks-08df7658"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Main Krishna Ke Gun Gaoon",
+      "artwork": "https://i.ytimg.com/vi/0YT6uMYtRRc/hqdefault.jpg",
+      "duration_seconds": 220,
+      "id": "0YT6uMYtRRc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Hema Malini, Kavi Narayan Agarwal and Vivek Prakash"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Main Krishna Ke Gun Gaoon",
+      "artwork": "https://i.ytimg.com/vi/e3G-ogRo6BU/hqdefault.jpg",
+      "duration_seconds": 224,
+      "id": "e3G-ogRo6BU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Smt Hema Malini | Vivek Prakash | Kavi Narayan Agarwal | Full Audio"
+    }
+  ],
+  "name": "Main Krishna Ke Gun Gaoon",
+  "slug": "main-krishna-ke-gun-gaoon-989fa1ce"
+}

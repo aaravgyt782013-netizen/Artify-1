@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Beqaaboo",
+      "artwork": "https://i.ytimg.com/vi/0WPPRV7RlUE/hqdefault.jpg",
+      "duration_seconds": 190,
+      "id": "0WPPRV7RlUE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Audio | Deepika Padukone, Siddhant | OAFF, Savera | Gehraiyaan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Beqaaboo",
+      "artwork": "https://i.ytimg.com/vi/-YLsIcPEWoc/hqdefault.jpg",
+      "duration_seconds": 141,
+      "id": "-YLsIcPEWoc",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Video | Gehraiyaan  | Deepika Padukone, Siddhant, Ananya, Dhairya | OAFF, Savera"
+    }
+  ],
+  "name": "Beqaaboo",
+  "slug": "beqaaboo-4717a291"
+}

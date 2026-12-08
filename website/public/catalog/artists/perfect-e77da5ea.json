@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Perfect",
+      "artwork": "https://i.ytimg.com/vi/ryKYE82qdf8/hqdefault.jpg",
+      "duration_seconds": 110,
+      "id": "ryKYE82qdf8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Behind The Scenes | Guru Randhawa, Varun Dhawan, Janhvi Kapoor | SSKTK"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "PERFECT",
+      "artwork": "https://i.ytimg.com/vi/8e1S7Y5KAFM/hqdefault.jpg",
+      "duration_seconds": 171,
+      "id": "8e1S7Y5KAFM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Guru Randhawa, Varun Dhawan, Janhvi Kapoor | Sunny Sanskari Ki Tulsi Kumari"
+    }
+  ],
+  "name": "PERFECT",
+  "slug": "perfect-e77da5ea"
+}

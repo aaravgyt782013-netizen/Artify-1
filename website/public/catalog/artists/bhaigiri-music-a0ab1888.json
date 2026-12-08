@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bhaigiri Music",
+      "artwork": "https://i.ytimg.com/vi/cZfkxJl6X4U/hqdefault.jpg",
+      "duration_seconds": 171,
+      "id": "cZfkxJl6X4U",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Asi Konsi Kamai Raja Raat Me jage | Official Video| Anil Rawat| Kajal Hathrasi | Mohit Love | Kanak"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bhaigiri Music",
+      "artwork": "https://i.ytimg.com/vi/fh2EwZd0qvw/hqdefault.jpg",
+      "duration_seconds": 181,
+      "id": "fh2EwZd0qvw",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Mohobbat Tose Kar Bathi | Official Video | Face 2 Face | Anil Rawat | kajal | Anshu | Bhaigiri Music"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bhaigiri Music",
+      "artwork": "https://i.ytimg.com/vi/dCr1DS1gLU0/hqdefault.jpg",
+      "duration_seconds": 169,
+      "id": "dCr1DS1gLU0",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Roti Khwade Chatni Se | Anil Rawat | kajal | Indori vashi | Official video| Dj Song| Bhaigiri Music"
+    }
+  ],
+  "name": "Bhaigiri Music",
+  "slug": "bhaigiri-music-a0ab1888"
+}

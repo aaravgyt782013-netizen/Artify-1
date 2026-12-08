@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@NiallHoran",
+      "artwork": "https://i.ytimg.com/vi/9EHgFX6YFnA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "9EHgFX6YFnA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "End of an Era (Live) | Vevo Artist Portrait #NiallHoran"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@NiallHoran",
+      "artwork": "https://i.ytimg.com/vi/yCGRqRMpc2k/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "yCGRqRMpc2k",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Better Man (Live) | Vevo Artist Portrait #NiallHoran"
+    }
+  ],
+  "name": "@NiallHoran",
+  "slug": "niallhoran-61be8213"
+}

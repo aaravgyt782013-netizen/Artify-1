@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Common, Pete Rock",
+      "artwork": "https://i.ytimg.com/vi/tOFOT13HRAQ/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "tOFOT13HRAQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Fortunate (Live Session)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Common, Pete Rock",
+      "artwork": "https://i.ytimg.com/vi/SQvgcmooGTw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "SQvgcmooGTw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "All Kind Of Ideas (Live Session)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Common, Pete Rock",
+      "artwork": "https://i.ytimg.com/vi/Vz7VjvZu254/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "Vz7VjvZu254",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "All Kind Of Ideas"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Common, Pete Rock",
+      "artwork": "https://i.ytimg.com/vi/gUToyYX66e4/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "gUToyYX66e4",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Dreamin' (Live Session)"
+    }
+  ],
+  "name": "Common, Pete Rock",
+  "slug": "common-pete-rock-2a7cc706"
+}

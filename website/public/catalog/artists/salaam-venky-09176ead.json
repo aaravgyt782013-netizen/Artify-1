@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Salaam Venky",
+      "artwork": "https://i.ytimg.com/vi/RcHj-_vb6As/hqdefault.jpg",
+      "duration_seconds": 1762,
+      "id": "RcHj-_vb6As",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Kajol | Vishal Jethwa | Aamir Khan | Mithoon"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Salaam Venky",
+      "artwork": "https://i.ytimg.com/vi/CS0XfdRCUhk/hqdefault.jpg",
+      "duration_seconds": 138,
+      "id": "CS0XfdRCUhk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Kajol | Vishal Jethwa | Aamir Khan | Revathy | 9th Dec 2022"
+    }
+  ],
+  "name": "Salaam Venky",
+  "slug": "salaam-venky-09176ead"
+}

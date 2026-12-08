@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Naach Meri Jaan",
+      "artwork": "https://i.ytimg.com/vi/XavfuJ53F-E/hqdefault.jpg",
+      "duration_seconds": 290,
+      "id": "XavfuJ53F-E",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Salman Khan, Sohail | Tubelight | Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Naach Meri Jaan",
+      "artwork": "https://i.ytimg.com/vi/fPxMjtyW9Ug/hqdefault.jpg",
+      "duration_seconds": 141,
+      "id": "fPxMjtyW9Ug",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Bollywood Remix | Wild Ripperz | Urban Hip Hop | The Dance Project"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Naach Meri Jaan",
+      "artwork": "https://i.ytimg.com/vi/jonXYPn0Oyg/hqdefault.jpg",
+      "duration_seconds": 259,
+      "id": "jonXYPn0Oyg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "ABCD 2 | Shraddha Kapoor, Varun Dhawan | Benny Dayal | Sachin - Jigar | Lyrical"
+    }
+  ],
+  "name": "Naach Meri Jaan",
+  "slug": "naach-meri-jaan-c4691afe"
+}

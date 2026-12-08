@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nabz Nabz",
+      "artwork": "https://i.ytimg.com/vi/nDg8b-ym7PM/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "nDg8b-ym7PM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Male Version | Bharat Bhhagya Viddhaata | Kangana Ranaut, Girija Oak | Aman Pant"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nabz Nabz",
+      "artwork": "https://i.ytimg.com/vi/1Zk_yT1LcTI/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "1Zk_yT1LcTI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Bharat Bhhagya Viddhaata | Kangana Ranaut, Girija Oak | Shreya Ghoshal"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nabz Nabz",
+      "artwork": "https://i.ytimg.com/vi/RhbufrgWP40/hqdefault.jpg",
+      "duration_seconds": 172,
+      "id": "RhbufrgWP40",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Bharat Bhhagya Viddhaata | Kangana Ranaut, Girija, Smita | Shreya Ghoshal, Aman P, Manoj"
+    }
+  ],
+  "name": "Nabz Nabz",
+  "slug": "nabz-nabz-1c80fe19"
+}

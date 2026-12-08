@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhayaanchand",
+      "artwork": "https://i.ytimg.com/vi/PMusVw0zSjA/hqdefault.jpg",
+      "duration_seconds": 255,
+      "id": "PMusVw0zSjA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Taapsee Pannu, Vicky Kaushal | Amit Trivedi | Manmarziyaan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "DhayaanChand",
+      "artwork": "https://i.ytimg.com/vi/cCcRO58hrgE/hqdefault.jpg",
+      "duration_seconds": 173,
+      "id": "cCcRO58hrgE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Song | Amit Trivedi | Manmarziyaan"
+    }
+  ],
+  "name": "DhayaanChand",
+  "slug": "dhayaanchand-266c3f6a"
+}

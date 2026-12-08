@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yaara",
+      "artwork": "https://i.ytimg.com/vi/MUJPjtrF58I/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "MUJPjtrF58I",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Aasthajitaa & Deepanshu Bhatia | Altamash Faridi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yaara",
+      "artwork": "https://i.ytimg.com/vi/6_sNbI6cPsk/hqdefault.jpg",
+      "duration_seconds": 257,
+      "id": "6_sNbI6cPsk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Tum Aaoge | Arko | Zee Music Originals"
+    }
+  ],
+  "name": "Yaara",
+  "slug": "yaara-97ef01f2"
+}

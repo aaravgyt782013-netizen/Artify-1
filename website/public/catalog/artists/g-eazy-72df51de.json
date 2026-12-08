@@ -1,0 +1,61 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "G-Eazy",
+      "artwork": "https://i.ytimg.com/vi/WgXLvaippU8/hqdefault.jpg",
+      "duration_seconds": 1315,
+      "id": "WgXLvaippU8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Beautiful and Damned (Live at Vevo)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "G-Eazy",
+      "artwork": "https://i.ytimg.com/vi/VFXsPhBnVs0/hqdefault.jpg",
+      "duration_seconds": 138,
+      "id": "VFXsPhBnVs0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"Him & I\" Footnotes"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "G-Eazy",
+      "artwork": "https://i.ytimg.com/vi/9cmGq4ZkOwE/hqdefault.jpg",
+      "duration_seconds": 119,
+      "id": "9cmGq4ZkOwE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "A.K.A. G-Eazy"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "G-Eazy X Bebe Rexha",
+      "artwork": "https://i.ytimg.com/vi/K533gW3boIY/hqdefault.jpg",
+      "duration_seconds": 255,
+      "id": "K533gW3boIY",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Me, Myself & I (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "G-Eazy",
+      "artwork": "https://i.ytimg.com/vi/PGfSaVDymjk/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "PGfSaVDymjk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "No Limit (Official Audio) ft. A$AP Rocky, Cardi B"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "G-Eazy & Halsey",
+      "artwork": "https://i.ytimg.com/vi/SA7AIQw-7Ms/hqdefault.jpg",
+      "duration_seconds": 287,
+      "id": "SA7AIQw-7Ms",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Him & I (Official Video)"
+    }
+  ],
+  "name": "G-Eazy",
+  "slug": "g-eazy-72df51de"
+}

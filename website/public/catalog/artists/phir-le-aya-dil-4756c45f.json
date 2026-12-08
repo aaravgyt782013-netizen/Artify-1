@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Phir Le Aya Dil",
+      "artwork": "https://i.ytimg.com/vi/s9q_82OQsJE/hqdefault.jpg",
+      "duration_seconds": 305,
+      "id": "s9q_82OQsJE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Arijit Singh | Ranbir Kapoor, Priyanka Chopra | Pritam | Barfi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Phir Le Aya Dil",
+      "artwork": "https://i.ytimg.com/vi/2AO2Utn2eoU/hqdefault.jpg",
+      "duration_seconds": 283,
+      "id": "2AO2Utn2eoU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Rekha Bhardwaj | Ranbir, Priyanka, Ileana D'Cruz | Pritam | Barfi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Phir Le Aya Dil",
+      "artwork": "https://i.ytimg.com/vi/hqgeNn_b5oM/hqdefault.jpg",
+      "duration_seconds": 195,
+      "id": "hqgeNn_b5oM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Remix |Gauahar Khan | Contemporary Dance | The Dance Project"
+    }
+  ],
+  "name": "Phir Le Aya Dil",
+  "slug": "phir-le-aya-dil-4756c45f"
+}

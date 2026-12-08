@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "ibis Music",
+      "artwork": "https://i.ytimg.com/vi/SuDCfXK-dsA/hqdefault.jpg",
+      "duration_seconds": 146,
+      "id": "SuDCfXK-dsA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Swagsthaan -Aaayo Pardesi Medley(Live)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "ibis Music",
+      "artwork": "https://i.ytimg.com/vi/_x8-o_EjauM/hqdefault.jpg",
+      "duration_seconds": 127,
+      "id": "_x8-o_EjauM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "aswekeepsearching - Reminiscence (Live)"
+    }
+  ],
+  "name": "ibis Music",
+  "slug": "ibis-music-c286e57a"
+}

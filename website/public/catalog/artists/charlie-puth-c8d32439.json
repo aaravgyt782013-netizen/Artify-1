@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Charlie Puth",
+      "artwork": "https://i.ytimg.com/vi/aC6ibHssckA/hqdefault.jpg",
+      "duration_seconds": 133,
+      "id": "aC6ibHssckA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"Done For Me\" Footnotes ft. Kehlani"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Charlie Puth",
+      "artwork": "https://i.ytimg.com/vi/gvTNhMRzCnA/hqdefault.jpg",
+      "duration_seconds": 139,
+      "id": "gvTNhMRzCnA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Charlie Puth Talks Voice Notes"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Charlie Puth",
+      "artwork": "https://i.ytimg.com/vi/K7MPzBjCCOg/hqdefault.jpg",
+      "duration_seconds": 77,
+      "id": "K7MPzBjCCOg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 With"
+    }
+  ],
+  "name": "Charlie Puth",
+  "slug": "charlie-puth-c8d32439"
+}

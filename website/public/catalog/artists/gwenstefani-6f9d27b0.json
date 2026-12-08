@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@gwenstefani",
+      "artwork": "https://i.ytimg.com/vi/nA02YVxFVos/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "nA02YVxFVos",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Making of 'Hollaback Girl' | Vevo Footnotes"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@gwenstefani",
+      "artwork": "https://i.ytimg.com/vi/NJOHsDbTRc0/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "NJOHsDbTRc0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Somebody Else's (Official Music Video)"
+    }
+  ],
+  "name": "@gwenstefani",
+  "slug": "gwenstefani-6f9d27b0"
+}

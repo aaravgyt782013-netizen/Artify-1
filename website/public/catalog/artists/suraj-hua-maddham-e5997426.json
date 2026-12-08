@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Suraj Hua Maddham",
+      "artwork": "https://i.ytimg.com/vi/2zPlHOpsdVU/hqdefault.jpg",
+      "duration_seconds": 415,
+      "id": "2zPlHOpsdVU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Shah Rukh Khan, Kajol | Sonu Nigam, Alka Yagnik | K3G"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Suraj Hua Maddham",
+      "artwork": "https://i.ytimg.com/vi/iqNS2Qe4pp0/hqdefault.jpg",
+      "duration_seconds": 432,
+      "id": "iqNS2Qe4pp0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Shah Rukh Khan, Kajol | K3G | Sonu Nigam | Alka Yagnik"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Suraj Hua Maddham",
+      "artwork": "https://i.ytimg.com/vi/lo5994KOck0/hqdefault.jpg",
+      "duration_seconds": 187,
+      "id": "lo5994KOck0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Remix | Elli AvrRam | Shah Rukh Khan | Kajol | The Dance Project"
+    }
+  ],
+  "name": "Suraj Hua Maddham",
+  "slug": "suraj-hua-maddham-e5997426"
+}

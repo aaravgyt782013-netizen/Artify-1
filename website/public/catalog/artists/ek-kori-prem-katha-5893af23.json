@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ek Kori Prem Katha",
+      "artwork": "https://i.ytimg.com/vi/UljH2qX9rSg/hqdefault.jpg",
+      "duration_seconds": 594,
+      "id": "UljH2qX9rSg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Khanak Budhiraja, Akshay Oberoi, Raj Babbar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ek Kori Prem Katha",
+      "artwork": "https://i.ytimg.com/vi/kApesOVPAJs/hqdefault.jpg",
+      "duration_seconds": 139,
+      "id": "kApesOVPAJs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Khanak Budhiraja, Akshay Oberoi, Raj Babbar, Poonam Dhillon"
+    }
+  ],
+  "name": "Ek Kori Prem Katha",
+  "slug": "ek-kori-prem-katha-5893af23"
+}

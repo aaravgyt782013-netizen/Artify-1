@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jaane Ja Tu Hai Mera Jahan",
+      "artwork": "https://i.ytimg.com/vi/oYScDmIGOvY/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "oYScDmIGOvY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video Song | Bappi Lahiri | Switchh Movie | Eros Now Music"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jaane Ja Tu Hai Mera Jahan",
+      "artwork": "https://i.ytimg.com/vi/ckQ2VMxSBR8/hqdefault.jpg",
+      "duration_seconds": 228,
+      "id": "ckQ2VMxSBR8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Video Song | Bappi Lahiri | Switchh | Eros Now Original Film"
+    }
+  ],
+  "name": "Jaane Ja Tu Hai Mera Jahan",
+  "slug": "jaane-ja-tu-hai-mera-jahan-1da3de05"
+}

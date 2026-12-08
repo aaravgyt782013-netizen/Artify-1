@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Sharma Boy$Icon",
+      "artwork": "https://i.ytimg.com/vi/UIFmdG_A068/hqdefault.jpg",
+      "duration_seconds": 160,
+      "id": "UIFmdG_A068",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Sharma Boy ft Waydaro Boy  Ana 🇸🇴🇩🇯(official audio )"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sharma Boy",
+      "artwork": "https://i.ytimg.com/vi/sOfYRRcH5sg/hqdefault.jpg",
+      "duration_seconds": 151,
+      "id": "sOfYRRcH5sg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Bando (Official Music Video)"
+    }
+  ],
+  "name": "Sharma Boy$Icon",
+  "slug": "sharma-boy-icon-44d96582"
+}

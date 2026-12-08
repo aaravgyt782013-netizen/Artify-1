@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nachoge Toh Bachoge",
+      "artwork": "https://i.ytimg.com/vi/FeSt2PbOyJY/hqdefault.jpg",
+      "duration_seconds": 162,
+      "id": "FeSt2PbOyJY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Rocket Gang | Aditya S, Nikita D, Bosco M | Amit T, Anand B, Sharvi Y, Talha S"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nachoge Toh Bachoge",
+      "artwork": "https://i.ytimg.com/vi/6ry6xJb322Q/hqdefault.jpg",
+      "duration_seconds": 164,
+      "id": "6ry6xJb322Q",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Rocket Gang | Aditya, Nikita, Bosco| Amit T,Anand B,Sharvi Y,Talha S"
+    }
+  ],
+  "name": "Nachoge Toh Bachoge",
+  "slug": "nachoge-toh-bachoge-9ee6301a"
+}

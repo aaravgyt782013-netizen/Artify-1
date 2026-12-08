@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Love Is in The Air",
+      "artwork": "https://i.ytimg.com/vi/cZSTWC8-yFM/hqdefault.jpg",
+      "duration_seconds": 1696,
+      "id": "cZSTWC8-yFM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Romantic Collection | Love Video Songs | Back To Back"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Love Is In The Air",
+      "artwork": "https://i.ytimg.com/vi/kf--m-4cg94/hqdefault.jpg",
+      "duration_seconds": 294,
+      "id": "kf--m-4cg94",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Aaman Trikha & Krisheka Patel | Gul Saxena | Mahesh-Rakesh"
+    }
+  ],
+  "name": "Love Is In The Air",
+  "slug": "love-is-in-the-air-87c83f45"
+}

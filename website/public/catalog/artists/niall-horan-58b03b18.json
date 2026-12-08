@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Niall Horan",
+      "artwork": "https://i.ytimg.com/vi/tINyT4az4Xc/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "tINyT4az4Xc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Niall Horan: Closer To The Light | Vevo"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Niall Horan",
+      "artwork": "https://i.ytimg.com/vi/eSKZgShqoO0/hqdefault.jpg",
+      "duration_seconds": 67,
+      "id": "eSKZgShqoO0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Niall Horan",
+      "artwork": "https://i.ytimg.com/vi/e5htxvTFCSc/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "e5htxvTFCSc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Show (Short Film) | Vevo Extended Play"
+    }
+  ],
+  "name": "Niall Horan",
+  "slug": "niall-horan-58b03b18"
+}

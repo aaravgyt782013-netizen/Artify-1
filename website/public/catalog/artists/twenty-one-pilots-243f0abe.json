@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "twenty one pilots",
+      "artwork": "https://i.ytimg.com/vi/iE_54CU7Fxk/hqdefault.jpg",
+      "duration_seconds": 241,
+      "id": "iE_54CU7Fxk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Message Man (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Twenty One Pilots",
+      "artwork": "https://i.ytimg.com/vi/PAbv0MXFYgE/hqdefault.jpg",
+      "duration_seconds": 229,
+      "id": "PAbv0MXFYgE",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Center Mass (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Twenty One Pilots",
+      "artwork": "https://i.ytimg.com/vi/T0wdtnkPQyo/hqdefault.jpg",
+      "duration_seconds": 189,
+      "id": "T0wdtnkPQyo",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Cottonwood (Official Audio)"
+    }
+  ],
+  "name": "Twenty One Pilots",
+  "slug": "twenty-one-pilots-243f0abe"
+}

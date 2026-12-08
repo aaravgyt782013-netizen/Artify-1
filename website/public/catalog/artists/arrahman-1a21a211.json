@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@ARRahman",
+      "artwork": "https://i.ytimg.com/vi/9vW8NAfFOXk/hqdefault.jpg",
+      "duration_seconds": 178,
+      "id": "9vW8NAfFOXk",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "OK Jaanu Title Track Best Video | OK Jaanu | Shraddha Kapoor | Aditya Roy |  4k"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@ARRahman",
+      "artwork": "https://i.ytimg.com/vi/xj_OHHWcPNw/hqdefault.jpg",
+      "duration_seconds": 284,
+      "id": "xj_OHHWcPNw",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Barso Re | Guru | Aishwarya Rai Bachchan | Shreya Ghoshal | Gulzar | 4K"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@ARRahman",
+      "artwork": "https://i.ytimg.com/vi/hoHo8h2JOgY/hqdefault.jpg",
+      "duration_seconds": 317,
+      "id": "hoHo8h2JOgY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Hosanna Best Video | Ekk Deewana Tha | Amy Jackson | Prateik Babbar | Leon | Suzanne"
+    }
+  ],
+  "name": "@ARRahman",
+  "slug": "arrahman-1a21a211"
+}

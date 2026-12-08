@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shaunki Sardar",
+      "artwork": "https://i.ytimg.com/vi/LDt1iQczGhA/hqdefault.jpg",
+      "duration_seconds": 202,
+      "id": "LDt1iQczGhA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Babbu Maan, Guru Randhawa, Guggu Gill, Nimrit Kaur Ahluwalia"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shaunki Sardar",
+      "artwork": "https://i.ytimg.com/vi/xKevm6KZbuY/hqdefault.jpg",
+      "duration_seconds": 84,
+      "id": "xKevm6KZbuY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Teaser | Babbu Maan, Guru Randhawa, Guggu Gill, Nimrit Kaur Ahluwalia"
+    }
+  ],
+  "name": "Shaunki Sardar",
+  "slug": "shaunki-sardar-d2eb90be"
+}

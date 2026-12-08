@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Prince Royce",
+      "artwork": "https://i.ytimg.com/vi/K6A353jeyGE/hqdefault.jpg",
+      "duration_seconds": 150,
+      "id": "K6A353jeyGE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Prince Royce on New Sounds and Recent Collabs"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Prince Royce",
+      "artwork": "https://i.ytimg.com/vi/Kd8EUiJO8bg/hqdefault.jpg",
+      "duration_seconds": 136,
+      "id": "Kd8EUiJO8bg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Prince Royce on the Art of the Music Video"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Prince Royce",
+      "artwork": "https://i.ytimg.com/vi/dqCk_zPSSL4/hqdefault.jpg",
+      "duration_seconds": 272,
+      "id": "dqCk_zPSSL4",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Back It Up (Vevo Show & Tell)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Prince Royce",
+      "artwork": "https://i.ytimg.com/vi/D-AxTu78kvg/hqdefault.jpg",
+      "duration_seconds": 68,
+      "id": "D-AxTu78kvg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Prince Royce",
+      "artwork": "https://i.ytimg.com/vi/wSP71OI1Etk/hqdefault.jpg",
+      "duration_seconds": 273,
+      "id": "wSP71OI1Etk",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "ASK:REPLY"
+    }
+  ],
+  "name": "Prince Royce",
+  "slug": "prince-royce-d0a8ed66"
+}

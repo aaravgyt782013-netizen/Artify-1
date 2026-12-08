@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rangle Sardar",
+      "artwork": "https://i.ytimg.com/vi/xa7uv1BUGTs/hqdefault.jpg",
+      "duration_seconds": 211,
+      "id": "xa7uv1BUGTs",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Jodiyan (Official Video) | Rangle Sardar | Ajam Khan, Maninder Brar | New Punjabi Song 2025"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "CHIDIAN",
+      "artwork": "https://i.ytimg.com/vi/cTXjdGVRXh0/hqdefault.jpg",
+      "duration_seconds": 203,
+      "id": "cTXjdGVRXh0",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Rangle Sardar (Official Video) | Anhad Kaur | New Punjabi Songs 2026"
+    }
+  ],
+  "name": "Rangle Sardar",
+  "slug": "rangle-sardar-2c3a4c64"
+}

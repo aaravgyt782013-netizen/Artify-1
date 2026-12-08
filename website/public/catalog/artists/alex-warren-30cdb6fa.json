@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Alex Warren",
+      "artwork": "https://i.ytimg.com/vi/VCOh856Yknc/hqdefault.jpg",
+      "duration_seconds": 1030,
+      "id": "VCOh856Yknc",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Ordinary (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Alex warren",
+      "artwork": "https://i.ytimg.com/vi/d16f8gG50Us/hqdefault.jpg",
+      "duration_seconds": 192,
+      "id": "d16f8gG50Us",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Ordinary"
+    }
+  ],
+  "name": "Alex warren",
+  "slug": "alex-warren-30cdb6fa"
+}

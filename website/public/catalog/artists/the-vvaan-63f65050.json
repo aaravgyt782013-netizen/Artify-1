@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Vvaan",
+      "artwork": "https://i.ytimg.com/vi/wtjOg2qo-fo/hqdefault.jpg",
+      "duration_seconds": 1490,
+      "id": "wtjOg2qo-fo",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Extended Full Album | Sidharth Malhotra & Tamannaah"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Vvaan",
+      "artwork": "https://i.ytimg.com/vi/sNDXv233mgc/hqdefault.jpg",
+      "duration_seconds": 931,
+      "id": "sNDXv233mgc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Sidharth Malhotra & Tamannaah | Tanishk Bagchi, Vishal Mishra, Amit Trivedi"
+    }
+  ],
+  "name": "The Vvaan",
+  "slug": "the-vvaan-63f65050"
+}

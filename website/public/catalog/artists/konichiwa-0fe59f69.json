@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Konichiwa",
+      "artwork": "https://i.ytimg.com/vi/rFxwJznWoiA/hqdefault.jpg",
+      "duration_seconds": 165,
+      "id": "rFxwJznWoiA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Ek Din | Sai Pallavi, Junaid Khan, Kunal Kapoor | Arijit Singh, Ram Sampath"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Konichiwa",
+      "artwork": "https://i.ytimg.com/vi/LX_JEmuegnY/hqdefault.jpg",
+      "duration_seconds": 146,
+      "id": "LX_JEmuegnY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Ek Din | Sai Pallavi & Junaid Khan | Arijit Singh, Ram Sampath, Irshad, Neha K, Rishi S"
+    }
+  ],
+  "name": "Konichiwa",
+  "slug": "konichiwa-0fe59f69"
+}

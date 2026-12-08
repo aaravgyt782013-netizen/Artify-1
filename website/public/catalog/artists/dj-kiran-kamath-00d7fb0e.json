@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "DJ Kiran Kamath",
+      "artwork": "https://i.ytimg.com/vi/p4ic-wAgogM/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "p4ic-wAgogM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Chhori Bewafa (Groove Mix) | Aditya A | Kisna"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "DJ Kiran Kamath",
+      "artwork": "https://i.ytimg.com/vi/8faA33woWG8/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "8faA33woWG8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "House Party Mix (2022) | Best New Year Party Songs"
+    }
+  ],
+  "name": "DJ Kiran Kamath",
+  "slug": "dj-kiran-kamath-00d7fb0e"
+}

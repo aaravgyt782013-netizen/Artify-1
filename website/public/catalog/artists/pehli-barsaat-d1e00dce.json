@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pehli Barsaat",
+      "artwork": "https://i.ytimg.com/vi/-dGP1WW4YXY/hqdefault.jpg",
+      "duration_seconds": 190,
+      "id": "-dGP1WW4YXY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Shivin Narang & Karishma Sharma | Danish Sabri | Zee Music Originals | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pehli Barsaat",
+      "artwork": "https://i.ytimg.com/vi/2k9R7MAXO_k/hqdefault.jpg",
+      "duration_seconds": 190,
+      "id": "2k9R7MAXO_k",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Shivin Narang & Karishma Sharma | Danish Sabri | Zee Music Originals"
+    }
+  ],
+  "name": "Pehli Barsaat",
+  "slug": "pehli-barsaat-d1e00dce"
+}
