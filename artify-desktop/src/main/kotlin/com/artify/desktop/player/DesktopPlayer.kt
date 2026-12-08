@@ -185,7 +185,7 @@ class DesktopPlayer(private val scope: CoroutineScope = CoroutineScope(Superviso
                     while (samples.hasRemaining()) {
                         var n = 0
                         while (n < pcm.size / 2 && samples.hasRemaining()) {
-                            var v = samples.get().roundToInt()
+                            var v = samples.get().toInt()
                             if (volume < 0.999f) v = (v * volume).roundToInt()
                             v = v.coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt())
                             pcm[n * 2] = (v and 0xFF).toByte()
