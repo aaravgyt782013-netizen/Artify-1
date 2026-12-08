@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Saiyyan",
+      "artwork": "https://i.ytimg.com/vi/AcQ-vBhRYs8/hqdefault.jpg",
+      "duration_seconds": 134,
+      "id": "AcQ-vBhRYs8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Cover Version | Parinay Jain | Aryan Nabar | Kailash Kher"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Saiyyan",
+      "artwork": "https://i.ytimg.com/vi/5L23h6dIzD0/hqdefault.jpg",
+      "duration_seconds": 345,
+      "id": "5L23h6dIzD0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Kailash Kher Superhit Song | Paresh Kamath, Naresh Kamath"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Saiyyan",
+      "artwork": "https://i.ytimg.com/vi/wk0eLJ238WU/hqdefault.jpg",
+      "duration_seconds": 63,
+      "id": "wk0eLJ238WU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Kailash Kher | Trending Version | 1 Min Music Video | Kailasa | Paresh | Naresh"
+    }
+  ],
+  "name": "Saiyyan",
+  "slug": "saiyyan-3f989ca2"
+}

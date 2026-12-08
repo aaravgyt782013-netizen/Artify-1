@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bolna",
+      "artwork": "https://i.ytimg.com/vi/c-QNaaS6OqI/hqdefault.jpg",
+      "duration_seconds": 121,
+      "id": "c-QNaaS6OqI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Vocals Only | Arijit Singh | Asees Kaur | Tanishk Bagchi | Kapoor & Sons"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bolna",
+      "artwork": "https://i.ytimg.com/vi/fbwoOztN6WU/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "fbwoOztN6WU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Recreated | Karan Michael | Cover Culture | Tanishk Bagchi | Kapoor & Sons | Romantic Cover"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bolna",
+      "artwork": "https://i.ytimg.com/vi/tqzxUvzNlUs/hqdefault.jpg",
+      "duration_seconds": 175,
+      "id": "tqzxUvzNlUs",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Rewind Version | Lyrical Video | Raj Barman | Sidharth Malhotra, Alia Bhatt | Tanishk Bagchi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bolna",
+      "artwork": "https://i.ytimg.com/vi/fkEia-JZG2M/hqdefault.jpg",
+      "duration_seconds": 174,
+      "id": "fkEia-JZG2M",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "RAJ BARMAN | Kapoor & Sons | Rewind Version"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bolna",
+      "artwork": "https://i.ytimg.com/vi/LIXHp28RG1Q/hqdefault.jpg",
+      "duration_seconds": 155,
+      "id": "LIXHp28RG1Q",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Remix | Faisal & Vaishnavi | Kapoor & Sons"
+    }
+  ],
+  "name": "Bolna",
+  "slug": "bolna-b23541fc"
+}

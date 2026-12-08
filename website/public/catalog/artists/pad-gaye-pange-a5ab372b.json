@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pad Gaye Pange",
+      "artwork": "https://i.ytimg.com/vi/TZnvP2qfN0g/hqdefault.jpg",
+      "duration_seconds": 653,
+      "id": "TZnvP2qfN0g",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Samarpan Singh, Rajesh Sharma, Rajpal Yadav, Varsha Rekhate"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pad Gaye Pange",
+      "artwork": "https://i.ytimg.com/vi/JZm3ZphAR_M/hqdefault.jpg",
+      "duration_seconds": 133,
+      "id": "JZm3ZphAR_M",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Samarpan Singh, Rajesh Sharma, Rajpal Yadav & Varsha Rekhate"
+    }
+  ],
+  "name": "Pad Gaye Pange",
+  "slug": "pad-gaye-pange-a5ab372b"
+}

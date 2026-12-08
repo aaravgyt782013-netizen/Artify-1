@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jaan-E-Jahaan",
+      "artwork": "https://i.ytimg.com/vi/scmdG2sdIec/hqdefault.jpg",
+      "duration_seconds": 1480,
+      "id": "scmdG2sdIec",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Short Film | Raghav Diwan, Dhwani Pawar, Veebha Anand, Abhinav Pyati"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jaan-e-Jahaan",
+      "artwork": "https://i.ytimg.com/vi/uBICbtEqacY/hqdefault.jpg",
+      "duration_seconds": 631,
+      "id": "uBICbtEqacY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Raghav Diwan, Dhwani Pawar, Veebha Anand, Abhinav Pyati"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jaan-e-Jahaan",
+      "artwork": "https://i.ytimg.com/vi/Gboe12Q76E8/hqdefault.jpg",
+      "duration_seconds": 73,
+      "id": "Gboe12Q76E8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Raghav Diwan, Dhwani Pawar, Veebha Anand, Abhinav Pyati"
+    }
+  ],
+  "name": "Jaan-e-Jahaan",
+  "slug": "jaan-e-jahaan-5e1dd34e"
+}

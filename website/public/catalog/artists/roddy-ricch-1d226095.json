@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Roddy Ricch",
+      "artwork": "https://i.ytimg.com/vi/CD9eQxAd8i4/hqdefault.jpg",
+      "duration_seconds": 180,
+      "id": "CD9eQxAd8i4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Aston Martin Truck [Official Music Video]"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Roddy Ricch",
+      "artwork": "https://i.ytimg.com/vi/uLHqpjW3aDs/hqdefault.jpg",
+      "duration_seconds": 197,
+      "id": "uLHqpjW3aDs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "The Box [Official Audio]"
+    }
+  ],
+  "name": "Roddy Ricch",
+  "slug": "roddy-ricch-1d226095"
+}

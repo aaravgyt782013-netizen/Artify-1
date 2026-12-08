@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sumit Goswami",
+      "artwork": "https://i.ytimg.com/vi/JpwvAqIhXAE/hqdefault.jpg",
+      "duration_seconds": 221,
+      "id": "JpwvAqIhXAE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Jaane Meri | KHATRI | Deepesh Goyal | Haryanvi Song 2020"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sumit Goswami",
+      "artwork": "https://i.ytimg.com/vi/AZmAgoir1Tc/hqdefault.jpg",
+      "duration_seconds": 296,
+      "id": "AZmAgoir1Tc",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Feelings | KHATRI | Deepesh Goyal | Haryanvi Song 2020"
+    }
+  ],
+  "name": "Sumit Goswami",
+  "slug": "sumit-goswami-f4841077"
+}

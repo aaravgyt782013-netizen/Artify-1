@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tuu",
+      "artwork": "https://i.ytimg.com/vi/LhmmuWw-z1Q/hqdefault.jpg",
+      "duration_seconds": 264,
+      "id": "LhmmuWw-z1Q",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Auron Mein Kahan Dum Tha | Ajay, Tabu, Shantanu, Saiee | Sukhwinder, Javed, MM Kreem, Manoj M"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tuu",
+      "artwork": "https://i.ytimg.com/vi/1ZJZV_-5lUM/hqdefault.jpg",
+      "duration_seconds": 193,
+      "id": "1ZJZV_-5lUM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Auron Mein Kahan Dum Tha | Ajay, Tabu, Shantanu, Saiee | Sukhwinder, Javed, MM Kreem, Manoj M"
+    }
+  ],
+  "name": "Tuu",
+  "slug": "tuu-79a4507c"
+}

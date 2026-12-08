@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jeev Rangla",
+      "artwork": "https://i.ytimg.com/vi/TyEk8reMgX8/hqdefault.jpg",
+      "duration_seconds": 263,
+      "id": "TyEk8reMgX8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Aamir Mir, Priyanka Barve | Ajay-Atul | Chandan Vaghela | Jogwa | Cover Culture"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jeev Rangla",
+      "artwork": "https://i.ytimg.com/vi/eao4ZReiPTE/hqdefault.jpg",
+      "duration_seconds": 285,
+      "id": "eao4ZReiPTE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Jogwa | Hariharan | Shreya Ghoshal | Ajay-Atul | Mukta B, Upendra L"
+    }
+  ],
+  "name": "Jeev Rangla",
+  "slug": "jeev-rangla-76c1867b"
+}

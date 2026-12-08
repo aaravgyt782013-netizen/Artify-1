@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lucky Tu Lucky Me",
+      "artwork": "https://i.ytimg.com/vi/3goHFfyO6GI/hqdefault.jpg",
+      "duration_seconds": 226,
+      "id": "3goHFfyO6GI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Varun D & Alia B | Benny D, Anushka M| Humpty Sharma Ki Dulhania"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lucky Tu Lucky Me",
+      "artwork": "https://i.ytimg.com/vi/b0MeJWGeRDk/hqdefault.jpg",
+      "duration_seconds": 272,
+      "id": "b0MeJWGeRDk",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "4K Music Video | Humpty Sharma Ki Dulhania | Varun, Alia | Benny D, Anushka M"
+    }
+  ],
+  "name": "Lucky Tu Lucky Me",
+  "slug": "lucky-tu-lucky-me-1429ce7e"
+}

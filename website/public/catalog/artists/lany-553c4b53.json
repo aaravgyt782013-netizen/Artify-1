@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "LANY",
+      "artwork": "https://i.ytimg.com/vi/begjRCfK7Tw/hqdefault.jpg",
+      "duration_seconds": 71,
+      "id": "begjRCfK7Tw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 With"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "LANY",
+      "artwork": "https://i.ytimg.com/vi/NDWJWILEA7o/hqdefault.jpg",
+      "duration_seconds": 237,
+      "id": "NDWJWILEA7o",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "13 (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "LANY",
+      "artwork": "https://i.ytimg.com/vi/ttL41AmCXO4/hqdefault.jpg",
+      "duration_seconds": 272,
+      "id": "ttL41AmCXO4",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Prettiest Thing I’ve Ever Seen (Official)"
+    }
+  ],
+  "name": "LANY",
+  "slug": "lany-553c4b53"
+}

@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "slxughter",
+      "artwork": "https://i.ytimg.com/vi/Orvk4ElMZvU/hqdefault.jpg",
+      "duration_seconds": 127,
+      "id": "Orvk4ElMZvU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "envy (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "slxughter",
+      "artwork": "https://i.ytimg.com/vi/hJUwDBi8U9w/hqdefault.jpg",
+      "duration_seconds": 98,
+      "id": "hJUwDBi8U9w",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "fragment (Official Audio)"
+    }
+  ],
+  "name": "slxughter",
+  "slug": "slxughter-1bfc2bc0"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hozier",
+      "artwork": "https://i.ytimg.com/vi/UChxklgnviA/hqdefault.jpg",
+      "duration_seconds": 171,
+      "id": "UChxklgnviA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo All Access: Hozier"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hozier",
+      "artwork": "https://i.ytimg.com/vi/6nzRlgBA054/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "6nzRlgBA054",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Nobody's Soldier"
+    }
+  ],
+  "name": "Hozier",
+  "slug": "hozier-19332d0c"
+}

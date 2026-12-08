@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ice Spice",
+      "artwork": "https://i.ytimg.com/vi/zST6z6ihWCU/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "zST6z6ihWCU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Popa"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ice Spice",
+      "artwork": "https://i.ytimg.com/vi/vClGlhaJwCE/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "vClGlhaJwCE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Gimmie A Light"
+    }
+  ],
+  "name": "Ice Spice",
+  "slug": "ice-spice-0e29dd81"
+}

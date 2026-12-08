@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mad Banke",
+      "artwork": "https://i.ytimg.com/vi/NU8yx2Wx-Aw/hqdefault.jpg",
+      "duration_seconds": 195,
+      "id": "NU8yx2Wx-Aw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Babli Bouncer | Tamannaah Bhatia | Asees Kaur, Romy, Tanishk B, Shabbir A"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mad Banke",
+      "artwork": "https://i.ytimg.com/vi/bK_ZEpJpGPw/hqdefault.jpg",
+      "duration_seconds": 143,
+      "id": "bK_ZEpJpGPw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Babli Bouncer | Tamannaah Bhatia | Asees Kaur, Romy, Tanishk Bagchi, Shabbir Ahmed"
+    }
+  ],
+  "name": "Mad Banke",
+  "slug": "mad-banke-2d9a129b"
+}

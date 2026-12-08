@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Silentó",
+      "artwork": "https://i.ytimg.com/vi/L6_7Cc3rLJY/hqdefault.jpg",
+      "duration_seconds": 238,
+      "id": "L6_7Cc3rLJY",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Watch Me (Whip/Nae Nae) - The Year In Vevo (Eva Gutowski)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Silentó",
+      "artwork": "https://i.ytimg.com/vi/D39Fto47_gQ/hqdefault.jpg",
+      "duration_seconds": 287,
+      "id": "D39Fto47_gQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Watch Me (Whip / Nae Nae) (Vevo's Dancing For Love w/Fik-Shun)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Silentó",
+      "artwork": "https://i.ytimg.com/vi/F_UyUNDRbSU/hqdefault.jpg",
+      "duration_seconds": 244,
+      "id": "F_UyUNDRbSU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo GO Shows: Watch Me (Whip/Nae Nae)"
+    }
+  ],
+  "name": "Silentó",
+  "slug": "silent-9b405f69"
+}

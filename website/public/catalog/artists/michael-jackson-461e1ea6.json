@@ -1,0 +1,43 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Michael Jackson",
+      "artwork": "https://i.ytimg.com/vi/Y_8mUx4VOmo/hqdefault.jpg",
+      "duration_seconds": 248,
+      "id": "Y_8mUx4VOmo",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Chicago (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Michael Jackson",
+      "artwork": "https://i.ytimg.com/vi/TDVlDUAIz5k/hqdefault.jpg",
+      "duration_seconds": 291,
+      "id": "TDVlDUAIz5k",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Heaven Can Wait (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Michael Jackson",
+      "artwork": "https://i.ytimg.com/vi/ElN_4vUvTPs/hqdefault.jpg",
+      "duration_seconds": 248,
+      "id": "ElN_4vUvTPs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Human Nature (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Michael Jackson",
+      "artwork": "https://i.ytimg.com/vi/_n9HhmX36Gk/hqdefault.jpg",
+      "duration_seconds": 247,
+      "id": "_n9HhmX36Gk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Human Nature (Official Audio)"
+    }
+  ],
+  "name": "Michael Jackson",
+  "slug": "michael-jackson-461e1ea6"
+}

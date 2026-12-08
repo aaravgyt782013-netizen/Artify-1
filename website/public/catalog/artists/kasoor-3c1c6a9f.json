@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "KASOOR",
+      "artwork": "https://i.ytimg.com/vi/FfWJHCA0Wfs/hqdefault.jpg",
+      "duration_seconds": 325,
+      "id": "FfWJHCA0Wfs",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Music Video | Mohsin Akhtar ft. Shivani Jadhav | Eros Now Music"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kasoor",
+      "artwork": "https://i.ytimg.com/vi/YX3HgOGeBe4/hqdefault.jpg",
+      "duration_seconds": 231,
+      "id": "YX3HgOGeBe4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Ayush Raina (AKR), Nia Chouhan, Janvi Kohli | Akash Sharma |SAM, DEV"
+    }
+  ],
+  "name": "Kasoor",
+  "slug": "kasoor-3c1c6a9f"
+}

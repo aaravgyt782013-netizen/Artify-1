@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Janaki V Vs State of Kerala (Hindi)",
+      "artwork": "https://i.ytimg.com/vi/h7UeN90LlEQ/hqdefault.jpg",
+      "duration_seconds": 1533,
+      "id": "h7UeN90LlEQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Suresh Gopi, Anupama P | Gireesh N | Pravin"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Janaki V vs State Of Kerala (Hindi)",
+      "artwork": "https://i.ytimg.com/vi/-nbtqYuKto4/hqdefault.jpg",
+      "duration_seconds": 65,
+      "id": "-nbtqYuKto4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Teaser | Suresh Gopi, Anupama P | Pravin Narayanan"
+    }
+  ],
+  "name": "Janaki V vs State Of Kerala (Hindi)",
+  "slug": "janaki-v-vs-state-of-kerala-hindi-68b00178"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ek Pal Ka Jeena",
+      "artwork": "https://i.ytimg.com/vi/GLjsgI3mq10/hqdefault.jpg",
+      "duration_seconds": 341,
+      "id": "GLjsgI3mq10",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "8K Video | Kaho Naa Pyaar Hai | Hrithik Roshan, Ameesha | Lucky Ali, Rajesh Roshan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ek Pal Ka Jeena",
+      "artwork": "https://i.ytimg.com/vi/aGbPyM6lzBs/hqdefault.jpg",
+      "duration_seconds": 332,
+      "id": "aGbPyM6lzBs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Kaho Naa Pyaar Hai | Hrithik Roshan & Ameesha Patel | Lucky Ali | Rajesh Roshan"
+    }
+  ],
+  "name": "Ek Pal Ka Jeena",
+  "slug": "ek-pal-ka-jeena-5447f25e"
+}

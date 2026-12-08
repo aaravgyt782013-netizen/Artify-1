@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jogan Tere Ishq Di",
+      "artwork": "https://i.ytimg.com/vi/cfEqLEH14lI/hqdefault.jpg",
+      "duration_seconds": 158,
+      "id": "cfEqLEH14lI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Remix - Official Music Video | Tanya Sood | Karan Oberoi | Harry Anand"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jogan Tere Ishq Di",
+      "artwork": "https://i.ytimg.com/vi/0nPSrRZR4bc/hqdefault.jpg",
+      "duration_seconds": 372,
+      "id": "0nPSrRZR4bc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Tanya Sood | Harry Anand | Karan Oberoi"
+    }
+  ],
+  "name": "Jogan Tere Ishq Di",
+  "slug": "jogan-tere-ishq-di-e0542fe0"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yeh Awarapan",
+      "artwork": "https://i.ytimg.com/vi/i1xi1n-Sgp8/hqdefault.jpg",
+      "duration_seconds": 305,
+      "id": "i1xi1n-Sgp8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Amaal Mallik Version | Awarapan 2 | Emraan Hashmi | Rashmi Virag"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Yeh Awarapan",
+      "artwork": "https://i.ytimg.com/vi/DihryuFn-UY/hqdefault.jpg",
+      "duration_seconds": 190,
+      "id": "DihryuFn-UY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "DJ Suketu Remix | Awarapan 2| Emraan Hashmi| Amaal Mallik, Rashmi Virag, Arijit Singh"
+    }
+  ],
+  "name": "Yeh Awarapan",
+  "slug": "yeh-awarapan-26c7590d"
+}

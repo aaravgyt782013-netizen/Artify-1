@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhat Teri Ki",
+      "artwork": "https://i.ytimg.com/vi/FIfLn3cRcfs/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "FIfLn3cRcfs",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Imran Khan, Esha Gupta | Vishal & Shekhar | Gori Tere Pyaar Mein"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhat Teri Ki",
+      "artwork": "https://i.ytimg.com/vi/eFxxBOY-gbQ/hqdefault.jpg",
+      "duration_seconds": 249,
+      "id": "eFxxBOY-gbQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Song | Imran Khan, Esha Gupta | Gori Tere Pyaar Mein | Vishal & Shekhar"
+    }
+  ],
+  "name": "Dhat Teri Ki",
+  "slug": "dhat-teri-ki-9a47ad95"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Roohi",
+      "artwork": "https://i.ytimg.com/vi/KEpRKjfdHIQ/hqdefault.jpg",
+      "duration_seconds": 805,
+      "id": "KEpRKjfdHIQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Jukebox | Nadiyon Paar, Panghat | Janhvi Kapoor | Rajkummar Rao | Sachin-Jigar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Roohi",
+      "artwork": "https://i.ytimg.com/vi/KB6ZQ0_eGVo/hqdefault.jpg",
+      "duration_seconds": 824,
+      "id": "KB6ZQ0_eGVo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Jukebox | Janhvi Kapoor, Rajkummar, Varun| Asees Kaur, Jubin Nautiyal, Sachin-Jigar"
+    }
+  ],
+  "name": "Roohi",
+  "slug": "roohi-9afa2ba8"
+}

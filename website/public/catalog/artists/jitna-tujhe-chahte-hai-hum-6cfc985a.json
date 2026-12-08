@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jitna Tujhe Chahte Hai Hum",
+      "artwork": "https://i.ytimg.com/vi/_haIs83twfU/hqdefault.jpg",
+      "duration_seconds": 219,
+      "id": "_haIs83twfU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Jasmin & Paras | Raj B, Nilesh A, Kumaar| Zee Music Originals"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jitna Tujhe Chahte Hai Hum",
+      "artwork": "https://i.ytimg.com/vi/JBpuV--Sb28/hqdefault.jpg",
+      "duration_seconds": 217,
+      "id": "JBpuV--Sb28",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Jasmin Bhasin & Paras A | Raj Barman, Nilesh A, Kumaar | Vikram Bhatt"
+    }
+  ],
+  "name": "Jitna Tujhe Chahte Hai Hum",
+  "slug": "jitna-tujhe-chahte-hai-hum-6cfc985a"
+}

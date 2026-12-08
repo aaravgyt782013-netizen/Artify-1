@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ellie Goulding",
+      "artwork": "https://i.ytimg.com/vi/8AxrJGLoFpI/hqdefault.jpg",
+      "duration_seconds": 374,
+      "id": "8AxrJGLoFpI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "On My Mind (Vevo’s Do It YourSelfie)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ellie Goulding",
+      "artwork": "https://i.ytimg.com/vi/K7YjVTmUKAI/hqdefault.jpg",
+      "duration_seconds": 345,
+      "id": "K7YjVTmUKAI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Love Me Like You Do (Vevo’s Do It YourSelfie)"
+    }
+  ],
+  "name": "Ellie Goulding",
+  "slug": "ellie-goulding-aa2a0283"
+}

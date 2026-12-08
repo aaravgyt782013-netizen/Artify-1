@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Holiyaan",
+      "artwork": "https://i.ytimg.com/vi/TeEz9b93lAk/hqdefault.jpg",
+      "duration_seconds": 199,
+      "id": "TeEz9b93lAk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Sharvari | Vedaa | Nikhita Gandhi, Asha Sapera, MC Square, Yüva, Arushi Kaushal | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Holiyaan",
+      "artwork": "https://i.ytimg.com/vi/gaiSABqMZ0c/hqdefault.jpg",
+      "duration_seconds": 233,
+      "id": "gaiSABqMZ0c",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Commercial Mix | Vedaa | Sharvari | Yüva, Nikhita Gandhi, Asha S, MC Square | DJ Aqeel"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Holiyaan",
+      "artwork": "https://i.ytimg.com/vi/hXYq2lk_dmw/hqdefault.jpg",
+      "duration_seconds": 166,
+      "id": "hXYq2lk_dmw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Vedaa | John Abraham & Sharvari | Nikhita Gandhi, Asha Sapera, MC Square, Yüva, Arushi K"
+    }
+  ],
+  "name": "Holiyaan",
+  "slug": "holiyaan-73dd1b2e"
+}

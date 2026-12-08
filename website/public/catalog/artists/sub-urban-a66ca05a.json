@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sub Urban",
+      "artwork": "https://i.ytimg.com/vi/zNrKoWG7Cj0/hqdefault.jpg",
+      "duration_seconds": 208,
+      "id": "zNrKoWG7Cj0",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Freak (feat. REI AMI) [Official Music Video]"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sub Urban",
+      "artwork": "https://i.ytimg.com/vi/wZTIdnooV-s/hqdefault.jpg",
+      "duration_seconds": 159,
+      "id": "wZTIdnooV-s",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "UH OH! (feat. BENEE) [Official Music Video]"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sub Urban",
+      "artwork": "https://i.ytimg.com/vi/KBtk5FUeJbk/hqdefault.jpg",
+      "duration_seconds": 219,
+      "id": "KBtk5FUeJbk",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Cradles [Official Music Video]"
+    }
+  ],
+  "name": "Sub Urban",
+  "slug": "sub-urban-a66ca05a"
+}

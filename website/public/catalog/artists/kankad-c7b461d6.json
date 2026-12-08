@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "KANKAD",
+      "artwork": "https://i.ytimg.com/vi/D-kx4lmnIjw/hqdefault.jpg",
+      "duration_seconds": 197,
+      "id": "D-kx4lmnIjw",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Song | Shubh Mangal Saavdhan | Ayushmann & Bhumi Pednekar | Tanishk-Vayu"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kankad",
+      "artwork": "https://i.ytimg.com/vi/ZvQeDNvavNc/hqdefault.jpg",
+      "duration_seconds": 188,
+      "id": "ZvQeDNvavNc",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Song With Lyrics | Shubh Mangal Saavdhan | Ayushmann & Bhumi Pednekar | Tanishk-Vayu"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kankad",
+      "artwork": "https://i.ytimg.com/vi/MJPnzXVL980/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "MJPnzXVL980",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio | Shubh Mangal Saavdhan | Ayushmann & Bhumi Pednekar | Tanishk - Vayu"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kankad",
+      "artwork": "https://i.ytimg.com/vi/MVXQpGURPN8/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "MVXQpGURPN8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Ayushmann & Bhumi Pednekar | Shubh Mangal Saavdhan | Tanishk - Vayu"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kankad",
+      "artwork": "https://i.ytimg.com/vi/avR77Jyir-o/hqdefault.jpg",
+      "duration_seconds": 149,
+      "id": "avR77Jyir-o",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Song | Shubh Mangal Saavdhan | Ayushmann & Bhumi Pednekar | Tanishk-Vayu"
+    }
+  ],
+  "name": "Kankad",
+  "slug": "kankad-c7b461d6"
+}

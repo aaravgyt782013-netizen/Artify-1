@@ -1,0 +1,16 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Good Morning America",
+      "artwork": "https://i.ytimg.com/vi/4v7SL9-3TQE/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "4v7SL9-3TQE",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Taylor Swift dropping 4 new songs"
+    }
+  ],
+  "name": "Good Morning America",
+  "slug": "good-morning-america-9ec16fac"
+}

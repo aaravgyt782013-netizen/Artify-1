@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "HRVY",
+      "artwork": "https://i.ytimg.com/vi/nT2hgDSP6Ao/hqdefault.jpg",
+      "duration_seconds": 156,
+      "id": "nT2hgDSP6Ao",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "HRVY - Three Thoughts on... First Times"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "HRVY",
+      "artwork": "https://i.ytimg.com/vi/6soxPYGJUGk/hqdefault.jpg",
+      "duration_seconds": 163,
+      "id": "6soxPYGJUGk",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"I Won't Let You Down\" Official Performance | Vevo"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "HRVY",
+      "artwork": "https://i.ytimg.com/vi/cxjlUN0yUho/hqdefault.jpg",
+      "duration_seconds": 133,
+      "id": "cxjlUN0yUho",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"I Wish You Were Here\" Official Performance | Vevo"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "HRVY",
+      "artwork": "https://i.ytimg.com/vi/6BvII-cx_3U/hqdefault.jpg",
+      "duration_seconds": 318,
+      "id": "6BvII-cx_3U",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Dear HRVY"
+    }
+  ],
+  "name": "HRVY",
+  "slug": "hrvy-0d2c029c"
+}

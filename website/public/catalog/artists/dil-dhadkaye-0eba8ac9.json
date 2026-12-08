@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dil Dhadkaye",
+      "artwork": "https://i.ytimg.com/vi/XWwGY0c5-ro/hqdefault.jpg",
+      "duration_seconds": 294,
+      "id": "XWwGY0c5-ro",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | I'm Game (Hindi) | Dulquer Salmaan, Kayadu | Armaan Malik, Jakes Bejoy"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dil Dhadkaye",
+      "artwork": "https://i.ytimg.com/vi/r6NK3Fv_hwc/hqdefault.jpg",
+      "duration_seconds": 279,
+      "id": "r6NK3Fv_hwc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "I'm Game | Dulquer Salmaan & Kayadu Lohar | Armaan Malik, Jakes Bejoy, Numan Khoker"
+    }
+  ],
+  "name": "Dil Dhadkaye",
+  "slug": "dil-dhadkaye-0eba8ac9"
+}

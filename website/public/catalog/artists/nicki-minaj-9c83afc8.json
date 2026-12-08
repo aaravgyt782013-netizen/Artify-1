@@ -1,0 +1,52 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Nicki Minaj",
+      "artwork": "https://i.ytimg.com/vi/bfC0IkLkL8o/hqdefault.jpg",
+      "duration_seconds": 227,
+      "id": "bfC0IkLkL8o",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "The Night Is Still Young (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Nicki Minaj",
+      "artwork": "https://i.ytimg.com/vi/0Kg9xRooTVk/hqdefault.jpg",
+      "duration_seconds": 238,
+      "id": "0Kg9xRooTVk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Feeling Myself (Official Audio) ft. Beyoncé"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nicki Minaj",
+      "artwork": "https://i.ytimg.com/vi/76ZCvx7Wkso/hqdefault.jpg",
+      "duration_seconds": 314,
+      "id": "76ZCvx7Wkso",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Night Is Still Young (Vevo’s Do It YourSelfie)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nicki Minaj",
+      "artwork": "https://i.ytimg.com/vi/PRJN27ifAoc/hqdefault.jpg",
+      "duration_seconds": 405,
+      "id": "PRJN27ifAoc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Super Fan Showdown (#VevoSFS)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nicki Minaj",
+      "artwork": "https://i.ytimg.com/vi/zE53Otfrr0k/hqdefault.jpg",
+      "duration_seconds": 173,
+      "id": "zE53Otfrr0k",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "FTCU (Official Audio)"
+    }
+  ],
+  "name": "Nicki Minaj",
+  "slug": "nicki-minaj-9c83afc8"
+}

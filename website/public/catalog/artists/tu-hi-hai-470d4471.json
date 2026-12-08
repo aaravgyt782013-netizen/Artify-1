@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tu Hi Hai",
+      "artwork": "https://i.ytimg.com/vi/FICbMJb-o24/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "FICbMJb-o24",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Alia Bhatt | Ali Zafar | Dear Zindagi | Amit Trivedi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tu Hi Hai",
+      "artwork": "https://i.ytimg.com/vi/xCIR08Y6g98/hqdefault.jpg",
+      "duration_seconds": 166,
+      "id": "xCIR08Y6g98",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Dear Zindagi | Alia Bhatt | Ali Zafar | Bollywood Romantic Song"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tu Hi Hai",
+      "artwork": "https://i.ytimg.com/vi/GHYVBgXXhWo/hqdefault.jpg",
+      "duration_seconds": 228,
+      "id": "GHYVBgXXhWo",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Sharaj Naidu | Partha Das | Utsav Pathak"
+    }
+  ],
+  "name": "Tu Hi Hai",
+  "slug": "tu-hi-hai-470d4471"
+}

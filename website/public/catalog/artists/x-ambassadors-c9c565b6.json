@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "X Ambassadors",
+      "artwork": "https://i.ytimg.com/vi/fDScC_dpdvw/hqdefault.jpg",
+      "duration_seconds": 74,
+      "id": "fDScC_dpdvw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 With X Ambassadors"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "X Ambassadors",
+      "artwork": "https://i.ytimg.com/vi/d-V2PVdOZQc/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "d-V2PVdOZQc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Follow the Sound of My Voice (Live Performance)"
+    }
+  ],
+  "name": "X Ambassadors",
+  "slug": "x-ambassadors-c9c565b6"
+}

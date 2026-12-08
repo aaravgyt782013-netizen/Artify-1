@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mason Ramsey",
+      "artwork": "https://i.ytimg.com/vi/fnZKLcKUyj8/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "fnZKLcKUyj8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"Famous\" Live Performance | Vevo"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mason Ramsey",
+      "artwork": "https://i.ytimg.com/vi/TMtpvOEmo10/hqdefault.jpg",
+      "duration_seconds": 171,
+      "id": "TMtpvOEmo10",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"The Way I See It\" Live Performance | Vevo"
+    }
+  ],
+  "name": "Mason Ramsey",
+  "slug": "mason-ramsey-3dca8431"
+}

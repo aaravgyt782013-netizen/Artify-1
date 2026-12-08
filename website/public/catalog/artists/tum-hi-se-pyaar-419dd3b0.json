@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tum Hi Se Pyaar",
+      "artwork": "https://i.ytimg.com/vi/3TcBIoGsJZg/hqdefault.jpg",
+      "duration_seconds": 287,
+      "id": "3TcBIoGsJZg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Tera Yaar Hoon Main | Jubin Nautiyal | Aman, Akanksha | Payal, Aditya"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tum Hi Se Pyaar",
+      "artwork": "https://i.ytimg.com/vi/WPzCW8Ze_iI/hqdefault.jpg",
+      "duration_seconds": 180,
+      "id": "WPzCW8Ze_iI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Tera Yaar Hoon Main❤️ | Jubin Nautiyal | Aman & Akanksha | Romantic Love Song"
+    }
+  ],
+  "name": "Tum Hi Se Pyaar",
+  "slug": "tum-hi-se-pyaar-419dd3b0"
+}

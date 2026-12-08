@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dheera",
+      "artwork": "https://i.ytimg.com/vi/UTe7_IHoOEo/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "UTe7_IHoOEo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Stylish Kannadati Kannada Video | Ajith Kumar, Arya, Nayantara, Taapsee Pannu"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dheera",
+      "artwork": "https://i.ytimg.com/vi/sqdBVV5MO_c/hqdefault.jpg",
+      "duration_seconds": 251,
+      "id": "sqdBVV5MO_c",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Rangu Rangu Kannada Video | Ajith Kumar, Arya, Nayantara, Taapsee Pannu"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dheera",
+      "artwork": "https://i.ytimg.com/vi/VhvlNZuTM0k/hqdefault.jpg",
+      "duration_seconds": 198,
+      "id": "VhvlNZuTM0k",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Naa Koti Kannada Video | Ajith Kumar, Arya, Nayantara, Taapsee Pannu"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dheera",
+      "artwork": "https://i.ytimg.com/vi/35pWrTwFOyA/hqdefault.jpg",
+      "duration_seconds": 350,
+      "id": "35pWrTwFOyA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Muddadalu Kannada Video | Ajith Kumar, Arya, Nayantara, Taapsee Pannu"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dheera",
+      "artwork": "https://i.ytimg.com/vi/x8L5OZzfHiE/hqdefault.jpg",
+      "duration_seconds": 983,
+      "id": "x8L5OZzfHiE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Kannada Juke Box | Ajith Kumar, Arya, Nayantara, Taapsee Pannu"
+    }
+  ],
+  "name": "Dheera",
+  "slug": "dheera-96b3084d"
+}

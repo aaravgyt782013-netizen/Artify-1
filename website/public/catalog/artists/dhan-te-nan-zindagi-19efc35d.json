@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhan Te Nan Zindagi",
+      "artwork": "https://i.ytimg.com/vi/-QS_YURKDsY/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "-QS_YURKDsY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Salaam Venky | Kajol, Vishal J, Aamir Khan| Mohit Chauhan,Mithoon"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhan Te Nan Zindagi",
+      "artwork": "https://i.ytimg.com/vi/DpRfe0OBxjM/hqdefault.jpg",
+      "duration_seconds": 171,
+      "id": "DpRfe0OBxjM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Salaam Venky | Kajol | Vishal Jethwa | Aamir Khan | Mohit Chauhan & Mithoon"
+    }
+  ],
+  "name": "Dhan Te Nan Zindagi",
+  "slug": "dhan-te-nan-zindagi-19efc35d"
+}

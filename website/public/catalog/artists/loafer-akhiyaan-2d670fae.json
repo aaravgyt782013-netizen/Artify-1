@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Loafer Akhiyaan",
+      "artwork": "https://i.ytimg.com/vi/OJy7Yt6UgIE/hqdefault.jpg",
+      "duration_seconds": 184,
+      "id": "OJy7Yt6UgIE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Tera Kya Hoga Lovely | Varun, Ileana, Randeep | Deesi M,Amit T,Irshad"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Loafer Akhiyaan",
+      "artwork": "https://i.ytimg.com/vi/gB7CYPIJv-A/hqdefault.jpg",
+      "duration_seconds": 140,
+      "id": "gB7CYPIJv-A",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Tera Kya Hoga Lovely | Varun, Ileana, Randeep, Karan| Deesi Madana, Amit T, Irshad"
+    }
+  ],
+  "name": "Loafer Akhiyaan",
+  "slug": "loafer-akhiyaan-2d670fae"
+}

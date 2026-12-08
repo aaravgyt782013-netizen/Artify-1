@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chandni",
+      "artwork": "https://i.ytimg.com/vi/CzIxQGNQuyo/hqdefault.jpg",
+      "duration_seconds": 152,
+      "id": "CzIxQGNQuyo",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Tu Yaa Main | Adarsh Gourav, Shanaya Kapoor | Bejoy N | 7Bantai'Z | Kataaksh, Aditya Bisht"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chandni",
+      "artwork": "https://i.ytimg.com/vi/shWlEPvltIg/hqdefault.jpg",
+      "duration_seconds": 135,
+      "id": "shWlEPvltIg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Shiv Shastri Balboa | Anupam Kher & Neena Gupta | Aditya N, Alokananda Dasgupta"
+    }
+  ],
+  "name": "Chandni",
+  "slug": "chandni-454f2a1e"
+}

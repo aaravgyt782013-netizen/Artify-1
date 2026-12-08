@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@bensplatt",
+      "artwork": "https://i.ytimg.com/vi/4jHCX4NOyUQ/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "4jHCX4NOyUQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Need You Like This | Live From Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@bensplatt",
+      "artwork": "https://i.ytimg.com/vi/APvpEQxctVc/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "APvpEQxctVc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Monsters | Live From Vevo Studios"
+    }
+  ],
+  "name": "@bensplatt",
+  "slug": "bensplatt-c4c0b9ff"
+}

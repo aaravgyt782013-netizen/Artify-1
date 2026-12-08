@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Habibti",
+      "artwork": "https://i.ytimg.com/vi/a8fwMgnJdcg/hqdefault.jpg",
+      "duration_seconds": 182,
+      "id": "a8fwMgnJdcg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Yo Yo Honey Singh | Honey 3.0 | Zee Music Originals | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Habibti",
+      "artwork": "https://i.ytimg.com/vi/uek9IYnQrzs/hqdefault.jpg",
+      "duration_seconds": 234,
+      "id": "uek9IYnQrzs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Honey 3.0 | Yo Yo Honey Singh | Zee Music Originals"
+    }
+  ],
+  "name": "Habibti",
+  "slug": "habibti-ff7fc6cb"
+}

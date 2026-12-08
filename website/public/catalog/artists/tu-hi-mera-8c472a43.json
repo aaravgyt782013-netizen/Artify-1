@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tu Hi Mera",
+      "artwork": "https://i.ytimg.com/vi/N8refaSnaD8/hqdefault.jpg",
+      "duration_seconds": 275,
+      "id": "N8refaSnaD8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Emraan Hashmi, Esha Gupta | Jannat 2 | Shafqat Amanat Ali | Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tu Hi Mera",
+      "artwork": "https://i.ytimg.com/vi/mfNnCKMx-tk/hqdefault.jpg",
+      "duration_seconds": 276,
+      "id": "mfNnCKMx-tk",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Emraan Hashmi, Esha Gupta | Jannat 2 | Shafqat Amanat Ali | Pritam"
+    }
+  ],
+  "name": "Tu Hi Mera",
+  "slug": "tu-hi-mera-8c472a43"
+}

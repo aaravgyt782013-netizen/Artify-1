@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Maren Morris",
+      "artwork": "https://i.ytimg.com/vi/AzfotGeBV7A/hqdefault.jpg",
+      "duration_seconds": 208,
+      "id": "AzfotGeBV7A",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "A Song for Everything (Live at YouTube Space NY)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maren Morris",
+      "artwork": "https://i.ytimg.com/vi/0WRi7pZOu-c/hqdefault.jpg",
+      "duration_seconds": 248,
+      "id": "0WRi7pZOu-c",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Style Mix Designed by Nordstrom"
+    }
+  ],
+  "name": "Maren Morris",
+  "slug": "maren-morris-987b04bc"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "A$AP Rocky",
+      "artwork": "https://i.ytimg.com/vi/_eDpH4hMW1o/hqdefault.jpg",
+      "duration_seconds": 207,
+      "id": "_eDpH4hMW1o",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Praise The Lord (Da Shine) (Official Audio) ft. Skepta"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "A$AP Rocky",
+      "artwork": "https://i.ytimg.com/vi/Oj_SAYafhps/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "Oj_SAYafhps",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Tailor Swif"
+    }
+  ],
+  "name": "A$AP Rocky",
+  "slug": "a-ap-rocky-236e05f4"
+}

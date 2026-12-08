@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tauba Tauba",
+      "artwork": "https://i.ytimg.com/vi/ijUMi5GyhZg/hqdefault.jpg",
+      "duration_seconds": 301,
+      "id": "ijUMi5GyhZg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "HD Music Video | John Abraham, Vivek O, Lara D, Esha D | Sonu Nigam, Sunidhi | Kaal"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tauba Tauba",
+      "artwork": "https://i.ytimg.com/vi/bYy4vvQvsV4/hqdefault.jpg",
+      "duration_seconds": 308,
+      "id": "bYy4vvQvsV4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | John Abraham, Vivek O, Lara D, Esha D | Sonu Nigam, Sunidhi | Kaal"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tauba Tauba",
+      "artwork": "https://i.ytimg.com/vi/lnTPVmgdb2w/hqdefault.jpg",
+      "duration_seconds": 236,
+      "id": "lnTPVmgdb2w",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Song | Kailash Kher Superhit Song | Kailasa"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tauba Tauba",
+      "artwork": "https://i.ytimg.com/vi/W-_oE5L7ktE/hqdefault.jpg",
+      "duration_seconds": 197,
+      "id": "W-_oE5L7ktE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyric Video | Kailash Kher | Kailasa"
+    }
+  ],
+  "name": "Tauba Tauba",
+  "slug": "tauba-tauba-ca5ffc37"
+}

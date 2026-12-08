@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Motivate Music",
+      "artwork": "https://i.ytimg.com/vi/q8izrvYzKxI/hqdefault.jpg",
+      "duration_seconds": 155,
+      "id": "q8izrvYzKxI",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Kaka Ji (Official Music Video) Laddi Chhajla ft Jasmeen Akhtar | Gaiphy | Latest punjabi song 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Motivate Music",
+      "artwork": "https://i.ytimg.com/vi/1rwq13M0zEw/hqdefault.jpg",
+      "duration_seconds": 189,
+      "id": "1rwq13M0zEw",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "TAREEF (MUSIC VIDEO) Surjit Bhullar ft Sudesh Kumari | Latest punjabi songs 2026 | New punjabi songs"
+    }
+  ],
+  "name": "Motivate Music",
+  "slug": "motivate-music-9a118765"
+}

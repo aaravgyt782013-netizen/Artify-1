@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dil Ibaadat",
+      "artwork": "https://i.ytimg.com/vi/VA9EZmYDIOE/hqdefault.jpg",
+      "duration_seconds": 226,
+      "id": "VA9EZmYDIOE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Unplugged | Stavya Kaila | Cover Culture | Pritam | Tum Mile | Bollywood Cover Songs"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dil Ibaadat",
+      "artwork": "https://i.ytimg.com/vi/alhUEuzVlLc/hqdefault.jpg",
+      "duration_seconds": 329,
+      "id": "alhUEuzVlLc",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Tum Mile | Emraan Hashmi | Soha Ali Khan | Pritam | Nostalgic Hits"
+    }
+  ],
+  "name": "Dil Ibaadat",
+  "slug": "dil-ibaadat-a67f07b6"
+}

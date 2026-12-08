@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "OMAH LAY",
+      "artwork": "https://i.ytimg.com/vi/QkJH2lK7usw/hqdefault.jpg",
+      "duration_seconds": 193,
+      "id": "QkJH2lK7usw",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "I AM (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Omah Lay",
+      "artwork": "https://i.ytimg.com/vi/DqUd72pK15Y/hqdefault.jpg",
+      "duration_seconds": 176,
+      "id": "DqUd72pK15Y",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Godly [Official Music Video]"
+    }
+  ],
+  "name": "Omah Lay",
+  "slug": "omah-lay-3696e99c"
+}

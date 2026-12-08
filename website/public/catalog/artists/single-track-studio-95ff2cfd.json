@@ -1,0 +1,52 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Single Track Studio",
+      "artwork": "https://i.ytimg.com/vi/Niw3BcS_MP0/hqdefault.jpg",
+      "duration_seconds": 243,
+      "id": "Niw3BcS_MP0",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Sardarni (VIDEO) Gulab Sidhu | Khan Bhaini | Laddi Gill | New Punjabi Song"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Single Track Studio",
+      "artwork": "https://i.ytimg.com/vi/vvhOaDRoCig/hqdefault.jpg",
+      "duration_seconds": 223,
+      "id": "vvhOaDRoCig",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "New Punjabi Songs 2021 | Hadd Tod Da (Official Video) Hunar Sidhu | Ritu | Latest Punjabi Songs 2021"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Guzarishaan",
+      "artwork": "https://i.ytimg.com/vi/Xwf0utHzeK4/hqdefault.jpg",
+      "duration_seconds": 331,
+      "id": "Xwf0utHzeK4",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Joban Sandhu | SMI Records | Coin Digital | New Punjabi Song 2017"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Single Track Studio",
+      "artwork": "https://i.ytimg.com/vi/6zNH05KoeOg/hqdefault.jpg",
+      "duration_seconds": 201,
+      "id": "6zNH05KoeOg",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "New Punjabi Songs 2021| Lamborghini | Lyrical Video | Khan Bhaini | Shipra Goyal Ft. Raj Shoker 2020"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kaka New Song",
+      "artwork": "https://i.ytimg.com/vi/fH53um9coSk/hqdefault.jpg",
+      "duration_seconds": 162,
+      "id": "fH53um9coSk",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Keh Len De | Das Ki Karaan | New Punjabi Songs 2021 | Inder Chahal Himanshi"
+    }
+  ],
+  "name": "Single Track Studio",
+  "slug": "single-track-studio-95ff2cfd"
+}

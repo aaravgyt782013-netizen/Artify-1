@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Great Escape",
+      "artwork": "https://i.ytimg.com/vi/UJ0HjPK8VJo/hqdefault.jpg",
+      "duration_seconds": 182,
+      "id": "UJ0HjPK8VJo",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "DAY 3: Little Green Cars and The Strypes"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Great Escape",
+      "artwork": "https://i.ytimg.com/vi/xBO4Xjzdhzs/hqdefault.jpg",
+      "duration_seconds": 237,
+      "id": "xBO4Xjzdhzs",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Day 2: Nina Nesbitt, Iggy Azalea, Swim Deep and Kodaline"
+    }
+  ],
+  "name": "The Great Escape",
+  "slug": "the-great-escape-0aadd9d4"
+}

@@ -1,0 +1,16 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Journey",
+      "artwork": "https://i.ytimg.com/vi/3ByIYof4mqo/hqdefault.jpg",
+      "duration_seconds": 200,
+      "id": "3ByIYof4mqo",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Open Arms (Official Audio)"
+    }
+  ],
+  "name": "journey",
+  "slug": "journey-7da33f49"
+}

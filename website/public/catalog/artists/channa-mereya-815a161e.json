@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Channa Mereya",
+      "artwork": "https://i.ytimg.com/vi/M-5z0CVcjV4/hqdefault.jpg",
+      "duration_seconds": 314,
+      "id": "M-5z0CVcjV4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Slowed & Reverb | Arijit Singh | Pritam | Amitabh Bhattacharya | Ae Dil Hai Mushkil"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Channa Mereya",
+      "artwork": "https://i.ytimg.com/vi/qh4wEXST5SU/hqdefault.jpg",
+      "duration_seconds": 321,
+      "id": "qh4wEXST5SU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Slowed | ADHM | Ranbir | Anushka | Arijit Singh | Pritam | Mirshad Bin Moideen"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Channa Mereya",
+      "artwork": "https://i.ytimg.com/vi/W3iEnfqxZUg/hqdefault.jpg",
+      "duration_seconds": 223,
+      "id": "W3iEnfqxZUg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Remix | Sushant Khatri | Lyrical Hip Hop | The Dance Project"
+    }
+  ],
+  "name": "Channa Mereya",
+  "slug": "channa-mereya-815a161e"
+}

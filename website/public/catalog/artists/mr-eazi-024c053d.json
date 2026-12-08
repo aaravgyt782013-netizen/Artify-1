@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mr Eazi",
+      "artwork": "https://i.ytimg.com/vi/QTEC9jDcvUU/hqdefault.jpg",
+      "duration_seconds": 268,
+      "id": "QTEC9jDcvUU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Dear Mr Eazi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mr Eazi",
+      "artwork": "https://i.ytimg.com/vi/WLY6DolTfn8/hqdefault.jpg",
+      "duration_seconds": 100,
+      "id": "WLY6DolTfn8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 With"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mr Eazi",
+      "artwork": "https://i.ytimg.com/vi/1wz8TDGRYvk/hqdefault.jpg",
+      "duration_seconds": 139,
+      "id": "1wz8TDGRYvk",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo Meets: Mr Eazi"
+    }
+  ],
+  "name": "Mr Eazi",
+  "slug": "mr-eazi-024c053d"
+}

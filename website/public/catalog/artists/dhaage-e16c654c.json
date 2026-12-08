@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhaage",
+      "artwork": "https://i.ytimg.com/vi/FlA39ImL4mY/hqdefault.jpg",
+      "duration_seconds": 176,
+      "id": "FlA39ImL4mY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Vedaa | John Abraham | Sharvari | Tamannaah | Raghav & Arjun | Raghav Chaitanya"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhaage",
+      "artwork": "https://i.ytimg.com/vi/i43F9H2yxxA/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "i43F9H2yxxA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Ishqaa | Abhimanyu-Pragya | Geet Sagar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhaage",
+      "artwork": "https://i.ytimg.com/vi/wAy7WyENNDQ/hqdefault.jpg",
+      "duration_seconds": 888,
+      "id": "wAy7WyENNDQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Nikhil Chaudhary, Swati Negi |  Sadhu S.Tiwari | Rohit Sharma"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhaage",
+      "artwork": "https://i.ytimg.com/vi/SZmbr3Bcirc/hqdefault.jpg",
+      "duration_seconds": 219,
+      "id": "SZmbr3Bcirc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track | Ankurr Maan | Nikhil Chaudhary, Swati Negi | Dev N, Kanchhan S | Sadhu Tiwari"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhaage",
+      "artwork": "https://i.ytimg.com/vi/VcehtMBuVgI/hqdefault.jpg",
+      "duration_seconds": 134,
+      "id": "VcehtMBuVgI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Nikhil Chaudhary, Swati Neg, Vidushi Manaduli, Gulshan Tushir & Sohan"
+    }
+  ],
+  "name": "Dhaage",
+  "slug": "dhaage-e16c654c"
+}

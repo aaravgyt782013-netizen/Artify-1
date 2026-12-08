@@ -1,0 +1,61 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Halsey",
+      "artwork": "https://i.ytimg.com/vi/Z5-NDdyVBJw/hqdefault.jpg",
+      "duration_seconds": 258,
+      "id": "Z5-NDdyVBJw",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Gasoline"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Halsey",
+      "artwork": "https://i.ytimg.com/vi/xF5fPIK0S_I/hqdefault.jpg",
+      "duration_seconds": 265,
+      "id": "xF5fPIK0S_I",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Heaven Made Me Dangerous (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Halsey",
+      "artwork": "https://i.ytimg.com/vi/1DoL_1pdMg0/hqdefault.jpg",
+      "duration_seconds": 486,
+      "id": "1DoL_1pdMg0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Halsey on Losing Herself to Find Herself Again"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Halsey",
+      "artwork": "https://i.ytimg.com/vi/gOzHzwYMtK4/hqdefault.jpg",
+      "duration_seconds": 223,
+      "id": "gOzHzwYMtK4",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "ASK:REPLY"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Halsey",
+      "artwork": "https://i.ytimg.com/vi/Y3YEYNbzqaY/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "Y3YEYNbzqaY",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Lucky"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Halsey",
+      "artwork": "https://i.ytimg.com/vi/EJInswpIqwk/hqdefault.jpg",
+      "duration_seconds": 150,
+      "id": "EJInswpIqwk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Lie (Audio) ft. Quavo"
+    }
+  ],
+  "name": "Halsey",
+  "slug": "halsey-633c0cd8"
+}

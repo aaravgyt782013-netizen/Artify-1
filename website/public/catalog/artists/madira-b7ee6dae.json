@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Madira",
+      "artwork": "https://i.ytimg.com/vi/s-iDK6JDhUA/hqdefault.jpg",
+      "duration_seconds": 190,
+      "id": "s-iDK6JDhUA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Rahu Ketu | Pulkit Samrat, Varun Sharma, Shalini Pandey | Vikram M, Simar, Abhinav| Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Madira",
+      "artwork": "https://i.ytimg.com/vi/SGpSvqkpEDw/hqdefault.jpg",
+      "duration_seconds": 101,
+      "id": "SGpSvqkpEDw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Making | Rahu Ketu | Pulkit Samrat, Varun Sharma, Shalini Pandey | Vikram M, Simar, Abhinav"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Madira",
+      "artwork": "https://i.ytimg.com/vi/STz66l4bS34/hqdefault.jpg",
+      "duration_seconds": 184,
+      "id": "STz66l4bS34",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Rahu Ketu | Pulkit Samrat, Varun Sharma, Shalini Pandey| Vikram Montrose, Simar K,Abhinav S"
+    }
+  ],
+  "name": "Madira",
+  "slug": "madira-b7ee6dae"
+}

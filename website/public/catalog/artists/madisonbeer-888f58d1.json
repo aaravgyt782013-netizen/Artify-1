@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@MadisonBeer",
+      "artwork": "https://i.ytimg.com/vi/cdwdaJhTTtQ/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "cdwdaJhTTtQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "bad enough"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@MadisonBeer",
+      "artwork": "https://i.ytimg.com/vi/XeOmIOUen1w/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "XeOmIOUen1w",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "yes baby"
+    }
+  ],
+  "name": "@MadisonBeer",
+  "slug": "madisonbeer-888f58d1"
+}

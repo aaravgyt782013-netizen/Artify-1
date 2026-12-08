@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Camila Cabello",
+      "artwork": "https://i.ytimg.com/vi/JBdB-pahv9c/hqdefault.jpg",
+      "duration_seconds": 192,
+      "id": "JBdB-pahv9c",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Reactions to Camila Cabello's “My Oh My” ft. DaBaby | Watch This (Vevo)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Camila Cabello",
+      "artwork": "https://i.ytimg.com/vi/DBWRR1frJZ4/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "DBWRR1frJZ4",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "'C,XOXO' Album | Pop Video Weekly"
+    }
+  ],
+  "name": "Camila Cabello",
+  "slug": "camila-cabello-5148e9ca"
+}

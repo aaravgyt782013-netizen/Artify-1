@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Allen Stone",
+      "artwork": "https://i.ytimg.com/vi/SoO7VPaJ3Rg/hqdefault.jpg",
+      "duration_seconds": 296,
+      "id": "SoO7VPaJ3Rg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Freezer Burn (Small Clubs, Big Stories Presented by Chevy Small Cars)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Allen Stone",
+      "artwork": "https://i.ytimg.com/vi/rvSgoSgnBcU/hqdefault.jpg",
+      "duration_seconds": 235,
+      "id": "rvSgoSgnBcU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Wire (Small Clubs, Big Stories Presented by Chevy Small Cars)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Allen Stone",
+      "artwork": "https://i.ytimg.com/vi/GxSdwAtFMm0/hqdefault.jpg",
+      "duration_seconds": 221,
+      "id": "GxSdwAtFMm0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Where You're At (Small Clubs, Big Stories Presented by Chevy Small Cars)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Allen Stone",
+      "artwork": "https://i.ytimg.com/vi/2SstNpFYW0M/hqdefault.jpg",
+      "duration_seconds": 300,
+      "id": "2SstNpFYW0M",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Hotel Café (Small Clubs, Big Stories Presented by Chevy Small Cars)"
+    }
+  ],
+  "name": "Allen Stone",
+  "slug": "allen-stone-9b0ecb38"
+}

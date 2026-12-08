@@ -1,0 +1,43 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Melanie Martinez",
+      "artwork": "https://i.ytimg.com/vi/BJ1EZd7lShI/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "BJ1EZd7lShI",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "BATSHIT INTELLIGENCE (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Melanie Martinez",
+      "artwork": "https://i.ytimg.com/vi/gsY_17xisRs/hqdefault.jpg",
+      "duration_seconds": 257,
+      "id": "gsY_17xisRs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "THE VATICAN (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Melanie Martinez",
+      "artwork": "https://i.ytimg.com/vi/47isS1blUiA/hqdefault.jpg",
+      "duration_seconds": 188,
+      "id": "47isS1blUiA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "POSSESSION (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Melanie Martinez",
+      "artwork": "https://i.ytimg.com/vi/wkri1NUq9ro/hqdefault.jpg",
+      "duration_seconds": 333,
+      "id": "wkri1NUq9ro",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Mrs. Potato Head (Official Music Video)"
+    }
+  ],
+  "name": "melanie martinez",
+  "slug": "melanie-martinez-f110a324"
+}

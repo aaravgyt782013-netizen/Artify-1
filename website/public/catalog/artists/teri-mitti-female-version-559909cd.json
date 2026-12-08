@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Teri Mitti Female Version",
+      "artwork": "https://i.ytimg.com/vi/Y2BkGhOjcQ8/hqdefault.jpg",
+      "duration_seconds": 222,
+      "id": "Y2BkGhOjcQ8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Kesari | Arko feat. Parineeti Chopra | Akshay Kumar | Manoj M | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Teri Mitti Female Version",
+      "artwork": "https://i.ytimg.com/vi/G8rd8nVB4g0/hqdefault.jpg",
+      "duration_seconds": 229,
+      "id": "G8rd8nVB4g0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Audio | Kesari | Akshay Kumar & Parineeti Chopra | Arko | Manoj M"
+    }
+  ],
+  "name": "Teri Mitti Female Version",
+  "slug": "teri-mitti-female-version-559909cd"
+}

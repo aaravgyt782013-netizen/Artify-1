@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhakk Dhakk",
+      "artwork": "https://i.ytimg.com/vi/URcx1zfBVfg/hqdefault.jpg",
+      "duration_seconds": 266,
+      "id": "URcx1zfBVfg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Making | Anup Jalota X Shamir Tandon | Sandeep Nath | Ghazal | Zee Music Originals"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dhakk Dhakk",
+      "artwork": "https://i.ytimg.com/vi/R5pDQj0smcc/hqdefault.jpg",
+      "duration_seconds": 154,
+      "id": "R5pDQj0smcc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Making | Palak Muchhal X Shamir Tandon | Sandeep Nath | Ghazal | Zee Music Originals"
+    }
+  ],
+  "name": "Dhakk Dhakk",
+  "slug": "dhakk-dhakk-527a0b32"
+}

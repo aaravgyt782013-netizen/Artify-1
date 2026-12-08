@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Khwaab",
+      "artwork": "https://i.ytimg.com/vi/gUWDPU7wuGc/hqdefault.jpg",
+      "duration_seconds": 177,
+      "id": "gUWDPU7wuGc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Last Man In Tower | Manoj Bajpayee & Divya Dutta | Vijay Prakash, Govind, Shellee"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Khwaab",
+      "artwork": "https://i.ytimg.com/vi/mkHxr8gXn5I/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "mkHxr8gXn5I",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Last Man In Tower | Manoj Bajpayee | Divya Dutta | Vijay Prakash | Govind Vasantha |Shellee"
+    }
+  ],
+  "name": "Khwaab",
+  "slug": "khwaab-ac644c95"
+}

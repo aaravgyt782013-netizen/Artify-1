@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Last Man In Tower",
+      "artwork": "https://i.ytimg.com/vi/4ifhp1YfdaA/hqdefault.jpg",
+      "duration_seconds": 623,
+      "id": "4ifhp1YfdaA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Manoj Bajpayee | Divya Dutta | Govind Vasantha | Shellee"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "LAST MAN IN TOWER",
+      "artwork": "https://i.ytimg.com/vi/q_rQBuliB9E/hqdefault.jpg",
+      "duration_seconds": 133,
+      "id": "q_rQBuliB9E",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Manoj Bajpayee, Divya Dutta, Boman Irani | Ben Rekhi| 11 Sept"
+    }
+  ],
+  "name": "LAST MAN IN TOWER",
+  "slug": "last-man-in-tower-578e80ad"
+}

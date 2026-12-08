@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Auhaam",
+      "artwork": "https://i.ytimg.com/vi/p6ymzD6weVU/hqdefault.jpg",
+      "duration_seconds": 665,
+      "id": "p6ymzD6weVU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Hriday Singh, Varun Suri & Divya Malik"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Auhaam",
+      "artwork": "https://i.ytimg.com/vi/x3lAk6fDA8E/hqdefault.jpg",
+      "duration_seconds": 259,
+      "id": "x3lAk6fDA8E",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Song | Hriday Singh, Varun Suri & Divya Malik | Vijay Verma"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Auhaam",
+      "artwork": "https://i.ytimg.com/vi/SSGHcvytssU/hqdefault.jpg",
+      "duration_seconds": 156,
+      "id": "SSGHcvytssU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Hriday Singh, Divya Malik & Varun Suri | 26th May 2023"
+    }
+  ],
+  "name": "Auhaam",
+  "slug": "auhaam-9152862a"
+}

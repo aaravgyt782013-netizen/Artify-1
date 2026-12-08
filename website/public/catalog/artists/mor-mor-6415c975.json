@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mor Mor",
+      "artwork": "https://i.ytimg.com/vi/Yrc5GrL4dCk/hqdefault.jpg",
+      "duration_seconds": 138,
+      "id": "Yrc5GrL4dCk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Goodluck Jerry | Janhvi K, Deepak D| Parag C,Raj S, Deedar K,Gurlej A,Vivek H"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mor Mor",
+      "artwork": "https://i.ytimg.com/vi/2NbySQq8JbA/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "2NbySQq8JbA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Goodluck Jerry | Janhvi Kapoor, Deepak D | Parag C, Raj S, Deedar K, Gurlej A, Vivek H"
+    }
+  ],
+  "name": "Mor Mor",
+  "slug": "mor-mor-6415c975"
+}

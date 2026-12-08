@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Foo Fighters",
+      "artwork": "https://i.ytimg.com/vi/kTijcjt57Ao/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "kTijcjt57Ao",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Unconditional ((Live) | Vevo Extended Play)"
+    }
+  ],
+  "name": "Foo Fighters",
+  "slug": "foo-fighters-a4d2cd46"
+}

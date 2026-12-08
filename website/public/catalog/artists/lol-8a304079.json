@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "LOL",
+      "artwork": "https://i.ytimg.com/vi/MhX-IP7V99Y/hqdefault.jpg",
+      "duration_seconds": 110,
+      "id": "MhX-IP7V99Y",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Winner Announcement (The Year In Vevo)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "LOL",
+      "artwork": "https://i.ytimg.com/vi/zHu4bV_qfGQ/hqdefault.jpg",
+      "duration_seconds": 129,
+      "id": "zHu4bV_qfGQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Behind the scenes | Ginny Weds Sunny | Yami & Vikrant | Payal Dev"
+    }
+  ],
+  "name": "LOL",
+  "slug": "lol-8a304079"
+}

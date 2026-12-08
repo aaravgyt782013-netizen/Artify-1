@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bas Tera Pyaar Hai",
+      "artwork": "https://i.ytimg.com/vi/ulGaesmu4cs/hqdefault.jpg",
+      "duration_seconds": 220,
+      "id": "ulGaesmu4cs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Deva | Shahid Kapoor & Pooja Hegde | Vishal Mishra | Raj Shekhar | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bas Tera Pyaar Hai",
+      "artwork": "https://i.ytimg.com/vi/7emhPYV5KA8/hqdefault.jpg",
+      "duration_seconds": 208,
+      "id": "7emhPYV5KA8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Palak Muchhal | Deva | Shahid Kapoor & Pooja Hegde | Vishal Mishra | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bas Tera Pyaar Hai",
+      "artwork": "https://i.ytimg.com/vi/yVrgB5AxIew/hqdefault.jpg",
+      "duration_seconds": 169,
+      "id": "yVrgB5AxIew",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Remix by DJ Notorious | Deva | Shahid Kapoor & Pooja Hegde | Vishal Mishra"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bas Tera Pyaar Hai",
+      "artwork": "https://i.ytimg.com/vi/lqpjk13p77M/hqdefault.jpg",
+      "duration_seconds": 120,
+      "id": "lqpjk13p77M",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Deva | Shahid Kapoor & Pooja Hegde | Vishal Mishra | Raj Shekhar"
+    }
+  ],
+  "name": "Bas Tera Pyaar Hai",
+  "slug": "bas-tera-pyaar-hai-b40635c4"
+}

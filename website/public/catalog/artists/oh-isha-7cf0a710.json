@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Oh Isha",
+      "artwork": "https://i.ytimg.com/vi/VW1B-kUARBY/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "VW1B-kUARBY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Major | Adivi Sesh, Saiee Manjrekar| Armaan Malik, Chinmayi Sripada| Sricharan P"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Oh Isha",
+      "artwork": "https://i.ytimg.com/vi/3_EPp8QNO_Y/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "3_EPp8QNO_Y",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Audio | Major | Adivi Sesh & Saiee Manjrekar | Armaan Malik, Chinmayi S | Sricharan P"
+    }
+  ],
+  "name": "Oh Isha",
+  "slug": "oh-isha-7cf0a710"
+}

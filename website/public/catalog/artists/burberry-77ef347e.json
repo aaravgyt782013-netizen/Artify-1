@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Burberry",
+      "artwork": "https://i.ytimg.com/vi/HQ5Gc-CX4lQ/hqdefault.jpg",
+      "duration_seconds": 195,
+      "id": "HQ5Gc-CX4lQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Full Video Song | S Sukhi | Prince Saggu"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Burberry",
+      "artwork": "https://i.ytimg.com/vi/657LNsF8KEY/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "657LNsF8KEY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Full Video Song | S Sukhi | Prince Saggu"
+    }
+  ],
+  "name": "Burberry",
+  "slug": "burberry-77ef347e"
+}

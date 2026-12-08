@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tory Lanez",
+      "artwork": "https://i.ytimg.com/vi/7As1fAKMAas/hqdefault.jpg",
+      "duration_seconds": 142,
+      "id": "7As1fAKMAas",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "A.K.A. Tory Lanez"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tory Lanez",
+      "artwork": "https://i.ytimg.com/vi/sDI9XOHKTRg/hqdefault.jpg",
+      "duration_seconds": 68,
+      "id": "sDI9XOHKTRg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 With"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tory Lanez",
+      "artwork": "https://i.ytimg.com/vi/DW55cp5y6kI/hqdefault.jpg",
+      "duration_seconds": 243,
+      "id": "DW55cp5y6kI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Screening Room: Breaking Down \"LUV\" ft. Drewski"
+    }
+  ],
+  "name": "Tory Lanez",
+  "slug": "tory-lanez-57736f6c"
+}

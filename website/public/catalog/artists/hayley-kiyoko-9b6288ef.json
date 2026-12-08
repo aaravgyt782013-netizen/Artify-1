@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hayley Kiyoko",
+      "artwork": "https://i.ytimg.com/vi/_PLDrwo3pZ8/hqdefault.jpg",
+      "duration_seconds": 284,
+      "id": "_PLDrwo3pZ8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The World According to Hayley Kiyoko"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hayley Kiyoko",
+      "artwork": "https://i.ytimg.com/vi/RKWOG-5uTzk/hqdefault.jpg",
+      "duration_seconds": 278,
+      "id": "RKWOG-5uTzk",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Dear Hayley Kiyoko"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hayley Kiyoko",
+      "artwork": "https://i.ytimg.com/vi/-lC_KvCDKcM/hqdefault.jpg",
+      "duration_seconds": 273,
+      "id": "-lC_KvCDKcM",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"Feelings\" Footnotes"
+    }
+  ],
+  "name": "Hayley Kiyoko",
+  "slug": "hayley-kiyoko-9b6288ef"
+}

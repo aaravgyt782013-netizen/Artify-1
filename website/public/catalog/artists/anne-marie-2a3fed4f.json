@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Anne-Marie",
+      "artwork": "https://i.ytimg.com/vi/UX_jzHZLON4/hqdefault.jpg",
+      "duration_seconds": 253,
+      "id": "UX_jzHZLON4",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Machine (Live) | Vevo UK LIFT"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Anne-Marie",
+      "artwork": "https://i.ytimg.com/vi/pZuvdZgooqA/hqdefault.jpg",
+      "duration_seconds": 193,
+      "id": "pZuvdZgooqA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "2002 (Live) | Vevo UK LIFT"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Anne-Marie",
+      "artwork": "https://i.ytimg.com/vi/dZFkAyv_iYI/hqdefault.jpg",
+      "duration_seconds": 394,
+      "id": "dZFkAyv_iYI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Becoming Anne-Marie (Vevo UK LIFT)"
+    }
+  ],
+  "name": "Anne-Marie",
+  "slug": "anne-marie-2a3fed4f"
+}

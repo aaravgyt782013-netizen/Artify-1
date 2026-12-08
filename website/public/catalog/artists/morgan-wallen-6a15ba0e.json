@@ -1,0 +1,79 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Morgan Wallen",
+      "artwork": "https://i.ytimg.com/vi/iPuWv6QjMbg/hqdefault.jpg",
+      "duration_seconds": 68,
+      "id": "iPuWv6QjMbg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with Morgan Wallen"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Morgan Wallen",
+      "artwork": "https://i.ytimg.com/vi/hwUixddbmrQ/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "hwUixddbmrQ",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "I Got Better (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Morgan Wallen",
+      "artwork": "https://i.ytimg.com/vi/6q5F7UUiXK0/hqdefault.jpg",
+      "duration_seconds": 215,
+      "id": "6q5F7UUiXK0",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Been By Now (Lyric Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Morgan Wallen",
+      "artwork": "https://i.ytimg.com/vi/KEnFCa-5p9E/hqdefault.jpg",
+      "duration_seconds": 506,
+      "id": "KEnFCa-5p9E",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Cover Me Up (Short Film)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Morgan Wallen",
+      "artwork": "https://i.ytimg.com/vi/X4r_eTtS4Lo/hqdefault.jpg",
+      "duration_seconds": 215,
+      "id": "X4r_eTtS4Lo",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Thought You Should Know (Lyric Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Morgan Wallen",
+      "artwork": "https://i.ytimg.com/vi/8fq9uibhVMc/hqdefault.jpg",
+      "duration_seconds": 236,
+      "id": "8fq9uibhVMc",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Dark Til Daylight (Lyric Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Morgan Wallen",
+      "artwork": "https://i.ytimg.com/vi/D__POWBeOgU/hqdefault.jpg",
+      "duration_seconds": 293,
+      "id": "D__POWBeOgU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Cover Me Up (Lyric Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Morgan Wallen",
+      "artwork": "https://i.ytimg.com/vi/vTvofDIh8Hs/hqdefault.jpg",
+      "duration_seconds": 179,
+      "id": "vTvofDIh8Hs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Kiss Her In Front Of You (Audio)"
+    }
+  ],
+  "name": "Morgan Wallen",
+  "slug": "morgan-wallen-6a15ba0e"
+}

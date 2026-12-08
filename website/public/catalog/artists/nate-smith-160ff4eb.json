@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nate Smith",
+      "artwork": "https://i.ytimg.com/vi/o3w5WHTqlNM/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "o3w5WHTqlNM",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Wish I Never Felt (Live Performance) | Vevo"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Nate Smith",
+      "artwork": "https://i.ytimg.com/vi/zU_wZ2JIidk/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "zU_wZ2JIidk",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Bulletproof (Live Performance)"
+    }
+  ],
+  "name": "Nate Smith",
+  "slug": "nate-smith-160ff4eb"
+}

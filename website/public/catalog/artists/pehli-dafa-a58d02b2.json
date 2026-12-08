@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pehli Dafa",
+      "artwork": "https://i.ytimg.com/vi/qbX1lYxKC-8/hqdefault.jpg",
+      "duration_seconds": 184,
+      "id": "qbX1lYxKC-8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Regho B & Lisaa Pandya | Pankaj Dixit"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pehli Dafa",
+      "artwork": "https://i.ytimg.com/vi/LFxLVb3cb5Q/hqdefault.jpg",
+      "duration_seconds": 227,
+      "id": "LFxLVb3cb5Q",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Ground Zero | Emraan Hashmi & Sai Tamhankar | Vishal Mishra"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pehli Dafa",
+      "artwork": "https://i.ytimg.com/vi/Nbx_7Hjc104/hqdefault.jpg",
+      "duration_seconds": 249,
+      "id": "Nbx_7Hjc104",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Raj Shreya Singh & Mohit Nain | Mihir Sharma | Aditya Angiras"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pehli Dafa",
+      "artwork": "https://i.ytimg.com/vi/KoAVjHB9xPc/hqdefault.jpg",
+      "duration_seconds": 247,
+      "id": "KoAVjHB9xPc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video l Pratik Chavhan & Pragati Swain"
+    }
+  ],
+  "name": "Pehli Dafa",
+  "slug": "pehli-dafa-a58d02b2"
+}

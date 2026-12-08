@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Singing Ladies",
+      "artwork": "https://i.ytimg.com/vi/6SQdEGdigvo/hqdefault.jpg",
+      "duration_seconds": 420,
+      "id": "6SQdEGdigvo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "New Music Video Releases -  Nov 30, 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Singing Ladies",
+      "artwork": "https://i.ytimg.com/vi/BbLYHeJn9i8/hqdefault.jpg",
+      "duration_seconds": 388,
+      "id": "BbLYHeJn9i8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "New Music Video Releases -  Dec 7, 2026"
+    }
+  ],
+  "name": "Singing Ladies",
+  "slug": "singing-ladies-0f1d7085"
+}

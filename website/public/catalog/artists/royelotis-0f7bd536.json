@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@royelotis",
+      "artwork": "https://i.ytimg.com/vi/kWvh-sIqvqI/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "kWvh-sIqvqI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "say something | Live From Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@royelotis",
+      "artwork": "https://i.ytimg.com/vi/CAS7RN5Pi7Q/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "CAS7RN5Pi7Q",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "i hate this tune | Live From Vevo Studios"
+    }
+  ],
+  "name": "@royelotis",
+  "slug": "royelotis-0f7bd536"
+}

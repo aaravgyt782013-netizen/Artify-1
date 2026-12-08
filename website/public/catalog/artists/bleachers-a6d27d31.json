@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bleachers",
+      "artwork": "https://i.ytimg.com/vi/LgToMYxkFiw/hqdefault.jpg",
+      "duration_seconds": 249,
+      "id": "LgToMYxkFiw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The World According To Jack Antonoff"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bleachers",
+      "artwork": "https://i.ytimg.com/vi/IXSqrHtsSlg/hqdefault.jpg",
+      "duration_seconds": 166,
+      "id": "IXSqrHtsSlg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo News Interview"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bleachers",
+      "artwork": "https://i.ytimg.com/vi/BzyyMH8z7KI/hqdefault.jpg",
+      "duration_seconds": 161,
+      "id": "BzyyMH8z7KI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo All Access: Bleachers"
+    }
+  ],
+  "name": "Bleachers",
+  "slug": "bleachers-a6d27d31"
+}

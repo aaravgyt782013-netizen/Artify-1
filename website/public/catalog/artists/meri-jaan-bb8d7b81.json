@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Meri Jaan",
+      "artwork": "https://i.ytimg.com/vi/Otbzzy5I-rA/hqdefault.jpg",
+      "duration_seconds": 183,
+      "id": "Otbzzy5I-rA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Sky Verma, Akhil Poison | Tejjinder, Freshlee"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Meri Jaan",
+      "artwork": "https://i.ytimg.com/vi/oYAmcssK1Ng/hqdefault.jpg",
+      "duration_seconds": 179,
+      "id": "oYAmcssK1Ng",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Manoj Thapak, Vishal Dhaneliya, Abhishek C, Amit G, Sakshi J"
+    }
+  ],
+  "name": "Meri Jaan",
+  "slug": "meri-jaan-bb8d7b81"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lenny Kravitz",
+      "artwork": "https://i.ytimg.com/vi/F3pyzzS1o0g/hqdefault.jpg",
+      "duration_seconds": 142,
+      "id": "F3pyzzS1o0g",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Lenny Kravitz Talks ‘Raise Vibration,’ And Why Love Still Rules"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lenny Kravitz",
+      "artwork": "https://i.ytimg.com/vi/vAri1to8qEc/hqdefault.jpg",
+      "duration_seconds": 144,
+      "id": "vAri1to8qEc",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo News Interview"
+    }
+  ],
+  "name": "Lenny Kravitz",
+  "slug": "lenny-kravitz-9e56aa94"
+}

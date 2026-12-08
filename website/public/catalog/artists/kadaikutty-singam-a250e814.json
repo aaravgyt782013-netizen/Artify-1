@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kadaikutty Singam",
+      "artwork": "https://i.ytimg.com/vi/gaglZCWkA7U/hqdefault.jpg",
+      "duration_seconds": 99,
+      "id": "gaglZCWkA7U",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Sithiramaasam Veyyila Video | Tamil Video | Karthi, Sayyeshaa | D. Imman"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kadaikutty Singam",
+      "artwork": "https://i.ytimg.com/vi/rcRXWZFH2u0/hqdefault.jpg",
+      "duration_seconds": 265,
+      "id": "rcRXWZFH2u0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Thandora Kannaala Lyric | Karthi, Sayyeshaa | D. Imman"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kadaikutty Singam",
+      "artwork": "https://i.ytimg.com/vi/sfveRHipkZY/hqdefault.jpg",
+      "duration_seconds": 259,
+      "id": "sfveRHipkZY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Vaa Jikki Lyric | Karthi, Sayyeshaa | D. Imman"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kadaikutty Singam",
+      "artwork": "https://i.ytimg.com/vi/EZVnGKwwMe4/hqdefault.jpg",
+      "duration_seconds": 242,
+      "id": "EZVnGKwwMe4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Sengathire Lyric | Karthi, Sayyeshaa | D. Imman"
+    }
+  ],
+  "name": "Kadaikutty Singam",
+  "slug": "kadaikutty-singam-a250e814"
+}

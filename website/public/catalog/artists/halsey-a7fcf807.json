@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@halsey",
+      "artwork": "https://i.ytimg.com/vi/tEwh5601ud4/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "tEwh5601ud4",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "safeword"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@halsey",
+      "artwork": "https://i.ytimg.com/vi/825ckpgbIyA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "825ckpgbIyA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Lonely is the Muse | Vevo Official Live Performance"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@halsey",
+      "artwork": "https://i.ytimg.com/vi/Uq18XKLlFiE/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "Uq18XKLlFiE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Ego | Vevo Official Live Performance"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@halsey",
+      "artwork": "https://i.ytimg.com/vi/-1gyEArWauo/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "-1gyEArWauo",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Hometown | Vevo Official Live Performance"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@halsey",
+      "artwork": "https://i.ytimg.com/vi/-KJXh_CTjEA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "-KJXh_CTjEA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Panic Attack | Vevo Official Live Performance"
+    }
+  ],
+  "name": "@halsey",
+  "slug": "halsey-a7fcf807"
+}

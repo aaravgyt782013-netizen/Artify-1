@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mandali",
+      "artwork": "https://i.ytimg.com/vi/0frPkI4Ljgo/hqdefault.jpg",
+      "duration_seconds": 881,
+      "id": "0frPkI4Ljgo",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Abhishek Duhan, Aanchal Munjal, Rajniesh Duggal | Rahul Mishra"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mandali",
+      "artwork": "https://i.ytimg.com/vi/DlLCRmeedAg/hqdefault.jpg",
+      "duration_seconds": 152,
+      "id": "DlLCRmeedAg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Abhishek Duhan | Aanchal Munjal | Rajniesh Duggall | In Theaters Oct 27"
+    }
+  ],
+  "name": "Mandali",
+  "slug": "mandali-5941afd0"
+}

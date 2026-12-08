@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Oliver Tree",
+      "artwork": "https://i.ytimg.com/vi/x-qvuB2clYw/hqdefault.jpg",
+      "duration_seconds": 146,
+      "id": "x-qvuB2clYw",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Hurt [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Oliver Tree",
+      "artwork": "https://i.ytimg.com/vi/3wLLgJ_a7Rs/hqdefault.jpg",
+      "duration_seconds": 164,
+      "id": "3wLLgJ_a7Rs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Alien Boy [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Oliver Tree",
+      "artwork": "https://i.ytimg.com/vi/FxG-7AsbjeI/hqdefault.jpg",
+      "duration_seconds": 189,
+      "id": "FxG-7AsbjeI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Let Me Down [Official Music Video]"
+    }
+  ],
+  "name": "Oliver Tree",
+  "slug": "oliver-tree-f25d5338"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Stromae",
+      "artwork": "https://i.ytimg.com/vi/bYglJx3Qv0g/hqdefault.jpg",
+      "duration_seconds": 146,
+      "id": "bYglJx3Qv0g",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "A.K.A. Stromae"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Stromae",
+      "artwork": "https://i.ytimg.com/vi/JaU98lHIBz8/hqdefault.jpg",
+      "duration_seconds": 148,
+      "id": "JaU98lHIBz8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "ASK:REPLY"
+    }
+  ],
+  "name": "Stromae",
+  "slug": "stromae-d1861c0d"
+}

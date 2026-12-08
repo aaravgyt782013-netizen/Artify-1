@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@jade_official",
+      "artwork": "https://i.ytimg.com/vi/NshzEuCqIjE/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "NshzEuCqIjE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Plastic Box"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@jade_official",
+      "artwork": "https://i.ytimg.com/vi/RkT8qAXj8Ps/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "RkT8qAXj8Ps",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Making of 'Fantasy' | Vevo Footnotes"
+    }
+  ],
+  "name": "@jade_official",
+  "slug": "jade-official-051f2456"
+}

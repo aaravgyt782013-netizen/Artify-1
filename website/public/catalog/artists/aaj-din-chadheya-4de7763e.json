@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aaj Din Chadheya",
+      "artwork": "https://i.ytimg.com/vi/8MeAoCo4iTo/hqdefault.jpg",
+      "duration_seconds": 261,
+      "id": "8MeAoCo4iTo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Unplugged | Lyrical Video | Saif Ali Khan, Giselli | Pritam | Harshdeep Kaur"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aaj Din Chadheya",
+      "artwork": "https://i.ytimg.com/vi/lhx8YSbrI6A/hqdefault.jpg",
+      "duration_seconds": 143,
+      "id": "lhx8YSbrI6A",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Saif Ali Khan, Giselli | Love Aaj Kal | Rahat Fateh Ali Khan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aaj Din Chadheya",
+      "artwork": "https://i.ytimg.com/vi/IImcBEHuDRI/hqdefault.jpg",
+      "duration_seconds": 314,
+      "id": "IImcBEHuDRI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Saif Ali Khan, Deepika P | Love Aaj Kal | Rahat Fateh Ali Khan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aaj Din Chadheya",
+      "artwork": "https://i.ytimg.com/vi/YSWMbwQuWAY/hqdefault.jpg",
+      "duration_seconds": 311,
+      "id": "YSWMbwQuWAY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Love Aaj Kal | Saif Ali Khan, Giselli M | Rahat Fateh Ali Khan"
+    }
+  ],
+  "name": "Aaj Din Chadheya",
+  "slug": "aaj-din-chadheya-4de7763e"
+}

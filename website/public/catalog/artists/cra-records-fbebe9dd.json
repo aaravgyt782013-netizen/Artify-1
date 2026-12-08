@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "CRA Records",
+      "artwork": "https://i.ytimg.com/vi/Ww8TmTNXMeA/hqdefault.jpg",
+      "duration_seconds": 172,
+      "id": "Ww8TmTNXMeA",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "MASOOM SHARMA : JODI NO.1(DJ Upar Chad ke ne) phullan ali gaadi | New Haryanvi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "CRA Records",
+      "artwork": "https://i.ytimg.com/vi/Z1cHKm-Bww4/hqdefault.jpg",
+      "duration_seconds": 211,
+      "id": "Z1cHKm-Bww4",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "KAHA SE (Official Video) Bintu Pabra | Pranjal Dahiya | Shiva Choudhary | New Haryanvi Song 2026"
+    }
+  ],
+  "name": "CRA Records",
+  "slug": "cra-records-fbebe9dd"
+}

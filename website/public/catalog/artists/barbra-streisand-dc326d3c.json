@@ -1,0 +1,16 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Barbra Streisand",
+      "artwork": "https://i.ytimg.com/vi/ifWOSnoCS0M/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "ifWOSnoCS0M",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "The Way We Were (Official Audio)"
+    }
+  ],
+  "name": "Barbra Streisand",
+  "slug": "barbra-streisand-dc326d3c"
+}

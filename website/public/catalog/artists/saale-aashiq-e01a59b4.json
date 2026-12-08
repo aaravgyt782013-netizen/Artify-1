@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Saale Aashiq",
+      "artwork": "https://i.ytimg.com/vi/u9hrBCGjLmU/hqdefault.jpg",
+      "duration_seconds": 1280,
+      "id": "u9hrBCGjLmU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Siddharth-Garima | Tahir R Bhasin, Mithila Palkar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Saale Aashiq",
+      "artwork": "https://i.ytimg.com/vi/YXr3Mev5jBk/hqdefault.jpg",
+      "duration_seconds": 167,
+      "id": "YXr3Mev5jBk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track | Siddharth-Garima | Samira K, I P Singh | Tahir R Bhasin, Mithila Palkar"
+    }
+  ],
+  "name": "Saale Aashiq",
+  "slug": "saale-aashiq-e01a59b4"
+}

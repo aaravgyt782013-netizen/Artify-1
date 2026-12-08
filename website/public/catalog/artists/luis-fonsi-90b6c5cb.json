@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Luis Fonsi",
+      "artwork": "https://i.ytimg.com/vi/CxDcGYv-3PU/hqdefault.jpg",
+      "duration_seconds": 124,
+      "id": "CxDcGYv-3PU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "\"Échame La Culpa\" Footnotes"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Luis Fonsi",
+      "artwork": "https://i.ytimg.com/vi/WcC8D9YEOhw/hqdefault.jpg",
+      "duration_seconds": 76,
+      "id": "WcC8D9YEOhw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 With"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Luis Fonsi",
+      "artwork": "https://i.ytimg.com/vi/VJVJKwVmXok/hqdefault.jpg",
+      "duration_seconds": 258,
+      "id": "VJVJKwVmXok",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Luis Fonsi Explains The Slow Success Of \"Despacito\""
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Luis Fonsi",
+      "artwork": "https://i.ytimg.com/vi/eEon_yp8Ces/hqdefault.jpg",
+      "duration_seconds": 259,
+      "id": "eEon_yp8Ces",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "ASK:REPLY"
+    }
+  ],
+  "name": "Luis Fonsi",
+  "slug": "luis-fonsi-90b6c5cb"
+}

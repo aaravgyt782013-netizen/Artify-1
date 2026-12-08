@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "G Khan Music",
+      "artwork": "https://i.ytimg.com/vi/MYjNaNDQiSw/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "MYjNaNDQiSw",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Major Fire ( Official Video ) G Khan | Fateh Shergill | New Punjabi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "G Khan Music",
+      "artwork": "https://i.ytimg.com/vi/_k_45B6Aw50/hqdefault.jpg",
+      "duration_seconds": 293,
+      "id": "_k_45B6Aw50",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Bannra ( Official Visual ) G Khan | Jasmeen Akhtar | Aaftab | Appu Beats | New Punjabi Songs 2026"
+    }
+  ],
+  "name": "G Khan Music",
+  "slug": "g-khan-music-12f0fa03"
+}

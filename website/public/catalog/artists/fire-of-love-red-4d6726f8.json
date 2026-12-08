@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Fire Of Love Red",
+      "artwork": "https://i.ytimg.com/vi/TaMhTsKCpzk/hqdefault.jpg",
+      "duration_seconds": 853,
+      "id": "TaMhTsKCpzk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Krushna Abhishek, Payal Ghosh & Kanchan Bhor"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Fire Of Love Red",
+      "artwork": "https://i.ytimg.com/vi/eU4OgnZaRu8/hqdefault.jpg",
+      "duration_seconds": 98,
+      "id": "eU4OgnZaRu8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Krushna Abhishek, Payal Ghosh & Kamlesh Sawant"
+    }
+  ],
+  "name": "Fire Of Love Red",
+  "slug": "fire-of-love-red-4d6726f8"
+}

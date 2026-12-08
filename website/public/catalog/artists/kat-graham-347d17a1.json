@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kat Graham",
+      "artwork": "https://i.ytimg.com/vi/radCMFKuftk/hqdefault.jpg",
+      "duration_seconds": 67,
+      "id": "radCMFKuftk",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kat Graham",
+      "artwork": "https://i.ytimg.com/vi/XPQjxfEM78w/hqdefault.jpg",
+      "duration_seconds": 221,
+      "id": "XPQjxfEM78w",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "ASK:REPLY"
+    }
+  ],
+  "name": "Kat Graham",
+  "slug": "kat-graham-347d17a1"
+}

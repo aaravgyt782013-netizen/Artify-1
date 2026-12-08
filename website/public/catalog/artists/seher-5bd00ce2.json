@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Seher",
+      "artwork": "https://i.ytimg.com/vi/EhezR8AMSBE/hqdefault.jpg",
+      "duration_seconds": 314,
+      "id": "EhezR8AMSBE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | OM | Aditya Roy Kapur & Sanjana Sanghi | Arijit Singh | Arko , AM Turaz"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Seher",
+      "artwork": "https://i.ytimg.com/vi/qh7lxQPYb2o/hqdefault.jpg",
+      "duration_seconds": 178,
+      "id": "qh7lxQPYb2o",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "OM | Aditya Roy Kapur & Sanjana Sanghi | Arijit Singh | Arko , AM Turaz"
+    }
+  ],
+  "name": "Seher",
+  "slug": "seher-5bd00ce2"
+}

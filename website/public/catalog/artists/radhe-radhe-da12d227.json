@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Radhe Radhe",
+      "artwork": "https://i.ytimg.com/vi/zr_fPC03ZgQ/hqdefault.jpg",
+      "duration_seconds": 195,
+      "id": "zr_fPC03ZgQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "8K Video | Dream Girl | Ayushmann Khurrana, Nushrratt Bharuccha| Meet Bros, Amit Gupta"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Radhe Radhe",
+      "artwork": "https://i.ytimg.com/vi/Z142pxnb1y8/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "Z142pxnb1y8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Audio | Dream Girl | Ayushmann Khurrana, Nushrat Bharucha | Meet Bros| Amit Gupta"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Radhe Radhe",
+      "artwork": "https://i.ytimg.com/vi/nlFN83uDM9E/hqdefault.jpg",
+      "duration_seconds": 164,
+      "id": "nlFN83uDM9E",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Kathal | Sanya Malhotra, Rajpal Yadav, Vijay Raaz | Rituraj M, Ram Sampath, Ashok M"
+    }
+  ],
+  "name": "Radhe Radhe",
+  "slug": "radhe-radhe-da12d227"
+}

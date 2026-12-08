@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Golibaaz",
+      "artwork": "https://i.ytimg.com/vi/6wWuYJKctDU/hqdefault.jpg",
+      "duration_seconds": 243,
+      "id": "6wWuYJKctDU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Music Video @burrah | Burrah, Jizzy, Chaarbis, Showkidd | Hit Punjabi Song"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Golibaaz",
+      "artwork": "https://i.ytimg.com/vi/2zhVRrq5ZG0/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "2zhVRrq5ZG0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Music Video | @burrah #golibaaz  #Burrah #trendingshorts #shortsvideo"
+    }
+  ],
+  "name": "Golibaaz",
+  "slug": "golibaaz-eb40461c"
+}

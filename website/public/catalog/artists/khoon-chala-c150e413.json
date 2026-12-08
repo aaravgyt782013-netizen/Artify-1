@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Khoon Chala",
+      "artwork": "https://i.ytimg.com/vi/ypabUcZ5lgo/hqdefault.jpg",
+      "duration_seconds": 190,
+      "id": "ypabUcZ5lgo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | A.R. Rahman | Mohit Chauhan | Prasoon Joshi | Rang De Basanti"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Khoon Chala",
+      "artwork": "https://i.ytimg.com/vi/OAV1-Rbs-Gs/hqdefault.jpg",
+      "duration_seconds": 291,
+      "id": "OAV1-Rbs-Gs",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official 4K Video|Rang De Basanti |A.R. Rahman |Aamir Khan | Siddharth | Mohit Chauhan"
+    }
+  ],
+  "name": "Khoon Chala",
+  "slug": "khoon-chala-c150e413"
+}

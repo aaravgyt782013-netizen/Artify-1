@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "JAAT",
+      "artwork": "https://i.ytimg.com/vi/9a3Iv0nlJPs/hqdefault.jpg",
+      "duration_seconds": 618,
+      "id": "9a3Iv0nlJPs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Video Jukebox | Sunny Deol | Urvashi Rautela | Vineet Kumar Singh | Thaman S"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "JAAT",
+      "artwork": "https://i.ytimg.com/vi/22FzKuv9gl4/hqdefault.jpg",
+      "duration_seconds": 102,
+      "id": "22FzKuv9gl4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Dialogue Promo | Sunny Deol | TV Par Pehli Baar | 15th Aug, Fri, 12:30 PM | Zee Cinema"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "JAAT",
+      "artwork": "https://i.ytimg.com/vi/pc1J2MXLKdc/hqdefault.jpg",
+      "duration_seconds": 724,
+      "id": "pc1J2MXLKdc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Sunny Deol | Randeep Hooda I Viineet Kumar | Thaman S"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "JAAT",
+      "artwork": "https://i.ytimg.com/vi/GUYg6TmOZmU/hqdefault.jpg",
+      "duration_seconds": 210,
+      "id": "GUYg6TmOZmU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Theme Song | Sunny Deol | Thaman S | Amrit Maan | Gopichandh Malineni"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "JAAT",
+      "artwork": "https://i.ytimg.com/vi/rAXxdaU-xeo/hqdefault.jpg",
+      "duration_seconds": 173,
+      "id": "rAXxdaU-xeo",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Sunny Deol, Randeep Hooda, Viineet Kumar Siingh | Gopichand M | Thaman S"
+    }
+  ],
+  "name": "JAAT",
+  "slug": "jaat-9e9a07fb"
+}

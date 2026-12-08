@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "JNU: Jahangir National University",
+      "artwork": "https://i.ytimg.com/vi/snXhLxbw9Rc/hqdefault.jpg",
+      "duration_seconds": 1396,
+      "id": "snXhLxbw9Rc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Urvashi Rautela, Siddharth B, Ravi Kishan, Rashami"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "JNU: Jahangir National University",
+      "artwork": "https://i.ytimg.com/vi/OVQRon2MJJU/hqdefault.jpg",
+      "duration_seconds": 156,
+      "id": "OVQRon2MJJU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Urvashi, Siddharth, Ravi K, Rashami| Pratima"
+    }
+  ],
+  "name": "JNU: Jahangir National University",
+  "slug": "jnu-jahangir-national-university-c7aa21ff"
+}

@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Axo Beat",
+      "artwork": "https://i.ytimg.com/vi/rPSrqZHRICc/hqdefault.jpg",
+      "duration_seconds": 333,
+      "id": "rPSrqZHRICc",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Dua Ban Gaya Tu | New Hindi Romantic Song 2026 | Sidharth Malhotra, Kiara Advani"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Axo Beat",
+      "artwork": "https://i.ytimg.com/vi/5f_hpZ-5H7w/hqdefault.jpg",
+      "duration_seconds": 396,
+      "id": "5f_hpZ-5H7w",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "New Song | Tu Hi Meri | Hritik Roshan | Kiara Advani | Hindi Video Song | New Romantic Song"
+    }
+  ],
+  "name": "Axo Beat",
+  "slug": "axo-beat-dcfdf233"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sitaare Zameen Par",
+      "artwork": "https://i.ytimg.com/vi/LOsnViRcjvc/hqdefault.jpg",
+      "duration_seconds": 882,
+      "id": "LOsnViRcjvc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Aamir Khan & Genelia Deshmukh | Shankar-Ehsaan-Loy | Amitabh B"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Sitaare Zameen Par",
+      "artwork": "https://i.ytimg.com/vi/q7MpzJQiJr8/hqdefault.jpg",
+      "duration_seconds": 166,
+      "id": "q7MpzJQiJr8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Track | Aamir Khan, Genelia | Siddharth, Shankar M, Divya K, SEL, Amitabh"
+    }
+  ],
+  "name": "Sitaare Zameen Par",
+  "slug": "sitaare-zameen-par-b9a11573"
+}

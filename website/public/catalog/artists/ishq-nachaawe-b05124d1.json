@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishq Nachaawe",
+      "artwork": "https://i.ytimg.com/vi/Yf5yiukCZ28/hqdefault.jpg",
+      "duration_seconds": 166,
+      "id": "Yf5yiukCZ28",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Reprise | Kho Gaye Hum Kahan | Siddhant, Ananya | Rashmeet K & Adarsh G | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishq Nachaawe",
+      "artwork": "https://i.ytimg.com/vi/gcjpyZKbvwU/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "gcjpyZKbvwU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Kho Gaye Hum Kahan | Siddhant, Ananya, Adarsh| Rashmeet K, Karan K, Yashraj| Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishq Nachaawe",
+      "artwork": "https://i.ytimg.com/vi/l-nDXyVCpTs/hqdefault.jpg",
+      "duration_seconds": 212,
+      "id": "l-nDXyVCpTs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Kho Gaye Hum Kahan | Siddhant, Ananya, Adarsh | Rashmeet K, Karan K, Yashraj, Dhrruv"
+    }
+  ],
+  "name": "Ishq Nachaawe",
+  "slug": "ishq-nachaawe-b05124d1"
+}

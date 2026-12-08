@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chidiya",
+      "artwork": "https://i.ytimg.com/vi/zsDSJRnoN7w/hqdefault.jpg",
+      "duration_seconds": 140,
+      "id": "zsDSJRnoN7w",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Vinay Pathak | Amruta Subhash | Mehran Amrohi | May 30, 2025"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chidiya",
+      "artwork": "https://i.ytimg.com/vi/ORDHfaY0Fvw/hqdefault.jpg",
+      "duration_seconds": 813,
+      "id": "ORDHfaY0Fvw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Vinay Pathak, Amruta Subhash | Shailendra Barve"
+    }
+  ],
+  "name": "Chidiya",
+  "slug": "chidiya-eb51733c"
+}

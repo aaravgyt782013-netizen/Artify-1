@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "T-Series Tamil",
+      "artwork": "https://i.ytimg.com/vi/4Az4pESNZ_E/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "4Az4pESNZ_E",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Thalapathy Vijay latest Song | Jana Nayagan | Chella Magale Full Video | H Vinoth | Anirudh"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "T-Series Tamil",
+      "artwork": "https://i.ytimg.com/vi/5ShKJjNcV3o/hqdefault.jpg",
+      "duration_seconds": 328,
+      "id": "5ShKJjNcV3o",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Yedhayya Saami Audio Song | Ranabaali | Vijay Deverakonda,Rashmika | Ajay-Atul | Rahul Sankrityan"
+    }
+  ],
+  "name": "T-Series Tamil",
+  "slug": "t-series-tamil-d8df5d0e"
+}

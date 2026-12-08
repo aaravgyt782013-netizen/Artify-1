@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@AmberMark333",
+      "artwork": "https://i.ytimg.com/vi/TgPUNn64W1E/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "TgPUNn64W1E",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "By The End of the Night (Live From Vevo Studios) #ambermark"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@AmberMark333",
+      "artwork": "https://i.ytimg.com/vi/36nZiFbJjDg/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "36nZiFbJjDg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Let Me Love You"
+    }
+  ],
+  "name": "@AmberMark333",
+  "slug": "ambermark333-4d60f90a"
+}

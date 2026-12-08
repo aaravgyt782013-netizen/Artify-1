@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Omkara",
+      "artwork": "https://i.ytimg.com/vi/j_B5Qn9mcAI/hqdefault.jpg",
+      "duration_seconds": 326,
+      "id": "j_B5Qn9mcAI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Ajay Devgan, Kareena Kapoor | Vishal Bhardwaj | Sukhwinder Singh"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "OMKARA",
+      "artwork": "https://i.ytimg.com/vi/xEpDUQfW-wk/hqdefault.jpg",
+      "duration_seconds": 322,
+      "id": "xEpDUQfW-wk",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "TITLE SONG (Audio Track) | Sukhwinder Singh | Vishal Bhardwaj | Ajay Devgn"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Omkara",
+      "artwork": "https://i.ytimg.com/vi/Teks_djcNZk/hqdefault.jpg",
+      "duration_seconds": 322,
+      "id": "Teks_djcNZk",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Omkara | Ajay Devgn & Saif Ali Khan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Omkara",
+      "artwork": "https://i.ytimg.com/vi/J6xGh792RIk/hqdefault.jpg",
+      "duration_seconds": 322,
+      "id": "J6xGh792RIk",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Omkara | Ajay Devgn & Saif Ali Khan"
+    }
+  ],
+  "name": "Omkara",
+  "slug": "omkara-64535614"
+}

@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ordinary",
+      "artwork": "https://i.ytimg.com/vi/8IRFtucL_pc/hqdefault.jpg",
+      "duration_seconds": 891,
+      "id": "8IRFtucL_pc",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Alex Warren (Lyrics) | Shawn Mendes, Ellie Goulding, P!nk,..."
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ordinary",
+      "artwork": "https://i.ytimg.com/vi/cB4gihwxSgQ/hqdefault.jpg",
+      "duration_seconds": 826,
+      "id": "cB4gihwxSgQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Alex Warren (Lyrics) | Meghan Trainor, Ellie Goulding, Djo,..."
+    }
+  ],
+  "name": "Lemonade",
+  "slug": "lemonade-a3b35c84"
+}

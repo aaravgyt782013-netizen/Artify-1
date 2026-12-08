@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "John Denver",
+      "artwork": "https://i.ytimg.com/vi/1vrEljMfXYo/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "1vrEljMfXYo",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Take Me Home, Country Roads (Official Audio)"
+    }
+  ],
+  "name": "John Denver",
+  "slug": "john-denver-03fa90f2"
+}

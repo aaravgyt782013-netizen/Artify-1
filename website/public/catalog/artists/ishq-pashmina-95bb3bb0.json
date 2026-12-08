@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishq Pashmina",
+      "artwork": "https://i.ytimg.com/vi/1aZSsxW04mA/hqdefault.jpg",
+      "duration_seconds": 1295,
+      "id": "1aZSsxW04mA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Bhavin Bhanushali, Malti Chahar | Sham-Balkar | Shashwat Bhardwaj"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishq Pashmina",
+      "artwork": "https://i.ytimg.com/vi/1Z7kDQHOYUM/hqdefault.jpg",
+      "duration_seconds": 116,
+      "id": "1Z7kDQHOYUM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Bhavin Bhanushali, Malti Chahar, Zarina Wahab"
+    }
+  ],
+  "name": "Ishq Pashmina",
+  "slug": "ishq-pashmina-95bb3bb0"
+}

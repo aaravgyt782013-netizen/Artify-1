@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Anand Audio",
+      "artwork": "https://i.ytimg.com/vi/atxjH7gbSIg/hqdefault.jpg",
+      "duration_seconds": 348,
+      "id": "atxjH7gbSIg",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Ondhe Ondu Video Song | Brindavihari | Golden Mega⭐Ganesh | KS Chithra | VNP | Hesham Abdul Wahab"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Anand Audio",
+      "artwork": "https://i.ytimg.com/vi/w4nmEMHFMlo/hqdefault.jpg",
+      "duration_seconds": 210,
+      "id": "w4nmEMHFMlo",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Puttamalli Song | Anna from Mexico | Daali Dhananjaya | Reeshma | Sanjith Hegde | Vasuki Vaibhav"
+    }
+  ],
+  "name": "Anand Audio",
+  "slug": "anand-audio-a3bc9b46"
+}

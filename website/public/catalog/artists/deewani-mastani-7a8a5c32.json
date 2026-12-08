@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Deewani Mastani",
+      "artwork": "https://i.ytimg.com/vi/4whc8stLm8o/hqdefault.jpg",
+      "duration_seconds": 340,
+      "id": "4whc8stLm8o",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Lyrical Video | Deepika Padukone | Shreya Ghoshal | SLB | Bajirao Mastani"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Deewani Mastani",
+      "artwork": "https://i.ytimg.com/vi/RIofkrOFFSw/hqdefault.jpg",
+      "duration_seconds": 347,
+      "id": "RIofkrOFFSw",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Song | Bajirao Mastani | Deepika Padukone | Shreya Ghoshal, Ganesh C"
+    }
+  ],
+  "name": "Deewani Mastani",
+  "slug": "deewani-mastani-7a8a5c32"
+}

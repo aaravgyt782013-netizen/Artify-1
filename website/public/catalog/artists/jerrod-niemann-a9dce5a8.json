@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jerrod Niemann",
+      "artwork": "https://i.ytimg.com/vi/DEnx3eneHZs/hqdefault.jpg",
+      "duration_seconds": 147,
+      "id": "DEnx3eneHZs",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo News: Jerrod Niemann (Boots on the Beach)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jerrod Niemann",
+      "artwork": "https://i.ytimg.com/vi/yyS_xOT1ZFg/hqdefault.jpg",
+      "duration_seconds": 200,
+      "id": "yyS_xOT1ZFg",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "VEVO News Interview"
+    }
+  ],
+  "name": "Jerrod Niemann",
+  "slug": "jerrod-niemann-a9dce5a8"
+}

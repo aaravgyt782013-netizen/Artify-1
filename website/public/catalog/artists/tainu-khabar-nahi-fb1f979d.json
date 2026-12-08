@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tainu Khabar Nahi",
+      "artwork": "https://i.ytimg.com/vi/CxNRNdjKFU8/hqdefault.jpg",
+      "duration_seconds": 198,
+      "id": "CxNRNdjKFU8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "8K Video | Arijit Singh | Munjya | Sharvari & Abhay Verma | Sachin-Jigar"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tainu Khabar Nahi",
+      "artwork": "https://i.ytimg.com/vi/9QpmsrYO4cc/hqdefault.jpg",
+      "duration_seconds": 197,
+      "id": "9QpmsrYO4cc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Arijit Singh | Munjya | Sharvari, Abhay Verma| Sachin-Jigar,Amitabh B | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tainu Khabar Nahi",
+      "artwork": "https://i.ytimg.com/vi/6d5SS0gS5bU/hqdefault.jpg",
+      "duration_seconds": 159,
+      "id": "6d5SS0gS5bU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Arijit Singh | Munjya | Sharvari, Abhay Verma| Sachin-Jigar,Amitabh Bhattacharya"
+    }
+  ],
+  "name": "Tainu Khabar Nahi",
+  "slug": "tainu-khabar-nahi-fb1f979d"
+}

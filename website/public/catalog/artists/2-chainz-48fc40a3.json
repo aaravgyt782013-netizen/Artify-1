@@ -1,0 +1,43 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "2 Chainz",
+      "artwork": "https://i.ytimg.com/vi/GD5WHl9tD4M/hqdefault.jpg",
+      "duration_seconds": 173,
+      "id": "GD5WHl9tD4M",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "YesJulz And 2 Chainz Discuss New Collab Clothing Line (Vevo Original)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "2 Chainz",
+      "artwork": "https://i.ytimg.com/vi/plNmaCuPSYw/hqdefault.jpg",
+      "duration_seconds": 128,
+      "id": "plNmaCuPSYw",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Pop Music ft. Moneybagg Yo, Beatking"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "2 Chainz, Vory",
+      "artwork": "https://i.ytimg.com/vi/leYCJLnKTxI/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "leYCJLnKTxI",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Tell Me You Sorry (Official Visualizer)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "2 Chainz",
+      "artwork": "https://i.ytimg.com/vi/rn9Hx6JhDUs/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "rn9Hx6JhDUs",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Neighbors Know My Name"
+    }
+  ],
+  "name": "2 Chainz",
+  "slug": "2-chainz-48fc40a3"
+}

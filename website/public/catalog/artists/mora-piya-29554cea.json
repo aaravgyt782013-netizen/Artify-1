@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mora Piya",
+      "artwork": "https://i.ytimg.com/vi/I-eVQ2uvr9A/hqdefault.jpg",
+      "duration_seconds": 347,
+      "id": "I-eVQ2uvr9A",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Ranbir Kapoor | Katrina Kaif | Aadesh Srivastav | Raajneeti"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mora Piya",
+      "artwork": "https://i.ytimg.com/vi/BsD4UIpCRCE/hqdefault.jpg",
+      "duration_seconds": 272,
+      "id": "BsD4UIpCRCE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Ranbir Kapoor | Katrina Kaif | Aadesh Srivastav | Raajneeti"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mora Piya",
+      "artwork": "https://i.ytimg.com/vi/N2xS4LdsoO8/hqdefault.jpg",
+      "duration_seconds": 256,
+      "id": "N2xS4LdsoO8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Javed Ali | Chirag Goyal & Rashi | Shubhashish Upadhyay"
+    }
+  ],
+  "name": "Mora Piya",
+  "slug": "mora-piya-29554cea"
+}

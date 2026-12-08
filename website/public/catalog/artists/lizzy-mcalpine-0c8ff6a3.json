@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lizzy McAlpine",
+      "artwork": "https://i.ytimg.com/vi/a4Mw-r49lUU/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "a4Mw-r49lUU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Pushing It Down and Praying"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lizzy McAlpine",
+      "artwork": "https://i.ytimg.com/vi/7sP3UJmF3KM/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "7sP3UJmF3KM",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Staying | Live From Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Lizzy McAlpine",
+      "artwork": "https://i.ytimg.com/vi/FYYp48r2xL8/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "FYYp48r2xL8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "I Guess (Live Performance)"
+    }
+  ],
+  "name": "Lizzy McAlpine",
+  "slug": "lizzy-mcalpine-0c8ff6a3"
+}

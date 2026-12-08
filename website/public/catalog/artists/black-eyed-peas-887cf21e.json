@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Black Eyed Peas",
+      "artwork": "https://i.ytimg.com/vi/I7HahVwYpwo/hqdefault.jpg",
+      "duration_seconds": 290,
+      "id": "I7HahVwYpwo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Meet Me Halfway (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Black Eyed Peas",
+      "artwork": "https://i.ytimg.com/vi/WpYeekQkAdc/hqdefault.jpg",
+      "duration_seconds": 251,
+      "id": "WpYeekQkAdc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Where Is The Love? (Official Music Video)"
+    }
+  ],
+  "name": "Black Eyed Peas",
+  "slug": "black-eyed-peas-887cf21e"
+}

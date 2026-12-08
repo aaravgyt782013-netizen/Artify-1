@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dil Ke Taale",
+      "artwork": "https://i.ytimg.com/vi/f0JajnXMNbw/hqdefault.jpg",
+      "duration_seconds": 255,
+      "id": "f0JajnXMNbw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Dil Ke Taale | Harry Arora | 9th Life Pictures"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Dil Ke Taale",
+      "artwork": "https://i.ytimg.com/vi/6iHS4C8PTa8/hqdefault.jpg",
+      "duration_seconds": 1058,
+      "id": "6iHS4C8PTa8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Harry Arora"
+    }
+  ],
+  "name": "Dil Ke Taale",
+  "slug": "dil-ke-taale-34fca1db"
+}

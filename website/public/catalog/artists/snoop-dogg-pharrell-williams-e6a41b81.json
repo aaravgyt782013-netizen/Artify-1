@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Snoop Dogg, Pharrell Williams",
+      "artwork": "https://i.ytimg.com/vi/-9uO8Tpfr5E/hqdefault.jpg",
+      "duration_seconds": 1001,
+      "id": "-9uO8Tpfr5E",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "BUSH Conversations"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Snoop Dogg, Pharrell Williams",
+      "artwork": "https://i.ytimg.com/vi/coCqP0TZA70/hqdefault.jpg",
+      "duration_seconds": 334,
+      "id": "coCqP0TZA70",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "BUSH Track By Track"
+    }
+  ],
+  "name": "Snoop Dogg, Pharrell Williams",
+  "slug": "snoop-dogg-pharrell-williams-e6a41b81"
+}

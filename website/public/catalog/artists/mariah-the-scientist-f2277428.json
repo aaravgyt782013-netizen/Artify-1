@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mariah the Scientist",
+      "artwork": "https://i.ytimg.com/vi/i4f6ZGZY1aA/hqdefault.jpg",
+      "duration_seconds": 181,
+      "id": "i4f6ZGZY1aA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "All For Me (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mariah the Scientist",
+      "artwork": "https://i.ytimg.com/vi/7JqHV53dvdE/hqdefault.jpg",
+      "duration_seconds": 208,
+      "id": "7JqHV53dvdE",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Burning Blue (Official Audio)"
+    }
+  ],
+  "name": "Mariah the Scientist",
+  "slug": "mariah-the-scientist-f2277428"
+}

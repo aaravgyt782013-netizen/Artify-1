@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ghoomer",
+      "artwork": "https://i.ytimg.com/vi/G3h5ZPaGPmk/hqdefault.jpg",
+      "duration_seconds": 955,
+      "id": "G3h5ZPaGPmk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Shabana A, Abhishek Bachchan, Saiyami Kher, Angad B | Amit Trivedi, Kausar M"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ghoomer",
+      "artwork": "https://i.ytimg.com/vi/TEkPJhbOd7s/hqdefault.jpg",
+      "duration_seconds": 102,
+      "id": "TEkPJhbOd7s",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Song | Abhishek A Bachchan, Saiyami Kher | R Balki | Amit Trivedi | Kausar Munir"
+    }
+  ],
+  "name": "Ghoomer",
+  "slug": "ghoomer-4b95a3ee"
+}

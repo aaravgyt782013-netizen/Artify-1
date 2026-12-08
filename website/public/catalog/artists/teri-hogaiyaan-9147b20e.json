@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Teri Hogaiyaan",
+      "artwork": "https://i.ytimg.com/vi/Ja2PgUAru10/hqdefault.jpg",
+      "duration_seconds": 188,
+      "id": "Ja2PgUAru10",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Vishal Mishra | Broken But Beautiful S2 | Vikrant Massey, Harleen S | Full Audio"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Teri Hogaiyaan",
+      "artwork": "https://i.ytimg.com/vi/fCFqEI0PCa8/hqdefault.jpg",
+      "duration_seconds": 183,
+      "id": "fCFqEI0PCa8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Broken But Beautiful Season 2 | Vikrant Massey, Harleen S | Vishal Mishra"
+    }
+  ],
+  "name": "Teri Hogaiyaan",
+  "slug": "teri-hogaiyaan-9147b20e"
+}

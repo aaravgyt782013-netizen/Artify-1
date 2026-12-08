@@ -1,0 +1,70 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Release - Topic",
+      "artwork": "https://i.ytimg.com/vi/9WE_0Qp7MqM/hqdefault.jpg",
+      "duration_seconds": 235,
+      "id": "9WE_0Qp7MqM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Die For You"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Release - Topic",
+      "artwork": "https://i.ytimg.com/vi/S0dvhbATo-Q/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "S0dvhbATo-Q",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Middle Of The Night"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Release - Topic",
+      "artwork": "https://i.ytimg.com/vi/hrnQ_juYz0M/hqdefault.jpg",
+      "duration_seconds": 184,
+      "id": "hrnQ_juYz0M",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Positions"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Release - Topic",
+      "artwork": "https://i.ytimg.com/vi/Nj2Dhm1N8Ag/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "Nj2Dhm1N8Ag",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Somebody That I Used To Know"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Release - Topic",
+      "artwork": "https://i.ytimg.com/vi/lcs2NlGryS0/hqdefault.jpg",
+      "duration_seconds": 188,
+      "id": "lcs2NlGryS0",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "I Stopped Listening To Your Music"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Release - Topic",
+      "artwork": "https://i.ytimg.com/vi/3fdLCED44-c/hqdefault.jpg",
+      "duration_seconds": 224,
+      "id": "3fdLCED44-c",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Got It Made"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Release - Topic",
+      "artwork": "https://i.ytimg.com/vi/03u5jRjmd1Y/hqdefault.jpg",
+      "duration_seconds": 212,
+      "id": "03u5jRjmd1Y",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "On Video"
+    }
+  ],
+  "name": "Release - Topic",
+  "slug": "release-topic-c90025b9"
+}

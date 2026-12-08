@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chaiyaan Mein Saiyaan Ki",
+      "artwork": "https://i.ytimg.com/vi/YML-79bwL7w/hqdefault.jpg",
+      "duration_seconds": 258,
+      "id": "YML-79bwL7w",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full | Khuda Haafiz 2 | Vidyut J, Shivaleeka O| Mithoon, Asees K, Jubin N"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chaiyaan Mein Saiyaan Ki",
+      "artwork": "https://i.ytimg.com/vi/GrxRBwSARSc/hqdefault.jpg",
+      "duration_seconds": 258,
+      "id": "GrxRBwSARSc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Lyrical | Khuda Haafiz 2 | Vidyut, Shivaleeka | Mithoon, Asees K, Jubin N"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chaiyaan Mein Saiyaan Ki",
+      "artwork": "https://i.ytimg.com/vi/iBeQCYmaCMc/hqdefault.jpg",
+      "duration_seconds": 200,
+      "id": "iBeQCYmaCMc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Khuda Haafiz 2 | Vidyut J, Shivaleeka| Mithoon, Asees K, Jubin N| Faruk K"
+    }
+  ],
+  "name": "Chaiyaan Mein Saiyaan Ki",
+  "slug": "chaiyaan-mein-saiyaan-ki-48789e5f"
+}

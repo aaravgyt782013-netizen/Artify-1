@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "BEAT IT BIJURIYA",
+      "artwork": "https://i.ytimg.com/vi/AbUnQSLCqKA/hqdefault.jpg",
+      "duration_seconds": 127,
+      "id": "AbUnQSLCqKA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Song | Munna Michael | Tiger Shroff & Nidhhi Agerwal"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Beat It Bijuriya",
+      "artwork": "https://i.ytimg.com/vi/tRsDFOlFZaU/hqdefault.jpg",
+      "duration_seconds": 135,
+      "id": "tRsDFOlFZaU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Song With Lyrics | Munna Michael | Tiger Shroff & Nidhhi Agerwal"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Beat It Bijuriya",
+      "artwork": "https://i.ytimg.com/vi/VgFZOJ0MB9I/hqdefault.jpg",
+      "duration_seconds": 108,
+      "id": "VgFZOJ0MB9I",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Video Song | Tanishk - Vayu | Asees Kaur | Renesa Baadchi | Munna Michael"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Beat It Bijuriya",
+      "artwork": "https://i.ytimg.com/vi/67v6dRbcya0/hqdefault.jpg",
+      "duration_seconds": 135,
+      "id": "67v6dRbcya0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Tanishk–Vayu | Munna Michael"
+    }
+  ],
+  "name": "Beat It Bijuriya",
+  "slug": "beat-it-bijuriya-e5fd1eca"
+}

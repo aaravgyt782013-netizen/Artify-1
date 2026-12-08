@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hulaare",
+      "artwork": "https://i.ytimg.com/vi/BJvyJ1cshGM/hqdefault.jpg",
+      "duration_seconds": 158,
+      "id": "BJvyJ1cshGM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "@shahatgill  | Kaptaan | Teji Sandhu (Official Lyric Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Hulaare",
+      "artwork": "https://i.ytimg.com/vi/ymGO4HhDq1g/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "ymGO4HhDq1g",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Shahat Gill | Out Now! #hulaare #shahatgill"
+    }
+  ],
+  "name": "Hulaare",
+  "slug": "hulaare-e39bacdf"
+}

@@ -1,0 +1,88 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "The Weeknd",
+      "artwork": "https://i.ytimg.com/vi/_JZW2ET4zQs/hqdefault.jpg",
+      "duration_seconds": 263,
+      "id": "_JZW2ET4zQs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "The Weeknd, Lil Baby, Suzanna Son – False Idols (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "The Weeknd",
+      "artwork": "https://i.ytimg.com/vi/OlStmta0Vh4/hqdefault.jpg",
+      "duration_seconds": 242,
+      "id": "OlStmta0Vh4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "I Was Never There feat. Gesaffelstein (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "The Weeknd",
+      "artwork": "https://i.ytimg.com/vi/XXYlFuWEuKI/hqdefault.jpg",
+      "duration_seconds": 249,
+      "id": "XXYlFuWEuKI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Save Your Tears (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Weeknd",
+      "artwork": "https://i.ytimg.com/vi/t-3y9R7MEWk/hqdefault.jpg",
+      "duration_seconds": 273,
+      "id": "t-3y9R7MEWk",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Hills – The Year In Vevo (Tess Christine)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Weeknd",
+      "artwork": "https://i.ytimg.com/vi/_e6kwGAaE5k/hqdefault.jpg",
+      "duration_seconds": 289,
+      "id": "_e6kwGAaE5k",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Can't Feel My Face (Vevo's Dancing For Love)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Weeknd",
+      "artwork": "https://i.ytimg.com/vi/qS0_Mk38cL0/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "qS0_Mk38cL0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Dancing In The Flames"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Weeknd",
+      "artwork": "https://i.ytimg.com/vi/fHI8X4OXluQ/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "fHI8X4OXluQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Blinding Lights (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Weeknd",
+      "artwork": "https://i.ytimg.com/vi/hX9S94XsySk/hqdefault.jpg",
+      "duration_seconds": 223,
+      "id": "hX9S94XsySk",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Hong Kong (feat. 王菲季候風) (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "The Weeknd, Madonna, Playboi Carti",
+      "artwork": "https://i.ytimg.com/vi/vt0i6nuqNEo/hqdefault.jpg",
+      "duration_seconds": 231,
+      "id": "vt0i6nuqNEo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Popular (Official Music Video)"
+    }
+  ],
+  "name": "The Weeknd",
+  "slug": "the-weeknd-01dbaf11"
+}

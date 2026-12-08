@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "O Soniya",
+      "artwork": "https://i.ytimg.com/vi/Wi6n8vPVqlw/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "Wi6n8vPVqlw",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Jhankar Remix | Bipasha Basu, Dino Morea | Udit Narayan | Alka Yagnik  | Ishq Hai Tumse"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "O Soniya",
+      "artwork": "https://i.ytimg.com/vi/_eP_m8nA7D8/hqdefault.jpg",
+      "duration_seconds": 275,
+      "id": "_eP_m8nA7D8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Lyrical | Dino M, Bipasha | Ishq Hai Tumse | Udit N, Alka Y | Himesh Reshammiya"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "O Soniya",
+      "artwork": "https://i.ytimg.com/vi/8jaIWBnXa-I/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "8jaIWBnXa-I",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "HD Music Video | Dino M, Bipasha | Ishq Hai Tumse | Udit N, Alka Y | Himesh Reshammiya"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "O Soniya",
+      "artwork": "https://i.ytimg.com/vi/eh8sjFjtT18/hqdefault.jpg",
+      "duration_seconds": 277,
+      "id": "eh8sjFjtT18",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Ishq Hai Tumse | Bipasha Basu, Dino Morea | Udit Narayan, Alka Yagnik"
+    }
+  ],
+  "name": "O Soniya",
+  "slug": "o-soniya-7d200248"
+}

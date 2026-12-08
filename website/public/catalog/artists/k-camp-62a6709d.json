@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "K Camp",
+      "artwork": "https://i.ytimg.com/vi/UvZjPCCc7H0/hqdefault.jpg",
+      "duration_seconds": 125,
+      "id": "UvZjPCCc7H0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Rhyme and Reason: Change"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "K Camp",
+      "artwork": "https://i.ytimg.com/vi/CuddBznCtUs/hqdefault.jpg",
+      "duration_seconds": 73,
+      "id": "CuddBznCtUs",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Rhyme and Reason: Comfortable"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "K Camp",
+      "artwork": "https://i.ytimg.com/vi/YrNWlVsg2YE/hqdefault.jpg",
+      "duration_seconds": 69,
+      "id": "YrNWlVsg2YE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    }
+  ],
+  "name": "K Camp",
+  "slug": "k-camp-62a6709d"
+}

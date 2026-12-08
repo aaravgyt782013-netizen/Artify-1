@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@camilacabello",
+      "artwork": "https://i.ytimg.com/vi/puN04EUiVvU/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "puN04EUiVvU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Chanel No. 5 | Vevo Official Live Performance"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@camilacabello",
+      "artwork": "https://i.ytimg.com/vi/0QEMqGlCu2Y/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "0QEMqGlCu2Y",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "B.O.A.T. | Vevo Official Live Performance"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@camilacabello",
+      "artwork": "https://i.ytimg.com/vi/q5iIyr4bnfo/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "q5iIyr4bnfo",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "DREAM-GIRLS | Vevo Official Live Performance"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@camilacabello",
+      "artwork": "https://i.ytimg.com/vi/2nJGXJ7wCuE/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "2nJGXJ7wCuE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "GODSPEED | Vevo Official Live Performance"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@camilacabello",
+      "artwork": "https://i.ytimg.com/vi/ZWUyjPrHR9w/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "ZWUyjPrHR9w",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Dade County Dreaming | Vevo Official Live Performance"
+    }
+  ],
+  "name": "@camilacabello",
+  "slug": "camilacabello-12550c2a"
+}

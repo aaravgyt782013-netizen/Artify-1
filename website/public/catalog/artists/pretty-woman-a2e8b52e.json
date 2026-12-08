@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pretty Woman",
+      "artwork": "https://i.ytimg.com/vi/glHn_FZKono/hqdefault.jpg",
+      "duration_seconds": 342,
+      "id": "glHn_FZKono",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Shah Rukh Khan | Preity Zinta | Shankar Mahadevan | Kal Ho Naa Ho"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pretty Woman",
+      "artwork": "https://i.ytimg.com/vi/ZvmIzU8UsOA/hqdefault.jpg",
+      "duration_seconds": 353,
+      "id": "ZvmIzU8UsOA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Kal Ho Naa Ho | Shah Rukh Khan | Preity Zinta | Shankar Ehsaan Loy"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Pretty Woman",
+      "artwork": "https://i.ytimg.com/vi/Gcne5Wt-Qfo/hqdefault.jpg",
+      "duration_seconds": 331,
+      "id": "Gcne5Wt-Qfo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Kal Ho Naa Ho | Shah Rukh Khan | Preity | Shankar Mahadevan | SEL | 4K Video"
+    }
+  ],
+  "name": "Pretty Woman",
+  "slug": "pretty-woman-a2e8b52e"
+}

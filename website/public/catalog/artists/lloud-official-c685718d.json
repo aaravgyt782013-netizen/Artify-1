@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "LISA",
+      "artwork": "https://i.ytimg.com/vi/M8fO5lQpfrc/hqdefault.jpg",
+      "duration_seconds": 183,
+      "id": "M8fO5lQpfrc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Leave With Me (Featured in Always Lalisa) (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "LISA",
+      "artwork": "https://i.ytimg.com/vi/-5ZXrO_lYSA/hqdefault.jpg",
+      "duration_seconds": 217,
+      "id": "-5ZXrO_lYSA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Tarantino (Official Music Video)"
+    }
+  ],
+  "name": "LLOUD Official",
+  "slug": "lloud-official-c685718d"
+}

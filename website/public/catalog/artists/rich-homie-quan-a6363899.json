@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rich Homie Quan",
+      "artwork": "https://i.ytimg.com/vi/m15fqpz0-ks/hqdefault.jpg",
+      "duration_seconds": 166,
+      "id": "m15fqpz0-ks",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Dear Rich Homie Quan"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rich Homie Quan",
+      "artwork": "https://i.ytimg.com/vi/Sg7eT7P4unQ/hqdefault.jpg",
+      "duration_seconds": 98,
+      "id": "Sg7eT7P4unQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Rhyme and Reason: Flex"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rich Homie Quan",
+      "artwork": "https://i.ytimg.com/vi/6lloAPo4mv0/hqdefault.jpg",
+      "duration_seconds": 102,
+      "id": "6lloAPo4mv0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Rhyme and Reason: Investments"
+    }
+  ],
+  "name": "Rich Homie Quan",
+  "slug": "rich-homie-quan-a6363899"
+}

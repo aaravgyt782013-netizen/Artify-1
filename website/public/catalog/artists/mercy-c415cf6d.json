@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mercy",
+      "artwork": "https://i.ytimg.com/vi/4qMLQHobIqA/hqdefault.jpg",
+      "duration_seconds": 203,
+      "id": "4qMLQHobIqA",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lady Bee Remix | Lyrical Video | Badshah Feat. Lauren Gottlieb"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mercy",
+      "artwork": "https://i.ytimg.com/vi/gwGesFjbJlI/hqdefault.jpg",
+      "duration_seconds": 169,
+      "id": "gwGesFjbJlI",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Song | Badshah Feat. Lauren Gottlieb | Aditya Dev | ONE Album"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mercy",
+      "artwork": "https://i.ytimg.com/vi/mikMcjj7CyQ/hqdefault.jpg",
+      "duration_seconds": 151,
+      "id": "mikMcjj7CyQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Remix | Sonali B | Badshah | O.N.E | The Dance Project"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mercy",
+      "artwork": "https://i.ytimg.com/vi/BPcwUSU18-g/hqdefault.jpg",
+      "duration_seconds": 165,
+      "id": "BPcwUSU18-g",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Live @ Amazon Great Indian Festival | Badshah | O.N.E."
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mercy",
+      "artwork": "https://i.ytimg.com/vi/3Yq_dQIFgV0/hqdefault.jpg",
+      "duration_seconds": 1085,
+      "id": "3Yq_dQIFgV0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Raj Vasudeva, Kunal Bhan, Niharica Raizada, Adil Hussain, Aparna Ghoshal"
+    }
+  ],
+  "name": "Mercy",
+  "slug": "mercy-c415cf6d"
+}

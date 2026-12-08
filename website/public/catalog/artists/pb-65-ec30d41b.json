@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "PB 65",
+      "artwork": "https://i.ytimg.com/vi/v3dCn9s60rk/hqdefault.jpg",
+      "duration_seconds": 238,
+      "id": "v3dCn9s60rk",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "New Punjabi Songs : Daru Party Song (Full Song) | Millind Gaba | Latest Punjabi Songs 2023"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "PB 65",
+      "artwork": "https://i.ytimg.com/vi/DjZj_ZRLUuA/hqdefault.jpg",
+      "duration_seconds": 188,
+      "id": "DjZj_ZRLUuA",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Veervaar (HD Video) | Diljit Dosanjh | sonam Bajwa | New Punjabi Songs 2024 | Latest Punjabi songs"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "PB 65",
+      "artwork": "https://i.ytimg.com/vi/q3_gY7Q1eYk/hqdefault.jpg",
+      "duration_seconds": 277,
+      "id": "q3_gY7Q1eYk",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Shaq (HD Video) | B Praak | Himanshi Khurana | Jaani | Arvindr Khaira | New Punjabi Songs 2025"
+    }
+  ],
+  "name": "PB 65",
+  "slug": "pb-65-ec30d41b"
+}

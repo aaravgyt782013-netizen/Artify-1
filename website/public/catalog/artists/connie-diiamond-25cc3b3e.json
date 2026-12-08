@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Connie Diiamond",
+      "artwork": "https://i.ytimg.com/vi/D3Zy55URTPY/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "D3Zy55URTPY",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Mood (Live Session) | Vevo ctrl"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Connie Diiamond",
+      "artwork": "https://i.ytimg.com/vi/h6jsiHF1QdA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "h6jsiHF1QdA",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Ghetto & Ratchet (Live Session)"
+    }
+  ],
+  "name": "Connie Diiamond",
+  "slug": "connie-diiamond-25cc3b3e"
+}

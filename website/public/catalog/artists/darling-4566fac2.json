@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Darling",
+      "artwork": "https://i.ytimg.com/vi/qZbklD9NFoo/hqdefault.jpg",
+      "duration_seconds": 183,
+      "id": "qZbklD9NFoo",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Priyanka Chopra | Usha Uthup | Rekha Bhardwaj | 7 Khoon Maaf"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Darling",
+      "artwork": "https://i.ytimg.com/vi/q_b8tcbRhXE/hqdefault.jpg",
+      "duration_seconds": 212,
+      "id": "q_b8tcbRhXE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | 7 Khoon Maaf | Priyanka Chopra | Usha Uthup, Rekha Bhardwaj | Gulzar"
+    }
+  ],
+  "name": "Darling",
+  "slug": "darling-4566fac2"
+}

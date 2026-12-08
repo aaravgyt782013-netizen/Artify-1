@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rabba Janda",
+      "artwork": "https://i.ytimg.com/vi/GjfxDRRLXAQ/hqdefault.jpg",
+      "duration_seconds": 253,
+      "id": "GjfxDRRLXAQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Mission Majnu | Sidharth Malhotra, Rashmika | Jubin N, Tanishk B, Shabbir"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rabba Janda",
+      "artwork": "https://i.ytimg.com/vi/C-vz_tdYgZc/hqdefault.jpg",
+      "duration_seconds": 170,
+      "id": "C-vz_tdYgZc",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Jubin Nautiyal (Acoustic Version) | Mission Majnu | Tanishk Bagchi, Shabbir Ahmed"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Rabba Janda",
+      "artwork": "https://i.ytimg.com/vi/KfFbnOXWt4A/hqdefault.jpg",
+      "duration_seconds": 184,
+      "id": "KfFbnOXWt4A",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Mission Majnu | Sidharth Malhotra, Rashmika Mandanna | Jubin N, Tanishk B, Shabbir A"
+    }
+  ],
+  "name": "Rabba Janda",
+  "slug": "rabba-janda-5d8f5557"
+}

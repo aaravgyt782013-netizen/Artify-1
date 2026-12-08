@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bathukamma",
+      "artwork": "https://i.ytimg.com/vi/QMygiT5c8nM/hqdefault.jpg",
+      "duration_seconds": 136,
+      "id": "QMygiT5c8nM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Making | Kisi Ka Bhai Kisi Ki Jaan | Salman Khan, Pooja Hegde, Venkatesh D | Farhad S"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Bathukamma",
+      "artwork": "https://i.ytimg.com/vi/tdOg8X0RV9I/hqdefault.jpg",
+      "duration_seconds": 127,
+      "id": "tdOg8X0RV9I",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Kisi Ka Bhai Kisi Ki Jaan | Salman Khan, Pooja Hegde, Venkatesh D | Santhosh V, Ravi B"
+    }
+  ],
+  "name": "Bathukamma",
+  "slug": "bathukamma-0a3c356e"
+}

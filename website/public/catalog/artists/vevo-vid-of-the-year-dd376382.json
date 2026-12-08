@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Vevo Vid Of The Year",
+      "artwork": "https://i.ytimg.com/vi/MZsBX7lCcXQ/hqdefault.jpg",
+      "duration_seconds": 157,
+      "id": "MZsBX7lCcXQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Winner Announcement (The Year In Vevo)"
+    }
+  ],
+  "name": "Vevo Vid Of The Year",
+  "slug": "vevo-vid-of-the-year-dd376382"
+}

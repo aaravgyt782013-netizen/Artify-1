@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "LNGSHOT",
+      "artwork": "https://i.ytimg.com/vi/mBT-3elFEB8/hqdefault.jpg",
+      "duration_seconds": 211,
+      "id": "mBT-3elFEB8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "'Beep Beep' Official Music Video"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "LNGSHOT",
+      "artwork": "https://i.ytimg.com/vi/Cu6JU-kNmOU/hqdefault.jpg",
+      "duration_seconds": 221,
+      "id": "Cu6JU-kNmOU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "'Masterpiece' Official Music Video"
+    }
+  ],
+  "name": "MORE VISION and LNGSHOT",
+  "slug": "more-vision-and-lngshot-a248a606"
+}

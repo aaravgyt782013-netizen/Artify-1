@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Saajanji Ghar Aaye",
+      "artwork": "https://i.ytimg.com/vi/8izUlvu19QY/hqdefault.jpg",
+      "duration_seconds": 407,
+      "id": "8izUlvu19QY",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Jhankar Remix | Salman Khan, Kajol | Alka Y, Kumar S | Kuch Kuch Hota Hai"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Saajanji Ghar Aaye",
+      "artwork": "https://i.ytimg.com/vi/1HDedvZwAwg/hqdefault.jpg",
+      "duration_seconds": 436,
+      "id": "1HDedvZwAwg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Video | Kuch Kuch Hota Hai | Salman Khan | Kajol | Kumar S, Alka Yagnik"
+    }
+  ],
+  "name": "Saajanji Ghar Aaye",
+  "slug": "saajanji-ghar-aaye-14220c12"
+}

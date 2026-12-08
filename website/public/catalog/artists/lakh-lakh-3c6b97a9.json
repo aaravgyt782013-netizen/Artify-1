@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "LAKH LAKH",
+      "artwork": "https://i.ytimg.com/vi/UqAEE18c0KQ/hqdefault.jpg",
+      "duration_seconds": 243,
+      "id": "UqAEE18c0KQ",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Electro Dhol | Kambakkht Ishq | Akshay Kumar & Kareena Kapoor"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "LAKH LAKH",
+      "artwork": "https://i.ytimg.com/vi/jftlJsCYmm8/hqdefault.jpg",
+      "duration_seconds": 316,
+      "id": "jftlJsCYmm8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Kambakkht Ishq | Akshay Kumar & Kareena Kapoor"
+    }
+  ],
+  "name": "LAKH LAKH",
+  "slug": "lakh-lakh-3c6b97a9"
+}

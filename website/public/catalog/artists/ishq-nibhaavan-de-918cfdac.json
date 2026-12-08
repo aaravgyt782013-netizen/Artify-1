@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishq Nibhaavan De",
+      "artwork": "https://i.ytimg.com/vi/s9afCgZkSCE/hqdefault.jpg",
+      "duration_seconds": 260,
+      "id": "s9afCgZkSCE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Neeti Mohan | Lyric Video | Chand Mera Dil | Ananya Panday, Lakshya"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ishq Nibhaavan De",
+      "artwork": "https://i.ytimg.com/vi/my2Xrp3_ui8/hqdefault.jpg",
+      "duration_seconds": 228,
+      "id": "my2Xrp3_ui8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Neeti Mohan | Chand Mera Dil | Ananya Panday, Lakshya | Sachin-Jigar, Amitabh B."
+    }
+  ],
+  "name": "Ishq Nibhaavan De",
+  "slug": "ishq-nibhaavan-de-918cfdac"
+}

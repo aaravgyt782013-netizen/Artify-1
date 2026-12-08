@@ -1,0 +1,79 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Shawn Mendes",
+      "artwork": "https://i.ytimg.com/vi/VbfpW0pbvaU/hqdefault.jpg",
+      "duration_seconds": 240,
+      "id": "VbfpW0pbvaU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Stitches (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shawn Mendes",
+      "artwork": "https://i.ytimg.com/vi/fME4W3e8sco/hqdefault.jpg",
+      "duration_seconds": 64,
+      "id": "fME4W3e8sco",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "I Met Shawn Mendes BONUS: Meet Caitlin"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shawn Mendes",
+      "artwork": "https://i.ytimg.com/vi/7aNI6Q0MDVU/hqdefault.jpg",
+      "duration_seconds": 116,
+      "id": "7aNI6Q0MDVU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo News: Stitches"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shawn Mendes",
+      "artwork": "https://i.ytimg.com/vi/ePN8ecm3rx4/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "ePN8ecm3rx4",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Making of \"Treat You Better\""
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shawn Mendes",
+      "artwork": "https://i.ytimg.com/vi/QThnN8-94_I/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "QThnN8-94_I",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Nobody Knows"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shawn Mendes",
+      "artwork": "https://i.ytimg.com/vi/MFUeNafxy_0/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "MFUeNafxy_0",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Why Why Why | Pop Video Weekly"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shawn Mendes",
+      "artwork": "https://i.ytimg.com/vi/xXEx0DyIMks/hqdefault.jpg",
+      "duration_seconds": 218,
+      "id": "xXEx0DyIMks",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Imagination (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Shawn Mendes",
+      "artwork": "https://i.ytimg.com/vi/lY2yjAdbvdQ/hqdefault.jpg",
+      "duration_seconds": 257,
+      "id": "lY2yjAdbvdQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Treat You Better"
+    }
+  ],
+  "name": "Shawn Mendes",
+  "slug": "shawn-mendes-9e6ce623"
+}

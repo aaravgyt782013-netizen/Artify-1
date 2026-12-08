@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@KingPrincess",
+      "artwork": "https://i.ytimg.com/vi/UzHztFdTleI/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "UzHztFdTleI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Cherry | Live From Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@KingPrincess",
+      "artwork": "https://i.ytimg.com/vi/bpKOSGb3vGY/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "bpKOSGb3vGY",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "The Making of 'RIP KP' | Vevo Footnotes"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@KingPrincess",
+      "artwork": "https://i.ytimg.com/vi/NyF96VpSLiE/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "NyF96VpSLiE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Fantastic (from Arcane Season 2) | Live From Vevo Studios"
+    }
+  ],
+  "name": "@KingPrincess",
+  "slug": "kingprincess-b061aaa5"
+}

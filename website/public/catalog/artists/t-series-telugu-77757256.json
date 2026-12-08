@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "T-Series Telugu",
+      "artwork": "https://i.ytimg.com/vi/QnQnz9G2LNw/hqdefault.jpg",
+      "duration_seconds": 192,
+      "id": "QnQnz9G2LNw",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "MALLEPOOLA PALLAKI (Song) | Ravi Teja | GV Prakash | Dappu Srinu | Shiva Nirvana | Irumudi"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "T-Series Telugu",
+      "artwork": "https://i.ytimg.com/vi/WT-wrwlN144/hqdefault.jpg",
+      "duration_seconds": 256,
+      "id": "WT-wrwlN144",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "YAALALO YAALALO Lyrical | Irumudi | Ravi Teja | GV Prakash | Hesham | Shiva Nirvana"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "T-Series Telugu",
+      "artwork": "https://i.ytimg.com/vi/zoBTw-1vzyY/hqdefault.jpg",
+      "duration_seconds": 330,
+      "id": "zoBTw-1vzyY",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Endhayya Saami | Ranabaali | Full Song | Vijay Deverakonda, Rashmika | Rahul Sankrityan | Ajay–Atul"
+    }
+  ],
+  "name": "T-Series Telugu",
+  "slug": "t-series-telugu-77757256"
+}

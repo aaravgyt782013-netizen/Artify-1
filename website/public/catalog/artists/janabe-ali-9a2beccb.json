@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Janabe Ali",
+      "artwork": "https://i.ytimg.com/vi/tiOk6kAjlJs/hqdefault.jpg",
+      "duration_seconds": 221,
+      "id": "tiOk6kAjlJs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Flash Mob | Bad Boy | Namashi Chakraborty & Amrin | Himesh Reshammiya"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Janabe Ali",
+      "artwork": "https://i.ytimg.com/vi/83md8NE2sO4/hqdefault.jpg",
+      "duration_seconds": 209,
+      "id": "83md8NE2sO4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Bad Boy | Mithun Chakraborty, Namashi Chakraborty & Amrin | Himesh Reshammiya"
+    }
+  ],
+  "name": "Janabe Ali",
+  "slug": "janabe-ali-9a2beccb"
+}

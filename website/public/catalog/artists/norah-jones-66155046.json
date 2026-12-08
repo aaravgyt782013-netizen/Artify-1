@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Norah Jones",
+      "artwork": "https://i.ytimg.com/vi/jvH6RmmZcGQ/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "jvH6RmmZcGQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Staring at the Wall (Live Performance)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Norah Jones",
+      "artwork": "https://i.ytimg.com/vi/9L7RjgT9x1I/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "9L7RjgT9x1I",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "I Just Wanna Dance (Live Performance)"
+    }
+  ],
+  "name": "Norah Jones",
+  "slug": "norah-jones-66155046"
+}

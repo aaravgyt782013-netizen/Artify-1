@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maston Ka Jhund",
+      "artwork": "https://i.ytimg.com/vi/S43BhsDqxa4/hqdefault.jpg",
+      "duration_seconds": 280,
+      "id": "S43BhsDqxa4",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Lyrical Song | Farhan Akhtar | Bhaag Milkha Bhaag | Javed Bashir | SEL"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Maston Ka Jhund",
+      "artwork": "https://i.ytimg.com/vi/iqgj21YYXJU/hqdefault.jpg",
+      "duration_seconds": 146,
+      "id": "iqgj21YYXJU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Tech House Remix | Deepanshu Ruhela | Priyank | Bhaag Milkha Bhaag"
+    }
+  ],
+  "name": "Maston Ka Jhund",
+  "slug": "maston-ka-jhund-ebf93ffa"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chloe x Halle",
+      "artwork": "https://i.ytimg.com/vi/B3tAwGeA2Hw/hqdefault.jpg",
+      "duration_seconds": 73,
+      "id": "B3tAwGeA2Hw",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with Chloe x Halle"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chloe x Halle",
+      "artwork": "https://i.ytimg.com/vi/8AzRRK7whnI/hqdefault.jpg",
+      "duration_seconds": 208,
+      "id": "8AzRRK7whnI",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Chloe x Halle Are Alright"
+    }
+  ],
+  "name": "Chloe x Halle",
+  "slug": "chloe-x-halle-509867d1"
+}

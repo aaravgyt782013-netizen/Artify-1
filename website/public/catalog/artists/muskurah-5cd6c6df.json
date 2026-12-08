@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Muskurah",
+      "artwork": "https://i.ytimg.com/vi/35_HjEXkZY0/hqdefault.jpg",
+      "duration_seconds": 177,
+      "id": "35_HjEXkZY0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Video Song | Nawazuddin Siddiqui | Anwar Ka Ajab Kissa |  Monali Thakur"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Muskurah",
+      "artwork": "https://i.ytimg.com/vi/NtwT-yqIwqg/hqdefault.jpg",
+      "duration_seconds": 174,
+      "id": "NtwT-yqIwqg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio Song | Nawazuddin Siddiqui | Anwar Ka Ajab Kissa |  Monali Thakur"
+    }
+  ],
+  "name": "Muskurah",
+  "slug": "muskurah-5cd6c6df"
+}

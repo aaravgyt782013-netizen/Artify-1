@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tove Lo",
+      "artwork": "https://i.ytimg.com/vi/sXeFXPDePNs/hqdefault.jpg",
+      "duration_seconds": 65,
+      "id": "sXeFXPDePNs",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": ":60 with"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Tove Lo",
+      "artwork": "https://i.ytimg.com/vi/KoiztzvEYKQ/hqdefault.jpg",
+      "duration_seconds": 285,
+      "id": "KoiztzvEYKQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Vevo GO Shows: Talking Body"
+    }
+  ],
+  "name": "Tove Lo",
+  "slug": "tove-lo-be1fc641"
+}

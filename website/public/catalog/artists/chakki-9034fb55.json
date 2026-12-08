@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chakki",
+      "artwork": "https://i.ytimg.com/vi/sGl5KEtPSZs/hqdefault.jpg",
+      "duration_seconds": 163,
+      "id": "sGl5KEtPSZs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Jeevan Ki Chakki | Rahul Bhat, Priya B | Indian Ocean | Piyush Mishra"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chakki",
+      "artwork": "https://i.ytimg.com/vi/IYKYBa91CJU/hqdefault.jpg",
+      "duration_seconds": 200,
+      "id": "IYKYBa91CJU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Aankhein Judi | Rahul Bhat, Priya B | Monali Thakur , Papon | Indian Ocean |VarunGrover"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chakki",
+      "artwork": "https://i.ytimg.com/vi/Tjos0Gd2KBA/hqdefault.jpg",
+      "duration_seconds": 170,
+      "id": "Tjos0Gd2KBA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Kyun | Rahul Bhat, Priya B | Indian Ocean | K.K. | Piyush Mishra | In cinemas 7 Oct."
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Chakki",
+      "artwork": "https://i.ytimg.com/vi/TD88gEl2yWw/hqdefault.jpg",
+      "duration_seconds": 1371,
+      "id": "TD88gEl2yWw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Rahul Bhat | Priya Bapat | Indian Ocean | Piyush Mishra | In Cinemas 7th Oct"
+    }
+  ],
+  "name": "Chakki",
+  "slug": "chakki-9034fb55"
+}

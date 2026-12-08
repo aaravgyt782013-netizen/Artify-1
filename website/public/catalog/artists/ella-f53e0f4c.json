@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ella",
+      "artwork": "https://i.ytimg.com/vi/dfIbJ7AuGhY/hqdefault.jpg",
+      "duration_seconds": 896,
+      "id": "dfIbJ7AuGhY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Makarand Deshpande, Isha Talwar, Saranya Sharma"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Ella",
+      "artwork": "https://i.ytimg.com/vi/nMon4S3Y8Lk/hqdefault.jpg",
+      "duration_seconds": 155,
+      "id": "nMon4S3Y8Lk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Makarand Deshpande, Isha Talwar & Saranya Sharma"
+    }
+  ],
+  "name": "Ella",
+  "slug": "ella-f53e0f4c"
+}

@@ -1,0 +1,34 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "DAKU x RECORDS",
+      "artwork": "https://i.ytimg.com/vi/Nxhavbj9pec/hqdefault.jpg",
+      "duration_seconds": 158,
+      "id": "Nxhavbj9pec",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Wedding Love (Official Love) Kabir Sandhu | Gurlez Akhtar | Kulshan Sandhu | New Punjabi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "DAKU x RECORDS",
+      "artwork": "https://i.ytimg.com/vi/Z9e-GWG6v80/hqdefault.jpg",
+      "duration_seconds": 191,
+      "id": "Z9e-GWG6v80",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Khowa Na (Official Video) Gulab Sidhu | Jasmeen Akhtar | Pranjal Dahiya | New Punjabi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "DAKU x RECORDS",
+      "artwork": "https://i.ytimg.com/vi/wWFIEbp-rJo/hqdefault.jpg",
+      "duration_seconds": 359,
+      "id": "wWFIEbp-rJo",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Challa (Official Video) Tiger | Singhjeet | G Guri Music | Latest Punjabi Song | 2026"
+    }
+  ],
+  "name": "DAKU x RECORDS",
+  "slug": "daku-x-records-a338c32d"
+}

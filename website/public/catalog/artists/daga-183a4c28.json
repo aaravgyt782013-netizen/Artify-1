@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Daga",
+      "artwork": "https://i.ytimg.com/vi/wPE4nhd_FIU/hqdefault.jpg",
+      "duration_seconds": 282,
+      "id": "wPE4nhd_FIU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Amit Gupta | Mastiii 4 | Riteish, Vivek, Aftab, Elnaaz, Shreya, Ruhii | Meet Bros | Lyrical"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Daga",
+      "artwork": "https://i.ytimg.com/vi/z9AQS-mOaqg/hqdefault.jpg",
+      "duration_seconds": 155,
+      "id": "z9AQS-mOaqg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Mastiii 4 | Riteish, Vivek, Aftab, Elnaaz, Shreya, Ruhii | Meet Bros, Stebin, Saaj, Danish S"
+    }
+  ],
+  "name": "Daga",
+  "slug": "daga-183a4c28"
+}

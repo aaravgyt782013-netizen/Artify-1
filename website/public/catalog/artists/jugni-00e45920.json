@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jugni",
+      "artwork": "https://i.ytimg.com/vi/360jWhYx6dk/hqdefault.jpg",
+      "duration_seconds": 414,
+      "id": "360jWhYx6dk",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Video Lyrical | Saif Ai Khan, Deepika Padukone & Diana Penty | Cocktail | Pritam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jugni",
+      "artwork": "https://i.ytimg.com/vi/6CzSl_E4ioM/hqdefault.jpg",
+      "duration_seconds": 418,
+      "id": "6CzSl_E4ioM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Audio Lyrical | Saif Ai Khan, Deepika Padukone, Diana P | Cocktail | Arif Lohar, Harshdeep K"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jugni",
+      "artwork": "https://i.ytimg.com/vi/LJ4k9E_Z9FU/hqdefault.jpg",
+      "duration_seconds": 195,
+      "id": "LJ4k9E_Z9FU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Tera Kya Hoga Lovely | Randeep Hooda, Ileana D’cruz| Amit Trivedi, Irshad Kamil"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Jugni",
+      "artwork": "https://i.ytimg.com/vi/zHHkaV2om_8/hqdefault.jpg",
+      "duration_seconds": 128,
+      "id": "zHHkaV2om_8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Tera Kya Hoga Lovely | Randeep Hooda, Ileana D’cruz, Karan K | Amit Trivedi, Irshad Kamil"
+    }
+  ],
+  "name": "Jugni",
+  "slug": "jugni-00e45920"
+}

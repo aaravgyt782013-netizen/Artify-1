@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Florida Georgia Line",
+      "artwork": "https://i.ytimg.com/vi/IAgDkwVa48M/hqdefault.jpg",
+      "duration_seconds": 344,
+      "id": "IAgDkwVa48M",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Bandmates"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Florida Georgia Line",
+      "artwork": "https://i.ytimg.com/vi/ZgzCHsnoqLE/hqdefault.jpg",
+      "duration_seconds": 469,
+      "id": "ZgzCHsnoqLE",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Super Fan Showdown (#VevoSFS)"
+    }
+  ],
+  "name": "Florida Georgia Line",
+  "slug": "florida-georgia-line-22fb3fed"
+}

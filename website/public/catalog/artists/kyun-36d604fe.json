@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "KYUN",
+      "artwork": "https://i.ytimg.com/vi/kZCu6ZmO4-w/hqdefault.jpg",
+      "duration_seconds": 328,
+      "id": "kZCu6ZmO4-w",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Male | Kambakkht Ishq | Akshay Kumar & Kareena Kapoor"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "KYUN",
+      "artwork": "https://i.ytimg.com/vi/pCJrixmX4A8/hqdefault.jpg",
+      "duration_seconds": 270,
+      "id": "pCJrixmX4A8",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Female | Kambakkht Ishq | Akshay Kumar & Kareena Kapoor"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kyun",
+      "artwork": "https://i.ytimg.com/vi/OEmtdQgQuGQ/hqdefault.jpg",
+      "duration_seconds": 231,
+      "id": "OEmtdQgQuGQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Music Video | Suhail Nayyar & Simran Nerurkar | Bhoomi Trivedi | Parivesh Singh"
+    }
+  ],
+  "name": "Kyun",
+  "slug": "kyun-36d604fe"
+}

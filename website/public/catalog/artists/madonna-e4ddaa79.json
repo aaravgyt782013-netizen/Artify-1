@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:35:29Z",
+      "artist": "Madonna",
+      "artwork": "https://i.ytimg.com/vi/qRNEsK7dyFo/hqdefault.jpg",
+      "duration_seconds": 189,
+      "id": "qRNEsK7dyFo",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Good For The Soul (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Madonna",
+      "artwork": "https://i.ytimg.com/vi/CJi1svB_bOk/hqdefault.jpg",
+      "duration_seconds": 264,
+      "id": "CJi1svB_bOk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "One Step Away (Official Audio)"
+    }
+  ],
+  "name": "Madonna",
+  "slug": "madonna-e4ddaa79"
+}

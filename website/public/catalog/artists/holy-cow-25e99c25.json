@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Holy Cow",
+      "artwork": "https://i.ytimg.com/vi/y0RGcofmBrk/hqdefault.jpg",
+      "duration_seconds": 533,
+      "id": "y0RGcofmBrk",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Nawazuddin Siddiqui, Sanjay Mishra, Tigmanshu Dhulia | Rev Shergill"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Holy Cow",
+      "artwork": "https://i.ytimg.com/vi/i83oqi85qiI/hqdefault.jpg",
+      "duration_seconds": 120,
+      "id": "i83oqi85qiI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Sanjay Mishra, Sadiya Siddiqui, Tigmanshu Dhulia, Mukesh Bhatt"
+    }
+  ],
+  "name": "Holy Cow",
+  "slug": "holy-cow-25e99c25"
+}

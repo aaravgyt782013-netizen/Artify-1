@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Crazy 4 Dance",
+      "artwork": "https://i.ytimg.com/vi/ZFyAgjcgpYw/hqdefault.jpg",
+      "duration_seconds": 1757,
+      "id": "ZFyAgjcgpYw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Bobby Dhawan, Bhawna Choudhary, Kate Sharma, Muskan Verma"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Crazy 4 Dance",
+      "artwork": "https://i.ytimg.com/vi/Ow35yX5cEXE/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "Ow35yX5cEXE",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Title Song | Bobby Dhawan | Dushyant Dubey"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Crazy 4 Dance",
+      "artwork": "https://i.ytimg.com/vi/YLtWfQ-OoO0/hqdefault.jpg",
+      "duration_seconds": 148,
+      "id": "YLtWfQ-OoO0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Trailer | Bobby Dhawan, Bhawna Choudhary, Kate Sharma & Muskan Verma"
+    }
+  ],
+  "name": "Crazy 4 Dance",
+  "slug": "crazy-4-dance-3a77bd5c"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aishwaryabhimasthu",
+      "artwork": "https://i.ytimg.com/vi/UTmcXkPPBeU/hqdefault.jpg",
+      "duration_seconds": 159,
+      "id": "UTmcXkPPBeU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Official Trailer (Telugu) | Arya, Vishal, Tamannaah, Santhanam"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Aishwaryabhimasthu",
+      "artwork": "https://i.ytimg.com/vi/CfWrC67Y1YU/hqdefault.jpg",
+      "duration_seconds": 1091,
+      "id": "CfWrC67Y1YU",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Juke Box (Telugu) | Arya, Vishal, Tamannaah, Santhanam"
+    }
+  ],
+  "name": "Aishwaryabhimasthu",
+  "slug": "aishwaryabhimasthu-7707e82a"
+}

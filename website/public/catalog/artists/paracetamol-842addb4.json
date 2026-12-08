@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Paracetamol",
+      "artwork": "https://i.ytimg.com/vi/sDf0wKvSZE0/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "sDf0wKvSZE0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Goodluck Jerry | Janhvi Kapoor | Jubin Nautiyal | Parag Chhabra | Raj S"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Paracetamol",
+      "artwork": "https://i.ytimg.com/vi/bqy5EmFJ9gY/hqdefault.jpg",
+      "duration_seconds": 152,
+      "id": "bqy5EmFJ9gY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Goodluck Jerry | Janhvi Kapoor | Jubin Nautiyal | Parag Chhabra | Raj Shekhar"
+    }
+  ],
+  "name": "Paracetamol",
+  "slug": "paracetamol-842addb4"
+}

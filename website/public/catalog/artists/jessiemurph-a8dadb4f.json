@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@JessieMurph",
+      "artwork": "https://i.ytimg.com/vi/FnERA07tr50/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "FnERA07tr50",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Blue Strips | Live From Vevo Studios"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "@JessieMurph",
+      "artwork": "https://i.ytimg.com/vi/KMRbReOaed8/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "KMRbReOaed8",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Heroin | Live From Vevo Studios"
+    }
+  ],
+  "name": "@JessieMurph",
+  "slug": "jessiemurph-a8dadb4f"
+}

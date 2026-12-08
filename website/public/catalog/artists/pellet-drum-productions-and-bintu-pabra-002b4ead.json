@@ -1,0 +1,25 @@
+{
+  "avatar": null,
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kabze",
+      "artwork": "https://i.ytimg.com/vi/Oyw1Eo21q5k/hqdefault.jpg",
+      "duration_seconds": 231,
+      "id": "Oyw1Eo21q5k",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Bintu Pabra | Shiva Choudhary | Pellet Drum Productions"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kya Baat Hai",
+      "artwork": "https://i.ytimg.com/vi/uPEW0H0J-YQ/hqdefault.jpg",
+      "duration_seconds": 165,
+      "id": "uPEW0H0J-YQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Bintu Pabra | Pranjal Dahiya | Manisha Sharma | Official Music Video"
+    }
+  ],
+  "name": "Pellet Drum Productions and Bintu Pabra",
+  "slug": "pellet-drum-productions-and-bintu-pabra-002b4ead"
+}

@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kisko Tha Pata",
+      "artwork": "https://i.ytimg.com/vi/a19kHiFhja4/hqdefault.jpg",
+      "duration_seconds": 1034,
+      "id": "a19kHiFhja4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Album | Akshay Oberoi, Aadil Khan, Ashnoor Kaur | Sadhu S Tiwari, Prasanna S"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kisko Tha Pata",
+      "artwork": "https://i.ytimg.com/vi/wYVq9mFvwdM/hqdefault.jpg",
+      "duration_seconds": 117,
+      "id": "wYVq9mFvwdM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Official Movie Trailer | Akshay Oberoi, Aadil Khan & Ashnoor Kaur"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Kisko Tha Pata",
+      "artwork": "https://i.ytimg.com/vi/pzjrOGza6qY/hqdefault.jpg",
+      "duration_seconds": 95,
+      "id": "pzjrOGza6qY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Middle-Class Love | Prit K, Kavya T, Eisha S | Vishal Dadlani, Himesh R, Mayur Puri"
+    }
+  ],
+  "name": "Kisko Tha Pata",
+  "slug": "kisko-tha-pata-0ea307f6"
+}

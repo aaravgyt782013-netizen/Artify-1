@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mark Ronson",
+      "artwork": "https://i.ytimg.com/vi/JNXP-gkdU04/hqdefault.jpg",
+      "duration_seconds": 361,
+      "id": "JNXP-gkdU04",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Uptown Funk (Vevo’s Do It YourSelfie)"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Mark Ronson",
+      "artwork": "https://i.ytimg.com/vi/aAYjwZWHmiU/hqdefault.jpg",
+      "duration_seconds": 360,
+      "id": "aAYjwZWHmiU",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Uptown Funk (Vevo’s Guess The Video)"
+    }
+  ],
+  "name": "Mark Ronson",
+  "slug": "mark-ronson-97908a9d"
+}

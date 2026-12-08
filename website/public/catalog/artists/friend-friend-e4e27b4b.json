@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Friend Friend",
+      "artwork": "https://i.ytimg.com/vi/x2QewFoejlo/hqdefault.jpg",
+      "duration_seconds": 215,
+      "id": "x2QewFoejlo",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Full Video | Tera Yaar Hoon Main | Meet Bros | Kumaar | Aman, Akanksha"
+    },
+    {
+      "added_at": "2026-12-07T17:06:10Z",
+      "artist": "Friend Friend",
+      "artwork": "https://i.ytimg.com/vi/tRbo5fLxcAs/hqdefault.jpg",
+      "duration_seconds": 221,
+      "id": "tRbo5fLxcAs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "Tera Yaar Hoon Main | Meet Bros | Kumaar | Aman, Akanksha | Zee Music Company"
+    }
+  ],
+  "name": "Friend Friend",
+  "slug": "friend-friend-e4e27b4b"
+}
