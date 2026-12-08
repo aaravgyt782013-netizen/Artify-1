@@ -267,7 +267,7 @@ class InnerTubeMusicApi constructor(
         val (root, authenticatedAs) = rootResult.getOrNull() ?: run {
             val cause = rootResult.exceptionOrNull()?.javaClass?.simpleName
                 ?: "null-response"
-            android.util.Log.w(
+            com.artify.desktop.engine.shim.Log.w(
                 PLAYLIST_LOG_TAG,
                 "playlist-root-failed browseId=$browseId error=$cause",
             )
@@ -315,7 +315,7 @@ class InnerTubeMusicApi constructor(
                 )
             }
             val topKeys = (root as? JsonObject)?.keys?.take(8)?.joinToString(",").orEmpty()
-            android.util.Log.w(
+            com.artify.desktop.engine.shim.Log.w(
                 PLAYLIST_LOG_TAG,
                 "playlist-empty-containers browseId=$browseId keys=$topKeys",
             )
@@ -358,7 +358,7 @@ class InnerTubeMusicApi constructor(
                     throw cancellation
                 } catch (e: Exception) {
                     if (attempt == 3) {
-                        android.util.Log.w(
+                        com.artify.desktop.engine.shim.Log.w(
                             PLAYLIST_LOG_TAG,
                             "playlist-continuation-failed browseId=$browseId page=$page collected=${songs.size} attempt=$attempt error=${e.message}",
                         )
@@ -386,7 +386,7 @@ class InnerTubeMusicApi constructor(
                         token = null
                         break
                     }
-                    android.util.Log.w(
+                    com.artify.desktop.engine.shim.Log.w(
                         PLAYLIST_LOG_TAG,
                         "playlist-continuation-empty browseId=$browseId page=$page collected=${songs.size}",
                     )
@@ -412,7 +412,7 @@ class InnerTubeMusicApi constructor(
         if (!token.isNullOrBlank() && (trackLimit == null || songs.size < trackLimit)) truncated = true
         if (trackLimit == null && songs.isNotEmpty()) onPageLoaded?.invoke(songs.toList())
         if (truncated) {
-            android.util.Log.w(
+            com.artify.desktop.engine.shim.Log.w(
                 PLAYLIST_LOG_TAG,
                 "playlist-truncated browseId=$browseId collected=${songs.size} pages=$page",
             )
@@ -421,7 +421,7 @@ class InnerTubeMusicApi constructor(
         // deleted playlist, or blocked request) — keep the null contract so
         // callers fall back to cached data / error UI instead of an empty list.
         if (songs.isEmpty()) {
-            android.util.Log.w(PLAYLIST_LOG_TAG, "playlist-no-tracks browseId=$browseId")
+            com.artify.desktop.engine.shim.Log.w(PLAYLIST_LOG_TAG, "playlist-no-tracks browseId=$browseId")
             return@withContext null
         }
         // Diagnostic: the same song arriving under two videoIds renders as
@@ -431,7 +431,7 @@ class InnerTubeMusicApi constructor(
             .groupBy { "${it.title.trim().lowercase()}|${it.artist.trim().lowercase()}" }
             .filter { it.value.size > 1 }
         if (sameSongTwice.isNotEmpty()) {
-            android.util.Log.w(
+            com.artify.desktop.engine.shim.Log.w(
                 PLAYLIST_LOG_TAG,
                 "playlist-same-song-two-videoIds browseId=$browseId " +
                     sameSongTwice.values.flatten()
@@ -2248,7 +2248,7 @@ class InnerTubeMusicApi constructor(
         releases.distinctBy { it.browseId.ifBlank { it.title } }.takeIf { it.isNotEmpty() }
     }.onFailure { error ->
         if (error is kotlinx.coroutines.CancellationException) throw error
-        android.util.Log.w("InnerTubeMusicApi", "Artist release grid failed: ${error.message}")
+        com.artify.desktop.engine.shim.Log.w("InnerTubeMusicApi", "Artist release grid failed: ${error.message}")
     }.getOrNull()
 
     private fun parseAlbumTwoRowItems(container: JsonObject, defaultType: String): List<com.artify.desktop.engine.model.ArtistAlbumItem> {
@@ -2828,12 +2828,12 @@ class InnerTubeMusicApi constructor(
                     if (status == 400 && !cleanContextRetry) {
                         cleanContextRetry = true
                         attempt-- // the clean-context resend is free, even for maxAttempts = 1
-                        android.util.Log.w(PLAYLIST_LOG_TAG, "InnerTube 400 for $clientName (hl/gl=${getEffectiveHlGl()}); retrying with a clean context")
+                        com.artify.desktop.engine.shim.Log.w(PLAYLIST_LOG_TAG, "InnerTube 400 for $clientName (hl/gl=${getEffectiveHlGl()}); retrying with a clean context")
                         continue
                     }
                     if (authenticated && (status == 401 || status == 403)) {
                         if (attempt < maxAttempts && ytAuth.refreshCookiesFromCookieManager()) {
-                            android.util.Log.i(PLAYLIST_LOG_TAG, "Auto-refreshed YouTube cookies from CookieManager after HTTP $status; retrying request")
+                            com.artify.desktop.engine.shim.Log.i(PLAYLIST_LOG_TAG, "Auto-refreshed YouTube cookies from CookieManager after HTTP $status; retrying request")
                             continue
                         }
                     }

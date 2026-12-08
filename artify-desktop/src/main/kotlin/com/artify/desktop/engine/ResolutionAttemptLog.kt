@@ -81,7 +81,7 @@ internal fun containedAudioResolutionFailure(tag: String): CoroutineExceptionHan
         if (error.isCooperativeCancellation()) return@CoroutineExceptionHandler
         if (error.isExpectedAudioResolutionFailure()) {
             runCatching {
-                android.util.Log.w(
+                com.artify.desktop.engine.shim.Log.w(
                     tag,
                     "[RESOLVE_CONTAINED] error=${error.javaClass.simpleName} ${redactResolutionLog(error.message.orEmpty())}",
                 )

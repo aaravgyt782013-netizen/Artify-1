@@ -15,7 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Application
+import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import androidx.compose.ui.window.Window
 import com.artify.desktop.ui.AppViewModel
@@ -31,7 +31,7 @@ import com.artify.desktop.ui.SurfaceDark
 import com.artify.desktop.ui.TextPrimary
 import com.artify.desktop.ui.TextSecondary
 
-fun main() = Application {
+fun main() = application {
     val state = rememberWindowState(width = 1180.dp, height = 780.dp)
     Window(
         onCloseRequest = ::exitApplication,

@@ -374,7 +374,7 @@ internal suspend fun InnerTubeMusicApi.createRemotePlaylistImpl(title: String): 
                 authenticated = true,
             )
         }.onFailure {
-            android.util.Log.w(PLAYLIST_LOG_TAG, "createRemotePlaylist failed for \"$cleanTitle\"", it)
+            com.artify.desktop.engine.shim.Log.w(PLAYLIST_LOG_TAG, "createRemotePlaylist failed for \"$cleanTitle\"", it)
         }.getOrNull() ?: return@withContext null
         root.string("playlistId")?.takeIf { it.isNotBlank() }
             ?: findString(root, "playlistId")?.takeIf { it.isNotBlank() }
@@ -493,7 +493,7 @@ internal suspend fun InnerTubeMusicApi.getYouTubeLikeStatusImpl(videoId: String)
                 else -> null
             }
         }.onFailure {
-            android.util.Log.w(PLAYLIST_LOG_TAG, "like status read failed for $videoId", it)
+            com.artify.desktop.engine.shim.Log.w(PLAYLIST_LOG_TAG, "like status read failed for $videoId", it)
         }.getOrNull()
     }
 
@@ -522,7 +522,7 @@ internal suspend fun InnerTubeMusicApi.setVideoLiked(
                 )
                 true
             }.onFailure {
-                android.util.Log.w(PLAYLIST_LOG_TAG, "$endpoint failed for $videoId", it)
+                com.artify.desktop.engine.shim.Log.w(PLAYLIST_LOG_TAG, "$endpoint failed for $videoId", it)
             }.getOrDefault(false)
         }
 
@@ -543,7 +543,7 @@ internal suspend fun InnerTubeMusicApi.fetchOwnedPlaylistImpl(
         val root = rootResult.getOrNull()
             ?: (if (browseId != rawId) runCatching { browseRoot(rawId, authenticated = true) }.getOrNull() else null)
             ?: run {
-                android.util.Log.w(PLAYLIST_LOG_TAG, "fetchOwnedPlaylist failed for browseId=$browseId", rootResult.exceptionOrNull())
+                com.artify.desktop.engine.shim.Log.w(PLAYLIST_LOG_TAG, "fetchOwnedPlaylist failed for browseId=$browseId", rootResult.exceptionOrNull())
                 return@withContext null
             }
 

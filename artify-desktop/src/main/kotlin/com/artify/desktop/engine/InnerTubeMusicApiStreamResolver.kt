@@ -199,12 +199,12 @@ internal suspend fun InnerTubeMusicApi.resolveVideoStreamBundleImpl(
             } catch (cancellation: kotlinx.coroutines.CancellationException) {
                 throw cancellation
             } catch (error: Exception) {
-                android.util.Log.w(VIDEO_LOG_TAG, "Video client ${client.name} failed for $videoId: ${error.message}")
+                com.artify.desktop.engine.shim.Log.w(VIDEO_LOG_TAG, "Video client ${client.name} failed for $videoId: ${error.message}")
                 null
             }
             if (bundle != null) {
                 lastVideoClientName = client.name
-                android.util.Log.i(VIDEO_LOG_TAG, "Video client ${client.name} resolved $videoId adaptive=${bundle.adaptiveManifestUri != null} qualities=${bundle.availableStreams.map { "${it.resolution}/${it.codec?.substringBefore('.')}/${(it.bitrate ?: 0) / 1000}k" }}")
+                com.artify.desktop.engine.shim.Log.i(VIDEO_LOG_TAG, "Video client ${client.name} resolved $videoId adaptive=${bundle.adaptiveManifestUri != null} qualities=${bundle.availableStreams.map { "${it.resolution}/${it.codec?.substringBefore('.')}/${(it.bitrate ?: 0) / 1000}k" }}")
                 return@withContext bundle
             }
         }
@@ -237,7 +237,7 @@ internal suspend fun InnerTubeMusicApi.resolveVideoAudioForAlignmentImpl(videoId
             } catch (cancellation: kotlinx.coroutines.CancellationException) {
                 throw cancellation
             } catch (error: Exception) {
-                android.util.Log.i(VIDEO_LOG_TAG, "Alignment audio client ${client.name} failed for $videoId: ${error.message}")
+                com.artify.desktop.engine.shim.Log.i(VIDEO_LOG_TAG, "Alignment audio client ${client.name} failed for $videoId: ${error.message}")
             }
         }
         null
@@ -288,7 +288,7 @@ internal suspend fun InnerTubeMusicApi.resolveVideoBundleFromClient(
         // Signed-in ciphers only decode with the player script paired to this request.
         val cipherContext = if (signedIn) {
             videoCipherContext(videoId, allowCipherReuse) ?: run {
-                android.util.Log.w(VIDEO_LOG_TAG, "Video client ${client.name} has no cipher context for $videoId")
+                com.artify.desktop.engine.shim.Log.w(VIDEO_LOG_TAG, "Video client ${client.name} has no cipher context for $videoId")
                 return null
             }
         } else null
@@ -311,7 +311,7 @@ internal suspend fun InnerTubeMusicApi.resolveVideoBundleFromClient(
             callTimeoutMs = PLAYER_REQUEST_CALL_TIMEOUT_MS,
         )
         val streaming = root.obj("streamingData") ?: run {
-            android.util.Log.w(VIDEO_LOG_TAG, "Video client ${client.name} returned no streams: ${youtubePlayerResponseSummary(root)}")
+            com.artify.desktop.engine.shim.Log.w(VIDEO_LOG_TAG, "Video client ${client.name} returned no streams: ${youtubePlayerResponseSummary(root)}")
             return null
         }
         val headers = buildMap {
@@ -388,7 +388,7 @@ internal suspend fun InnerTubeMusicApi.resolveVideoBundleFromClient(
             limit = MAX_VIDEO_PROBES_PER_CLIENT,
         )
         if (playable == null) {
-            android.util.Log.w(VIDEO_LOG_TAG, "Video client ${client.name} had no playable URL for $videoId (${available.size} candidates)")
+            com.artify.desktop.engine.shim.Log.w(VIDEO_LOG_TAG, "Video client ${client.name} had no playable URL for $videoId (${available.size} candidates)")
             // A stale player script produces rejected URLs, so retry once with a fresh one.
             val reusedContext = signedIn && contextBefore != null && cachedVideoCipherContext === contextBefore
             cachedVideoCipherContext = null
@@ -408,7 +408,7 @@ internal suspend fun InnerTubeMusicApi.resolveVideoBundleFromClient(
             pairedAudioBitrate = pairedAudioFormat?.int("bitrate"),
             adaptiveManifestUri = buildAdaptiveVideoManifest(available)?.let { manifest ->
                 "data:application/dash+xml;base64," +
-                    android.util.Base64.encodeToString(manifest.toByteArray(), android.util.Base64.NO_WRAP)
+                    com.artify.desktop.engine.shim.Base64.encodeToString(manifest.toByteArray(), com.artify.desktop.engine.shim.Base64.NO_WRAP)
             },
         )
     }
@@ -1060,14 +1060,14 @@ internal fun InnerTubeMusicApi.logStreamEvent(
         retry: Int = 0,
         detail: String? = null,
     ) {
-        android.util.Log.i(STREAM_LOG_TAG, "[YOUTUBE] stage=$stage videoId=${stream.videoId} client=${stream.clientProfile} status=$httpStatus retry=$retry detail=$detail")
+        com.artify.desktop.engine.shim.Log.i(STREAM_LOG_TAG, "[YOUTUBE] stage=$stage videoId=${stream.videoId} client=${stream.clientProfile} status=$httpStatus retry=$retry detail=$detail")
         val now = System.currentTimeMillis()
         val expiryState = when {
             stream.expiresAtEpochMs == null -> "unknown"
             stream.expiresAtEpochMs <= now -> "expired"
             else -> "fresh"
         }
-        android.util.Log.d(
+        com.artify.desktop.engine.shim.Log.d(
             STREAM_LOG_TAG,
             "stage=$stage videoId=${stream.videoId} client=${stream.clientProfile} " +
                 "itag=${stream.itag ?: -1} mime=${stream.mimeType.orEmpty()} " +
@@ -1081,7 +1081,7 @@ internal suspend fun InnerTubeMusicApi.noteAttempt(entry: String) {
 
 internal suspend fun InnerTubeMusicApi.logResolveAttempts(videoId: String, failed: Boolean) {
         val summary = currentCoroutineContext()[ResolutionAttemptLog]?.summary() ?: "none"
-        android.util.Log.i(
+        com.artify.desktop.engine.shim.Log.i(
             STREAM_LOG_TAG,
             "[YOUTUBE] id=$videoId resolve=${if (failed) "failed" else "ok"} $summary",
         )
@@ -1089,7 +1089,7 @@ internal suspend fun InnerTubeMusicApi.logResolveAttempts(videoId: String, faile
 
 internal fun InnerTubeMusicApi.logStage(videoId: String, stage: String, startedAt: Long? = null) {
         val elapsed = startedAt?.let { SystemClock.elapsedRealtime() - it }
-        android.util.Log.i(STREAM_LOG_TAG, "[YOUTUBE] id=$videoId stage=$stage" + (elapsed?.let { " +${it}ms" } ?: ""))
+        com.artify.desktop.engine.shim.Log.i(STREAM_LOG_TAG, "[YOUTUBE] id=$videoId stage=$stage" + (elapsed?.let { " +${it}ms" } ?: ""))
     }
 
 internal fun InnerTubeMusicApi.logClientFailure(videoId: String, client: String, error: Throwable?) {
@@ -1097,7 +1097,7 @@ internal fun InnerTubeMusicApi.logClientFailure(videoId: String, client: String,
             .filterIsInstance<InnerTubeHttpException>()
             .firstOrNull()
             ?.responseCode ?: 0
-        android.util.Log.d(
+        com.artify.desktop.engine.shim.Log.d(
             STREAM_LOG_TAG,
             "stage=client-resolve-failed videoId=$videoId client=$client itag=-1 " +
                 "mime=unknown expiry=unknown retry=0 http=$status error=${error?.javaClass?.simpleName.orEmpty()}",
