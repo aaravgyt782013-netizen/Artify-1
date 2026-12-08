@@ -34,6 +34,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -551,7 +552,7 @@ private fun UsersTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
             }
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxSize()) {
-            items(shownUsers, key = { it.id }) { user ->
+            itemsIndexed(shownUsers, key = { index, user -> "user_${user.id}_$index" }) { _, user ->
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1099,7 +1100,7 @@ private fun SecurityTab(state: AdminUiState, viewModel: ArtifyAdminViewModel) {
             }
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxSize()) {
-            items(state.audit, key = { it.createdAt + it.action + (it.details ?: "") }) { event ->
+            itemsIndexed(state.audit, key = { index, event -> "audit_$index-${event.createdAt}-${event.action}" }) { _, event ->
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(event.action, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
