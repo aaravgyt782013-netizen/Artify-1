@@ -1,0 +1,65 @@
+name: Artify Desktop (macOS)
+
+# macOS DMG build — ISOLATED in its own workflow so that macOS runner
+# acquisition failures ("not acquired by Runner of type hosted") cancel
+# only this workflow, never the Windows/Linux desktop release.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "artify-desktop/**"
+      - ".github/workflows/desktop-macos.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-build-macos
+  cancel-in-progress: false
+
+jobs:
+  desktop-macos:
+    name: Desktop (macOS)
+    runs-on: macos-14
+    timeout-minutes: 60
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build desktop packages
+        run: |
+          set -o pipefail
+          gradle packageDistributionForCurrentOS --no-daemon --stacktrace 2>&1 | tee build-out.log
+        working-directory: artify-desktop
+      - name: Collect artifacts
+        run: |
+          mkdir -p dist
+          for d in build/compose/binaries/main/app build/compose/binaries/main/dmg; do
+            if [ -d "$d" ]; then
+              find "$d" -maxdepth 2 -type f -name "*.dmg" -exec cp {} dist/ \; 2>/dev/null || true
+            fi
+          done
+          echo "--- dist:"; ls -la dist || true
+        working-directory: artify-desktop
+      - name: Upload workflow artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: artify-desktop-macOS
+          path: artify-desktop/dist/*
+          if-no-files-found: ignore
+      - name: Publish DMG (best-effort)
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: artify-desktop-v1
+          files: dist/*
+          fail_on_unmatched_files: false
