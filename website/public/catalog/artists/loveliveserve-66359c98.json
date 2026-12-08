@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "loveliveserve",
+      "artwork": "https://i.ytimg.com/vi/gEen7iZ8ROA/hqdefault.jpg",
+      "duration_seconds": 212,
+      "id": "gEen7iZ8ROA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "When the music video doesn't match the song"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "loveliveserve",
       "artwork": "https://i.ytimg.com/vi/RMumBe_d-qA/hqdefault.jpg",

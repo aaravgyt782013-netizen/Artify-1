@@ -2,6 +2,33 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "SZA",
+      "artwork": "https://i.ytimg.com/vi/oh64haEP9g8/hqdefault.jpg",
+      "duration_seconds": 281,
+      "id": "oh64haEP9g8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Good Days (Audio)"
+    },
+    {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "SZA",
+      "artwork": "https://i.ytimg.com/vi/Sv5yCzPCkv8/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "Sv5yCzPCkv8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Snooze (Audio)"
+    },
+    {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "SZA",
+      "artwork": "https://i.ytimg.com/vi/_R2LiwXtuLQ/hqdefault.jpg",
+      "duration_seconds": 256,
+      "id": "_R2LiwXtuLQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Normal Girl (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "SZA",
       "artwork": "https://i.ytimg.com/vi/JLd09jmEAYA/hqdefault.jpg",

@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/EgBJmlPo8Xw/hqdefault.jpg",
+      "duration_seconds": 288,
+      "id": "EgBJmlPo8Xw",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "everything i wanted"
+    },
+    {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/pbMwTqkKSps/hqdefault.jpg",
+      "duration_seconds": 194,
+      "id": "pbMwTqkKSps",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "when the party's over"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Billie Eilish",
       "artwork": "https://i.ytimg.com/vi/P4z1O3miesI/hqdefault.jpg",

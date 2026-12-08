@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "Nelly",
+      "artwork": "https://i.ytimg.com/vi/GeZZr_p6vB8/hqdefault.jpg",
+      "duration_seconds": 245,
+      "id": "GeZZr_p6vB8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Hot In Herre (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Nelly",
       "artwork": "https://i.ytimg.com/vi/jssIo-T4pXc/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "Miguel",
+      "artwork": "https://i.ytimg.com/vi/mv0Vt3xMqME/hqdefault.jpg",
+      "duration_seconds": 236,
+      "id": "mv0Vt3xMqME",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Anointed (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Miguel",
       "artwork": "https://i.ytimg.com/vi/XDOaT7nqqvI/hqdefault.jpg",

@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "H.E.R.",
+      "artwork": "https://i.ytimg.com/vi/e7UK6FG4SY4/hqdefault.jpg",
+      "duration_seconds": 236,
+      "id": "e7UK6FG4SY4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "For Anyone (Official Video)"
+    },
+    {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "H.E.R.",
+      "artwork": "https://i.ytimg.com/vi/gR8heaifQ_4/hqdefault.jpg",
+      "duration_seconds": 353,
+      "id": "gR8heaifQ_4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "My Song (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "H.E.R.",
       "artwork": "https://i.ytimg.com/vi/wxpmv3WSpZg/hqdefault.jpg",

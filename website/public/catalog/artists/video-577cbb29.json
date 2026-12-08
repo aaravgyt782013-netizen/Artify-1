@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "#Video",
+      "artwork": "https://i.ytimg.com/vi/eINvQXAcYMg/hqdefault.jpg",
+      "duration_seconds": 188,
+      "id": "eINvQXAcYMg",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "सुता रजऊ - #SamarSingh - Suta Rajau - Ft- Anjali Yadav - New Bhojpuri Song 2026"
+    },
+    {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "#Video",
+      "artwork": "https://i.ytimg.com/vi/TX0LYCfbJrU/hqdefault.jpg",
+      "duration_seconds": 194,
+      "id": "TX0LYCfbJrU",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "कमरिया के दिवाना | Vicky Raja Veera & Shilpi Raj | Kamariya Ke Diwana | New Bhojpuri Song"
+    }
+  ],
+  "name": "#Video",
+  "slug": "video-577cbb29"
+}

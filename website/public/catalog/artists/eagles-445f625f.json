@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "Eagles",
+      "artwork": "https://i.ytimg.com/vi/QRMIgT3thFM/hqdefault.jpg",
+      "duration_seconds": 258,
+      "id": "QRMIgT3thFM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Peaceful Easy Feeling (Official Audio)"
+    },
+    {
       "added_at": "2026-12-08T12:33:19Z",
       "artist": "Eagles",
       "artwork": "https://i.ytimg.com/vi/W4AELS0aicE/hqdefault.jpg",

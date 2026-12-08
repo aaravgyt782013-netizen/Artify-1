@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "The Weeknd",
+      "artwork": "https://i.ytimg.com/vi/i4ZuseKFBF0/hqdefault.jpg",
+      "duration_seconds": 200,
+      "id": "i4ZuseKFBF0",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Is There Someone Else? (Audio)"
+    },
+    {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "The Weeknd",
+      "artwork": "https://i.ytimg.com/vi/rsEne1ZiQrk/hqdefault.jpg",
+      "duration_seconds": 229,
+      "id": "rsEne1ZiQrk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Call Out My Name (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "The Weeknd",
       "artwork": "https://i.ytimg.com/vi/_JZW2ET4zQs/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "Release - Topic",
+      "artwork": "https://i.ytimg.com/vi/fYBL-OEVbgo/hqdefault.jpg",
+      "duration_seconds": 200,
+      "id": "fYBL-OEVbgo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Flashing Lights"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Release - Topic",
       "artwork": "https://i.ytimg.com/vi/9WE_0Qp7MqM/hqdefault.jpg",

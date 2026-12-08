@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "LSD",
+      "artwork": "https://i.ytimg.com/vi/AebsJPV2ZYM/hqdefault.jpg",
+      "duration_seconds": 202,
+      "id": "AebsJPV2ZYM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Audio (Lyrics) ft. Sia, Diplo, Labrinth"
+    },
+    {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "LSD",
+      "artwork": "https://i.ytimg.com/vi/tjA7nAHOAww/hqdefault.jpg",
+      "duration_seconds": 226,
+      "id": "tjA7nAHOAww",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Audio (Official Video) ft. Sia, Diplo, Labrinth"
+    },
+    {
       "added_at": "2026-12-08T12:33:19Z",
       "artist": "LSD",
       "artwork": "https://i.ytimg.com/vi/0IEpUo1gjyM/hqdefault.jpg",

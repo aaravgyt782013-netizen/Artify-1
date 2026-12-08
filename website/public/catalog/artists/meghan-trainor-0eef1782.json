@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-08T13:37:29Z",
+      "artist": "Meghan Trainor",
+      "artwork": "https://i.ytimg.com/vi/gPCCYMeXin0/hqdefault.jpg",
+      "duration_seconds": 175,
+      "id": "gPCCYMeXin0",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Made You Look (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Meghan Trainor",
       "artwork": "https://i.ytimg.com/vi/BAWDBOiVPTQ/hqdefault.jpg",
