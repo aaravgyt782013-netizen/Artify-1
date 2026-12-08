@@ -64,7 +64,7 @@ fun NetImage(url: String?, modifier: Modifier, contentScale: ContentScale = Cont
     }
     bitmap?.let { bmp ->
         androidx.compose.foundation.Image(
-            pixmap = bmp,
+            bitmap = bmp,
             contentDescription = null,
             contentScale = contentScale,
             modifier = modifier,
