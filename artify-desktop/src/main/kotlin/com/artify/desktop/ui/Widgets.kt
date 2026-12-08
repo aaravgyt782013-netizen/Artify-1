@@ -73,6 +73,41 @@ fun NetImage(url: String?, modifier: Modifier, contentScale: ContentScale = Cont
 }
 
 @Composable
+fun SongRow(
+    title: String,
+    artist: String,
+    artworkUrl: String?,
+    durationSeconds: Int?,
+    playing: Boolean = false,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        SongArtwork(artworkUrl, 48.dp)
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                title,
+                color = if (playing) BrandBlue else TextPrimary,
+                fontSize = 15.sp,
+                fontWeight = if (playing) FontWeight.SemiBold else FontWeight.Medium,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            Text(artist, color = TextSecondary, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        durationSeconds?.let {
+            Text(formatDuration(it), color = TextSecondary, fontSize = 12.sp)
+            Spacer(Modifier.width(8.dp))
+        }
+    }
+}
+
+@Composable
 fun SongArtwork(url: String?, size: androidx.compose.ui.unit.Dp, circle: Boolean = false) {
     if (url != null) {
         NetImage(
