@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Raq baby",
+      "artwork": "https://i.ytimg.com/vi/__qUgiQrOGc/hqdefault.jpg",
+      "duration_seconds": 119,
+      "id": "__qUgiQrOGc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Button Over Fully (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Raq baby",
+      "artwork": "https://i.ytimg.com/vi/v-gVavk4Djs/hqdefault.jpg",
+      "duration_seconds": 224,
+      "id": "v-gVavk4Djs",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Okay (Official Music Video)"
+    }
+  ],
+  "name": "Raq baby",
+  "slug": "raq-baby-ba764b4e"
+}

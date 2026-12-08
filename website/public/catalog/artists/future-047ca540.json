@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Future",
+      "artwork": "https://i.ytimg.com/vi/f6ZDmAhaH_Q/hqdefault.jpg",
+      "duration_seconds": 157,
+      "id": "f6ZDmAhaH_Q",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Konnichiwa (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Future",
       "artwork": "https://i.ytimg.com/vi/owxHUouEIBU/hqdefault.jpg",

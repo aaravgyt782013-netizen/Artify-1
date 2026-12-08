@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Lady Gaga",
+      "artwork": "https://i.ytimg.com/vi/qrO4YZeyl0I/hqdefault.jpg",
+      "duration_seconds": 309,
+      "id": "qrO4YZeyl0I",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Bad Romance (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Lady Gaga",
       "artwork": "https://i.ytimg.com/vi/tQHLIRCcfio/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Eagles",
+      "artwork": "https://i.ytimg.com/vi/W4AELS0aicE/hqdefault.jpg",
+      "duration_seconds": 295,
+      "id": "W4AELS0aicE",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "I Can't Tell You Why (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Eagles",
       "artwork": "https://i.ytimg.com/vi/dkb811y4fkI/hqdefault.jpg",

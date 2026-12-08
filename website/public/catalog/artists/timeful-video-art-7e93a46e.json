@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Timeful Video Art",
+      "artwork": "https://i.ytimg.com/vi/QVfOLwQ-f7w/hqdefault.jpg",
+      "duration_seconds": 350,
+      "id": "QVfOLwQ-f7w",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "What Alive Feels Like | Fashion Dance Music Video"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Timeful Video Art",
+      "artwork": "https://i.ytimg.com/vi/rwTk7cWdeFU/hqdefault.jpg",
+      "duration_seconds": 305,
+      "id": "rwTk7cWdeFU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "The Pull Beneath the World | Surreal Art Music Video"
+    }
+  ],
+  "name": "Timeful Video Art",
+  "slug": "timeful-video-art-7e93a46e"
+}

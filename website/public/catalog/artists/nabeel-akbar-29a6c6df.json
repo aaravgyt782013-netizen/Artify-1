@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Nabeel Akbar",
+      "artwork": "https://i.ytimg.com/vi/6paATOsivqg/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "6paATOsivqg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Ave Maria (Official Audio) | IAMHIPHOP"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Nabeel Akbar",
+      "artwork": "https://i.ytimg.com/vi/Ox21ukgkzWM/hqdefault.jpg",
+      "duration_seconds": 192,
+      "id": "Ox21ukgkzWM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Never Enough (Official Audio) | IAMHIPHOP"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Nabeel Akbar",
       "artwork": "https://i.ytimg.com/vi/o9NXRgsG6Os/hqdefault.jpg",

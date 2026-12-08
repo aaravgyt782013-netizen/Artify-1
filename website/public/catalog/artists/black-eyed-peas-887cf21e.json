@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Black Eyed Peas",
+      "artwork": "https://i.ytimg.com/vi/SIlhUa86mLk/hqdefault.jpg",
+      "duration_seconds": 221,
+      "id": "SIlhUa86mLk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "AUDIOS (Official Lyric Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "The Black Eyed Peas",
       "artwork": "https://i.ytimg.com/vi/I7HahVwYpwo/hqdefault.jpg",

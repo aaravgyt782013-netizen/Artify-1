@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Dua Lipa",
+      "artwork": "https://i.ytimg.com/vi/BC19kwABFwc/hqdefault.jpg",
+      "duration_seconds": 263,
+      "id": "BC19kwABFwc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Love Again (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Dua Lipa",
       "artwork": "https://i.ytimg.com/vi/TUVcZfQe-Kw/hqdefault.jpg",

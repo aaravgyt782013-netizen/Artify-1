@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "YouTube Music",
+      "artwork": "https://i.ytimg.com/vi/RDCLAK5uy_n9Fbdw7e6ap-98_A-8JYBmPv64v-Uaq1g/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "RDCLAK5uy_n9Fbdw7e6ap-98_A-8JYBmPv64v-Uaq1g",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Bollywood Hitlist"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "YouTube Music",
       "artwork": "https://i.ytimg.com/vi/etNRZKM5p0g/hqdefault.jpg",

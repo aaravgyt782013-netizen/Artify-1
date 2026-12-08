@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Goo Goo Dolls",
+      "artwork": "https://i.ytimg.com/vi/lexIUJ6Cypg/hqdefault.jpg",
+      "duration_seconds": 214,
+      "id": "lexIUJ6Cypg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Give a Little Bit [Official Audio]"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Goo Goo Dolls",
       "artwork": "https://i.ytimg.com/vi/DfKhaYwVllE/hqdefault.jpg",

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Surreal AI",
+      "artwork": "https://i.ytimg.com/vi/Ej7qTXCf1Wo/hqdefault.jpg",
+      "duration_seconds": 547,
+      "id": "Ej7qTXCf1Wo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Timeless Fashion • I Still Do | Surreal AI Music Video 4K"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Surreal AI",
+      "artwork": "https://i.ytimg.com/vi/1rlVDQEboJ0/hqdefault.jpg",
+      "duration_seconds": 484,
+      "id": "1rlVDQEboJ0",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Surreal Fashion Dance • A Little Strange Looks Good on Me | AI Music Video 4K"
+    }
+  ],
+  "name": "Surreal AI",
+  "slug": "surreal-ai-d0c8bce6"
+}

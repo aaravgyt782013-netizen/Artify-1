@@ -1,764 +1,1115 @@
 {
-  "generated_at": "2026-12-07T17:35:29Z",
+  "generated_at": "2026-12-08T12:33:19Z",
   "items": [
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Carter Faith",
-      "artwork": "https://i.ytimg.com/vi/dNQL5IVSW14/hqdefault.jpg",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/7QiYq62Fqf4/hqdefault.jpg",
       "duration_seconds": null,
-      "id": "dNQL5IVSW14",
-      "source": "https://www.youtube.com/@VEVO",
-      "title": "Class Introduction (| Vevo DSCVR Artists to Watch 2027)"
+      "id": "7QiYq62Fqf4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#Habiba #Arko #ShirleySetia #ZeeMusicOriginals #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Driver Mehkma",
-      "artwork": "https://i.ytimg.com/vi/2S6ONucCKdM/hqdefault.jpg",
-      "duration_seconds": 264,
-      "id": "2S6ONucCKdM",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Official Video | Chandra Brar FT Gurlez Akhtar | Gaiphy | New Punjabi song"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Navv Production",
-      "artwork": "https://i.ytimg.com/vi/rytU-3_XtEI/hqdefault.jpg",
-      "duration_seconds": 148,
-      "id": "rytU-3_XtEI",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Balle Balle | Jango | Gurlez Akhtar | Vicky Dhaliwal | Latest Punjabi Song 2026 | Navv Production"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Priya Audio",
-      "artwork": "https://i.ytimg.com/vi/rnjksWsy9vg/hqdefault.jpg",
-      "duration_seconds": 269,
-      "id": "rnjksWsy9vg",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Jamanat  ਜਮਾਨਤ (Official Video) Labh Heera Ft. Kiran Sharma | New Punjabi Songs 2024"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Siippyy Gill",
-      "artwork": "https://i.ytimg.com/vi/Bl3rbT0A_l4/hqdefault.jpg",
-      "duration_seconds": 183,
-      "id": "Bl3rbT0A_l4",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "GUTT (OFFICIAL VIDEO) || Siippyy Gill | Mxrci | Punjabi Song 2024 | New Punjabi Song 2024"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "White studio",
-      "artwork": "https://i.ytimg.com/vi/YWBdHgpFAe4/hqdefault.jpg",
-      "duration_seconds": 224,
-      "id": "YWBdHgpFAe4",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Kotthe Ute Chan ( Official Video) | Jannat Kaur  Ft Deep Randhawa | New Punjabi Songs 2026"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "JattMp3 Records",
-      "artwork": "https://i.ytimg.com/vi/v3EGHqID4Ok/hqdefault.jpg",
-      "duration_seconds": 195,
-      "id": "v3EGHqID4Ok",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Caramel Amrinder Gill ( Official Video ) Amrinder Gill New Song | Latest New Punjabi Song 2026"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Pure Desi Music",
-      "artwork": "https://i.ytimg.com/vi/bmlbAuZ2KHI/hqdefault.jpg",
-      "duration_seconds": 150,
-      "id": "bmlbAuZ2KHI",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Maruti (Official Video) Preet Pablo | New Punjabi Song 2026 | ਹੁਣੇ ਸੁਣੋ!"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Preet Pablo",
-      "artwork": "https://i.ytimg.com/vi/PsZrszeULoM/hqdefault.jpg",
-      "duration_seconds": 193,
-      "id": "PsZrszeULoM",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Kharbuja | Preet Pablo | ( Official Video) Mehwish | Emsingh | Latest Punjabi Song"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "G Cheena",
-      "artwork": "https://i.ytimg.com/vi/YmDwXEteFPk/hqdefault.jpg",
-      "duration_seconds": 177,
-      "id": "YmDwXEteFPk",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "YOUNG HOOD (Official MV) G Cheena X Iqbal | New Punjabi Song 2026"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Mahi Lofi Beats",
-      "artwork": "https://i.ytimg.com/vi/hGFeVwqa2QY/hqdefault.jpg",
-      "duration_seconds": 984,
-      "id": "hGFeVwqa2QY",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "🔥 New Punjabi Song This Week 🎧 | DJ Remix 2026 💖 | Punjabi Trending Songs ⚡ | Latest Punjabi Song 🎶"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "T-Series Apna Punjab",
-      "artwork": "https://i.ytimg.com/vi/-X2ML7Sf7Lg/hqdefault.jpg",
-      "duration_seconds": 182,
-      "id": "-X2ML7Sf7Lg",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "FAYA FAYA (Official Video) | MANAVGEET GILL | Latest Punjabi Songs 2026 | T-Series"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "K S REMIX SONG",
-      "artwork": "https://i.ytimg.com/vi/9jubXaV5X34/hqdefault.jpg",
-      "duration_seconds": 1311,
-      "id": "9jubXaV5X34",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Punjabi Old Mashup 💫Dhol Remix 2026😎 Ft Lahoria Production New Punjabi Song 2026 DJ Mashup Song"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Parwinder Dhindsa",
-      "artwork": "https://i.ytimg.com/vi/PLTdixmXnwhAlMwyZ7ON7hrzcPir01SHMK/hqdefault.jpg",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/n8GfWNMYE7o/hqdefault.jpg",
       "duration_seconds": null,
-      "id": "PLTdixmXnwhAlMwyZ7ON7hrzcPir01SHMK",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Top 20 Punjabi Songs"
+      "id": "n8GfWNMYE7o",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#JaiShreeRam #RamSetu #AkshayKumar #JacquelineFernandez #NushrrattBharuccha  #VikramMontrose #shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Gulab Sidhu Music",
-      "artwork": "https://i.ytimg.com/vi/Yknu_iSv_n8/hqdefault.jpg",
-      "duration_seconds": 147,
-      "id": "Yknu_iSv_n8",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Vichoda ( Official Video ) Jyoti Nooran | Gulab Sidhu | Jasmine Bhasin | New Punjabi Songs 2026"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/OgXEWKemBjs/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "OgXEWKemBjs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#GharMorePardesiya #Kalank #AliaBhatt #MadhuriDixit #ShreyaGhoshal #VaishaliMhade #Pritam #shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Sanjha Virsa",
-      "artwork": "https://i.ytimg.com/vi/_2eX1B3ewPQ/hqdefault.jpg",
-      "duration_seconds": 400,
-      "id": "_2eX1B3ewPQ",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Dil Paare Vangu Dolda | Shabana Naz | Asif Raza | Karam Studio | New Punjabi Sad Song"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/FEAh6M3wQbI/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "FEAh6M3wQbI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#TeriYaadMein #AmitGupta #SushantShankar #Kumaar #ZeeMusicOriginals #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "aryan",
-      "artwork": "https://i.ytimg.com/vi/D_gpYz-JAq4/hqdefault.jpg",
-      "duration_seconds": 684,
-      "id": "D_gpYz-JAq4",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "🔥 Punjabi DJ Dance Remix 2026 | Bass Boosted Party Mix💥 New Punjabi DJ Remix Song 2026 | Ultimate"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/hiBal-ygeMY/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "hiBal-ygeMY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#MujhkoMili #WohBhiDinThe #RohitSaraf #AdarshGourav #SanjanaSanghi #JoiBarua #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Jasmeen Akhtar",
-      "artwork": "https://i.ytimg.com/vi/QmihQzn_tuw/hqdefault.jpg",
-      "duration_seconds": 219,
-      "id": "QmihQzn_tuw",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Kamaal ( Full Video ) | Jasmeen Akhtar | Tiger | Kulshan Sandhu | Fateh Shergill | New Punjabi Song"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/_nYqTmFKN8U/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "_nYqTmFKN8U",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#TujheJitnaPyaarKaroonThodaHai #SenjutiDas #AmjadNadeemAamir #ZeeMusicOriginals #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "MXRCI ORIGINALS",
-      "artwork": "https://i.ytimg.com/vi/rR-YiUU6gAQ/hqdefault.jpg",
-      "duration_seconds": 194,
-      "id": "rR-YiUU6gAQ",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "TAKKAR : Arjan Dhillon X Mxrci (Official Video) | New Punjabi Song 2025"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/5EJmvzTSbpA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "5EJmvzTSbpA",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#TujheJitnaPyaarKaroonThodaHai #SenjutiDas #AmjadNadeemAamir #ZeeMusicOriginals #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Zaid Ali Music",
-      "artwork": "https://i.ytimg.com/vi/80mHRuuj728/hqdefault.jpg",
-      "duration_seconds": 195,
-      "id": "80mHRuuj728",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Badmashi (Official Video) Zaid Ali | Ruby Chatha | Tren D | NEW PUNJABI SONG 2026"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/mb4wdIIA9t0/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "mb4wdIIA9t0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#ItniDoorMatJaana #NishthaSharma #AnjjanBhattacharya #Kumaar #ZeeMusicOriginals #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Speed Records",
-      "artwork": "https://i.ytimg.com/vi/3FIXq4huwus/hqdefault.jpg",
-      "duration_seconds": 208,
-      "id": "3FIXq4huwus",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Asle Nal Aashqi | Kulshan Sandhu ft. Gurlez Akhtar | New Punjabi Songs 2026"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/tBi80k2c3Gs/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "tBi80k2c3Gs",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#TeriYaadMein #AmitGupta #SushantShankar #Kumaar #ZeeMusicOriginals #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "G Khan Music",
-      "artwork": "https://i.ytimg.com/vi/MYjNaNDQiSw/hqdefault.jpg",
-      "duration_seconds": 232,
-      "id": "MYjNaNDQiSw",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Major Fire ( Official Video ) G Khan | Fateh Shergill | New Punjabi Songs 2026"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/DnWYlzva89M/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "DnWYlzva89M",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#LaiBhaari #KaamChaluHai #JavedAli #PalakMuchhal #RajpalYadav #GiaManek #KurangiNagraj #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "SagaHits and R Records",
-      "artwork": "https://i.ytimg.com/vi/XfyHG34O8LQ/hqdefault.jpg",
-      "duration_seconds": 206,
-      "id": "XfyHG34O8LQ",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Tere Jinna Sohna | Happy Raikoti | Avvy Sra | Harish Verma | Kanika Mann | New Punjabi Romantic Song"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/wEGaTZSr3UY/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "wEGaTZSr3UY",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#RamNaamSatyaHaiUnplugged #KaamChaluHai #RajpalYadav #DivyaKumar #PalaashMuchhal #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Naa Chalda (Official Video)",
-      "artwork": "https://i.ytimg.com/vi/KaOmNGJZkng/hqdefault.jpg",
-      "duration_seconds": 335,
-      "id": "KaOmNGJZkng",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Diljit Dosanjh | New Punjabi Song 2026 | Daddy Yankee | SJ Digital"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/5SxikEh1TPg/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "5SxikEh1TPg",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#DinShagnaDa #SundeepGosswami #KanchhanSrivas #ShaadiWalaGana #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Amrit Maan",
-      "artwork": "https://i.ytimg.com/vi/rO93FgJ-d18/hqdefault.jpg",
-      "duration_seconds": 201,
-      "id": "rO93FgJ-d18",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "TAKE OFF : LYRICAL VIDEO | AMRIT MAAN | MXRCI | TEJI SANDHU | LATEST PUNJABI SONGS 2026"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/dV9lPxMs4hU/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "dV9lPxMs4hU",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#WallahHabibi #BadeMiyanChoteMiyan #AkshayKumar #TigerShroff #ManushiC #AlayaF #VishalMishra #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Speed Records",
-      "artwork": "https://i.ytimg.com/vi/bp9f6WGiAyI/hqdefault.jpg",
-      "duration_seconds": 288,
-      "id": "bp9f6WGiAyI",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Boli | Karan Aujla | Tru-Skool | New Punjabi Song 2026 | Latest Punjabi Songs 2026 | Speed Records"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/ARnWUcgIVFQ/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "ARnWUcgIVFQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#LaiBhaari #KaamChaluHai #JavedAli #PalakMuchhal #RajpalYadav #GiaManek #KurangiNagraj #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "White Hill Music and Deep Bajwa Music",
-      "artwork": "https://i.ytimg.com/vi/yHX3FvgtVBw/hqdefault.jpg",
-      "duration_seconds": 200,
-      "id": "yHX3FvgtVBw",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "DEEP BAJWA: SAFFRA'N CH (Official Video) Verse | Gurjit Gill |  Punjabi Song 2026"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/0TNDTyyziTQ/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "0TNDTyyziTQ",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#ItniDoorMatJaana #NishthaSharma #AnjjanBhattacharya #Kumaar #ZeeMusicOriginals #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Gurjas Sidhu",
-      "artwork": "https://i.ytimg.com/vi/u0ifjlaWrZc/hqdefault.jpg",
-      "duration_seconds": 197,
-      "id": "u0ifjlaWrZc",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Money Money ( Official Video) Gurjas Sidhu | Deepak Dhillon | Gaggi Don | Latest Punjabi Songs 2026"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/g2BFdEuPptI/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "g2BFdEuPptI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#IshqHai #Shay #KaushalKishore #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "THAH THAH (Official Video)",
-      "artwork": "https://i.ytimg.com/vi/EqOvijFOXjA/hqdefault.jpg",
-      "duration_seconds": 204,
-      "id": "EqOvijFOXjA",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Ranjit Bawa | New Punjabi Song 2026 | VibeShortX"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/pji-llB_74U/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "pji-llB_74U",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#Gudiya #KaamChaluHai #RajpalYadav #GiaManek #Papon #PalaashMuchhal #PalakMuchhal #shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Speed Records",
-      "artwork": "https://i.ytimg.com/vi/HZ6BZEDGrXc/hqdefault.jpg",
-      "duration_seconds": 139,
-      "id": "HZ6BZEDGrXc",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Dove Bhaina | Nachhatar Gill | Neeru Bajwa | Tania | Phaphey Kuttniyan | Latest Punjabi Song 2025"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/GDEfPhHKly4/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "GDEfPhHKly4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#IshqHai #Shay #KaushalKishore #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "HOOD RULES",
-      "artwork": "https://i.ytimg.com/vi/8FIH0Y9rB_Q/hqdefault.jpg",
-      "duration_seconds": 175,
-      "id": "8FIH0Y9rB_Q",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Saabi Bhinder x Ivan Singh | Cheetah | New Punjabi Songs 2025 | Latest Punjabi Music"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/LQGQoCBsPr8/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "LQGQoCBsPr8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#SaathMereChalna #SenjutiDas #KausarJamot #ZeeMusicOriginals #LoveSong #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Jassie Gill",
-      "artwork": "https://i.ytimg.com/vi/MfU3JSkOcvw/hqdefault.jpg",
-      "duration_seconds": 170,
-      "id": "MfU3JSkOcvw",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Dil Diyan Gallan | Neha Sharma | Happy Raikoti | Avvy Sra | Sanjog | Punjabi Love Song"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/z7C8mdK8Qh4/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "z7C8mdK8Qh4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#SaathMereChalna #SenjutiDas #KausarJamot #ZeeMusicOriginals #LoveSong #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Pavitar Lassoi",
-      "artwork": "https://i.ytimg.com/vi/hnCiLJOsxtM/hqdefault.jpg",
-      "duration_seconds": 259,
-      "id": "hnCiLJOsxtM",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Tutti Yaari ( Official Song ) Pavitar Lassoi | Arsh Poohla  | Balkar |New Punjabi Song"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/RYcMYG-AqxI/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "RYcMYG-AqxI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#Guzarish #WohBhiDinThe #RohitSaraf #AdarshGourav #SanjanaSanghi #JoiBarua #JankeeParekh #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Amrit Maan",
-      "artwork": "https://i.ytimg.com/vi/pZ4x10XRHic/hqdefault.jpg",
-      "duration_seconds": 220,
-      "id": "pZ4x10XRHic",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "SLANG: LYRICAL VIDEO | AMRIT MAAN | DR ZEUS | LATEST PUNJABI SONGS 2026"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/MkDjUGAfcYM/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "MkDjUGAfcYM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#Adhoore #WohBhiDinThe #RohitSaraf #AdarshGourav #SanjanaSanghi #CharuBedi #SurajJagan #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Hakam Dandiwal",
-      "artwork": "https://i.ytimg.com/vi/JTETSdwPtgM/hqdefault.jpg",
-      "duration_seconds": 199,
-      "id": "JTETSdwPtgM",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Kol Baithi Ne (Official Song) Hakam Dandiwal | New Punjabi Songs 2026"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/D1yIKtyAFBw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "D1yIKtyAFBw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#HanumanChalisa #ShekharRavjiani #ZeeMusicDevotional #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Cheema Film Productions",
-      "artwork": "https://i.ytimg.com/vi/NxGb1Y0B1QU/hqdefault.jpg",
-      "duration_seconds": 245,
-      "id": "NxGb1Y0B1QU",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Amli Bande 3 | Lalka Likhari | Jashanmeet | Latest New Punjabi Songs 2026 | New Punjabi Song 2026"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/mprU8boIMOM/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "mprU8boIMOM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#Guzarish #WohBhiDinThe #RohitSaraf #AdarshGourav #SanjanaSanghi #JoiBarua #JankeeParekh #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Navi Bawa Music",
-      "artwork": "https://i.ytimg.com/vi/FMNCguRpkFA/hqdefault.jpg",
-      "duration_seconds": 238,
-      "id": "FMNCguRpkFA",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Tere Utte Maan (Official Video) Navi Bawa | Jass Gill"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/qEXGRoS2yuM/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "qEXGRoS2yuM",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#Adhoore #WohBhiDinThe #RohitSaraf #AdarshGourav #SanjanaSanghi #CharuBedi #SurajJagan #Shorts"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Red Leaf Music",
-      "artwork": "https://i.ytimg.com/vi/GmeApaXG-CM/hqdefault.jpg",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/pkFb04NYKtI/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "pkFb04NYKtI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#ApnaBanaLe #Bhediya #VarunDhawan #KritiSanon #SachinJigar #ArijitSingh #AmitabhBhattacharya #shorts"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/VErxouOlRz4/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "VErxouOlRz4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#IntezarMatKarna #AnuMalik #RajBarman #LaadoSuwalka #ZeeMusicOriginals #Shorts"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/TWE6s3Hpa5Q/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "TWE6s3Hpa5Q",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#AkhaanOhdiyaan #JazimSharma #JaidevKumar #Kumaar #ZeeMusicOriginals #Shorts"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/nu_VgucbYP4/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "nu_VgucbYP4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#DhadkayeMereDilko #HarshManhas #MehakMahajan #AbhijeetBhattacharya #SanjitaDeoja #Shorts"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/FXwq33g04UI/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "FXwq33g04UI",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#JaanNisaar #Kedarnath #ArijitSingh #SushantSinghRajput #SaraAliKhan #AmitTrivedi #shorts"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/e8Cc8FvjCw4/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "e8Cc8FvjCw4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#PalPalDilKePaas #TitleTrack #ArijitSingh #KaranDeol #SahherB #Parampara #Sachet #RishiRich #Shorts"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/lRWJVDL7yP8/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "lRWJVDL7yP8",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#AkhaanOhdiyaan #JazimSharma #JaidevKumar #Kumaar #ZeeMusicOriginals #Shorts"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/sL1jafdIwkw/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "sL1jafdIwkw",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#ApnaBanaLe #Bhediya #VarunDhawan #KritiSanon #SachinJigar #ArijitSingh #AmitabhBhattacharya #shorts"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/7ep4kaDfGt4/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "7ep4kaDfGt4",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "#Thumkeshwari #Bhediya #ShraddhaKapoor #KritiSanon #VarunDhawan #SachinJigar #PartySong #shorts"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/gP7ApEIexX0/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "gP7ApEIexX0",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "The name, the aura, the banger! #YoYoHoneySingh is back with #Elnaaz 🔥 #VigadGayi releasing tomorrow"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zee Music Company",
+      "artwork": "https://i.ytimg.com/vi/dSHD-5nzoig/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "dSHD-5nzoig",
+      "source": "https://www.youtube.com/@ZeeMusicCompany",
+      "title": "That Pehle Pyaar wali feeling never gets old, does it? 😍🤌#PehliDafa OUT NOW. #ReghoB #LisaaPandya"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Sony Music India",
+      "artwork": "https://i.ytimg.com/vi/-02auHqSrzM/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "-02auHqSrzM",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "When love takes flight, every moment feels magical! ❤️ Catch the feel-good vibes of Udan Choo"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Sony Music India",
+      "artwork": "https://i.ytimg.com/vi/yamG9jibVw0/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "yamG9jibVw0",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Some goodbyes become timeless melodies. Experience Channa Mereya from Ae Dil Hai Mushkil in 8K. 🎶"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Let's Nacho",
+      "artwork": "https://i.ytimg.com/vi/vv_9a6ksnfg/hqdefault.jpg",
+      "duration_seconds": 222,
+      "id": "vv_9a6ksnfg",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Full Audio | Sidharth | Alia | Badshah, Benny Dayal | Nucleya | Kapoor & Sons"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Sony Music India",
+      "artwork": "https://i.ytimg.com/vi/mc8TCyWPWrw/hqdefault.jpg",
+      "duration_seconds": 179,
+      "id": "mc8TCyWPWrw",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "Mileya | Call Me Bae Season 2 | Ananya Panday, Vihaan Samat | Abhijay Sharma, AKASA, Gurpreet Saini"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Channa Mereya",
+      "artwork": "https://i.ytimg.com/vi/cNI9akBV0TE/hqdefault.jpg",
+      "duration_seconds": 188,
+      "id": "cNI9akBV0TE",
+      "source": "https://www.youtube.com/@SonyMusicIndia",
+      "title": "8K/4K Music Video | Arijit Singh | Ranbir Kapoor, Anushka | Ae Dil Hai Mushkil"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "T-Series",
+      "artwork": "https://i.ytimg.com/vi/gqxHfdV_otU/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "gqxHfdV_otU",
+      "source": "https://www.youtube.com/@tseries",
+      "title": "Ramayana: Sita's Aspiration 🙏 | Namit M,Nitesh T | AR Rahman | Ranbir,Yash,Sai P |Kumar V"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "T-Series",
+      "artwork": "https://i.ytimg.com/vi/xF8g_CCBQZ0/hqdefault.jpg",
+      "duration_seconds": 344,
+      "id": "xF8g_CCBQZ0",
+      "source": "https://www.youtube.com/@tseries",
+      "title": "VEER HANUMANA (Lyrical): Jubin Nautiyal | Manoj Muntashir | Shobhinaw Satyaa | Bhushan Kumar"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "T-Series",
+      "artwork": "https://i.ytimg.com/vi/HoMZJCrAz28/hqdefault.jpg",
+      "duration_seconds": 237,
+      "id": "HoMZJCrAz28",
+      "source": "https://www.youtube.com/@tseries",
+      "title": "Nazr-E-Karam (Full Audio): Aditya Rikhari | Shreya Ghoshal | Between Distances | Bhushan Kumar"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "T-Series",
+      "artwork": "https://i.ytimg.com/vi/V2vbNRFSp-k/hqdefault.jpg",
       "duration_seconds": 178,
-      "id": "GmeApaXG-CM",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Limitless (Official Video) Pardeep Sran | Ashu Sidhu | New Punjabi Songs 2026"
+      "id": "V2vbNRFSp-k",
+      "source": "https://www.youtube.com/@tseries",
+      "title": "Chaar Yaar: Sang Nache (Full Video) | Purav Jha,Naman,Saqib,Prayrak  | Purva Mantri | Shravan Mantri"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "R Nait",
-      "artwork": "https://i.ytimg.com/vi/2dtIzQpStlg/hqdefault.jpg",
-      "duration_seconds": 274,
-      "id": "2dtIzQpStlg",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Private Jet (Official Video ) R Nait | Mix It Up | Simran Kaur | New Punjabi Songs 2026"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "T-Series",
+      "artwork": "https://i.ytimg.com/vi/SkMYmIu4r-k/hqdefault.jpg",
+      "duration_seconds": 228,
+      "id": "SkMYmIu4r-k",
+      "source": "https://www.youtube.com/@tseries",
+      "title": "Chaar Yaar: Malang Mein (Full Video) | Purav Jha,Naman,Saqib,Prayrak | Prathamesh | Vedika-Saumitra"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Tdot Records",
-      "artwork": "https://i.ytimg.com/vi/VYg0n6W_hDg/hqdefault.jpg",
-      "duration_seconds": 345,
-      "id": "VYg0n6W_hDg",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "PR Pindan Di (Official Video) Hustinder | Kaptaan | Black Virus | Untamed | Latest Punjabi Song"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "T-Series",
+      "artwork": "https://i.ytimg.com/vi/qbn1te3NHSg/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "qbn1te3NHSg",
+      "source": "https://www.youtube.com/@tseries",
+      "title": "AOT: Khabon Ke Rang (Full Video): Dulquer Salmaan | Satvika | GV Prakash | Pavan Sadineni"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "White studio",
-      "artwork": "https://i.ytimg.com/vi/RaKIY3Vg-Vg/hqdefault.jpg",
-      "duration_seconds": 197,
-      "id": "RaKIY3Vg-Vg",
-      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Mausam | (Official Video)Kulwant Khang |New PunjabiXSongs 2026 | Ena Sohna Ho NaVe Mausma"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "T-Series",
+      "artwork": "https://i.ytimg.com/vi/neBxb-Kc2yM/hqdefault.jpg",
+      "duration_seconds": 211,
+      "id": "neBxb-Kc2yM",
+      "source": "https://www.youtube.com/@tseries",
+      "title": "AOT: Swarth Hai Ya (Full Video): Dulquer Salmaan | Satvika | GV Prakash | Pavan Sadineni"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Leaf Records",
-      "artwork": "https://i.ytimg.com/vi/yrFoTUpogdc/hqdefault.jpg",
-      "duration_seconds": 174,
-      "id": "yrFoTUpogdc",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Shine Studios",
+      "artwork": "https://i.ytimg.com/vi/cgj5kFJ7xjg/hqdefault.jpg",
+      "duration_seconds": 160,
+      "id": "cgj5kFJ7xjg",
       "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Ludhiana (Official Video) Kulwinder Sohi | Kiran Bajwa | New Punjabi Songs 2026"
+      "title": "26 (Official Video) Laddi Chhajla | Jasmeen Akhtar | Gaiphy | New Punjabi Song 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "CHANDIGARH (Full Song)",
-      "artwork": "https://i.ytimg.com/vi/Qd6lf1SxAG4/hqdefault.jpg",
-      "duration_seconds": 236,
-      "id": "Qd6lf1SxAG4",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Navras Records",
+      "artwork": "https://i.ytimg.com/vi/B9Sbi14Q_QE/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "B9Sbi14Q_QE",
       "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Deep Jandu | Preet Harpal | The Golden Era - Geet MP3"
+      "title": "Tu Chahida Ve (Official Video) Ammy Virk Ft. Isha Malviya | New Punjabi Song 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "One Take Worldwide",
-      "artwork": "https://i.ytimg.com/vi/uncKihVZ0uA/hqdefault.jpg",
-      "duration_seconds": 150,
-      "id": "uncKihVZ0uA",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "DC Studioz",
+      "artwork": "https://i.ytimg.com/vi/GmI9jclgWKw/hqdefault.jpg",
+      "duration_seconds": 217,
+      "id": "GmI9jclgWKw",
       "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Aish (Official Video) | Sabba | Sukhpreet Kaur | Latest New Punjabi Song 2026"
+      "title": "Sajjan Adeeb: ISHQ (Official Video)| Desi Crew| New Punjabi Songs This Week-Latest Punjabi Song 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "DXB RECORDS and Deep Jandu",
-      "artwork": "https://i.ytimg.com/vi/seWPmepFBkw/hqdefault.jpg",
-      "duration_seconds": 176,
-      "id": "seWPmepFBkw",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Gurlez Akhtar",
+      "artwork": "https://i.ytimg.com/vi/FJ2NBW-ps38/hqdefault.jpg",
+      "duration_seconds": 167,
+      "id": "FJ2NBW-ps38",
       "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Afgan 2 Cali (Official Video) Gursim | Deep Jandu | Latest Punjabi Songs 2026"
+      "title": "Gurlez Akhtar"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Karan Aujla",
-      "artwork": "https://i.ytimg.com/vi/Pd1yGW_g2T8/hqdefault.jpg",
-      "duration_seconds": 218,
-      "id": "Pd1yGW_g2T8",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Red Leaf Music",
+      "artwork": "https://i.ytimg.com/vi/6OTQoR55qJM/hqdefault.jpg",
+      "duration_seconds": 130,
+      "id": "6OTQoR55qJM",
       "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Ashke (Music Video) Karan Aujla  | Mxrci  | Aujla Szn 1"
+      "title": "Kachian Jamanta (Official Audio) Pardeep Sran | Vari Rai | Gaiphy | Protocol | New Punjabi Songs"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Amrit Maan",
-      "artwork": "https://i.ytimg.com/vi/HW0_8GOuaVI/hqdefault.jpg",
-      "duration_seconds": 210,
-      "id": "HW0_8GOuaVI",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Chor",
+      "artwork": "https://i.ytimg.com/vi/EPYHVX8urtA/hqdefault.jpg",
+      "duration_seconds": 160,
+      "id": "EPYHVX8urtA",
       "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "VAIR (OFFICIAL VIDEO) AMRIT MAAN | THIARAJXTT | LATEST PUNJABI SONGS 2026 | NEW SONGS 2026"
+      "title": "Amber ( Official Video ) ProdGK - K Million Music - Latest Punjabi Song"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Khan Bhaini",
-      "artwork": "https://i.ytimg.com/vi/SjUrIDtLoUQ/hqdefault.jpg",
-      "duration_seconds": 194,
-      "id": "SjUrIDtLoUQ",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Udaarian",
+      "artwork": "https://i.ytimg.com/vi/bATf3W1tA1k/hqdefault.jpg",
+      "duration_seconds": 303,
+      "id": "bATf3W1tA1k",
       "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Ki Jattiye (Official Video) | New Punjabi Songs 2026"
+      "title": "Satinder Sartaaj (Story Version) | Punjabi Superhit Love Song"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Mohali (Official Video)",
+      "artwork": "https://i.ytimg.com/vi/Vw9O4gk0UwQ/hqdefault.jpg",
+      "duration_seconds": 181,
+      "id": "Vw9O4gk0UwQ",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Surjit Bhullar X Sargi Maan | Latest Punjabi Songs 2026 | Flowfire"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "RJ Royal Studio",
+      "artwork": "https://i.ytimg.com/vi/U3rUEnc3aQI/hqdefault.jpg",
+      "duration_seconds": 142,
+      "id": "U3rUEnc3aQI",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "New Punjabi Songs 2026 | Sky High (Official Video) Harvi | Desi Trap Music | Latest Punjabi Song"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Mankirat Pannu",
+      "artwork": "https://i.ytimg.com/vi/Audnaw8zAEE/hqdefault.jpg",
+      "duration_seconds": 201,
+      "id": "Audnaw8zAEE",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Round Up (Official Video) Mankirat Pannu | Sukh Lotey | Latest Punjabi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Udaarian (Badi lambi hai kahani mere pyaar di)",
+      "artwork": "https://i.ytimg.com/vi/9udS0mpi1L4/hqdefault.jpg",
+      "duration_seconds": 351,
+      "id": "9udS0mpi1L4",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Satinder Sartaaj | Love Songs | New Punjabi Songs"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
       "artist": "Speed Records",
-      "artwork": "https://i.ytimg.com/vi/umALPO0obDc/hqdefault.jpg",
-      "duration_seconds": 158,
-      "id": "umALPO0obDc",
+      "artwork": "https://i.ytimg.com/vi/MQDfrFCrafA/hqdefault.jpg",
+      "duration_seconds": 150,
+      "id": "MQDfrFCrafA",
       "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "Koka | Pari Pandher | Jordan Sandhu | Bunty Bains | Latest Punjabi Songs 2026"
+      "title": "Fly Karke | Sabba Ft. Pranjal Dahiya & Jasmeen Akhtar | Punjabi Song | Speed Records"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Gurdas Maan",
-      "artwork": "https://i.ytimg.com/vi/rAibhYtcc9E/hqdefault.jpg",
-      "duration_seconds": 218,
-      "id": "rAibhYtcc9E",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "DropBeats Studio",
+      "artwork": "https://i.ytimg.com/vi/kEfgwWyms60/hqdefault.jpg",
+      "duration_seconds": 191,
+      "id": "kEfgwWyms60",
       "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "MUNDA EHO CHAHIDA: Gurdas Maan | Introducing Priyanka Bhagat | Khush Qainaat : EP |New Punjabi Song"
+      "title": "Mithe Ber (Official Video) Kulwinder Sohi | Gurlez Akhtar | Gaiphy | New Punjabi Song 2024"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "VehliJantaRecords",
-      "artwork": "https://i.ytimg.com/vi/7wVufXnZ64A/hqdefault.jpg",
-      "duration_seconds": 161,
-      "id": "7wVufXnZ64A",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Lemme Know  (Official Video)",
+      "artwork": "https://i.ytimg.com/vi/uL2CvALQAmk/hqdefault.jpg",
+      "duration_seconds": 160,
+      "id": "uL2CvALQAmk",
       "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
-      "title": "FOR THE BROS (OFFICAL VIDEO) TARSEM JASSAR & KULBIR JHINJER | RASS | LATEST PUNJABI SONG"
+      "title": "Jaz Sandhu | Shanaya Khanna | Inder Chhajli  | New Punjabi Songs 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Latest Bollywood Songs 2026",
-      "artwork": "https://i.ytimg.com/vi/PLd_i-9xvKx7k/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLd_i-9xvKx7k",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Hindi Songs & Bollywood Songs - Trending Songs 2026"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Karan Aujla",
+      "artwork": "https://i.ytimg.com/vi/aFWDOFg7X2A/hqdefault.jpg",
+      "duration_seconds": 187,
+      "id": "aFWDOFg7X2A",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "On Top (Full Video) Karan Aujla | Yeah Proof | New Punjabi Songs 2022"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Latest Bollywood Songs 2026",
-      "artwork": "https://i.ytimg.com/vi/PLVGZgzHG_imc/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLVGZgzHG_imc",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Hindi Songs & Bollywood Songs - Trending Songs 2026"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Harmaan",
+      "artwork": "https://i.ytimg.com/vi/SQ3xsAtCozc/hqdefault.jpg",
+      "duration_seconds": 154,
+      "id": "SQ3xsAtCozc",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "BOLI (Music Video) Harmaan | Rav Dhaliwal | New Punjabi Songs 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "HKA STORY,S",
-      "artwork": "https://i.ytimg.com/vi/PLXW2Gbb6nTBM/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLXW2Gbb6nTBM",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Hindi Songs 2026 & New Bollywood Movies Songs 2026"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "REVIEW THERAPY",
-      "artwork": "https://i.ytimg.com/vi/PLebHrnwexsiY/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLebHrnwexsiY",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Hindi Songs 2026 & New Bollywood Movies Songs 2026"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Latest Nonstop Romantic Songs 2026",
-      "artwork": "https://i.ytimg.com/vi/PLW8HWjfrFHQ0/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLW8HWjfrFHQ0",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Bollywood Love Songs  | New Tranding Songs 2026 | New Hindi Songs Playlist | Rohora Music"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/srl0cnKzGIw/hqdefault.jpg",
-      "duration_seconds": 278,
-      "id": "srl0cnKzGIw",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Sohnea (Full Song) | Miss Pooja Feat. Millind Gaba | Happy Raikoti | Superhit Punjabi Song"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/rR3mwQDbTg8/hqdefault.jpg",
-      "duration_seconds": 202,
-      "id": "rR3mwQDbTg8",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Teri Nazrein | New Song 2026 | New Hindi Song | Hindi Love Song | Official Video"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/X1-rBGr-rlA/hqdefault.jpg",
-      "duration_seconds": 215,
-      "id": "X1-rBGr-rlA",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Dil Ki Dhadkan | Gautam Chawla, Sejuti Tarafdar | New Hindi Song 2026 | @Melquora001"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "New Hindi Song",
-      "artwork": "https://i.ytimg.com/vi/PLiNbxcMKtSWXCh4JLGnENUsJiZnQDUkPz/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLiNbxcMKtSWXCh4JLGnENUsJiZnQDUkPz",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Bollywood Latest Songs 2021 | All Bollywood Hindi Songs 2021 | Hindi Romantic Songs 2021"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/Eo6MSSQlV2o/hqdefault.jpg",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Sardar Khehra",
+      "artwork": "https://i.ytimg.com/vi/dYPQgpmeghg/hqdefault.jpg",
       "duration_seconds": 212,
-      "id": "Eo6MSSQlV2o",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Dil Ka Paighaam | Aniruddh, Avantika | New Hindi Song 2026 | @Melquora001"
+      "id": "dYPQgpmeghg",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Kache Ghar (Official Music Video) Sardar Khehra | New Punjabi Songs 2026 | Latest Punjabi Songs 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/5p3Hq9T2JTA/hqdefault.jpg",
-      "duration_seconds": 208,
-      "id": "5p3Hq9T2JTA",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Pehla Ehsaas | Gautam Chawla, Purva Parashar | New Hindi Song 2026 | @YashuMusic01"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Leaf Records",
+      "artwork": "https://i.ytimg.com/vi/l12FlM28urQ/hqdefault.jpg",
+      "duration_seconds": 178,
+      "id": "l12FlM28urQ",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Young Code (Official Video) Kulwinder Sohi | New Punjabi Songs 2026 | Latest Punjabi Songs 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/FcyUNfYf668/hqdefault.jpg",
-      "duration_seconds": 963,
-      "id": "FcyUNfYf668",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Song 2026 | New Hindi Song | Tu Zaroorat Ban Gayi | (All Versions) | Audio Jukebox"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "ROOH (Official Video)",
+      "artwork": "https://i.ytimg.com/vi/qbA3KFXKwXY/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "qbA3KFXKwXY",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Khan Bhaini | Guri Nimana | New Punjabi Songs 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/yE16pn1_6sQ/hqdefault.jpg",
-      "duration_seconds": 989,
-      "id": "yE16pn1_6sQ",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Saiyaara | New Movie Songs 2025 | Featuring Arijit Singh & Jubin Nautiyal | Full Audio Jukebox"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Rajvir Jawanda",
+      "artwork": "https://i.ytimg.com/vi/f2hVE-idE9s/hqdefault.jpg",
+      "duration_seconds": 154,
+      "id": "f2hVE-idE9s",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Surma (Official Video) Rajvir Jawanda | Sukh Sanghera | Dilmaan | Teji Nabheala | Yesha Sagar"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Latest Bollywood Songs 2026",
-      "artwork": "https://i.ytimg.com/vi/PLTGZigcyPtLY/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLTGZigcyPtLY",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Hindi Songs & Bollywood Songs - Trending Songs 2026"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/ePnCCEVfNUs/hqdefault.jpg",
-      "duration_seconds": 1014,
-      "id": "ePnCCEVfNUs",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Saiyaara | Official Music Album 2025 | Latest Bollywood Hits | Full Audio Jukebox | Out Now"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "The Time Line",
-      "artwork": "https://i.ytimg.com/vi/PLMckmURT9QQM/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLMckmURT9QQM",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Hindi Songs 2026 & New Bollywood Movies Songs 2026"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Bollywood Slowed And Reverb, New Hindi Gana, Hindi Band",
-      "artwork": "https://i.ytimg.com/vi/OLAK5uy_nCBa2qEMkqYqnOMjayRV53qMF2o3IewJU/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "OLAK5uy_nCBa2qEMkqYqnOMjayRV53qMF2o3IewJU",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Hindi Songs 2025"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Sunil Bist",
-      "artwork": "https://i.ytimg.com/vi/PLed3R59W90jU/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLed3R59W90jU",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "new hindi song"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/6AUrBIo-IPM/hqdefault.jpg",
-      "duration_seconds": 1626,
-      "id": "6AUrBIo-IPM",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Top 5 Trending Hindi Songs 2026 | Best Bollywood & Indie Hits | Arijit Singh, Pritam"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/cHa5lCT1wb8/hqdefault.jpg",
-      "duration_seconds": 1729,
-      "id": "cHa5lCT1wb8",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Best New Hindi Songs 2026 | Hindi Songs Playlist"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/ui_iq6vSDrw/hqdefault.jpg",
-      "duration_seconds": 288,
-      "id": "ui_iq6vSDrw",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Song 2026 | New Hindi Song | Tum Jeene Ki Wajah | Ayushmann Khurrana & Sharvari | Romantic Song"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "New Hindi Song",
-      "artwork": "https://i.ytimg.com/vi/NUn8IQKzf3s/hqdefault.jpg",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Balraj",
+      "artwork": "https://i.ytimg.com/vi/ALJ7xysv7hw/hqdefault.jpg",
       "duration_seconds": 226,
-      "id": "NUn8IQKzf3s",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Tera Pehra | Sidharth Malhotra, Tamannah Bhatia (Official Music Video) Arijit"
+      "id": "ALJ7xysv7hw",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Ambar Da Lalach (Official Video) Balraj | Sajan Jagpalpuria | Taniya Arora | New Punjabi Songs 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/Z5RTBm2kgjE/hqdefault.jpg",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Panj-aab Records",
+      "artwork": "https://i.ytimg.com/vi/r8lVDl85qyE/hqdefault.jpg",
+      "duration_seconds": 143,
+      "id": "r8lVDl85qyE",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "One Call Away (Official Video) | Arjan Dhillon | Jazzy B | MXRCI | Latest Punjabi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Kaka",
+      "artwork": "https://i.ytimg.com/vi/goXcibMxPsE/hqdefault.jpg",
+      "duration_seconds": 192,
+      "id": "goXcibMxPsE",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "New Punjab (Official Video) | Kaka Ji | New Punjabi Song 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Jyotica Tangri and 2 more",
+      "artwork": "https://i.ytimg.com/vi/l0DXIrloLPw/hqdefault.jpg",
+      "duration_seconds": 311,
+      "id": "l0DXIrloLPw",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Mera Banke Rahi| Jyotica Tangri| Ranjha Rajan| Saggi nexuss| New Punjabi song 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Laare",
+      "artwork": "https://i.ytimg.com/vi/IMpzpuomr1s/hqdefault.jpg",
+      "duration_seconds": 178,
+      "id": "IMpzpuomr1s",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Mankirt Aulakh Ft Hashmat Sultana | Saabi Bhinder | Avvy Sra | New Punjabi Song 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Panj-aab Records",
+      "artwork": "https://i.ytimg.com/vi/XbsShkWWMV0/hqdefault.jpg",
+      "duration_seconds": 236,
+      "id": "XbsShkWWMV0",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Counting Gems (Official Video) | Arjan Dhillon | MXRCI | Latest Punjabi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Jass Records",
+      "artwork": "https://i.ytimg.com/vi/5vfy2P5s3zg/hqdefault.jpg",
+      "duration_seconds": 165,
+      "id": "5vfy2P5s3zg",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Tezaab (Official Video) Ekam Chanoli | Gill Raunta | Scooby | New Punjabi Song | Jass Records"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Ammy Virk",
+      "artwork": "https://i.ytimg.com/vi/sEo3fL8OPoQ/hqdefault.jpg",
+      "duration_seconds": 134,
+      "id": "sEo3fL8OPoQ",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Opps (Official Video) Ammy Virk | Arjan Virk | Ary B | New Punjabi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Gulab Sidhu Music",
+      "artwork": "https://i.ytimg.com/vi/vOejBbWUSfs/hqdefault.jpg",
+      "duration_seconds": 158,
+      "id": "vOejBbWUSfs",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Mohabbat ( Official Video ) Gulab Sidhu | Jasmine Bhasin | Judaa Movie | New Punjabi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "ASLA TE YAAR",
+      "artwork": "https://i.ytimg.com/vi/KIocOPTUAyM/hqdefault.jpg",
+      "duration_seconds": 207,
+      "id": "KIocOPTUAyM",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Harvy Sandhu | Deep Jandu | Gurlez Akhtar | New Punjabi Song 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Speed Records",
+      "artwork": "https://i.ytimg.com/vi/Wl7IF71SiLE/hqdefault.jpg",
+      "duration_seconds": 175,
+      "id": "Wl7IF71SiLE",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Awoke | Tarsem Jassar | World Is Yours | New Punjabi Songs 2026 | Latest Punjabi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Rangle Sardar",
+      "artwork": "https://i.ytimg.com/vi/r26NGaa-6jI/hqdefault.jpg",
+      "duration_seconds": 194,
+      "id": "r26NGaa-6jI",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Ik Ho Gye (Official MV) Rangle Sardar | New Punjabi Love Song 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Speed Records",
+      "artwork": "https://i.ytimg.com/vi/WQQ48cuF8HE/hqdefault.jpg",
+      "duration_seconds": 237,
+      "id": "WQQ48cuF8HE",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Velly Jatt | Dilpreet Dhillon | Gurlez Akhtar | Desi Crew | Latest Punjabi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "C Town",
+      "artwork": "https://i.ytimg.com/vi/ozUVxG98xEQ/hqdefault.jpg",
+      "duration_seconds": 207,
+      "id": "ozUVxG98xEQ",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Nikke Nikke Chaa 2 (Music Video) | Khushi Pandher | Black Virus | Geet Goraya | Latest Punjabi Song"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "AMMY VIRK",
+      "artwork": "https://i.ytimg.com/vi/3L3S0pk7JfM/hqdefault.jpg",
+      "duration_seconds": 132,
+      "id": "3L3S0pk7JfM",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "DESI JATT | Sanjog | Jassie Gill | Neha Sharma | Happy Raikoti | New Punjabi Song 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Speed Records",
+      "artwork": "https://i.ytimg.com/vi/5b9XxORWZi8/hqdefault.jpg",
+      "duration_seconds": 186,
+      "id": "5b9XxORWZi8",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Age 27 | Amrit Maan ft Mehar Vaani | Desi Crew | New Punjabi Song 2026| Speed Records"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Jordan Sandhu",
+      "artwork": "https://i.ytimg.com/vi/yO_fhImQIBU/hqdefault.jpg",
+      "duration_seconds": 190,
+      "id": "yO_fhImQIBU",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "100 Times (Official Music Video) Jordan Sandhu | God's Favorite | New Punjabi Songs 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "BANG Music",
+      "artwork": "https://i.ytimg.com/vi/tT7VPANguvA/hqdefault.jpg",
+      "duration_seconds": 183,
+      "id": "tT7VPANguvA",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Premium Official Video | Dilpreet Dhillon | Desi Crew | Kaptaan | New Punjabi song 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "R Nait",
+      "artwork": "https://i.ytimg.com/vi/-Lzmq6rm23c/hqdefault.jpg",
       "duration_seconds": 242,
-      "id": "Z5RTBm2kgjE",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Song 2026 | New Hindi Song | DIL BAAR BAAR | New Romantic Song | Emraan Hashmi & Kriti Sanon"
+      "id": "-Lzmq6rm23c",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Faisley (Official Video ) R Nait | Darsh Dhaliwal | Gaiphy | Latest Punjabi Song 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/iqcZdf0PjvI/hqdefault.jpg",
-      "duration_seconds": 308,
-      "id": "iqcZdf0PjvI",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Song 2026 | New Hindi Song | Pyar Ka Anjaam | Emraan Hashmi | Kriti Sanon | New Song"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Varinder Brar",
+      "artwork": "https://i.ytimg.com/vi/NF3DPpo-EXw/hqdefault.jpg",
+      "duration_seconds": 156,
+      "id": "NF3DPpo-EXw",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Varinder Brar- Big Poppa( Official music video) | Latest punjabi songs 2026 | New Punjabi song 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/6KGjlahhk2g/hqdefault.jpg",
-      "duration_seconds": 208,
-      "id": "6KGjlahhk2g",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Song 2026 | Meri Jannatein | New Hindi Song | Shah Rukh Khan | Janhvi Kapoor | New Song"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Self Trained (OFFICIAL VIDEO)",
+      "artwork": "https://i.ytimg.com/vi/--OFJWkdJOI/hqdefault.jpg",
+      "duration_seconds": 234,
+      "id": "--OFJWkdJOI",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Khan Bhaini | New Punjabi Songs 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/6omBAbPgiZk/hqdefault.jpg",
-      "duration_seconds": 360,
-      "id": "6omBAbPgiZk",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Song 2026 | New Hindi Song | Teri Ankho Mein | Ranveer Singh | Alia Bhatt | New Song"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Dreams",
+      "artwork": "https://i.ytimg.com/vi/fxA7rFlmmf4/hqdefault.jpg",
+      "duration_seconds": 165,
+      "id": "fxA7rFlmmf4",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Amber [Official MV] ProdGK - K Million Music - Latest Punjabi Song"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Redlist - Biggest Songs",
-      "artwork": "https://i.ytimg.com/vi/PL3oW2tjiIxvTSdJ4zqjL9dijeZ0LjcuGS/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PL3oW2tjiIxvTSdJ4zqjL9dijeZ0LjcuGS",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Latest Hindi Songs 2026 & Bollywood Songs 2026 (New Hindi & Bollywood Hits)"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Vehli Janta Films and VehliJantaRecords",
+      "artwork": "https://i.ytimg.com/vi/478GFvQ8MNk/hqdefault.jpg",
+      "duration_seconds": 164,
+      "id": "478GFvQ8MNk",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "JUST YOU (OFFICIAL VIDEO) TARSEM JASSAR | PAV DHARIA | LATEST PUNJABI SONG 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/3pKIvqxC3xk/hqdefault.jpg",
-      "duration_seconds": 290,
-      "id": "3pKIvqxC3xk",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Song 2026 | New Hindi Song | Chehre Se Nazar | Yash | Rashmika Mandanna | New Song"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Skyline Music",
+      "artwork": "https://i.ytimg.com/vi/-9p2-1vmblk/hqdefault.jpg",
+      "duration_seconds": 186,
+      "id": "-9p2-1vmblk",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Try Harder (Official Video) Sabba | Meavin | Latest Punjabi Songs 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Universal Music India",
-      "artwork": "https://i.ytimg.com/vi/UMFR2nAcego/hqdefault.jpg",
-      "duration_seconds": 174,
-      "id": "UMFR2nAcego",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Pardesiya (8K/4K Music Video) Sidharth M, Janhvi K |Sachin-Jigar, Sonu Nigam, Krishnakali, Amitabh B"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "DXB RECORDS and Deep Jandu",
+      "artwork": "https://i.ytimg.com/vi/o_MTm3Eu80o/hqdefault.jpg",
+      "duration_seconds": 180,
+      "id": "o_MTm3Eu80o",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Different League (Official Video) Gursim Ft Deep Jandu | Latest Punjabi Songs 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/jr7WLWxL1ac/hqdefault.jpg",
-      "duration_seconds": 363,
-      "id": "jr7WLWxL1ac",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Gehra Hua Song – Dhurandhar | Ranveer Singh | Emotional Track #dhurandharsongs #gehrahua #dhurandhar"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Jordan Sandhu",
+      "artwork": "https://i.ytimg.com/vi/gYmf-Eqkstw/hqdefault.jpg",
+      "duration_seconds": 152,
+      "id": "gYmf-Eqkstw",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Refugee (Official Music Video) Jordan Sandhu | Latest Punjabi Songs 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/G26ILuHq3a8/hqdefault.jpg",
-      "duration_seconds": 1554,
-      "id": "G26ILuHq3a8",
-      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Hindi Dj Song 💙Best Hindi Old Dj Remix 🥀 Bollywood Nonstop Dj Song ❤️‍🔥2025 Dj Song New Dj Remix"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Brown Town Music",
+      "artwork": "https://i.ytimg.com/vi/rSxTumD4kew/hqdefault.jpg",
+      "duration_seconds": 157,
+      "id": "rSxTumD4kew",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "CALIFORNIA LOVE (Official Video) Cheema Y | Gur Sidhu | Punjabi Song 2023"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Maan [Official MV] Jind Dhillon",
+      "artwork": "https://i.ytimg.com/vi/UpnQYtpwPw4/hqdefault.jpg",
+      "duration_seconds": 199,
+      "id": "UpnQYtpwPw4",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "AVY - Sam Malhi - G Cheena - PGP Square - Latest Punjabi Song"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Speed Records",
+      "artwork": "https://i.ytimg.com/vi/odj8TZOqKuA/hqdefault.jpg",
+      "duration_seconds": 267,
+      "id": "odj8TZOqKuA",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Mulhajedaariyan (8K Video) Gippy Grewal | Latest Punjabi Songs 2026 | Speed Records"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "BANG Music",
+      "artwork": "https://i.ytimg.com/vi/zGiW19vr6HQ/hqdefault.jpg",
+      "duration_seconds": 129,
+      "id": "zGiW19vr6HQ",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Morni ( Official Video ) Harvi | New Punjabi Song 2026 | Bang Music"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Prakash Jojawar",
+      "artwork": "https://i.ytimg.com/vi/NieHom0iqeU/hqdefault.jpg",
+      "duration_seconds": 285,
+      "id": "NieHom0iqeU",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "New Song | Tere Pyaar Mein | Aryan Khan | Rashmika Mandanna | New Hindi Song | Romantic Song 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Sagar Bairagi  and 2 more",
+      "artwork": "https://i.ytimg.com/vi/2PKsPBjd-9s/hqdefault.jpg",
+      "duration_seconds": 306,
+      "id": "2PKsPBjd-9s",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "New Song 2026 | New Hindi Song | Nazron Se Keh Do | Emraan Hashmi | Disha patani | New Song"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Maham Kaish",
+      "artwork": "https://i.ytimg.com/vi/mjGibCoF6Iw/hqdefault.jpg",
+      "duration_seconds": 445,
+      "id": "mjGibCoF6Iw",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "💔 Tujhse Bichhad Kar 💔 | Heart Touching Sad Song | New Hindi Song 2026 | Emotional Love Song"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Ekram Pradhan",
+      "artwork": "https://i.ytimg.com/vi/iHW9uLGu7T0/hqdefault.jpg",
+      "duration_seconds": 291,
+      "id": "iHW9uLGu7T0",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Teri Bekaraari Mein (Official Video) | Emraan Hashmi, Disha Patani | New Hindi Romantic Song 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Rhan Music 77",
+      "artwork": "https://i.ytimg.com/vi/4uPXZ5NPIXM/hqdefault.jpg",
+      "duration_seconds": 301,
+      "id": "4uPXZ5NPIXM",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Ae Hawa Mere Sang Sang Chal 💖 | Romantic Hindi Song | Soulful Vibes"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Folk N Funky",
+      "artwork": "https://i.ytimg.com/vi/_vzfgkXz814/hqdefault.jpg",
+      "duration_seconds": 306,
+      "id": "_vzfgkXz814",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Mahiya Tu Wada Kar (HD Video) | Millin Gaba | Aditi Budhathoki | New Punjabi Song 2025 | Love Song"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Dilkashi",
+      "artwork": "https://i.ytimg.com/vi/BqeabeNPf8k/hqdefault.jpg",
+      "duration_seconds": 372,
+      "id": "BqeabeNPf8k",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Tumse Hai Lofi Song | Romantic Lofi Song 2026 | Slowed + Reverb | Hindi Love Lofi Music"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Satyajeet Jena Official",
+      "artwork": "https://i.ytimg.com/vi/LePk8rw6PKw/hqdefault.jpg",
+      "duration_seconds": 331,
+      "id": "LePk8rw6PKw",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Pehli Dafa | Satyajeet Jena | Official Video | Latest Hindi Songs"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
       "artist": "YouTube Music",
-      "artwork": "https://i.ytimg.com/vi/RDCLAK5uy_kt5FBmiCq0yT_X7QzsgBzT0QzoWZ-6UwI/hqdefault.jpg",
+      "artwork": "https://i.ytimg.com/vi/RDCLAK5uy_n9Fbdw7e6ap-98_A-8JYBmPv64v-Uaq1g/hqdefault.jpg",
       "duration_seconds": null,
-      "id": "RDCLAK5uy_kt5FBmiCq0yT_X7QzsgBzT0QzoWZ-6UwI",
+      "id": "RDCLAK5uy_n9Fbdw7e6ap-98_A-8JYBmPv64v-Uaq1g",
       "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Hindi Hits 2025"
+      "title": "Bollywood Hitlist"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "NOXTUNE",
-      "artwork": "https://i.ytimg.com/vi/0gUwbTCQ78k/hqdefault.jpg",
-      "duration_seconds": 754,
-      "id": "0gUwbTCQ78k",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "LovEra Music",
+      "artwork": "https://i.ytimg.com/vi/IRzoCO3341k/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "IRzoCO3341k",
       "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Playlist For You To Create Fake Scenarios In Your Mind 🤍 | Hindi Playlist 2026✨"
+      "title": "New Song 2026 | New Hindi Song | Siwa Tere | Emraan Hashmi | Genelia D'Souza | New Song"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Dark Vibes",
+      "artwork": "https://i.ytimg.com/vi/YAX7ZefTsdo/hqdefault.jpg",
+      "duration_seconds": 392,
+      "id": "YAX7ZefTsdo",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Teri Nazar Dil Le Gayi | Romantic Song | New Song 2026 | New Hindi Song | New Song"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "PRG Love Songs",
+      "artwork": "https://i.ytimg.com/vi/UeM2Sl5I-Go/hqdefault.jpg",
+      "duration_seconds": 286,
+      "id": "UeM2Sl5I-Go",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Tera Naam SANSON Mein ❤️ | New Hindi Romantic Song 2026 | Heart Touching Love Song | Official Video"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "GUZARISH SONG",
+      "artwork": "https://i.ytimg.com/vi/GOViD6DFpK4/hqdefault.jpg",
+      "duration_seconds": 331,
+      "id": "GOViD6DFpK4",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "SATINDER SARTAJ | Punjabi New Song 2026 | Hindi Romantic Love Songs | Trending Songs"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Hindi Melody Station",
+      "artwork": "https://i.ytimg.com/vi/ckaxa9Ufn3E/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "ckaxa9Ufn3E",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "90s Bollywood Hits Live 🎶 Nonstop Romantic Hindi Songs | Evergreen Classics"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Nafrat Karte Ho",
+      "artwork": "https://i.ytimg.com/vi/WrpcNGH2iWM/hqdefault.jpg",
+      "duration_seconds": 474,
+      "id": "WrpcNGH2iWM",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Arena Music | Sad Song | New Song 2026 | New Hindi Song"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "CKT Facts",
+      "artwork": "https://i.ytimg.com/vi/btuUsF7Gy4o/hqdefault.jpg",
+      "duration_seconds": 336,
+      "id": "btuUsF7Gy4o",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "New Song 2026 | New Hindi Song | Tu Meri Jaan | Yash | Tamannaah Bhatia | New Song"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Chalre Chalre Waal | Female Version",
+      "artwork": "https://i.ytimg.com/vi/ZbO1_at7PjI/hqdefault.jpg",
+      "duration_seconds": 305,
+      "id": "ZbO1_at7PjI",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Tu Sanwal Phul Kasturi Song | Instagram Trending Song 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "E1 RECORDS",
+      "artwork": "https://i.ytimg.com/vi/SCpcbE1hmgI/hqdefault.jpg",
+      "duration_seconds": 310,
+      "id": "SCpcbE1hmgI",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "O Firki Wali Tu Kal Phir Aana 💕 | Superhit Hindi Gaana | Retro Bollywood Classic | Sadabahar Songs"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Ishq De Fanniyar",
+      "artwork": "https://i.ytimg.com/vi/QJSl-9NZUKM/hqdefault.jpg",
+      "duration_seconds": 211,
+      "id": "QJSl-9NZUKM",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "[SSbeatsmusix] | New Hindi Song 2026 | Romantic Song"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Chalray Chalray Waal",
+      "artwork": "https://i.ytimg.com/vi/oOLYEZxG2qw/hqdefault.jpg",
+      "duration_seconds": 703,
+      "id": "oOLYEZxG2qw",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Tu Sanwal Phul Kasturi Song (Official Song) Most Trending Punjabi song 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Sati Music Studio",
+      "artwork": "https://i.ytimg.com/vi/jlL0xTxC8ww/hqdefault.jpg",
+      "duration_seconds": 331,
+      "id": "jlL0xTxC8ww",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Pardesiya Ye Sach Hai Piya ❤️🔥 New Hindi DJ Remix Song 2026   Bass Boosted DJ Remix   Love Remix"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "SSR Lofi",
+      "artwork": "https://i.ytimg.com/vi/7jXvcbrKd88/hqdefault.jpg",
+      "duration_seconds": 431,
+      "id": "7jXvcbrKd88",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Achchi Lagti Ho (Slowed + Reverb) | Udit Narayan, Kavita Krishnamurthy | Kuch Naa Kaho | SSR Lofi"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Sajan Tumse Pyar",
+      "artwork": "https://i.ytimg.com/vi/t0uuQOvOFFA/hqdefault.jpg",
+      "duration_seconds": 238,
+      "id": "t0uuQOvOFFA",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Video Song | Udit Narayan, Alka Yagnik | Salman Khan, Sushmita Sen, Arshad Warsi"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Hits Of Shreya",
+      "artwork": "https://i.ytimg.com/vi/3ga5IeuhTTU/hqdefault.jpg",
+      "duration_seconds": 1445,
+      "id": "3ga5IeuhTTU",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Shreya Ghoshal Top 5 Songs | Best Of Shreya Ghoshal | Latest Bollywood Songs | Hindi Songs"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "BT_RETRODIL",
+      "artwork": "https://i.ytimg.com/vi/mKPliLDXe8I/hqdefault.jpg",
+      "duration_seconds": 1282,
+      "id": "mKPliLDXe8I",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "୨୧ 𝐒𝐨𝐧𝐠𝐬 𝐭𝐡𝐚𝐭 𝐠𝐞𝐧 𝐳 𝐚𝐧𝐝 𝐠𝐞𝐧 𝐚𝐥𝐩𝐡𝐚 𝐚𝐫𝐞 𝐨𝐛𝐬𝐞𝐬𝐬𝐞𝐝 𝐰𝐢𝐭𝐡𝐡𝐡....😫🎧💋🎶 #playlist #trendingsongs #viral"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
       "artist": "Latest Bollywood Songs 2026",
       "artwork": "https://i.ytimg.com/vi/PLO7-VO1D0_6NmK47v6tpOcxurcxdW-hZa/hqdefault.jpg",
       "duration_seconds": null,
@@ -767,589 +1118,238 @@
       "title": "Hindi Songs & Bollywood Songs - Trending Songs 2026"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/9HMVeCg2Z6U/hqdefault.jpg",
-      "duration_seconds": 282,
-      "id": "9HMVeCg2Z6U",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "POWER DJ OFFICIAL and 4 more",
+      "artwork": "https://i.ytimg.com/vi/E7b0zmlL3vg/hqdefault.jpg",
+      "duration_seconds": 187,
+      "id": "E7b0zmlL3vg",
       "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Songs 2026 | Tu Hi Meri Dua | New Hindi Song | Ariyan Khan | Rashmika | Latest Romantic Song"
+      "title": "Chunari Chunari #Dj Remix Song | New DJ #Gana | New #Hindi Dj Gana 2026 | RDX Dj Song | 2026 Dj Gana"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/sX1ms5m09Jk/hqdefault.jpg",
-      "duration_seconds": 1800,
-      "id": "sX1ms5m09Jk",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "EDM drop mix official   and 10 more",
+      "artwork": "https://i.ytimg.com/vi/qTGOLXkKuBk/hqdefault.jpg",
+      "duration_seconds": 203,
+      "id": "qTGOLXkKuBk",
       "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "All Instagram Trending Songs | Alfaaz, Barsaat, Arz Kiya Hai & More | Viral Songs Playlist"
+      "title": "Kiya Kiya #Dj Remix Song | New DJ #Gana | New #Hindi Dj Gana 2026| RDX Dj Song | Dj Gana JBL Dj Song"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/3M3o3Ak1qBY/hqdefault.jpg",
-      "duration_seconds": 236,
-      "id": "3M3o3Ak1qBY",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "YouTube Music",
+      "artwork": "https://i.ytimg.com/vi/RDCLAK5uy_kt5FBmiCq0yT_X7QzsgBzT0QzoWZ-6UwI/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "RDCLAK5uy_kt5FBmiCq0yT_X7QzsgBzT0QzoWZ-6UwI",
       "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Jeene Laga Hoon"
+      "title": "Hindi Hits 2025"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/eXkHvT--DBU/hqdefault.jpg",
-      "duration_seconds": 300,
-      "id": "eXkHvT--DBU",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Prakash Jojawar and Rawat Super Star Music",
+      "artwork": "https://i.ytimg.com/vi/9Yko4FKZFaY/hqdefault.jpg",
+      "duration_seconds": 256,
+      "id": "9Yko4FKZFaY",
       "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Zaalima"
+      "title": "New Song 2026 | New Hindi Song | Dil Bekarar Raha | Ariyan Khan | Rashmika Mandana | New Song"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/mc9vNDe6kGI/hqdefault.jpg",
-      "duration_seconds": 294,
-      "id": "mc9vNDe6kGI",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Jaipur Records",
+      "artwork": "https://i.ytimg.com/vi/vBZmhN7giZE/hqdefault.jpg",
+      "duration_seconds": 526,
+      "id": "vBZmhN7giZE",
       "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Song 2026 | New Hindi Song | Deedar Tera Karke | Emraan Hashmi | Kiara Advani | New Song"
+      "title": "Ye Dil Walon Ki Basti Hai ! Dance Video ! New Version song ! ये दिलवालों की बस्ती है Trending song"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Unknown artist",
-      "artwork": "https://i.ytimg.com/vi/Vd-lHXvtc84/hqdefault.jpg",
-      "duration_seconds": 328,
-      "id": "Vd-lHXvtc84",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Nagesh Biswal",
+      "artwork": "https://i.ytimg.com/vi/SZVcW7NGIYo/hqdefault.jpg",
+      "duration_seconds": 412,
+      "id": "SZVcW7NGIYo",
       "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Song 2026 | New Hindi Song | Meri Har Khosi | Emraan Hashmi | Genelia | New Song | Romantic Song"
+      "title": "New Hindi Song | Hum Aapke Ho Gaye ❤️ | Emraan Hashmi | Genelia Deshmukh | Nagesh Biswal"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Prakash Jojawar",
-      "artwork": "https://i.ytimg.com/vi/b3AzLLJpHLQ/hqdefault.jpg",
-      "duration_seconds": 353,
-      "id": "b3AzLLJpHLQ",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Aks",
+      "artwork": "https://i.ytimg.com/vi/3TBDe7xVyRc/hqdefault.jpg",
+      "duration_seconds": 306,
+      "id": "3TBDe7xVyRc",
       "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "New Song 2026 | New Hindi Song | Teri Yaadon ka Safar | Tiger Shroff | Sonam Bajwa | Romantic Song"
+      "title": "New Song 2026 | New Hindi Song | Teri Mohabbat Main Sanam | Ariyan Khan | Rashmika Mandanna|New Song"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Gehra Hua",
-      "artwork": "https://i.ytimg.com/vi/gkSO4JmJ8L4/hqdefault.jpg",
-      "duration_seconds": 364,
-      "id": "gkSO4JmJ8L4",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Music AKKI",
+      "artwork": "https://i.ytimg.com/vi/fxEcyCYNER4/hqdefault.jpg",
+      "duration_seconds": 166,
+      "id": "fxEcyCYNER4",
       "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
-      "title": "Eclipsa Audio | Dhurandhar | Ranveer Singh, Sara Arjun, Shashwat Sachdev, Arijit Singh"
+      "title": "Dilruba Dilnasheen | Rito Riba | Trending Romantic Song 2026 | New Hindi Song"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Mahina Lani",
-      "artwork": "https://i.ytimg.com/vi/PLP16uHVQdvl8/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLP16uHVQdvl8",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "♡New & Good songs 2026☆"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Gaurav Mali",
+      "artwork": "https://i.ytimg.com/vi/OCA4nkJs7jE/hqdefault.jpg",
+      "duration_seconds": 285,
+      "id": "OCA4nkJs7jE",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "New Song 2026 | New Hindi Song | Phir Se Mohabbat | Ranbir Kapoor | Alia Bhatt | New Song"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "MoodExTunes",
-      "artwork": "https://i.ytimg.com/vi/OLAK5uy_kOsdQH81HCqe-yFWisduys3KB0A4ZIqTc/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "OLAK5uy_kOsdQH81HCqe-yFWisduys3KB0A4ZIqTc",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Songs with Lyrics (New Songs & Music 2026 New Songs 18)"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "HQ Studio Music",
+      "artwork": "https://i.ytimg.com/vi/HbuNF46yu2o/hqdefault.jpg",
+      "duration_seconds": 306,
+      "id": "HbuNF46yu2o",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "New Song 2026 | New Hindi Song | Rab Se | Emraan Hashmi | Sonam Bajwa | Romantic Song | New Song"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "CrazymonkeyDarius",
-      "artwork": "https://i.ytimg.com/vi/PLFfZ6aMOJRZw/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLFfZ6aMOJRZw",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New songs 2026"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "ASC_Vibes",
+      "artwork": "https://i.ytimg.com/vi/skfsOn4U5ng/hqdefault.jpg",
+      "duration_seconds": 947,
+      "id": "skfsOn4U5ng",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Best Bollywood Party Songs 2026 🔥 | Nonstop Hindi Party Hits | Dance Playlist | #Party vibe #"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Krishna Sharma",
-      "artwork": "https://i.ytimg.com/vi/PLSXVvfjtKGAY/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLSXVvfjtKGAY",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Trending Songs 2026- Best English Songs Viral Hits & Latest New Release"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Gaurav Mali",
+      "artwork": "https://i.ytimg.com/vi/39JcLiUzSrQ/hqdefault.jpg",
+      "duration_seconds": 285,
+      "id": "39JcLiUzSrQ",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "New Song 2026 | New Hindi Song | Zara Kareeb Se | Emraan Hashmi | Janhvi Kapoor | New Song"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "2026 HITS",
-      "artwork": "https://i.ytimg.com/vi/PLFlHd1yTk4-Y/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLFlHd1yTk4-Y",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Songs 2026 (Trending) 🔥"
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Zexcer Music",
+      "artwork": "https://i.ytimg.com/vi/txpp5l4DPbk/hqdefault.jpg",
+      "duration_seconds": 222,
+      "id": "txpp5l4DPbk",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "New Song 2026 | New Hindi Song | My Wanderlust | Emraan Hashmi | Genelia D'Souza | New Song"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "EchoVerse Music",
-      "artwork": "https://i.ytimg.com/vi/OLAK5uy_kzQ9HwgAPGQ_SVtXorUtfUi517ga4oknI/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "OLAK5uy_kzQ9HwgAPGQ_SVtXorUtfUi517ga4oknI",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "English Hip Hop & Pop Songs 2026 Best New Music Playlist"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "2026 HITS",
-      "artwork": "https://i.ytimg.com/vi/PLRX2AS2DVdpM/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLRX2AS2DVdpM",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Songs 2026 (Trending) 🔥"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Krsna_here_",
-      "artwork": "https://i.ytimg.com/vi/PLEHCT90BhFjc/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLEHCT90BhFjc",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Trending Songs 2026- Best English Songs Viral Hits & Latest New Release"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Lyrixora",
-      "artwork": "https://i.ytimg.com/vi/OLAK5uy_lsfHS-3Cj4P01EWjB2303SqO4G22H0dH8/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "OLAK5uy_lsfHS-3Cj4P01EWjB2303SqO4G22H0dH8",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Pop & Latest Pop Songs 2026"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "New Music Videos 2026",
-      "artwork": "https://i.ytimg.com/vi/PLAiuMMM4ho8Q/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLAiuMMM4ho8Q",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Latest Songs Videos 2026 (Music Clips Releases Playlist)"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "New Songs 2026",
-      "artwork": "https://i.ytimg.com/vi/PLHH7XzzF15GU/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLHH7XzzF15GU",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Music & New Songs - Music 2026 New Songs"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Latest Pop Songs 2026",
-      "artwork": "https://i.ytimg.com/vi/PLNQJIkiZ3Mjw/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLNQJIkiZ3Mjw",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Brand New Pop Music 2026 Playlist (Recently Released Pop Songs)"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "New Music Videos 2026",
-      "artwork": "https://i.ytimg.com/vi/PLWutemuP5v1A/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLWutemuP5v1A",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Latest Songs Videos 2026 (Music Clips Releases Playlist)"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Latest Pop Songs 2026",
-      "artwork": "https://i.ytimg.com/vi/PLOM6vN-4qcLs/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLOM6vN-4qcLs",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Brand New Pop Music 2026 Playlist (Recently Released Pop Songs)"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Songs with Lyrics 2026",
-      "artwork": "https://i.ytimg.com/vi/OLAK5uy_kG1CeDEjTYln7FExpTUeEV31tpKdR_Wc8/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "OLAK5uy_kG1CeDEjTYln7FExpTUeEV31tpKdR_Wc8",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Songs & Music - Music 2026 New Songs Playlist 46"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "New Songs 2026",
-      "artwork": "https://i.ytimg.com/vi/PLYHaZ_Dmgy70/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLYHaZ_Dmgy70",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Music & New Songs."
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Natalie Horton",
-      "artwork": "https://i.ytimg.com/vi/PLYqenLMx9-fQ/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLYqenLMx9-fQ",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "new songs 2026"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Sunset Sound Hub",
-      "artwork": "https://i.ytimg.com/vi/PLSPB7_Sgf3lg/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLSPB7_Sgf3lg",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Popular Songs 2026 ♫ Latest Music Releases 2026"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Kelly Davis",
-      "artwork": "https://i.ytimg.com/vi/PLJijcID99RXQ/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLJijcID99RXQ",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "cool new songs 2026"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "New Songs 2026",
-      "artwork": "https://i.ytimg.com/vi/PLA8eQEM2aQTs/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLA8eQEM2aQTs",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Best Music Releases This Month (Latest English Songs 2026)"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Songs with Lyrics 2026",
-      "artwork": "https://i.ytimg.com/vi/OLAK5uy_nZyQGyhwcH9zRs1eQUKr7M65oCkq1JvRc/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "OLAK5uy_nZyQGyhwcH9zRs1eQUKr7M65oCkq1JvRc",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Songs & Music - Music 2026 New Songs Playlist 102"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Songs with Lyrics 2026",
-      "artwork": "https://i.ytimg.com/vi/OLAK5uy_m9dCUYxDOklgdl-QWUPpbOdZURajEI9ls/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "OLAK5uy_m9dCUYxDOklgdl-QWUPpbOdZURajEI9ls",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Songs & Music - Music 2026 New Songs Playlist 28"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Songs with Lyrics 2026",
-      "artwork": "https://i.ytimg.com/vi/OLAK5uy_l5PeVWIpO1JVKEJe-CnpxhDddhdsX3bqU/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "OLAK5uy_l5PeVWIpO1JVKEJe-CnpxhDddhdsX3bqU",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Songs & Music - Music 2026 New Songs"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "NEW SONG 2026",
-      "artwork": "https://i.ytimg.com/vi/DmmQ6iZZkpQ/hqdefault.jpg",
-      "duration_seconds": 267,
-      "id": "DmmQ6iZZkpQ",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Everything All At Once - Songs By @SoundtrackSupply"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "MoodExTunes",
-      "artwork": "https://i.ytimg.com/vi/OLAK5uy_nHaxgj5b9j4qAmhRAZnY1R-aI1lt6R0rc/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "OLAK5uy_nHaxgj5b9j4qAmhRAZnY1R-aI1lt6R0rc",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Songs with Lyrics 2026 (New Songs & Music 02)"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "MoodExTunes",
-      "artwork": "https://i.ytimg.com/vi/OLAK5uy_nk7qf0KVqPgiM4lYqxe3HbhMO75PShsWc/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "OLAK5uy_nk7qf0KVqPgiM4lYqxe3HbhMO75PShsWc",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Songs With Lyrics New Songs & Music 2026 New Songs Playlist Ep 59"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Songs with Lyrics 2026",
-      "artwork": "https://i.ytimg.com/vi/OLAK5uy_ly-byC3NTCxUQgJKi7W-8AWl_UvGXsBrQ/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "OLAK5uy_ly-byC3NTCxUQgJKi7W-8AWl_UvGXsBrQ",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Songs & Music - Music 2026 New Songs Playlist"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Songs with Lyrics 2026",
-      "artwork": "https://i.ytimg.com/vi/OLAK5uy_kYHQ4KJcxyyZx_IFPcD43x-RXg3oPfAdc/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "OLAK5uy_kYHQ4KJcxyyZx_IFPcD43x-RXg3oPfAdc",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Songs & Music - Music 2026 New Songs Playlist 62"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Songs with Lyrics 2026",
-      "artwork": "https://i.ytimg.com/vi/OLAK5uy_lvZUjNzaacJm1tt2f_HsI3uRdnQGCQTOg/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "OLAK5uy_lvZUjNzaacJm1tt2f_HsI3uRdnQGCQTOg",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Songs & Music - Music 2026 New Songs Playlist 36"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "New Songs This Week with Lyrics",
-      "artwork": "https://i.ytimg.com/vi/PLS_3VEWO2-OU/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLS_3VEWO2-OU",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Latest Music 2026"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "New Song",
-      "artwork": "https://i.ytimg.com/vi/UC2inKsYj6fNDTAvOpIAbIIQ/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "UC2inKsYj6fNDTAvOpIAbIIQ",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Song"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "MattyBRaps",
-      "artwork": "https://i.ytimg.com/vi/gyPtFf8R90M/hqdefault.jpg",
-      "duration_seconds": 216,
-      "id": "gyPtFf8R90M",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Live For Today (Music Video Remix)"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Hindustan Pakistan",
-      "artwork": "https://i.ytimg.com/vi/PLHQjokqpDbCc/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLHQjokqpDbCc",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Kaka (Official Music Video) New Punjabi Song"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "VEVO 2026 New Songs",
-      "artwork": "https://i.ytimg.com/vi/PLRXkxxi5lXuVpVQlSsVxXTQitKXrM0B2E/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLRXkxxi5lXuVpVQlSsVxXTQitKXrM0B2E",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Music Playlist 2026 - New Music 2026"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Folk N Funky",
-      "artwork": "https://i.ytimg.com/vi/KGrbCXBZLwM/hqdefault.jpg",
-      "duration_seconds": 278,
-      "id": "KGrbCXBZLwM",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Jaane Meriye (HD Video) | Miss Pooja | Ft, Milling Gaba | Latest Punjabi Songs 2024 | Punjabi Songs"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Organised Rhyme",
-      "artwork": "https://i.ytimg.com/vi/_RywJ_FJ_3U/hqdefault.jpg",
-      "duration_seconds": 228,
-      "id": "_RywJ_FJ_3U",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Got You | G Khan | Jasmeen Akhtar | Rukhsar | Fateh Shergill | Kulshan Sandhu | New Punjabi Song"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Tagalog Songs 2026",
-      "artwork": "https://i.ytimg.com/vi/PLfvBgYzp9y6S1wU_LJV3nKk9YFJm5WqK_/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PLfvBgYzp9y6S1wU_LJV3nKk9YFJm5WqK_",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Song 2026 - New OPM Songs & New Tagalog Song"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Luke Combs",
-      "artwork": "https://i.ytimg.com/vi/x10Eo-yoLTA/hqdefault.jpg",
-      "duration_seconds": 199,
-      "id": "x10Eo-yoLTA",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Be By You (Official Lyric Video)"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Ohi a December",
-      "artwork": "https://i.ytimg.com/vi/HCz9_-TYViU/hqdefault.jpg",
-      "duration_seconds": 205,
-      "id": "HCz9_-TYViU",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Vicky Sidhu | Inder Chahal | Punjabi Songs 2024 | Latest Punjabi Songs 2024"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "RS Infotainment and Mudway Records",
-      "artwork": "https://i.ytimg.com/vi/zKhSut7nV8Q/hqdefault.jpg",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Gaurav Mali",
+      "artwork": "https://i.ytimg.com/vi/zZA6G9jzneU/hqdefault.jpg",
       "duration_seconds": 229,
-      "id": "zKhSut7nV8Q",
+      "id": "zZA6G9jzneU",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "New Song 2026 | New Hindi Song | Jalaa Hai Dil | Emraan Hashmi | Tara Sutaria | New Song"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Music Styles and Songray",
+      "artwork": "https://i.ytimg.com/vi/tdZU9bWgFJw/hqdefault.jpg",
+      "duration_seconds": 853,
+      "id": "tdZU9bWgFJw",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Bollywood Hits Every Year 1996–2026 | Best Hindi Songs of Each Year"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Subnoor Lofi",
+      "artwork": "https://i.ytimg.com/vi/GU_J79Ns4Z8/hqdefault.jpg",
+      "duration_seconds": 1550,
+      "id": "GU_J79Ns4Z8",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Best Bollywood Lofi Mashup 2026 🌙 | Romantic Hindi Songs | Slowed + Reverb"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Sagar Bairagi",
+      "artwork": "https://i.ytimg.com/vi/XdmC1ggheLY/hqdefault.jpg",
+      "duration_seconds": 355,
+      "id": "XdmC1ggheLY",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "New Song 2026 | Ishq karte Hain Sanam | New Hindi Song | Kiara advani | Yash | New Song"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "SUROVIA",
+      "artwork": "https://i.ytimg.com/vi/nb23IQxGHuQ/hqdefault.jpg",
+      "duration_seconds": 319,
+      "id": "nb23IQxGHuQ",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "New Song 2026 | New Hindi Song | Khudgarz | Emraan Hashmi | Genelia D'Souza | New Song"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "RONIXED",
+      "artwork": "https://i.ytimg.com/vi/DCtv2p76Sis/hqdefault.jpg",
+      "duration_seconds": 359,
+      "id": "DCtv2p76Sis",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Alfaaz Mashup | Unki Tareef Mein Kahein Kya | RONIXED | Ishq Sufiyana | Kun Faya Kun | Lofi 2026"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Sufi Folks",
+      "artwork": "https://i.ytimg.com/vi/2hrypgvgn9o/hqdefault.jpg",
+      "duration_seconds": 260,
+      "id": "2hrypgvgn9o",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "New Song 2026 | New Hindi Song | Ab Yaad Aayegi | Emraan Hashmi | Genelia D'Souza | New Song"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "SR Music 2.0",
+      "artwork": "https://i.ytimg.com/vi/lViorP5wAq8/hqdefault.jpg",
+      "duration_seconds": 1308,
+      "id": "lViorP5wAq8",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Alfaaz Mashup | Aayat | Ishq Sufiyana | Hamza Malik X Zain Zohaib | Unki Tareef Mein Kahein Kya"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Chal Tere Ishq Mein",
+      "artwork": "https://i.ytimg.com/vi/sAnbhLz5BzU/hqdefault.jpg",
+      "duration_seconds": 394,
+      "id": "sAnbhLz5BzU",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "8K Video | Gadar 2 | Utkarsh S, Simratt | Vishal Mishra, Mithoon, Neeti Mohan"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Jasleen Royal",
+      "artwork": "https://i.ytimg.com/vi/NW6Dgax2d6I/hqdefault.jpg",
+      "duration_seconds": 260,
+      "id": "NW6Dgax2d6I",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Sahiba (Music Video) Jasleen Royal |Vijay Deverakonda Radhikka Madan|Stebin| Priya|Aditya| Sudhanshu"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Yo Yo Honey Singh",
+      "artwork": "https://i.ytimg.com/vi/vRjaGgDsWSo/hqdefault.jpg",
+      "duration_seconds": 186,
+      "id": "vRjaGgDsWSo",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Casa Tupka Anthemo | @YoYoHoneySingh feat. Priyanshi | फुल वीडियो"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Praveen Madhubhashana",
+      "artwork": "https://i.ytimg.com/vi/gwov8azLd2Q/hqdefault.jpg",
+      "duration_seconds": 326,
+      "id": "gwov8azLd2Q",
       "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Usure Needhan Pulla – Lyrical Video | MANDAADI | Soori | Suhas | GV Prakash Kumar | Mathimaran"
+      "title": "Paata As (පාට ඇස්) ft. @DILUBeats | Official Music Video"
     },
     {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Rinku Shayar official",
-      "artwork": "https://i.ytimg.com/vi/9PLBnXvh4T4/hqdefault.jpg",
-      "duration_seconds": 226,
-      "id": "9PLBnXvh4T4",
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Lovely Music Purulia",
+      "artwork": "https://i.ytimg.com/vi/XS3QKUcofsQ/hqdefault.jpg",
+      "duration_seconds": 304,
+      "id": "XS3QKUcofsQ",
       "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "JBL DJ Song🎧Hard Bass Sound Check🎧New Trending Song 2027🎧EDM BASS Boosted🎧DJ Competition Song🎧Mix"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Atlantic Records and Morgan Wallen",
-      "artwork": "https://i.ytimg.com/vi/9leAwpph-xs/hqdefault.jpg",
-      "duration_seconds": 197,
-      "id": "9leAwpph-xs",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Morgan Wallen – Last Thing You Need (From Grand Theft Auto VI: The Album)"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Ommsom Entertainment",
-      "artwork": "https://i.ytimg.com/vi/KlvCzs2yC5c/hqdefault.jpg",
-      "duration_seconds": 214,
-      "id": "KlvCzs2yC5c",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Tame Mo Riban Fita I Full Video I Sai Satyajit & Gayatri I Aseema Panda & Baibhav Prusty I Odia Song"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Cheema Y",
-      "artwork": "https://i.ytimg.com/vi/lgqg2ZXAPqo/hqdefault.jpg",
-      "duration_seconds": 1771,
-      "id": "lgqg2ZXAPqo",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Area 51 (Full Album) Gur Sidhu | New Album | All Song | EP | Cheema Y New Album | Jukebox"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Bhawana Music Solution",
-      "artwork": "https://i.ytimg.com/vi/yCPpmTjVyCQ/hqdefault.jpg",
-      "duration_seconds": 511,
-      "id": "yCPpmTjVyCQ",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "TIMI HASCHHAURA तिमि हास्छौ र | ANNU CHAUDHARY | HIMAL SAGAR BIMAL | ADHIKARI NISHA DAWADI NEW SONG"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Deepika Bayambu Magar",
-      "artwork": "https://i.ytimg.com/vi/szioZL2J94E/hqdefault.jpg",
-      "duration_seconds": 561,
-      "id": "szioZL2J94E",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Sakalaka Boom Boom | Khem Century | Deepika Bayambu | Anjali Adhikari | New Nepali Song 2083/2026"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Dar-E-Nijaat OST Song",
-      "artwork": "https://i.ytimg.com/vi/srJf4BBaEso/hqdefault.jpg",
-      "duration_seconds": 390,
-      "id": "srJf4BBaEso",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Hijr-E-Mohobbat | Dur-E-Fishan Saleem | Sheheryar Munawar | Salim Khan"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "YRF",
-      "artwork": "https://i.ytimg.com/vi/BSJa1UytM8w/hqdefault.jpg",
-      "duration_seconds": 248,
-      "id": "BSJa1UytM8w",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "Saiyaara Title Song | Ahaan Panday, Aneet Padda | Tanishk Bagchi, Faheem A, Arslan N | Irshad Kamil"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "New Songs 2026",
-      "artwork": "https://i.ytimg.com/vi/PL3-sRm8xAzY9gpXTMGVHJWy_FMD67NBed/hqdefault.jpg",
-      "duration_seconds": null,
-      "id": "PL3-sRm8xAzY9gpXTMGVHJWy_FMD67NBed",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "New Music & New Songs - Music 2026 New Songs"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Diamondstar Worldwide",
-      "artwork": "https://i.ytimg.com/vi/gfS14wIxnsI/hqdefault.jpg",
-      "duration_seconds": 170,
-      "id": "gfS14wIxnsI",
-      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
-      "title": "GOD's GOT US (Official Video) GURNAM BHULLAR | Vicky Dhaliwal | Chet Singh | Diamondstar Worldwide"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Alice In Chains",
-      "artwork": "https://i.ytimg.com/vi/LDOApsYhtrk/hqdefault.jpg",
-      "duration_seconds": 420,
-      "id": "LDOApsYhtrk",
-      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
-      "title": "Rotten Apple (Official Audio)"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Lady Gaga",
-      "artwork": "https://i.ytimg.com/vi/tQHLIRCcfio/hqdefault.jpg",
-      "duration_seconds": 246,
-      "id": "tQHLIRCcfio",
-      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
-      "title": "Vanish Into You (Official Audio)"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Twenty One Pilots",
-      "artwork": "https://i.ytimg.com/vi/T0wdtnkPQyo/hqdefault.jpg",
-      "duration_seconds": 189,
-      "id": "T0wdtnkPQyo",
-      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
-      "title": "Cottonwood (Official Audio)"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Nicki Minaj",
-      "artwork": "https://i.ytimg.com/vi/0Kg9xRooTVk/hqdefault.jpg",
-      "duration_seconds": 238,
-      "id": "0Kg9xRooTVk",
-      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
-      "title": "Feeling Myself (Official Audio) ft. Beyoncé"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Lil Nas X",
-      "artwork": "https://i.ytimg.com/vi/1PrWA4C8eLw/hqdefault.jpg",
-      "duration_seconds": 116,
-      "id": "1PrWA4C8eLw",
-      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
-      "title": "Panini (Official Audio)"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "slxughter",
-      "artwork": "https://i.ytimg.com/vi/Orvk4ElMZvU/hqdefault.jpg",
-      "duration_seconds": 127,
-      "id": "Orvk4ElMZvU",
-      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
-      "title": "envy (Official Audio)"
-    },
-    {
-      "added_at": "2026-12-07T17:35:29Z",
-      "artist": "Labrinth",
-      "artwork": "https://i.ytimg.com/vi/N7EKS2aW_oc/hqdefault.jpg",
-      "duration_seconds": 92,
-      "id": "N7EKS2aW_oc",
-      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
-      "title": "Labrinth – Formula (Official Audio) | Euphoria (Original Score from the HBO Series)"
+      "title": "তিলে তিলে !! Tile Tile !! Kundan Kumar !!  New Purulia Sad song 2026  !!  Pintu   Urvoshi"
     }
   ]
 }

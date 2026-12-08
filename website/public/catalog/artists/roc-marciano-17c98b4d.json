@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Roc Marciano",
+      "artwork": "https://i.ytimg.com/vi/mSekd_WQd40/hqdefault.jpg",
+      "duration_seconds": 207,
+      "id": "mSekd_WQd40",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "MR. COFFEE (Official Audio) ft. Errol Holden"
+    },
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Roc Marciano",
+      "artwork": "https://i.ytimg.com/vi/KEKyPlz2TSI/hqdefault.jpg",
+      "duration_seconds": 194,
+      "id": "KEKyPlz2TSI",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "TARRED & FEATHERED (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Roc Marciano",
       "artwork": "https://i.ytimg.com/vi/4Ofa-sh_I5c/hqdefault.jpg",

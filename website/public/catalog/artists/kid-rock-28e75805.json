@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Kid Rock",
+      "artwork": "https://i.ytimg.com/vi/aSkFygPCTwE/hqdefault.jpg",
+      "duration_seconds": 229,
+      "id": "aSkFygPCTwE",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "All Summer Long [Official Music Video]"
+    }
+  ],
+  "name": "Kid Rock",
+  "slug": "kid-rock-28e75805"
+}

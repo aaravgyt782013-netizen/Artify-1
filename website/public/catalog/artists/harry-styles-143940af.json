@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-08T12:33:19Z",
+      "artist": "Harry Styles",
+      "artwork": "https://i.ytimg.com/vi/o6jQo3-iCao/hqdefault.jpg",
+      "duration_seconds": 228,
+      "id": "o6jQo3-iCao",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "American Girls (Official Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Harry Styles",
       "artwork": "https://i.ytimg.com/vi/rA_eCxPay7E/hqdefault.jpg",
