@@ -40,6 +40,24 @@ dependencies {
     implementation("org.bytedeco:ffmpeg-platform:7.1-1.5.11")
 }
 
+// Portable distribution: jars + launcher scripts. Runs on any OS that has
+// Java 17+ installed (macOS included) — no jpackage needed.
+tasks.register<Zip>("portableDist") {
+    group = "distribution"
+    archiveBaseName.set("Aaravune")
+    archiveVersion.set("1.0.0")
+    archiveClassifier.set("portable")
+    destinationDirectory.set(layout.buildDirectory.dir("portable"))
+
+    // app jar + every runtime dependency into lib/
+    from(tasks.named("jar")) { into("lib") } // auto-wires the jar dependency
+    from(configurations.runtimeClasspath) { into("lib") }
+
+    from(file("portable/run.sh")) { filePermissions { unix("rwxr-xr-x") } }
+    from(file("portable/run.bat"))
+    from(file("portable/README.txt"))
+}
+
 compose.desktop {
     application {
         mainClass = "com.artify.desktop.MainKt"
