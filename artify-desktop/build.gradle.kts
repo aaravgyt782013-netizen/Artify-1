@@ -36,6 +36,7 @@ dependencies {
     // Audio playback engine: FFmpeg decode -> Java sound. Bundled natives
     // cover Windows (x86_64), macOS (x86_64 + arm64) and Linux (x86_64).
     implementation("org.bytedeco:javacv:1.5.11")
+    implementation("org.bytedeco:javacpp:1.5.11")
     implementation("org.bytedeco:ffmpeg-platform:7.1-1.5.11")
 }
 

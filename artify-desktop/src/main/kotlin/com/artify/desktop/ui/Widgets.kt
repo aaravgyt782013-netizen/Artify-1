@@ -30,7 +30,7 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.jetbrains.skia.Image as SkiaImage
-import org.jetbrains.skia.asImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import java.util.concurrent.TimeUnit
 
 /** Shared image fetch client (tiny, no extra dependency). */
@@ -104,18 +104,6 @@ fun formatDuration(seconds: Int): String {
 fun formatMs(ms: Long): String {
     val total = ms / 1000
     return formatDuration(total.toInt().coerceAtLeast(0))
-}
-
-/** Horizontal shelf used by Home and artist pages. */
-@Composable
-fun Shelf(title: String, content: @Composable RowScope.() -> Unit) {
-    Column(Modifier.padding(vertical = 8.dp)) {
-        Text(title, color = TextPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
-        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            item(content = content)
-        }
-    }
 }
 
 @Composable
