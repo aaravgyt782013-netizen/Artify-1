@@ -1,0 +1,226 @@
+name: Artify Desktop
+
+# Builds the native desktop app (artify-desktop/, Compose Desktop):
+#   - Windows: .msi + .exe
+#   - Linux:   .deb + .rpm + AppImage
+#   - macOS:   .dmg
+# All installers are attached to the GitHub Release "artify-desktop-v1"
+# by a single aggregate publish job (robust: per-job publish was the
+# previous failure point).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "artify-desktop/**"
+      - ".github/workflows/desktop.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop-build
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: artify-desktop-v1
+
+jobs:
+  desktop-linux:
+    name: Desktop (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build desktop packages
+        run: |
+          set -o pipefail
+          gradle packageDistributionForCurrentOS --no-daemon --stacktrace 2>&1 | tee build-out.log
+        working-directory: artify-desktop
+      - name: Collect artifacts
+        run: |
+          mkdir -p dist
+          for d in \
+            composeApp/build/compose/binaries/main/app \
+            build/compose/binaries/main/app \
+            build/compose/binaries/main/deb \
+            build/compose/binaries/main/rpm \
+            build/compose/binaries/main/app-image; do
+            if [ -d "$d" ]; then
+              find "$d" -maxdepth 2 -type f \( -name "*.deb" -o -name "*.rpm" -o -name "*.AppImage" -o -name "*.app-image" \) -exec cp {} dist/ \; 2>/dev/null || true
+            fi
+          done
+          echo "--- dist:"; ls -la dist || true
+          [ -z "$(ls -A dist 2>/dev/null)" ] && echo "NO LINUX ARTIFACTS" && exit 1
+          exit 0
+        working-directory: artify-desktop
+      - name: Failure report (readable via git)
+        if: failure()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "### Gradle errors"
+            grep -E "^e: |error:|FAILURE|What went wrong|Caused by" build-out.log | head -40 || true
+            echo ""
+            echo "### tail"
+            tail -120 build-out.log
+          } > failure-report.txt
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/desktop-linux-$(date +%s).log" \
+            -f message="desktop failure report (linux, run ${GITHUB_RUN_ID})" \
+            -f content="$(base64 -w0 failure-report.txt)" \
+            -f branch="ci-diagnosis" >/dev/null
+        working-directory: artify-desktop
+      - name: Upload workflow artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: artify-desktop-Linux
+          path: artify-desktop/dist/*
+          if-no-files-found: ignore
+
+  desktop-windows:
+    name: Desktop (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build desktop packages
+        run: |
+          set -o pipefail
+          gradle packageDistributionForCurrentOS --no-daemon --stacktrace 2>&1 | tee build-out.log
+        working-directory: artify-desktop
+      - name: Collect artifacts
+        run: |
+          mkdir -p dist
+          for d in \
+            composeApp/build/compose/binaries/main/app \
+            build/compose/binaries/main/app \
+            build/compose/binaries/main/msi \
+            build/compose/binaries/main/exe; do
+            if [ -d "$d" ]; then
+              find "$d" -maxdepth 2 -type f \( -name "*.msi" -o -name "*.exe" \) -exec cp {} dist/ \; 2>/dev/null || true
+            fi
+          done
+          echo "--- dist:"; ls -la dist || true
+          [ -z "$(ls -A dist 2>/dev/null)" ] && echo "NO WINDOWS ARTIFACTS" && exit 1
+          exit 0
+        working-directory: artify-desktop
+      - name: Failure report (readable via git)
+        if: failure()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "### Gradle errors"
+            grep -E "^e: |error:|FAILURE|What went wrong|Caused by" build-out.log | head -40 || true
+            echo ""
+            echo "### tail"
+            tail -120 build-out.log
+          } > failure-report.txt
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/contents/.github/ci-diagnosis/desktop-windows-$(date +%s).log" \
+            -f message="desktop failure report (windows, run ${GITHUB_RUN_ID})" \
+            -f content="$(base64 -w0 failure-report.txt)" \
+            -f branch="ci-diagnosis" >/dev/null
+        working-directory: artify-desktop
+      - name: Upload workflow artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: artify-desktop-Windows
+          path: artify-desktop/dist/*
+          if-no-files-found: ignore
+
+  desktop-macos:
+    name: Desktop (macOS)
+    runs-on: macos-14
+    timeout-minutes: 60
+    # Best-effort: macOS runners can be capacity-constrained; a DMG failure
+    # must never block the Windows/Linux installers.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build desktop packages
+        run: |
+          set -o pipefail
+          gradle packageDistributionForCurrentOS --no-daemon --stacktrace 2>&1 | tee build-out.log
+        working-directory: artify-desktop
+      - name: Collect artifacts
+        run: |
+          mkdir -p dist
+          for d in \
+            composeApp/build/compose/binaries/main/app \
+            build/compose/binaries/main/app \
+            build/compose/binaries/main/dmg; do
+            if [ -d "$d" ]; then
+              find "$d" -maxdepth 2 -type f -name "*.dmg" -exec cp {} dist/ \; 2>/dev/null || true
+            fi
+          done
+          echo "--- dist:"; ls -la dist || true
+        working-directory: artify-desktop
+      - name: Upload workflow artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: artify-desktop-macOS
+          path: artify-desktop/dist/*
+          if-no-files-found: ignore
+
+  publish-desktop:
+    name: Publish desktop installers
+    needs: [desktop-linux, desktop-windows, desktop-macos]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: artify-desktop-*
+          merge-multiple: true
+          path: dist
+      - name: List installers
+        run: ls -la dist
+      - name: Publish to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: artify-desktop-v1
+          name: "Aaravune for Desktop — v1"
+          body: |
+            Native desktop build of Aaravune (Artify) — Compose Desktop.
+
+            - **Windows**: `Aaravune-1.0.0.msi` (installer) / `.exe`
+            - **Linux**: `.deb` / `.rpm` / `.AppImage`
+            - **macOS**: `.dmg` (best-effort, Apple silicon)
+
+            Search YouTube Music, open artist pages, play with the built-in
+            FFmpeg audio engine — the same catalog as the Android app.
+          files: dist/*
+          fail_on_unmatched_files: true
+          make_latest: true
