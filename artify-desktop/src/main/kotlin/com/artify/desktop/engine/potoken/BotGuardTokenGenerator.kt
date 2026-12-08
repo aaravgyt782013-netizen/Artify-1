@@ -15,7 +15,7 @@ object BotGuardTokenGenerator {
     /** Never mints on desktop — engine falls back to PoToken-free playback. */
     suspend fun mintToken(videoId: String, visitorData: String?): PoTokenResult? = null
 
-    suspend fun preWarm() { /* nothing to warm without a WebView */ }
+    suspend fun preWarm(videoId: String? = null) { /* nothing to warm without a WebView */ }
 
     fun releaseForMemoryPressure() { /* nothing held */ }
 }
