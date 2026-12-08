@@ -160,7 +160,35 @@ fun AdminPanelScreen(
     ) { padding ->
         Column(Modifier.padding(padding)) {
             AdminHero(state)
-            ScrollableTabRow(selectedTabIndex = tab, edgePadding = 16.dp) {
+            when {
+                // Until the access check answers, iAmOwner/myPerms are still
+                // empty and EVERY tab is filtered out — rendering a TabRow
+                // with zero tabs crashes (selectedTabIndex 0 indexes an empty
+                // position list). Show a loader for that brief window.
+                !state.accessMeLoaded -> {
+                    Box(
+                        Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        com.artifyws.app.ui.common.ExpressiveLoadingIndicator(message = "Checking your admin access…")
+                    }
+                }
+                tabs.isEmpty() -> {
+                    Box(
+                        Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            "No admin tabs are available for your account.\nAsk the owner to grant you a permission.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            modifier = Modifier.padding(24.dp),
+                        )
+                    }
+                }
+                else -> {
+            ScrollableTabRow(selectedTabIndex = tab.coerceIn(0, tabs.lastIndex), edgePadding = 16.dp) {
                 tabs.forEachIndexed { index, def ->
                     Tab(selected = tab == index, onClick = { tab = index }) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -197,6 +225,8 @@ fun AdminPanelScreen(
                     3 -> UpdateTab(viewModel)
                     4 -> SecurityTab(state, viewModel)
                     5 -> AccessTab(state, viewModel)
+                }
+            }
                 }
             }
         }
