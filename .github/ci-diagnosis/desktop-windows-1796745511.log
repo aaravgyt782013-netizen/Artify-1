@@ -1,0 +1,163 @@
+### Gradle errors
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeMusicApiStreamResolver.kt:1291:54 Too many arguments for 'suspend fun preWarm(): Unit'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:425:21 Unresolved reference 'context'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:425:71 Unresolved reference 'Context'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:435:84 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:435:92 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:435:96 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:436:95 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:436:103 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:436:107 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:437:84 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:437:92 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:437:96 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:438:88 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:438:96 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:438:100 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/InnerTubeXStreamExtractor.kt:490:47 Unresolved reference 'context'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/MoodsRepository.kt:25:36 Unresolved reference 'awaitLoadedConnection'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/engine/playback/PlayableTrack.kt:12:10 Unresolved reference 'compose'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/player/DesktopPlayer.kt:17:28 Unresolved reference 'ShortBuffer'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/player/DesktopPlayer.kt:163:59 Assignment type mismatch: actual type is 'kotlin.Double', but 'kotlin.Long' was expected.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/player/DesktopPlayer.kt:183:68 Unresolved reference 'ShortBuffer'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/player/DesktopPlayer.kt:187:36 Unresolved reference 'hasRemaining'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/player/DesktopPlayer.kt:189:60 Unresolved reference 'hasRemaining'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/player/DesktopPlayer.kt:190:48 No value passed for parameter 'name'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/player/DesktopPlayer.kt:190:51 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/player/DesktopPlayer.kt:213:9 'if' must have both main and 'else' branches when used as an expression.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/player/DesktopPlayer.kt:220:34 Unresolved reference 'ShortBuffer'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/player/DesktopPlayer.kt:223:19 Unresolved reference 'hasRemaining'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/player/DesktopPlayer.kt:224:26 Argument type mismatch: actual type is 'kotlin.text.MatchGroup?', but 'kotlin.Short' was expected.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/player/DesktopPlayer.kt:224:32 No value passed for parameter 'name'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/ui/AppViewModel.kt:156:16 Argument type mismatch: actual type is 'kotlin.String', but 'kotlin.String' was expected.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/ui/AppViewModel.kt:157:20 Unresolved reference 'entityId'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/ui/AppViewModel.kt:157:20 Argument type mismatch: actual type is 'T?', but 'kotlin.String?' was expected.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/ui/AppViewModel.kt:157:30 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/ui/AppViewModel.kt:157:37 Cannot infer type for this parameter. Please specify it explicitly.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/ui/AppViewModel.kt:158:22 Argument type mismatch: actual type is 'kotlin.String?', but 'kotlin.String?' was expected.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/ui/AppViewModel.kt:159:20 Argument type mismatch: actual type is 'kotlin.String?', but 'kotlin.String?' was expected.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/ui/AppViewModel.kt:304:5 No value passed for parameter 'streamUrl'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/ui/AppViewModel.kt:311:5 No value passed for parameter 'streamUrl'.
+e: file:///D:/a/Artify-1/Artify-1/artify-desktop/src/main/kotlin/com/artify/desktop/ui/ArtistScreen.kt:99:30 Argument type mismatch: actual type is 'kotlin.String?', but 'kotlin.String' was expected.
+
+### tail
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:40)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:29)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:75)
+	at org.gradle.internal.Either$Right.fold(Either.java:175)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:73)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:48)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:65)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:36)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:107)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:56)
+	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:64)
+	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:43)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:125)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:61)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:36)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:75)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:41)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:289)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:48)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:35)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:61)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:127)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:116)
+	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
+Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
+	at org.jetbrains.kotlin.gradle.tasks.TasksUtilsKt.throwExceptionIfCompilationFailed(tasksUtils.kt:21)
+	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.run(GradleKotlinCompilerWork.kt:119)
+	at org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction.execute(GradleCompilerRunnerWithWorkers.kt:76)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:174)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
+	at org.gradle.internal.Factories$1.create(Factories.java:31)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
+	... 2 more
+
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 56s
+8 actionable tasks: 8 executed
