@@ -14,9 +14,7 @@ import kotlinx.coroutines.sync.withLock
 import org.bytedeco.ffmpeg.global.avutil
 import org.bytedeco.javacv.FFmpegFrameGrabber
 import org.bytedeco.javacv.Frame
-import org.bytedeco.javacv.ShortBuffer
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
+import org.bytedeco.javacpp.ShortBuffer
 import javax.sound.sampled.AudioFormat
 import javax.sound.sampled.AudioSystem
 import kotlin.math.roundToInt
@@ -27,7 +25,7 @@ data class PlayerTrack(
     val title: String,
     val artist: String,
     val artworkUrl: String?,
-    val streamUrl: String,
+    val streamUrl: String = "",
     val headers: Map<String, String> = emptyMap(),
     val userAgent: String = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0",
 )
@@ -160,7 +158,7 @@ class DesktopPlayer(private val scope: CoroutineScope = CoroutineScope(Superviso
             try {
                 while (!stopRequested && !Thread.currentThread().isInterrupted) {
                     pendingSeekMs?.let { target ->
-                        runCatching { grabber.timestamp = target / 1000.0 }
+                        runCatching { grabber.timestamp = target * 1000L }
                             .onFailure { println("DesktopPlayer: seek failed $it") }
                         pendingSeekMs = null
                         line.flush()
@@ -200,7 +198,7 @@ class DesktopPlayer(private val scope: CoroutineScope = CoroutineScope(Superviso
                         }
                     }
                     _state.value = _state.value.copy(
-                        positionMs = (grabber.timestamp * 1000.0).toLong(),
+                        positionMs = grabber.timestamp / 1000L,
                         durationMs = grabber.lengthInTime / 1_000L,
                     )
                 }
@@ -214,15 +212,5 @@ class DesktopPlayer(private val scope: CoroutineScope = CoroutineScope(Superviso
             println("DesktopPlayer: playback error $t")
             _state.value = _state.value.copy(isPlaying = false, isBuffering = false, error = t.message ?: "Playback failed")
         }
-    }
-
-    /** Convenience: buffer→bytes helper kept for future crossfading. */
-    private fun shortToBytes(sb: ShortBuffer, out: ByteArray): Int {
-        val buf = ByteBuffer.wrap(out).order(ByteOrder.LITTLE_ENDIAN)
-        var n = 0
-        while (sb.hasRemaining() && buf.remaining() >= 2) {
-            buf.putShort(sb.get()); n++
-        }
-        return n * 2
     }
 }

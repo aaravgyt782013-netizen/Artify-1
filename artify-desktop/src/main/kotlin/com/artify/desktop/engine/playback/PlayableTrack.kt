@@ -9,7 +9,7 @@ enum class MediaType {
 }
 
 @Serializable
-@kotlinx.compose.runtime.Immutable
+@androidx.compose.runtime.Immutable
 data class PlayableTrack(
     val title: String,
     val artist: String,

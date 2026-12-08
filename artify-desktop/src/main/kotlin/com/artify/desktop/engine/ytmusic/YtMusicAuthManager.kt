@@ -32,6 +32,8 @@ class YtMusicAuthManager {
     private val _connection = kotlinx.coroutines.flow.MutableStateFlow(YtConnection.DISCONNECTED)
     val connection: kotlinx.coroutines.flow.StateFlow<YtConnection> = _connection
 
+    suspend fun awaitLoadedConnection(): YtConnection = connection.value
+
     fun cookieHeaderValue(account: YtConnection? = null): String? = null
 
     fun authorizationHeaderValue(account: YtConnection? = null, requestUrl: String? = null): String? = null

@@ -422,20 +422,20 @@ class InnerTubeXStreamExtractor constructor(
      */
     private fun playerConfigRepository(): Any {
         val type = Class.forName("com.metrolist.innertubex.cipher.PlayerConfigRepository")
-        val prefs = context.getSharedPreferences(PLAYER_CONFIG_PREFS, Context.MODE_PRIVATE)
+        val prefs = playerConfigStore
         return java.lang.reflect.Proxy.newProxyInstance(type.classLoader, arrayOf(type)) { proxy, method, args ->
             val value = args?.firstOrNull()
             when (method.name) {
                 "getEnabled" -> true
                 "getSourceUrl", "getDefaultSourceUrl" -> PLAYER_CONFIG_URL
-                "getCachedJson" -> prefs.getString("json", "").orEmpty()
-                "getCachedSourceUrl" -> prefs.getString("source_url", "").orEmpty()
-                "getCachedEtag" -> prefs.getString("etag", "").orEmpty()
-                "getCachedAtMs" -> prefs.getLong("cached_at_ms", 0L)
-                "setCachedJson" -> prefs.edit().putString("json", value as String).apply().let { null }
-                "setCachedSourceUrl" -> prefs.edit().putString("source_url", value as String).apply().let { null }
-                "setCachedEtag" -> prefs.edit().putString("etag", value as String).apply().let { null }
-                "setCachedAtMs" -> prefs.edit().putLong("cached_at_ms", value as Long).apply().let { null }
+                "getCachedJson" -> (prefs["json"] as? String).orEmpty()
+                "getCachedSourceUrl" -> (prefs["source_url"] as? String).orEmpty()
+                "getCachedEtag" -> (prefs["etag"] as? String).orEmpty()
+                "getCachedAtMs" -> (prefs["cached_at_ms"] as? Long) ?: 0L
+                "setCachedJson" -> { prefs["json"] = value as String; null }
+                "setCachedSourceUrl" -> { prefs["source_url"] = value as String; null }
+                "setCachedEtag" -> { prefs["etag"] = value as String; null }
+                "setCachedAtMs" -> { prefs["cached_at_ms"] = value as Long; null }
                 "hashCode" -> System.identityHashCode(proxy)
                 "equals" -> proxy === value
                 "toString" -> "AaravunePlayerConfigRepository"
@@ -487,7 +487,7 @@ class InnerTubeXStreamExtractor constructor(
                 it.parameterTypes[0].name == "io.ktor.client.engine.HttpClientEngineFactory"
         }
         val okHttp = okhttp3.OkHttpClient.Builder()
-            .cache(okhttp3.Cache(java.io.File(context.cacheDir, "innertubex_http"), 16L * 1024 * 1024))
+            .cache(okhttp3.Cache(playerConfigCacheDir, 16L * 1024 * 1024))
             .build()
         return factory.invoke(null, engine, { clientConfig: Any? ->
             val configureEngine = clientConfig!!.javaClass.methods.first { it.name == "engine" && it.parameterCount == 1 }
@@ -656,6 +656,11 @@ class InnerTubeXStreamExtractor constructor(
     )
 
     private companion object {
+        val playerConfigStore = java.util.concurrent.ConcurrentHashMap<String, Any>()
+        val playerConfigCacheDir: java.io.File by lazy {
+            runCatching { java.nio.file.Files.createTempDirectory("innertubex_http").toFile() }
+                .getOrDefault(java.io.File(System.getProperty("java.io.tmpdir"), "innertubex_http"))
+        }
         const val TAG = "InnerTubeXStreamExtractor"
         const val UNKNOWN_STREAM_EXPIRY_TTL_MS = 5 * 60 * 1_000L
         /** Long enough to outlast the song it failed on: at 60 s a client that

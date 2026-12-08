@@ -154,7 +154,7 @@ class AppViewModel {
 
     private fun YouTubeMusicEntity.toArtistCard() = ArtistCard(
         name = name,
-        browseId = entityId?.takeIf { it.isNotBlank() },
+        browseId = browseId.takeIf { it.isNotBlank() },
         artworkUrl = artworkUrl,
         subtitle = subtitle,
     )
@@ -205,6 +205,13 @@ class AppViewModel {
 
     fun playYouTubeTrack(track: YouTubeMusicTrack, context: List<YouTubeMusicTrack>) {
         val tracks = context.map { it.toPlayerTrack() }
+        val index = tracks.indexOfFirst { it.videoId == track.videoId }
+        queue.clear(); queue.addAll(tracks); queueIndex = index
+        startCurrent()
+    }
+
+    fun playPlayableTrack(track: com.artify.desktop.engine.playback.PlayableTrack, context: List<com.artify.desktop.engine.playback.PlayableTrack>) {
+        val tracks = context.filter { it.videoId != null }.map { it.toPlayerTrack() }
         val index = tracks.indexOfFirst { it.videoId == track.videoId }
         queue.clear(); queue.addAll(tracks); queueIndex = index
         startCurrent()
@@ -306,6 +313,13 @@ private fun CatalogSong.toPlayerTrack() = PlayerTrack(
 
 private fun YouTubeMusicTrack.toPlayerTrack() = PlayerTrack(
     videoId = videoId,
+    title = title,
+    artist = artist,
+    artworkUrl = artworkUrl,
+)
+
+private fun com.artify.desktop.engine.playback.PlayableTrack.toPlayerTrack() = PlayerTrack(
+    videoId = videoId.orEmpty(),
     title = title,
     artist = artist,
     artworkUrl = artworkUrl,

@@ -96,14 +96,15 @@ fun ArtistScreen(vm: AppViewModel, name: String, browseId: String?, slug: String
 
             items(innerTubeSongs.size) { i ->
                 val song = innerTubeSongs[i]
-                if (seen.add(song.videoId)) {
+                val vid = song.videoId
+                if (vid != null && seen.add(vid)) {
                     SongRow(
                         title = song.title,
                         artist = song.artist,
                         artworkUrl = song.artworkUrl,
-                        durationSeconds = song.durationSeconds,
-                        playing = current?.videoId == song.videoId,
-                    ) { vm.playYouTubeTrack(song, innerTubeSongs) }
+                        durationSeconds = song.durationMs?.div(1000)?.toInt(),
+                        playing = current?.videoId == vid,
+                    ) { vm.playPlayableTrack(song, innerTubeSongs) }
                 }
             }
 
