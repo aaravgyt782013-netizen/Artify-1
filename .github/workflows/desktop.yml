@@ -52,15 +52,12 @@ jobs:
       - name: Collect artifacts
         run: |
           mkdir -p dist
-          cp artify-desktop/build/portable/*.zip dist/ 2>/dev/null || true
+          cp build/portable/*.zip dist/ 2>/dev/null || true
           for d in \
-            composeApp/build/compose/binaries/main/app \
-            build/compose/binaries/main/app \
             build/compose/binaries/main/deb \
-            build/compose/binaries/main/rpm \
-            build/compose/binaries/main/app-image; do
+            build/compose/binaries/main/rpm; do
             if [ -d "$d" ]; then
-              find "$d" -maxdepth 2 -type f \( -name "*.deb" -o -name "*.rpm" -o -name "*.AppImage" -o -name "*.app-image" \) -exec cp {} dist/ \; 2>/dev/null || true
+              find "$d" -maxdepth 2 -type f \( -name "*.deb" -o -name "*.rpm" \) -exec cp {} dist/ \; 2>/dev/null || true
             fi
           done
           echo "--- dist:"; ls -la dist || true
@@ -118,8 +115,6 @@ jobs:
         run: |
           mkdir -p dist
           for d in \
-            composeApp/build/compose/binaries/main/app \
-            build/compose/binaries/main/app \
             build/compose/binaries/main/msi \
             build/compose/binaries/main/exe; do
             if [ -d "$d" ]; then
