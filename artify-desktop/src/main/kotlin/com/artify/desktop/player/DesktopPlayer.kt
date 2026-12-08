@@ -212,5 +212,6 @@ class DesktopPlayer(private val scope: CoroutineScope = CoroutineScope(Superviso
             println("DesktopPlayer: playback error $t")
             _state.value = _state.value.copy(isPlaying = false, isBuffering = false, error = t.message ?: "Playback failed")
         }
+        Unit
     }
 }
