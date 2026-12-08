@@ -46,9 +46,13 @@ jobs:
           set -o pipefail
           gradle packageDistributionForCurrentOS --no-daemon --stacktrace 2>&1 | tee build-out.log
         working-directory: artify-desktop
+      - name: Build portable zip (runs on macOS with Java 17+)
+        run: gradle portableDist --no-daemon
+        working-directory: artify-desktop
       - name: Collect artifacts
         run: |
           mkdir -p dist
+          cp artify-desktop/build/portable/*.zip dist/ 2>/dev/null || true
           for d in \
             composeApp/build/compose/binaries/main/app \
             build/compose/binaries/main/app \
@@ -176,7 +180,7 @@ jobs:
 
             - **Windows**: `Aaravune-1.0.0.msi` (installer) / `.exe`
             - **Linux**: `.deb` / `.rpm` / `.AppImage`
-            - **macOS**: `.dmg` (best-effort, Apple silicon)
+            - **macOS**: `Aaravune-1.0.0-portable.zip` (needs Java 17+: unzip, then `./run.sh`; native macOS DMG pending — macOS runners currently unavailable on this repo)
 
             Search YouTube Music, open artist pages, play with the built-in
             FFmpeg audio engine — the same catalog as the Android app.
