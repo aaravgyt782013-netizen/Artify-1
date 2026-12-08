@@ -3,7 +3,8 @@ name: Artify Desktop
 # Builds the native desktop app (artify-desktop/, Compose Desktop):
 #   - Windows: .msi + .exe
 #   - Linux:   .deb + .rpm + AppImage
-#   - macOS:   .dmg
+#   - macOS:   .dmg (separate workflow desktop-macos.yml so runner-acquisition
+#              cancellations never kill this run)
 # All installers are attached to the GitHub Release "artify-desktop-v1"
 # by a single aggregate publish job (robust: per-job publish was the
 # previous failure point).
@@ -151,51 +152,9 @@ jobs:
           path: artify-desktop/dist/*
           if-no-files-found: ignore
 
-  desktop-macos:
-    name: Desktop (macOS)
-    runs-on: macos-14
-    timeout-minutes: 60
-    # Best-effort: macOS runners can be capacity-constrained; a DMG failure
-    # must never block the Windows/Linux installers.
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.10.2'
-      - name: Build desktop packages
-        run: |
-          set -o pipefail
-          gradle packageDistributionForCurrentOS --no-daemon --stacktrace 2>&1 | tee build-out.log
-        working-directory: artify-desktop
-      - name: Collect artifacts
-        run: |
-          mkdir -p dist
-          for d in \
-            composeApp/build/compose/binaries/main/app \
-            build/compose/binaries/main/app \
-            build/compose/binaries/main/dmg; do
-            if [ -d "$d" ]; then
-              find "$d" -maxdepth 2 -type f -name "*.dmg" -exec cp {} dist/ \; 2>/dev/null || true
-            fi
-          done
-          echo "--- dist:"; ls -la dist || true
-        working-directory: artify-desktop
-      - name: Upload workflow artifact
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: artify-desktop-macOS
-          path: artify-desktop/dist/*
-          if-no-files-found: ignore
-
   publish-desktop:
     name: Publish desktop installers
-    needs: [desktop-linux, desktop-windows, desktop-macos]
+    needs: [desktop-linux, desktop-windows]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
