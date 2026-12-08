@@ -15,6 +15,13 @@ const val BASE64_URL_SAFE = 8
 const val BASE64_NO_CLOSE = 16
 
 object Base64 {
+    const val DEFAULT = 0
+    const val NO_PADDING = 1
+    const val NO_WRAP = 2
+    const val CRLF = 4
+    const val URL_SAFE = 8
+    const val NO_CLOSE = 16
+
     private fun encoder(flags: Int): java.util.Base64.Encoder {
         var e = java.util.Base64.getEncoder()
         if (flags and BASE64_URL_SAFE != 0) e = e.withoutPadding()

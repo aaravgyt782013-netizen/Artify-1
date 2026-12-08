@@ -107,9 +107,9 @@ class InnerTubeXStreamExtractor constructor(
 
     /** Keep the request timestamp and the decoding script from the same watch-page config. */
     internal suspend fun fetchCipherContext(videoId: String): PlaybackCipherContext? = withContext(Dispatchers.IO) {
-        val startedAt = android.os.SystemClock.elapsedRealtime()
+        val startedAt = com.artify.desktop.engine.shim.SystemClock.elapsedRealtime()
         val stack = runtime ?: return@withContext null
-        val runtimeMs = android.os.SystemClock.elapsedRealtime() - startedAt
+        val runtimeMs = com.artify.desktop.engine.shim.SystemClock.elapsedRealtime() - startedAt
         val account = ytAuth.connection.value
         try {
             setProperty(stack.innerTube, "Cookie", ytAuth.cookieHeaderValue(account))
@@ -123,7 +123,7 @@ class InnerTubeXStreamExtractor constructor(
             val timestamp = readInt(config, "getSignatureTimestamp") ?: return@withContext null
             PlaybackCipherContext(videoId, playerUrl, timestamp, account).also {
                 it.requireMatches(videoId, ytAuth.connection.value)
-                Log.i(TAG, "stage=cipher-context ready runtimeMs=$runtimeMs totalMs=${android.os.SystemClock.elapsedRealtime() - startedAt}")
+                Log.i(TAG, "stage=cipher-context ready runtimeMs=$runtimeMs totalMs=${com.artify.desktop.engine.shim.SystemClock.elapsedRealtime() - startedAt}")
             }
         } catch (error: kotlinx.coroutines.CancellationException) {
             throw error
@@ -139,14 +139,14 @@ class InnerTubeXStreamExtractor constructor(
      */
     internal suspend fun preloadCipher(playerUrl: String) = withContext(Dispatchers.IO) {
         val stack = runtime ?: return@withContext
-        val startedAt = android.os.SystemClock.elapsedRealtime()
+        val startedAt = com.artify.desktop.engine.shim.SystemClock.elapsedRealtime()
         try {
             val methods = stack.cipher.javaClass.methods
             methods.firstOrNull { it.name == "prewarmEjs" && it.parameterCount == 1 }
                 ?.let { invokeSuspend(stack.cipher, it, emptyArray()) }
             methods.firstOrNull { it.name == "preloadPlayerCode" && it.parameterCount == 2 }
                 ?.let { invokeSuspend(stack.cipher, it, arrayOf(playerUrl)) }
-            Log.i(TAG, "stage=cipher-preload ms=${android.os.SystemClock.elapsedRealtime() - startedAt}")
+            Log.i(TAG, "stage=cipher-preload ms=${com.artify.desktop.engine.shim.SystemClock.elapsedRealtime() - startedAt}")
         } catch (error: kotlinx.coroutines.CancellationException) {
             throw error
         } catch (error: Exception) {
@@ -185,10 +185,10 @@ class InnerTubeXStreamExtractor constructor(
                     it.name == "processFormats" && it.parameterCount == 3
                 }
                 Log.i(TAG, "stage=local-cipher batch-start count=${formats.size}")
-                val batchStartedAt = android.os.SystemClock.elapsedRealtime()
+                val batchStartedAt = com.artify.desktop.engine.shim.SystemClock.elapsedRealtime()
                 val decoded = invokeSuspend(stack.cipher, process, arrayOf(playerUrl, formats)) as? List<*>
                     ?: return@withContext emptyMap()
-                Log.i(TAG, "stage=local-cipher batch-ms=${android.os.SystemClock.elapsedRealtime() - batchStartedAt}")
+                Log.i(TAG, "stage=local-cipher batch-ms=${com.artify.desktop.engine.shim.SystemClock.elapsedRealtime() - batchStartedAt}")
                 bound.requireMatches(videoId, ytAuth.connection.value)
                 val result = mutableMapOf<String, String>()
                 for ((input, format) in inputs.zip(decoded)) {

@@ -28,8 +28,9 @@ data class YtConnection(
  * refresh), backed by a permanently anonymous session on desktop.
  */
 class YtMusicAuthManager {
-    @Volatile
-    var connection: YtConnection? = null
+    /** Same surface as Android: a StateFlow the engine reads (.value). Anonymous on desktop. */
+    private val _connection = kotlinx.coroutines.flow.MutableStateFlow(YtConnection.DISCONNECTED)
+    val connection: kotlinx.coroutines.flow.StateFlow<YtConnection> = _connection
 
     fun cookieHeaderValue(account: YtConnection? = null): String? = null
 
