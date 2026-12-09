@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Yuna Wave",
+      "artwork": "https://i.ytimg.com/vi/zk_r6MomG2I/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "zk_r6MomG2I",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "The Art of Feeling – Yuna Wave | Official Music Video"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Yuna Wave",
       "artwork": "https://i.ytimg.com/vi/Z4ltZRj5ndk/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "H.E.R.",
+      "artwork": "https://i.ytimg.com/vi/PAFAfhod9TU/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "PAFAfhod9TU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Damage (Official Video)"
+    },
+    {
       "added_at": "2026-12-08T13:37:29Z",
       "artist": "H.E.R.",
       "artwork": "https://i.ytimg.com/vi/e7UK6FG4SY4/hqdefault.jpg",

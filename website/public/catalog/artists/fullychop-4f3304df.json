@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "FullyChop",
+      "artwork": "https://i.ytimg.com/vi/M77MbbdVcsI/hqdefault.jpg",
+      "duration_seconds": 118,
+      "id": "M77MbbdVcsI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "WYA (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "FullyChop",
       "artwork": "https://i.ytimg.com/vi/Teuln50dgxA/hqdefault.jpg",

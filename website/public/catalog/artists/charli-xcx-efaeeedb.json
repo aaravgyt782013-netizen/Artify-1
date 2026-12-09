@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Charli xcx",
+      "artwork": "https://i.ytimg.com/vi/ly3kGDyoNU8/hqdefault.jpg",
+      "duration_seconds": 343,
+      "id": "ly3kGDyoNU8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "No One Lasts Forever featuring David Cronenberg (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Charli xcx",
       "artwork": "https://i.ytimg.com/vi/ox1Eemj8FDo/hqdefault.jpg",

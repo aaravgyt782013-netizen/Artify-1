@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Tate McRae",
+      "artwork": "https://i.ytimg.com/vi/9nakqSQaJBU/hqdefault.jpg",
+      "duration_seconds": 271,
+      "id": "9nakqSQaJBU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Lowkey (Official Video)"
+    },
+    {
       "added_at": "2026-12-08T12:33:19Z",
       "artist": "Tate McRae",
       "artwork": "https://i.ytimg.com/vi/J5zkfM_xC6E/hqdefault.jpg",

@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Ella Mai",
+      "artwork": "https://i.ytimg.com/vi/7hardmXJShA/hqdefault.jpg",
+      "duration_seconds": 174,
+      "id": "7hardmXJShA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Little Things (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Ella Mai",
       "artwork": "https://i.ytimg.com/vi/MzSErQEuK6E/hqdefault.jpg",

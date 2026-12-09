@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Emkay64",
+      "artwork": "https://i.ytimg.com/vi/CqYKxz9LcSs/hqdefault.jpg",
+      "duration_seconds": 195,
+      "id": "CqYKxz9LcSs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "EMKAY64   CONTROL {OFFICIAL AUDIO}"
+    },
+    {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Emkay64",
+      "artwork": "https://i.ytimg.com/vi/p-TYT9HysEM/hqdefault.jpg",
+      "duration_seconds": 208,
+      "id": "p-TYT9HysEM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "EMKAY64 -LOOK INTO MY EYES {OFFICIAL AUDIO}"
+    },
+    {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Emkay64",
+      "artwork": "https://i.ytimg.com/vi/KD4jLRclVxA/hqdefault.jpg",
+      "duration_seconds": 174,
+      "id": "KD4jLRclVxA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "EMKAY64   NALIA {OFFICIAL AUDIO}"
+    },
+    {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Emkay64",
+      "artwork": "https://i.ytimg.com/vi/dnYLsh5z2J0/hqdefault.jpg",
+      "duration_seconds": 187,
+      "id": "dnYLsh5z2J0",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "EMKAY64  MWANAJESHI {OFFICIAL AUDIO}"
+    }
+  ],
+  "name": "Emkay64",
+  "slug": "emkay64-b4228646"
+}

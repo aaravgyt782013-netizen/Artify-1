@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Kehlani",
+      "artwork": "https://i.ytimg.com/vi/jydyYDTgMpY/hqdefault.jpg",
+      "duration_seconds": 278,
+      "id": "jydyYDTgMpY",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "You Got It (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Kehlani",
       "artwork": "https://i.ytimg.com/vi/uLwhofSqbAs/hqdefault.jpg",

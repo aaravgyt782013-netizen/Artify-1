@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Yamê x Phazz",
+      "artwork": "https://i.ytimg.com/vi/QHiwRggSJOM/hqdefault.jpg",
+      "duration_seconds": 126,
+      "id": "QHiwRggSJOM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Chouchou (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Yamê x Phazz",
+      "artwork": "https://i.ytimg.com/vi/93SxnMyfqUs/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "93SxnMyfqUs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Ice (Official Audio)"
+    }
+  ],
+  "name": "Yamê x Phazz",
+  "slug": "yam-x-phazz-20be4bdb"
+}

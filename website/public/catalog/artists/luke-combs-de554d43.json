@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Luke Combs",
+      "artwork": "https://i.ytimg.com/vi/rItv9i6c7AY/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "rItv9i6c7AY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Beautiful Crazy (Official Video)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Luke Combs",
       "artwork": "https://i.ytimg.com/vi/x10Eo-yoLTA/hqdefault.jpg",

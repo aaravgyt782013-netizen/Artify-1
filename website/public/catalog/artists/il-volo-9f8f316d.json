@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Il Volo",
+      "artwork": "https://i.ytimg.com/vi/0EO3n9ZkitQ/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "0EO3n9ZkitQ",
+      "source": "https://www.youtube.com/@VEVO",
+      "title": "Angels We Have Heard on High | Live from Vevo Studios"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Il Volo",
       "artwork": "https://i.ytimg.com/vi/6DR0A1l6zJs/hqdefault.jpg",

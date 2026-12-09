@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Thatohatsi, Sjava, ShaunMusiQ",
+      "artwork": "https://i.ytimg.com/vi/Fp9Ea_SiPTk/hqdefault.jpg",
+      "duration_seconds": 176,
+      "id": "Fp9Ea_SiPTk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Amazwi Intro (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "Thatohatsi, Sjava, ShaunMusiQ",
+      "artwork": "https://i.ytimg.com/vi/clykawTXQKA/hqdefault.jpg",
+      "duration_seconds": 519,
+      "id": "clykawTXQKA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Umjolo (Official Audio)"
+    }
+  ],
+  "name": "Thatohatsi, Sjava, ShaunMusiQ",
+  "slug": "thatohatsi-sjava-shaunmusiq-107868af"
+}

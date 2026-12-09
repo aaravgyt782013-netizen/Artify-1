@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "BabyDaiz",
+      "artwork": "https://i.ytimg.com/vi/10iPHEHR3KQ/hqdefault.jpg",
+      "duration_seconds": 150,
+      "id": "10iPHEHR3KQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Kaio Ken (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "BabyDaiz",
+      "artwork": "https://i.ytimg.com/vi/wkHKYfirvRc/hqdefault.jpg",
+      "duration_seconds": 136,
+      "id": "wkHKYfirvRc",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Soda ya Pico (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-09T15:22:01Z",
+      "artist": "BabyDaiz",
+      "artwork": "https://i.ytimg.com/vi/K-ItEzKvWg8/hqdefault.jpg",
+      "duration_seconds": 158,
+      "id": "K-ItEzKvWg8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Tsunami (Official Audio)"
+    }
+  ],
+  "name": "BabyDaiz",
+  "slug": "babydaiz-1c5bfa2d"
+}
