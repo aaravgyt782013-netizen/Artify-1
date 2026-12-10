@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Yamê x Phazz",
+      "artwork": "https://i.ytimg.com/vi/kXArdZMfOtg/hqdefault.jpg",
+      "duration_seconds": 172,
+      "id": "kXArdZMfOtg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Mola (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Yamê x Phazz",
+      "artwork": "https://i.ytimg.com/vi/detetgE28Kc/hqdefault.jpg",
+      "duration_seconds": 168,
+      "id": "detetgE28Kc",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Vu (Official Audio)"
+    },
+    {
       "added_at": "2026-12-09T15:22:01Z",
       "artist": "Yamê x Phazz",
       "artwork": "https://i.ytimg.com/vi/QHiwRggSJOM/hqdefault.jpg",

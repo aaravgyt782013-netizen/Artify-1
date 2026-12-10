@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "mgk",
+      "artwork": "https://i.ytimg.com/vi/lK_Dt45tBWY/hqdefault.jpg",
+      "duration_seconds": 233,
+      "id": "lK_Dt45tBWY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "tell me whats up (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "mgk",
       "artwork": "https://i.ytimg.com/vi/X0aS93Gvnao/hqdefault.jpg",

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "New Song",
+      "artwork": "https://i.ytimg.com/vi/UC2inKsYj6fNDTAvOpIAbIIQ/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "UC2inKsYj6fNDTAvOpIAbIIQ",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "New Song"
+    },
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "New Song",
+      "artwork": "https://i.ytimg.com/vi/D6piLs_3NYs/hqdefault.jpg",
+      "duration_seconds": 199,
+      "id": "D6piLs_3NYs",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Kali Zulfon Ka Jadoo | New Song 2026 | New Hindi Song | Romantic Song | New Video"
+    }
+  ],
+  "name": "New Song",
+  "slug": "new-song-5dcdc3f4"
+}

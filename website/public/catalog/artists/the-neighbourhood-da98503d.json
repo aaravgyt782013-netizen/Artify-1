@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "The Neighbourhood",
+      "artwork": "https://i.ytimg.com/vi/ggG9ySCChYw/hqdefault.jpg",
+      "duration_seconds": 211,
+      "id": "ggG9ySCChYw",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Softcore (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "The Neighbourhood",
       "artwork": "https://i.ytimg.com/vi/x47TgeRJtH0/hqdefault.jpg",

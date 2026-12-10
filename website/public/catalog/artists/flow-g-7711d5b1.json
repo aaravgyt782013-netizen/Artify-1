@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "FLOW G",
+      "artwork": "https://i.ytimg.com/vi/P4mskkInY_s/hqdefault.jpg",
+      "duration_seconds": 286,
+      "id": "P4mskkInY_s",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "EBEB (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-09T15:22:01Z",
       "artist": "FLOW G",
       "artwork": "https://i.ytimg.com/vi/8kQDUetYMVg/hqdefault.jpg",

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Kehlani & Jacquees",
+      "artwork": "https://i.ytimg.com/vi/G0TkZj7BL9k/hqdefault.jpg",
+      "duration_seconds": 277,
+      "id": "G0TkZj7BL9k",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "DON’T GO QUIET  (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Kehlani & Jacquees",
+      "artwork": "https://i.ytimg.com/vi/woOqKUNoDrY/hqdefault.jpg",
+      "duration_seconds": 265,
+      "id": "woOqKUNoDrY",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "DON’T GO QUIET(Official Music Video)"
+    }
+  ],
+  "name": "Kehlani & Jacquees",
+  "slug": "kehlani-jacquees-e321dbfb"
+}

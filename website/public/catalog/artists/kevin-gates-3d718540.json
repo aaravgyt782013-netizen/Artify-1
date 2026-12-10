@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Kevin Gates",
+      "artwork": "https://i.ytimg.com/vi/S_vmSWXEw2E/hqdefault.jpg",
+      "duration_seconds": 302,
+      "id": "S_vmSWXEw2E",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "You Heard Me Right (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Kevin Gates",
+      "artwork": "https://i.ytimg.com/vi/OcUn9cj5_SQ/hqdefault.jpg",
+      "duration_seconds": 599,
+      "id": "OcUn9cj5_SQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Kevin Gates ft. Kehlani – I Would Die For You ( Official Video )"
+    },
+    {
       "added_at": "2026-12-09T15:22:01Z",
       "artist": "Kevin Gates",
       "artwork": "https://i.ytimg.com/vi/GNEFvK86bRE/hqdefault.jpg",

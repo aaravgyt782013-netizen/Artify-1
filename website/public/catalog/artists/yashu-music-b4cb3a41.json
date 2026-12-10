@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Yashu Music",
+      "artwork": "https://i.ytimg.com/vi/j2xRkA4QJNM/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "j2xRkA4QJNM",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Saawan Ki Raatein | Aniruddh Pratap, Avantika Vandanapu | New Hindi Song 2026 | @YashuMusic01"
+    },
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Yashu Music",
+      "artwork": "https://i.ytimg.com/vi/3y9y8tIMbjE/hqdefault.jpg",
+      "duration_seconds": 203,
+      "id": "3y9y8tIMbjE",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Rimjhim Si Shaam | Zuber K. Khan, Thea Dsouza | New Hindi Song 2026 | @YashuMusic01"
+    },
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Yashu Music",
+      "artwork": "https://i.ytimg.com/vi/SLGluxoTepc/hqdefault.jpg",
+      "duration_seconds": 185,
+      "id": "SLGluxoTepc",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Dil Ki Dhadkan Tu | Zuber K. Khan, Thea Dsouza | New Hindi Song 2026 | @YashuMusic01"
+    }
+  ],
+  "name": "Yashu Music",
+  "slug": "yashu-music-b4cb3a41"
+}

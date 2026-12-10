@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Michael Bublé",
+      "artwork": "https://i.ytimg.com/vi/mBycW6iu8GM/hqdefault.jpg",
+      "duration_seconds": 190,
+      "id": "mBycW6iu8GM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Christmas (Baby Please Come Home) (Official Audio) [HD]"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Michael Bublé",
       "artwork": "https://i.ytimg.com/vi/Dkq3LD-4pmM/hqdefault.jpg",

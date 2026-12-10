@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Mr. Bow",
+      "artwork": "https://i.ytimg.com/vi/E8ygAuWBQJ4/hqdefault.jpg",
+      "duration_seconds": 255,
+      "id": "E8ygAuWBQJ4",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Não há volta (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-08T12:33:19Z",
       "artist": "Mr. Bow",
       "artwork": "https://i.ytimg.com/vi/pots81ocXqg/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "The Weeknd",
+      "artwork": "https://i.ytimg.com/vi/bn8gP5N8hqM/hqdefault.jpg",
+      "duration_seconds": 246,
+      "id": "bn8gP5N8hqM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Cry For Me (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-08T13:37:29Z",
       "artist": "The Weeknd",
       "artwork": "https://i.ytimg.com/vi/i4ZuseKFBF0/hqdefault.jpg",

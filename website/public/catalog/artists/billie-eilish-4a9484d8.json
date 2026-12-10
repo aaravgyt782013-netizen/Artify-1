@@ -2,6 +2,33 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/3IUqoyTxEU8/hqdefault.jpg",
+      "duration_seconds": 201,
+      "id": "3IUqoyTxEU8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "ocean eyes"
+    },
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/5GJWxDKyk3A/hqdefault.jpg",
+      "duration_seconds": 316,
+      "id": "5GJWxDKyk3A",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Happier Than Ever (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/qCTMq7xvdXU/hqdefault.jpg",
+      "duration_seconds": 247,
+      "id": "qCTMq7xvdXU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "everything i wanted (Audio)"
+    },
+    {
       "added_at": "2026-12-08T13:37:29Z",
       "artist": "Billie Eilish",
       "artwork": "https://i.ytimg.com/vi/EgBJmlPo8Xw/hqdefault.jpg",

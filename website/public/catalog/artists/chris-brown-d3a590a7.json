@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Chris Brown",
+      "artwork": "https://i.ytimg.com/vi/H1X1LlXu58k/hqdefault.jpg",
+      "duration_seconds": 297,
+      "id": "H1X1LlXu58k",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "No Matter (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Chris Brown",
+      "artwork": "https://i.ytimg.com/vi/-CepAYN0WyM/hqdefault.jpg",
+      "duration_seconds": 508,
+      "id": "-CepAYN0WyM",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Fallin' (Official Video) ft. Leon Thomas"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Chris Brown",
       "artwork": "https://i.ytimg.com/vi/tysNRRr8dQA/hqdefault.jpg",

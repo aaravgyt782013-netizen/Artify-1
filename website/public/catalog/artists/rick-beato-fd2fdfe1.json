@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Rick Beato",
+      "artwork": "https://i.ytimg.com/vi/eKxNGFjyRv0/hqdefault.jpg",
+      "duration_seconds": 670,
+      "id": "eKxNGFjyRv0",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "I'm Sorry...This New Artist Completely Sucks"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Rick Beato",
       "artwork": "https://i.ytimg.com/vi/CgnpNLk59PY/hqdefault.jpg",

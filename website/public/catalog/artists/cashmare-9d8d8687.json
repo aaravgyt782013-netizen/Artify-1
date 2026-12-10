@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Cashmare",
+      "artwork": "https://i.ytimg.com/vi/ntj3B-QXQXw/hqdefault.jpg",
+      "duration_seconds": 145,
+      "id": "ntj3B-QXQXw",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Rudolph (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Cashmare",
+      "artwork": "https://i.ytimg.com/vi/ZQyYELCp2KQ/hqdefault.jpg",
+      "duration_seconds": 194,
+      "id": "ZQyYELCp2KQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "AuraFarm (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Cashmare",
+      "artwork": "https://i.ytimg.com/vi/RScOykV6Mms/hqdefault.jpg",
+      "duration_seconds": 175,
+      "id": "RScOykV6Mms",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Phoenix (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Cashmare",
+      "artwork": "https://i.ytimg.com/vi/K4JTf1U0xgM/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "K4JTf1U0xgM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "SummerTime Badness (Official Audio)"
+    }
+  ],
+  "name": "Cashmare",
+  "slug": "cashmare-9d8d8687"
+}

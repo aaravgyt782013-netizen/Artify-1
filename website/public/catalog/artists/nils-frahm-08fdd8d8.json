@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Nils Frahm",
+      "artwork": "https://i.ytimg.com/vi/F_Ac5k_MYJQ/hqdefault.jpg",
+      "duration_seconds": 447,
+      "id": "F_Ac5k_MYJQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Coming to You From It (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Nils Frahm",
+      "artwork": "https://i.ytimg.com/vi/Imf5J0A8PC0/hqdefault.jpg",
+      "duration_seconds": 841,
+      "id": "Imf5J0A8PC0",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "A New Study (Official Audio)"
+    }
+  ],
+  "name": "Nils Frahm",
+  "slug": "nils-frahm-08fdd8d8"
+}

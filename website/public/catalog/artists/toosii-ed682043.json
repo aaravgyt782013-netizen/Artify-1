@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Toosii",
+      "artwork": "https://i.ytimg.com/vi/JnpKCScUAto/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "JnpKCScUAto",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Favorite Song"
+    },
+    {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Toosii",
+      "artwork": "https://i.ytimg.com/vi/4qlFYJRLp5o/hqdefault.jpg",
+      "duration_seconds": 691,
+      "id": "4qlFYJRLp5o",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Love Me Through It (Official Music Video)"
+    }
+  ],
+  "name": "Toosii",
+  "slug": "toosii-ed682043"
+}

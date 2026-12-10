@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-10T17:11:53Z",
+      "artist": "Don Toliver",
+      "artwork": "https://i.ytimg.com/vi/1QVc2oudTYU/hqdefault.jpg",
+      "duration_seconds": 220,
+      "id": "1QVc2oudTYU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "VOGUE (feat. Tame Impala & FKA twigs) [Official Video]"
+    },
+    {
       "added_at": "2026-12-08T13:37:29Z",
       "artist": "Don Toliver",
       "artwork": "https://i.ytimg.com/vi/GLGNekRpf3o/hqdefault.jpg",
