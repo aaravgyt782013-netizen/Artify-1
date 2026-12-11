@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Maren Morris",
+      "artwork": "https://i.ytimg.com/vi/UCC05UmzxheyjKjVfrW8Oufg/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "UCC05UmzxheyjKjVfrW8Oufg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Topic"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Maren Morris",
+      "artwork": "https://i.ytimg.com/vi/PLmnP2Opb2ewhOaJ6AvOfjiglIh_PJoyg5/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "PLmnP2Opb2ewhOaJ6AvOfjiglIh_PJoyg5",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Official Music Videos"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Maren Morris",
       "artwork": "https://i.ytimg.com/vi/AzfotGeBV7A/hqdefault.jpg",

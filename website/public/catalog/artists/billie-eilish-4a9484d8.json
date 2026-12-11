@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/coLerbRvgsQ/hqdefault.jpg",
+      "duration_seconds": 193,
+      "id": "coLerbRvgsQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "you should see me in a crown (Official Video By Takashi Murakami)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/MB3VkzPdgLA/hqdefault.jpg",
+      "duration_seconds": 203,
+      "id": "MB3VkzPdgLA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "LUNCH (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-10T17:11:53Z",
       "artist": "Billie Eilish",
       "artwork": "https://i.ytimg.com/vi/3IUqoyTxEU8/hqdefault.jpg",

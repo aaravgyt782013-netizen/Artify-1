@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Alessia Cara",
+      "artwork": "https://i.ytimg.com/vi/T7xaPwsJ77w/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "T7xaPwsJ77w",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Dead Man (Visualizer / Lyric Video)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Alessia Cara",
+      "artwork": "https://i.ytimg.com/vi/FmpSm-gJGeM/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "FmpSm-gJGeM",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Slow Motion (Lyric Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Alessia Cara",
       "artwork": "https://i.ytimg.com/vi/lPnr_z5AbyI/hqdefault.jpg",

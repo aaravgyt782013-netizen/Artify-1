@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "X Ambassadors",
+      "artwork": "https://i.ytimg.com/vi/_ZDeXnP5ehg/hqdefault.jpg",
+      "duration_seconds": 236,
+      "id": "_ZDeXnP5ehg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Ahead Of Myself"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "X Ambassadors",
+      "artwork": "https://i.ytimg.com/vi/n2RGleYl5e0/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "n2RGleYl5e0",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "HEY CHILD (Official Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "X Ambassadors",
       "artwork": "https://i.ytimg.com/vi/fDScC_dpdvw/hqdefault.jpg",

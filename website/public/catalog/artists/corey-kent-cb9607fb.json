@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Corey Kent",
+      "artwork": "https://i.ytimg.com/vi/M89ksBwt8cA/hqdefault.jpg",
+      "duration_seconds": 224,
+      "id": "M89ksBwt8cA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Merry Christmas Baby (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Corey Kent",
       "artwork": "https://i.ytimg.com/vi/x1oSiQv3wJ8/hqdefault.jpg",

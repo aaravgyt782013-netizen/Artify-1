@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Tori Kelly",
+      "artwork": "https://i.ytimg.com/vi/YRpO75_PcbA/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "YRpO75_PcbA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "young gun (Official Music Video) ft. Jon Bellion"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Tori Kelly",
       "artwork": "https://i.ytimg.com/vi/_u71lZajzqo/hqdefault.jpg",

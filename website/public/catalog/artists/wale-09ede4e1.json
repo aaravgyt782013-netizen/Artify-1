@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Wale",
+      "artwork": "https://i.ytimg.com/vi/3U8xcy5h1WA/hqdefault.jpg",
+      "duration_seconds": 191,
+      "id": "3U8xcy5h1WA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Blanco Pt. 2 ft. Freddie Gibbs (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Wale",
+      "artwork": "https://i.ytimg.com/vi/SCEYexIO35M/hqdefault.jpg",
+      "duration_seconds": 260,
+      "id": "SCEYexIO35M",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Glory ft. Smino (Official Audio)"
+    }
+  ],
+  "name": "Wale",
+  "slug": "wale-09ede4e1"
+}

@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Lord Huron",
+      "artwork": "https://i.ytimg.com/vi/UCHIqmk90GKurdVSG5cf-sFQ/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "UCHIqmk90GKurdVSG5cf-sFQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Topic"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Lord Huron",
+      "artwork": "https://i.ytimg.com/vi/dwHWjn9NLC8/hqdefault.jpg",
+      "duration_seconds": 282,
+      "id": "dwHWjn9NLC8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Meet Me in The Woods (Unofficial Music Video) | 4K"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Lord Huron",
       "artwork": "https://i.ytimg.com/vi/6fk_i1oPR2U/hqdefault.jpg",

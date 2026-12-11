@@ -2,6 +2,69 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/LD79neQbfiM/hqdefault.jpg",
+      "duration_seconds": 262,
+      "id": "LD79neQbfiM",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Long Shot"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/khV1oxLeBtk/hqdefault.jpg",
+      "duration_seconds": 262,
+      "id": "khV1oxLeBtk",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Long Shot (Official Music Video, 4K Restoration)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/kSK-wfF8QeM/hqdefault.jpg",
+      "duration_seconds": 195,
+      "id": "kSK-wfF8QeM",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Champagne Problems (The Smile Video Series)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/ZQPSRQtABdU/hqdefault.jpg",
+      "duration_seconds": 166,
+      "id": "ZQPSRQtABdU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Smile (Performance Video)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/4fz4jUIsnUA/hqdefault.jpg",
+      "duration_seconds": 226,
+      "id": "4fz4jUIsnUA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Dark Horse (Official) ft. Juicy J (Original Video)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/UyKgYMQ-AlQ/hqdefault.jpg",
+      "duration_seconds": 231,
+      "id": "UyKgYMQ-AlQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Never Worn White (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/SjmXERieW9s/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "SjmXERieW9s",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Cry About It Later (The Smile Video Series)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Katy Perry",
       "artwork": "https://i.ytimg.com/vi/YzUs8ohSB3w/hqdefault.jpg",

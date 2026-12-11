@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "DUCKWRTH",
+      "artwork": "https://i.ytimg.com/vi/BT8RL6_j7eg/hqdefault.jpg",
+      "duration_seconds": 189,
+      "id": "BT8RL6_j7eg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "4K (Official Visualizer) feat. Phabo"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "DUCKWRTH",
+      "artwork": "https://i.ytimg.com/vi/6S7Sj-_ZZvA/hqdefault.jpg",
+      "duration_seconds": 270,
+      "id": "6S7Sj-_ZZvA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "4K (Official Video) feat. Phabo"
+    }
+  ],
+  "name": "DUCKWRTH",
+  "slug": "duckwrth-eaccd44e"
+}

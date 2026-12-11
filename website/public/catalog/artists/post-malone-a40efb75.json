@@ -2,6 +2,33 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Post Malone",
+      "artwork": "https://i.ytimg.com/vi/t-ax7tu2diY/hqdefault.jpg",
+      "duration_seconds": 210,
+      "id": "t-ax7tu2diY",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Bullet [ft. Khalid] 2020"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Post Malone",
+      "artwork": "https://i.ytimg.com/vi/0bdM1dWah94/hqdefault.jpg",
+      "duration_seconds": 255,
+      "id": "0bdM1dWah94",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Die For Me (Lyrics) Ft. Halsey, Future"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Post Malone",
+      "artwork": "https://i.ytimg.com/vi/UYwF-jdcVjY/hqdefault.jpg",
+      "duration_seconds": 233,
+      "id": "UYwF-jdcVjY",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Better Now"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Post Malone",
       "artwork": "https://i.ytimg.com/vi/xCo7GGBz52M/hqdefault.jpg",

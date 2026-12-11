@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Old Town Road",
+      "artwork": "https://i.ytimg.com/vi/I5Jo-fWls5w/hqdefault.jpg",
+      "duration_seconds": 178,
+      "id": "I5Jo-fWls5w",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Stay Awhile (Lyric Video) Ed Sheeran | Old Town Road"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Old Town Road",
+      "artwork": "https://i.ytimg.com/vi/npPcpZa_N0I/hqdefault.jpg",
+      "duration_seconds": 180,
+      "id": "npPcpZa_N0I",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Home in Your Eyes (Lyric Video) Ed Sheeran | Old Town Road"
+    }
+  ],
+  "name": "Old Town Road",
+  "slug": "old-town-road-ba3c2491"
+}

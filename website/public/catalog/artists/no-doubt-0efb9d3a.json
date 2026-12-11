@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "No Doubt",
+      "artwork": "https://i.ytimg.com/vi/qCO_bLb2gEY/hqdefault.jpg",
+      "duration_seconds": 233,
+      "id": "qCO_bLb2gEY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Looking Hot (Incredible 4K Remaster 60 FPS)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "No Doubt",
+      "artwork": "https://i.ytimg.com/vi/Jt6S2do8DjI/hqdefault.jpg",
+      "duration_seconds": 302,
+      "id": "Jt6S2do8DjI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Don't Speak (Incredible 4K Remaster 60 FPS)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "No Doubt",
+      "artwork": "https://i.ytimg.com/vi/VcSrpA_nFmE/hqdefault.jpg",
+      "duration_seconds": 252,
+      "id": "VcSrpA_nFmE",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Hella Good (Incredible 4K Remaster 60 FPS) (Final Version)"
+    }
+  ],
+  "name": "No Doubt",
+  "slug": "no-doubt-0efb9d3a"
+}

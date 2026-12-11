@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Disturbed",
+      "artwork": "https://i.ytimg.com/vi/-daTpfB-7K4/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "-daTpfB-7K4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Decadence [Official Audio]"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Disturbed",
       "artwork": "https://i.ytimg.com/vi/9YICpjeGsbE/hqdefault.jpg",

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "KAYTRANADA",
+      "artwork": "https://i.ytimg.com/vi/-9goaJ1pLjg/hqdefault.jpg",
+      "duration_seconds": 193,
+      "id": "-9goaJ1pLjg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Video (Official Audio) ft. Ravyn Lenae"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "KAYTRANADA",
+      "artwork": "https://i.ytimg.com/vi/1aZqiXNOhhc/hqdefault.jpg",
+      "duration_seconds": 193,
+      "id": "1aZqiXNOhhc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Video (Visualizer) ft. Ravyn Lenae"
+    }
+  ],
+  "name": "KAYTRANADA",
+  "slug": "kaytranada-5e938586"
+}

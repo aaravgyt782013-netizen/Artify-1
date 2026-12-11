@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "MB TV (OFFICIALMBMUSIC)",
+      "artwork": "https://i.ytimg.com/vi/Qia5bVR1Nug/hqdefault.jpg",
+      "duration_seconds": 228,
+      "id": "Qia5bVR1Nug",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Video"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "MB TV (OFFICIALMBMUSIC)",
+      "artwork": "https://i.ytimg.com/vi/xY_uWfkibFQ/hqdefault.jpg",
+      "duration_seconds": 228,
+      "id": "xY_uWfkibFQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Video"
+    }
+  ],
+  "name": "MB TV (OFFICIALMBMUSIC)",
+  "slug": "mb-tv-officialmbmusic-6925727c"
+}

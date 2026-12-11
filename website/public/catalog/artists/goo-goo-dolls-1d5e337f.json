@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Goo Goo Dolls",
+      "artwork": "https://i.ytimg.com/vi/NdYWuo9OFAw/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "NdYWuo9OFAw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Goo Goo Dolls – Iris [Official Music Video] [4K Remaster]"
+    },
+    {
       "added_at": "2026-12-08T12:33:19Z",
       "artist": "Goo Goo Dolls",
       "artwork": "https://i.ytimg.com/vi/lexIUJ6Cypg/hqdefault.jpg",

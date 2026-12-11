@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "5 Seconds of Summer",
+      "artwork": "https://i.ytimg.com/vi/-RJSbO8UZVY/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "-RJSbO8UZVY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Youngblood (Official Video)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "5 Seconds of Summer",
+      "artwork": "https://i.ytimg.com/vi/YgzhJcBnKOg/hqdefault.jpg",
+      "duration_seconds": 229,
+      "id": "YgzhJcBnKOg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Wildflower (Official Video)"
+    }
+  ],
+  "name": "5 Seconds of Summer",
+  "slug": "5-seconds-of-summer-aa734d9b"
+}

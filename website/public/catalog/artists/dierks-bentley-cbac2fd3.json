@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Dierks Bentley",
+      "artwork": "https://i.ytimg.com/vi/rVGw7FbohY4/hqdefault.jpg",
+      "duration_seconds": 257,
+      "id": "rVGw7FbohY4",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Come A Little Closer"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Dierks Bentley",
+      "artwork": "https://i.ytimg.com/vi/Sg-F6XonykM/hqdefault.jpg",
+      "duration_seconds": 178,
+      "id": "Sg-F6XonykM",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Gold (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Dierks Bentley",
       "artwork": "https://i.ytimg.com/vi/-uZXRHAo2_Q/hqdefault.jpg",

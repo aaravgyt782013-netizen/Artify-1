@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Elley Duhé",
+      "artwork": "https://i.ytimg.com/vi/xpkDLJTwKag/hqdefault.jpg",
+      "duration_seconds": 185,
+      "id": "xpkDLJTwKag",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "MIDDLE OF THE NIGHT (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Elley Duhé",
+      "artwork": "https://i.ytimg.com/vi/Uefu_EU-dW4/hqdefault.jpg",
+      "duration_seconds": 183,
+      "id": "Uefu_EU-dW4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Middle of the Night (Lyrics)"
+    }
+  ],
+  "name": "Elley Duhé",
+  "slug": "elley-duh-bd60a0ee"
+}

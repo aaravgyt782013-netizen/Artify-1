@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Morgan Wallen",
+      "artwork": "https://i.ytimg.com/vi/O0YpBSedohE/hqdefault.jpg",
+      "duration_seconds": 260,
+      "id": "O0YpBSedohE",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "The Night You (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Morgan Wallen",
       "artwork": "https://i.ytimg.com/vi/iPuWv6QjMbg/hqdefault.jpg",

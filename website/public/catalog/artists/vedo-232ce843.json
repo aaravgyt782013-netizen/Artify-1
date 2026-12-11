@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Vedo",
+      "artwork": "https://i.ytimg.com/vi/Vsm23c_2kp8/hqdefault.jpg",
+      "duration_seconds": 169,
+      "id": "Vsm23c_2kp8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "At This Hour [Visualizer]"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Vedo",
+      "artwork": "https://i.ytimg.com/vi/0go74q1r6eA/hqdefault.jpg",
+      "duration_seconds": 194,
+      "id": "0go74q1r6eA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Thinkin About You (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Vedo",
+      "artwork": "https://i.ytimg.com/vi/oazSmrW0Tgw/hqdefault.jpg",
+      "duration_seconds": 141,
+      "id": "oazSmrW0Tgw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Do You Mind feat. Chris Brown [Official Lyric Video]"
+    },
+    {
       "added_at": "2026-12-09T15:22:01Z",
       "artist": "Vedo",
       "artwork": "https://i.ytimg.com/vi/9v-P3Rvw-E4/hqdefault.jpg",

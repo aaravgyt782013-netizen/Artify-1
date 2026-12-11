@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Bishop Briggs",
+      "artwork": "https://i.ytimg.com/vi/XCx-tK_QIVw/hqdefault.jpg",
+      "duration_seconds": 217,
+      "id": "XCx-tK_QIVw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Wild Horses"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Bishop Briggs",
+      "artwork": "https://i.ytimg.com/vi/iF3Mwm8gCjo/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "iF3Mwm8gCjo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "HIGHER (Official Visualizer)"
+    }
+  ],
+  "name": "Bishop Briggs",
+  "slug": "bishop-briggs-35166d8a"
+}

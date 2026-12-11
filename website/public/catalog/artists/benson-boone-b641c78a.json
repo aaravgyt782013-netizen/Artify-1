@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Benson Boone",
+      "artwork": "https://i.ytimg.com/vi/HPR-VwzbDRg/hqdefault.jpg",
+      "duration_seconds": 217,
+      "id": "HPR-VwzbDRg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "In The Stars (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Benson Boone",
       "artwork": "https://i.ytimg.com/vi/Oa_RSwwpPaA/hqdefault.jpg",

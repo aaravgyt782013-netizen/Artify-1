@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Nate Smith",
+      "artwork": "https://i.ytimg.com/vi/EEtodXQ3t_I/hqdefault.jpg",
+      "duration_seconds": 184,
+      "id": "EEtodXQ3t_I",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Bulletproof ft. Avril Lavigne"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Nate Smith",
       "artwork": "https://i.ytimg.com/vi/o3w5WHTqlNM/hqdefault.jpg",

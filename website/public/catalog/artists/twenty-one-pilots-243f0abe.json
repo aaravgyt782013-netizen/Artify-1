@@ -1,6 +1,51 @@
 {
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "twenty one pilots",
+      "artwork": "https://i.ytimg.com/vi/R1VhWCIe3sk/hqdefault.jpg",
+      "duration_seconds": 235,
+      "id": "R1VhWCIe3sk",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Heathens (Beyond the Video)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "twenty one pilots",
+      "artwork": "https://i.ytimg.com/vi/8mn-FFjIbo8/hqdefault.jpg",
+      "duration_seconds": 236,
+      "id": "8mn-FFjIbo8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "My Blood (Official Video)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Twenty One Pilots",
+      "artwork": "https://i.ytimg.com/vi/eNcvblM8-_o/hqdefault.jpg",
+      "duration_seconds": 404,
+      "id": "eNcvblM8-_o",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "The Outside (Official Video)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Twenty One Pilots",
+      "artwork": "https://i.ytimg.com/vi/2sBRnnnZyFw/hqdefault.jpg",
+      "duration_seconds": 237,
+      "id": "2sBRnnnZyFw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Choker (Official Video)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Twenty One Pilots",
+      "artwork": "https://i.ytimg.com/vi/3sO-Y1Zbft4/hqdefault.jpg",
+      "duration_seconds": 179,
+      "id": "3sO-Y1Zbft4",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Shy Away (Official Video)"
+    },
+    {
       "added_at": "2026-12-09T15:22:01Z",
       "artist": "Twenty One Pilots",
       "artwork": "https://i.ytimg.com/vi/xHimP0uwink/hqdefault.jpg",

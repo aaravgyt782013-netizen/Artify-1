@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "H.E.R.",
+      "artwork": "https://i.ytimg.com/vi/50GjhhyfN_Q/hqdefault.jpg",
+      "duration_seconds": 237,
+      "id": "50GjhhyfN_Q",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Come Through (Official Video) ft. Chris Brown"
+    },
+    {
       "added_at": "2026-12-09T15:22:01Z",
       "artist": "H.E.R.",
       "artwork": "https://i.ytimg.com/vi/PAFAfhod9TU/hqdefault.jpg",

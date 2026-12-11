@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Balu Brigada",
+      "artwork": "https://i.ytimg.com/vi/6eSbuNBNYgs/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "6eSbuNBNYgs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "One Eye (Official Audio)"
+    },
+    {
       "added_at": "2026-12-10T17:11:53Z",
       "artist": "Balu Brigada",
       "artwork": "https://i.ytimg.com/vi/Tpfw_V1qwGk/hqdefault.jpg",

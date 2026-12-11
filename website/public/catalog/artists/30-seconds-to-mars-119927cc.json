@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "30 Seconds To Mars",
+      "artwork": "https://i.ytimg.com/vi/-J5j098cjck/hqdefault.jpg",
+      "duration_seconds": 350,
+      "id": "-J5j098cjck",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Kings And Queens [Official Music Video]"
+    }
+  ],
+  "name": "30 Seconds To Mars",
+  "slug": "30-seconds-to-mars-119927cc"
+}

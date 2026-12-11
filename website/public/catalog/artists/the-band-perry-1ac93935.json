@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "The Band Perry",
+      "artwork": "https://i.ytimg.com/vi/7NJqUN9TClM/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "7NJqUN9TClM",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "If I Die Young (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-08T13:37:29Z",
       "artist": "The Band Perry",
       "artwork": "https://i.ytimg.com/vi/eyE7o8l_6xI/hqdefault.jpg",

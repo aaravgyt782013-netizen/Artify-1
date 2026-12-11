@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Dean Lewis",
+      "artwork": "https://i.ytimg.com/vi/W4jFq2bgsas/hqdefault.jpg",
+      "duration_seconds": 179,
+      "id": "W4jFq2bgsas",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Yellow (Official Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Dean Lewis",
       "artwork": "https://i.ytimg.com/vi/1giG5Hw8zRI/hqdefault.jpg",

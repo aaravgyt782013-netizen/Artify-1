@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Jordan Sandhu",
+      "artwork": "https://i.ytimg.com/vi/UC7a1tClTvIIttpI-r2PwiQA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "UC7a1tClTvIIttpI-r2PwiQA",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Topic"
+    },
+    {
       "added_at": "2026-12-09T15:22:01Z",
       "artist": "Jordan Sandhu",
       "artwork": "https://i.ytimg.com/vi/QeZeW2MO0CY/hqdefault.jpg",

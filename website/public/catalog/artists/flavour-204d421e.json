@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Flavour",
+      "artwork": "https://i.ytimg.com/vi/cFRFfBrdFfQ/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "cFRFfBrdFfQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Igwe (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Flavour",
+      "artwork": "https://i.ytimg.com/vi/GICz8y7sXnM/hqdefault.jpg",
+      "duration_seconds": 172,
+      "id": "GICz8y7sXnM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Burst My Brain (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Flavour",
+      "artwork": "https://i.ytimg.com/vi/BtlNDkrzbfU/hqdefault.jpg",
+      "duration_seconds": 134,
+      "id": "BtlNDkrzbfU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Odogwu Commander (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Flavour",
+      "artwork": "https://i.ytimg.com/vi/kCZV7lTThTQ/hqdefault.jpg",
+      "duration_seconds": 199,
+      "id": "kCZV7lTThTQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Loke Loke (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-11T18:35:38Z",
+      "artist": "Flavour",
+      "artwork": "https://i.ytimg.com/vi/8HBn0O9k-9M/hqdefault.jpg",
+      "duration_seconds": 132,
+      "id": "8HBn0O9k-9M",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Heart Robber (Official Audio)"
+    }
+  ],
+  "name": "Flavour",
+  "slug": "flavour-204d421e"
+}
