@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Novi",
+      "artwork": "https://i.ytimg.com/vi/AwaXRh0kcVk/hqdefault.jpg",
+      "duration_seconds": 234,
+      "id": "AwaXRh0kcVk",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Endless Bloom (Official Music Video) Vol. 245"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Novi",
       "artwork": "https://i.ytimg.com/vi/NIiNw3oIYgQ/hqdefault.jpg",

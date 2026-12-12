@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "The Chainsmokers",
+      "artwork": "https://i.ytimg.com/vi/MZQf3TgExKw/hqdefault.jpg",
+      "duration_seconds": 786,
+      "id": "MZQf3TgExKw",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Closer (Lyrics) ft. Halsey"
+    },
+    {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "The Chainsmokers",
+      "artwork": "https://i.ytimg.com/vi/EHOVeln9qr4/hqdefault.jpg",
+      "duration_seconds": 786,
+      "id": "EHOVeln9qr4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Closer (Lyrics) ft. Halsey"
+    },
+    {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "The Chainsmokers",
+      "artwork": "https://i.ytimg.com/vi/BuH93mO7JlY/hqdefault.jpg",
+      "duration_seconds": 246,
+      "id": "BuH93mO7JlY",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Closer (Lyrics) ft. Halsey"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "The Chainsmokers",
       "artwork": "https://i.ytimg.com/vi/YIm4bOCwz7c/hqdefault.jpg",

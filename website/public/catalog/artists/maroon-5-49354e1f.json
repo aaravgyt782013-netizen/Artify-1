@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Maroon 5",
+      "artwork": "https://i.ytimg.com/vi/09R8_2nJtjg/hqdefault.jpg",
+      "duration_seconds": 302,
+      "id": "09R8_2nJtjg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Sugar (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Maroon 5",
       "artwork": "https://i.ytimg.com/vi/fwK7ggA3-bU/hqdefault.jpg",

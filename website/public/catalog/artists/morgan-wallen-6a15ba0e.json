@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Morgan Wallen",
+      "artwork": "https://i.ytimg.com/vi/UC9L75rFNY0sM9SNM3Oz5MzQ/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "UC9L75rFNY0sM9SNM3Oz5MzQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Morgan Wallen"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "Morgan Wallen",
       "artwork": "https://i.ytimg.com/vi/O0YpBSedohE/hqdefault.jpg",

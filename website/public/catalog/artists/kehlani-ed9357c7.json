@@ -2,6 +2,33 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Kehlani",
+      "artwork": "https://i.ytimg.com/vi/URXOhnCLV-8/hqdefault.jpg",
+      "duration_seconds": 166,
+      "id": "URXOhnCLV-8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Lights On (Live from Blue Note LA) [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Kehlani",
+      "artwork": "https://i.ytimg.com/vi/bvDE6_9WKZc/hqdefault.jpg",
+      "duration_seconds": 316,
+      "id": "bvDE6_9WKZc",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Folded (Live from Blue Note LA) [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Kehlani",
+      "artwork": "https://i.ytimg.com/vi/B2eVaO22QSY/hqdefault.jpg",
+      "duration_seconds": 202,
+      "id": "B2eVaO22QSY",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Cruise Control (Live from Blue Note LA) [Official Audio]"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "Kehlani",
       "artwork": "https://i.ytimg.com/vi/qFfRMwUhg8o/hqdefault.jpg",

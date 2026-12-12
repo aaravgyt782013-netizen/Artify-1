@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Adele",
+      "artwork": "https://i.ytimg.com/vi/hLQl3WQQoQ0/hqdefault.jpg",
+      "duration_seconds": 285,
+      "id": "hLQl3WQQoQ0",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Someone Like You (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Adele",
       "artwork": "https://i.ytimg.com/vi/rYEDA3JcQqw/hqdefault.jpg",

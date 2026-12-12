@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Green Day",
+      "artwork": "https://i.ytimg.com/vi/Ee_uujKuJMI/hqdefault.jpg",
+      "duration_seconds": 182,
+      "id": "Ee_uujKuJMI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "American Idiot [Official Music Video] [4K Upgrade]"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Green Day",
       "artwork": "https://i.ytimg.com/vi/Soa3gO7tL-c/hqdefault.jpg",

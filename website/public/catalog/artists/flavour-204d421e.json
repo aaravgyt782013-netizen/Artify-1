@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Flavour",
+      "artwork": "https://i.ytimg.com/vi/RJZdE2EHECg/hqdefault.jpg",
+      "duration_seconds": 153,
+      "id": "RJZdE2EHECg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Eyes on the Prize (Official Audio)"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "Flavour",
       "artwork": "https://i.ytimg.com/vi/cFRFfBrdFfQ/hqdefault.jpg",

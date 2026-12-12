@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Best New Songs",
+      "artwork": "https://i.ytimg.com/vi/JWEVgJwdmKc/hqdefault.jpg",
+      "duration_seconds": 194,
+      "id": "JWEVgJwdmKc",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "April 2026!"
+    },
+    {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Best New Songs",
+      "artwork": "https://i.ytimg.com/vi/t27IeymEOpc/hqdefault.jpg",
+      "duration_seconds": 302,
+      "id": "t27IeymEOpc",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "DECEMBER 2026"
+    }
+  ],
+  "name": "Best New Songs",
+  "slug": "best-new-songs-ad5a9a8a"
+}

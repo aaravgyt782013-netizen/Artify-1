@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Blu DeTiger",
+      "artwork": "https://i.ytimg.com/vi/aIT4FlwMH3Y/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "aIT4FlwMH3Y",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Heat (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Blu DeTiger",
       "artwork": "https://i.ytimg.com/vi/7nOxtnE_6aQ/hqdefault.jpg",

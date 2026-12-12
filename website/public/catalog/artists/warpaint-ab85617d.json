@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Warpaint",
+      "artwork": "https://i.ytimg.com/vi/_PhAMlJDMeI/hqdefault.jpg",
+      "duration_seconds": 256,
+      "id": "_PhAMlJDMeI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "New Song (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Warpaint",
+      "artwork": "https://i.ytimg.com/vi/gg_OThhfXh0/hqdefault.jpg",
+      "duration_seconds": 271,
+      "id": "gg_OThhfXh0",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "New Song (Youtube Version)"
+    }
+  ],
+  "name": "Warpaint",
+  "slug": "warpaint-ab85617d"
+}

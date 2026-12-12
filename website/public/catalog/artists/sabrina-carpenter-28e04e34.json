@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Sabrina Carpenter",
+      "artwork": "https://i.ytimg.com/vi/eVli-tstM5E/hqdefault.jpg",
+      "duration_seconds": 201,
+      "id": "eVli-tstM5E",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Espresso"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Sabrina Carpenter",
       "artwork": "https://i.ytimg.com/vi/ECVA6FvhdEE/hqdefault.jpg",

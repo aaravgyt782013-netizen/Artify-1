@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Azaria Official",
+      "artwork": "https://i.ytimg.com/vi/xmlHAIPaYY4/hqdefault.jpg",
+      "duration_seconds": 165,
+      "id": "xmlHAIPaYY4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "N Queen Se Confessions (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Azaria Official",
+      "artwork": "https://i.ytimg.com/vi/3m-6qqUgMgU/hqdefault.jpg",
+      "duration_seconds": 184,
+      "id": "3m-6qqUgMgU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Wag Op My (Official Audio)"
+    }
+  ],
+  "name": "Azaria Official",
+  "slug": "azaria-official-235c54a8"
+}

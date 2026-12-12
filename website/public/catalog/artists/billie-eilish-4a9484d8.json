@@ -2,6 +2,33 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/JaiVyYqEdd4/hqdefault.jpg",
+      "duration_seconds": 243,
+      "id": "JaiVyYqEdd4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "listen before i go (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/za8Ki4CCXgg/hqdefault.jpg",
+      "duration_seconds": 182,
+      "id": "za8Ki4CCXgg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "you should see me in a crown (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-12T17:14:49Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/viimfQi_pUw/hqdefault.jpg",
+      "duration_seconds": 201,
+      "id": "viimfQi_pUw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "ocean eyes (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "Billie Eilish",
       "artwork": "https://i.ytimg.com/vi/coLerbRvgsQ/hqdefault.jpg",
