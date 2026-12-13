@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "Wyclef Jean",
+      "artwork": "https://i.ytimg.com/vi/enLeeejL_B8/hqdefault.jpg",
+      "duration_seconds": 253,
+      "id": "enLeeejL_B8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Sunrise ft. Luciano and Stonebwoy (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "Wyclef Jean",
+      "artwork": "https://i.ytimg.com/vi/fUjvuPbBTqA/hqdefault.jpg",
+      "duration_seconds": 223,
+      "id": "fUjvuPbBTqA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "All For You ft. Jada Kingdom (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "Wyclef Jean",
+      "artwork": "https://i.ytimg.com/vi/ZW9SSxOyehU/hqdefault.jpg",
+      "duration_seconds": 215,
+      "id": "ZW9SSxOyehU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Tommy ft. 1Panic (Official Music Video)"
+    }
+  ],
+  "name": "Wyclef Jean",
+  "slug": "wyclef-jean-0606b2af"
+}

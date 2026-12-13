@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "Post Malone",
+      "artwork": "https://i.ytimg.com/vi/4QIZE708gJ4/hqdefault.jpg",
+      "duration_seconds": 202,
+      "id": "4QIZE708gJ4",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "I Had Some Help (feat. Morgan Wallen) (Official Video)"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "Post Malone",
       "artwork": "https://i.ytimg.com/vi/t-ax7tu2diY/hqdefault.jpg",

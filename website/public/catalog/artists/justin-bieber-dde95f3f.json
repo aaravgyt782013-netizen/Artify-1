@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "Justin Bieber",
+      "artwork": "https://i.ytimg.com/vi/Lhr4gMsq-MY/hqdefault.jpg",
+      "duration_seconds": 251,
+      "id": "Lhr4gMsq-MY",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Overboard (Lyrics) ft. Jessica Jarrell"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Justin Bieber",
       "artwork": "https://i.ytimg.com/vi/LUjn3RpkcKY/hqdefault.jpg",

@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "Kehlani",
+      "artwork": "https://i.ytimg.com/vi/sQZ2NyHl_kY/hqdefault.jpg",
+      "duration_seconds": 161,
+      "id": "sQZ2NyHl_kY",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Shoulda Never (Live from Blue Note LA) [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "Kehlani",
+      "artwork": "https://i.ytimg.com/vi/EuIYy1TKd1w/hqdefault.jpg",
+      "duration_seconds": 308,
+      "id": "EuIYy1TKd1w",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "You Got It (Live from Blue Note LA) [Official Audio]"
+    },
+    {
       "added_at": "2026-12-12T17:14:49Z",
       "artist": "Kehlani",
       "artwork": "https://i.ytimg.com/vi/URXOhnCLV-8/hqdefault.jpg",

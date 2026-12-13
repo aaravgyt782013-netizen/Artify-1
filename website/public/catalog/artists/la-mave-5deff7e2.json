@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "La Mave",
+      "artwork": "https://i.ytimg.com/vi/ZLeAj_mS6TM/hqdefault.jpg",
+      "duration_seconds": 192,
+      "id": "ZLeAj_mS6TM",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Vibrate (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-12T17:14:49Z",
       "artist": "La Mave",
       "artwork": "https://i.ytimg.com/vi/Kccn1AvHDHY/hqdefault.jpg",

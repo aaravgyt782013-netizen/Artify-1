@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "Shakira",
+      "artwork": "https://i.ytimg.com/vi/o3mP3mJDL2k/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "o3mP3mJDL2k",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Can't Remember to Forget You (Official Video) ft. Rihanna"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Shakira",
       "artwork": "https://i.ytimg.com/vi/qZDBf7LXW1c/hqdefault.jpg",

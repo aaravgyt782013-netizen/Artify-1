@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "SxyCip",
+      "artwork": "https://i.ytimg.com/vi/awX_f4xalJ8/hqdefault.jpg",
+      "duration_seconds": 156,
+      "id": "awX_f4xalJ8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "The Way You Kiss Me 02 (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "SxyCip",
+      "artwork": "https://i.ytimg.com/vi/dOEBtVRYa0w/hqdefault.jpg",
+      "duration_seconds": 146,
+      "id": "dOEBtVRYa0w",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Your Name On My Mind (Official Music Video)"
+    }
+  ],
+  "name": "SxyCip",
+  "slug": "sxycip-8957fbab"
+}

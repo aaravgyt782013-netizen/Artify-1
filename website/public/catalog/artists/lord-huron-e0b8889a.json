@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "Lord Huron",
+      "artwork": "https://i.ytimg.com/vi/DRectFQPgDA/hqdefault.jpg",
+      "duration_seconds": 237,
+      "id": "DRectFQPgDA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "I Lied ft. Allison Ponthier"
+    },
+    {
       "added_at": "2026-12-12T17:14:49Z",
       "artist": "Lord Huron",
       "artwork": "https://i.ytimg.com/vi/t22IeoaSces/hqdefault.jpg",

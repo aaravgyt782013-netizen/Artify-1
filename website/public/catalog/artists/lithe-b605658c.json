@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "Lithe",
+      "artwork": "https://i.ytimg.com/vi/snxCpBW9AP4/hqdefault.jpg",
+      "duration_seconds": 102,
+      "id": "snxCpBW9AP4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Midas Touch (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "Lithe",
+      "artwork": "https://i.ytimg.com/vi/XW_H40w3KzQ/hqdefault.jpg",
+      "duration_seconds": 170,
+      "id": "XW_H40w3KzQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "If I’m Wrong (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-13T16:32:53Z",
+      "artist": "Lithe",
+      "artwork": "https://i.ytimg.com/vi/MkV92DCZg9o/hqdefault.jpg",
+      "duration_seconds": 176,
+      "id": "MkV92DCZg9o",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Okay Okay Okay (Official Audio)"
+    },
+    {
       "added_at": "2026-12-12T17:14:49Z",
       "artist": "Lithe",
       "artwork": "https://i.ytimg.com/vi/ubhag74Hdok/hqdefault.jpg",
