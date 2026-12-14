@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Chlöe, Latto",
+      "artwork": "https://i.ytimg.com/vi/5V999NoDse8/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "5V999NoDse8",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "For the Night (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Chlöe, Latto",
+      "artwork": "https://i.ytimg.com/vi/ahobeirZzp4/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "ahobeirZzp4",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "For the Night (Official Video)"
+    }
+  ],
+  "name": "Chlöe, Latto",
+  "slug": "chl-e-latto-17d75f04"
+}

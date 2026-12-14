@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Turban Beats",
+      "artwork": "https://i.ytimg.com/vi/EggyaILHapw/hqdefault.jpg",
+      "duration_seconds": 168,
+      "id": "EggyaILHapw",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "GIPPY GREWAL X TURBAN BEATS | OFFICIAL SONG 2026 | NEW PUNJABI SONG | TURBAN BEATS"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Turban Beats",
+      "artwork": "https://i.ytimg.com/vi/1RAebcM3FHA/hqdefault.jpg",
+      "duration_seconds": 168,
+      "id": "1RAebcM3FHA",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "GIPPY GREWAL X TURBAN BEATS | NEW PUNJABI SONG 2026"
+    }
+  ],
+  "name": "Turban Beats",
+  "slug": "turban-beats-7b75f107"
+}

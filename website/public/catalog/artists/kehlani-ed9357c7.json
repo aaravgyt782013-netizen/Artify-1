@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Kehlani",
+      "artwork": "https://i.ytimg.com/vi/BclvXp0t-G0/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "BclvXp0t-G0",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Folded (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Kehlani",
+      "artwork": "https://i.ytimg.com/vi/hVbTQVRMbHw/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "hVbTQVRMbHw",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Back and Forth (Live from Blue Note LA) [Official Audio]"
+    },
+    {
       "added_at": "2026-12-13T16:32:53Z",
       "artist": "Kehlani",
       "artwork": "https://i.ytimg.com/vi/sQZ2NyHl_kY/hqdefault.jpg",

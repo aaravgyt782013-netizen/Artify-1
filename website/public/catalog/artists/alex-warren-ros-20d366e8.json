@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Alex Warren & ROSÉ",
+      "artwork": "https://i.ytimg.com/vi/TaAgMJhlfM0/hqdefault.jpg",
+      "duration_seconds": 340,
+      "id": "TaAgMJhlfM0",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "On My Mind (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Alex Warren & ROSÉ",
+      "artwork": "https://i.ytimg.com/vi/AX0jQYaIeDc/hqdefault.jpg",
+      "duration_seconds": 221,
+      "id": "AX0jQYaIeDc",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "On My Mind (Official Music Video)"
+    }
+  ],
+  "name": "Alex Warren & ROSÉ",
+  "slug": "alex-warren-ros-20d366e8"
+}

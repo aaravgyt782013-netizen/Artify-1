@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "BigXthaPlug",
+      "artwork": "https://i.ytimg.com/vi/-KjOMY_zxrA/hqdefault.jpg",
+      "duration_seconds": 189,
+      "id": "-KjOMY_zxrA",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Cold feat. Post Malone (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "BigXthaPlug",
+      "artwork": "https://i.ytimg.com/vi/7kyHvPNbugk/hqdefault.jpg",
+      "duration_seconds": 174,
+      "id": "7kyHvPNbugk",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "All The Way feat. Bailey Zimmerman (Official Music Video)"
+    }
+  ],
+  "name": "BigXthaPlug",
+  "slug": "bigxthaplug-8c13863a"
+}

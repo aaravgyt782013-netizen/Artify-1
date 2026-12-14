@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Drax Project",
+      "artwork": "https://i.ytimg.com/vi/erqhoHRluys/hqdefault.jpg",
+      "duration_seconds": 182,
+      "id": "erqhoHRluys",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Woke Up Late"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Drax Project",
+      "artwork": "https://i.ytimg.com/vi/A35KDLQKoTY/hqdefault.jpg",
+      "duration_seconds": 182,
+      "id": "A35KDLQKoTY",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Woke Up Late (feat. Hailee Steinfeld)"
+    }
+  ],
+  "name": "Drax Project",
+  "slug": "drax-project-31b92ccc"
+}

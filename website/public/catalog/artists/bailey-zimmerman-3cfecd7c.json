@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Bailey Zimmerman",
+      "artwork": "https://i.ytimg.com/vi/Az_1JVm4XKY/hqdefault.jpg",
+      "duration_seconds": 419,
+      "id": "Az_1JVm4XKY",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Comin' In Cold (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Bailey Zimmerman",
+      "artwork": "https://i.ytimg.com/vi/9Z97tEfd2Ws/hqdefault.jpg",
+      "duration_seconds": 197,
+      "id": "9Z97tEfd2Ws",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Lost (feat. The Kid LAROI) [Official Music Video]"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Bailey Zimmerman",
       "artwork": "https://i.ytimg.com/vi/TMkt8GcHX0g/hqdefault.jpg",

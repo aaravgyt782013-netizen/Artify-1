@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Daniel Caesar",
+      "artwork": "https://i.ytimg.com/vi/rScwLoES2bM/hqdefault.jpg",
+      "duration_seconds": 175,
+      "id": "rScwLoES2bM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Superpowers (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Daniel Caesar",
       "artwork": "https://i.ytimg.com/vi/pKFd12id5oQ/hqdefault.jpg",

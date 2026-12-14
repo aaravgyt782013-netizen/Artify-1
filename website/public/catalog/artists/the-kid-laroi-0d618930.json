@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "The Kid LAROI",
+      "artwork": "https://i.ytimg.com/vi/y_2E_Gl_X54/hqdefault.jpg",
+      "duration_seconds": 180,
+      "id": "y_2E_Gl_X54",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "A COLD PLAY (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "The Kid LAROI",
+      "artwork": "https://i.ytimg.com/vi/4PUhv8fD3ok/hqdefault.jpg",
+      "duration_seconds": 215,
+      "id": "4PUhv8fD3ok",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Say you hate me  (Official Video)"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "The Kid LAROI",
       "artwork": "https://i.ytimg.com/vi/qIlKIF6deE0/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Jhené Aiko",
+      "artwork": "https://i.ytimg.com/vi/JkdlTcyr14g/hqdefault.jpg",
+      "duration_seconds": 179,
+      "id": "JkdlTcyr14g",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Lullaby (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Jhené Aiko",
       "artwork": "https://i.ytimg.com/vi/Sqhuk0iaq4k/hqdefault.jpg",

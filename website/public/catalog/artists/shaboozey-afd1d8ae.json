@@ -2,6 +2,33 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Shaboozey",
+      "artwork": "https://i.ytimg.com/vi/D3CzQPnTfzI/hqdefault.jpg",
+      "duration_seconds": 171,
+      "id": "D3CzQPnTfzI",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "High Noon (Official Video) ft. Gunna"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Shaboozey",
+      "artwork": "https://i.ytimg.com/vi/zPaJ87tvOZw/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "zPaJ87tvOZw",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Let It Burn (Official Video)"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Shaboozey",
+      "artwork": "https://i.ytimg.com/vi/iDYf4GNIgSc/hqdefault.jpg",
+      "duration_seconds": 200,
+      "id": "iDYf4GNIgSc",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Good News (Official Lyric Video)"
+    },
+    {
       "added_at": "2026-12-13T16:32:53Z",
       "artist": "Shaboozey",
       "artwork": "https://i.ytimg.com/vi/raNff5-6Fnc/hqdefault.jpg",

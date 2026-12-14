@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Myles Smith",
+      "artwork": "https://i.ytimg.com/vi/vDINoydldt0/hqdefault.jpg",
+      "duration_seconds": 169,
+      "id": "vDINoydldt0",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Someone New (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Myles Smith",
+      "artwork": "https://i.ytimg.com/vi/9VbDkDALT7w/hqdefault.jpg",
+      "duration_seconds": 207,
+      "id": "9VbDkDALT7w",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Nice To Meet You (Official Video)"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Myles Smith",
+      "artwork": "https://i.ytimg.com/vi/jV-JMy4ojyY/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "jV-JMy4ojyY",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Hold Me In The Dark (Official Lyric Video)"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Myles Smith",
+      "artwork": "https://i.ytimg.com/vi/KdFXdT0GbIg/hqdefault.jpg",
+      "duration_seconds": 201,
+      "id": "KdFXdT0GbIg",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Drive Safe (Lyrics) ft. Niall Horan"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Myles Smith",
+      "artwork": "https://i.ytimg.com/vi/q1BYo7bLBGM/hqdefault.jpg",
+      "duration_seconds": 170,
+      "id": "q1BYo7bLBGM",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Someone New (Lyric Video)"
+    }
+  ],
+  "name": "Myles Smith",
+  "slug": "myles-smith-2cd96c50"
+}

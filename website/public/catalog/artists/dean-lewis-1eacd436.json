@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Dean Lewis",
+      "artwork": "https://i.ytimg.com/vi/GurljGjfrVs/hqdefault.jpg",
+      "duration_seconds": 194,
+      "id": "GurljGjfrVs",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "With You (Official Video)"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "Dean Lewis",
       "artwork": "https://i.ytimg.com/vi/W4jFq2bgsas/hqdefault.jpg",

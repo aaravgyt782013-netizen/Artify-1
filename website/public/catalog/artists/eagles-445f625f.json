@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Eagles",
+      "artwork": "https://i.ytimg.com/vi/1t2upIbBJw4/hqdefault.jpg",
+      "duration_seconds": 382,
+      "id": "1t2upIbBJw4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Lyin' Eyes (Official Audio)"
+    },
+    {
       "added_at": "2026-12-09T15:22:01Z",
       "artist": "Eagles",
       "artwork": "https://i.ytimg.com/vi/clqsYJfQ6GQ/hqdefault.jpg",

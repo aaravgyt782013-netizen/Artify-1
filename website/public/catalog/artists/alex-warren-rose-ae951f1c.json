@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Alex Warren, ROSE",
+      "artwork": "https://i.ytimg.com/vi/SnRrgBx42P8/hqdefault.jpg",
+      "duration_seconds": 633,
+      "id": "SnRrgBx42P8",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "On My Mind (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Alex Warren, ROSE",
+      "artwork": "https://i.ytimg.com/vi/aINjC_-LHv4/hqdefault.jpg",
+      "duration_seconds": 190,
+      "id": "aINjC_-LHv4",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "On My Mind (Visualizer)"
+    }
+  ],
+  "name": "Alex Warren, ROSE",
+  "slug": "alex-warren-rose-ae951f1c"
+}

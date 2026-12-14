@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Michaël Brun, Anne-Marie, Becky G",
+      "artwork": "https://i.ytimg.com/vi/9lxIgcagUMc/hqdefault.jpg",
+      "duration_seconds": 146,
+      "id": "9lxIgcagUMc",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Coming Your Way (Official Lyric Video)"
+    },
+    {
+      "added_at": "2026-12-14T17:55:18Z",
+      "artist": "Michaël Brun, Anne-Marie, Becky G",
+      "artwork": "https://i.ytimg.com/vi/EqaRYhIkR_Y/hqdefault.jpg",
+      "duration_seconds": 162,
+      "id": "EqaRYhIkR_Y",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Coming Your Way"
+    }
+  ],
+  "name": "Michaël Brun, Anne-Marie, Becky G",
+  "slug": "micha-l-brun-anne-marie-becky-g-bb415df1"
+}
