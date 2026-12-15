@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-15T22:02:08Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/l08Zw-RY__Q/hqdefault.jpg",
+      "duration_seconds": 262,
+      "id": "l08Zw-RY__Q",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "WILDFLOWER (Official Lyric Video)"
+    },
+    {
+      "added_at": "2026-12-15T22:02:08Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/WiinVuzh4DA/hqdefault.jpg",
+      "duration_seconds": 292,
+      "id": "WiinVuzh4DA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "i love you"
+    },
+    {
       "added_at": "2026-12-12T17:14:49Z",
       "artist": "Billie Eilish",
       "artwork": "https://i.ytimg.com/vi/JaiVyYqEdd4/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-15T22:02:08Z",
+      "artist": "BLACKPINK",
+      "artwork": "https://i.ytimg.com/vi/RUKqwwyAiEU/hqdefault.jpg",
+      "duration_seconds": 165,
+      "id": "RUKqwwyAiEU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "‘뛰어(JUMP)’ (Official Audio)"
+    },
+    {
       "added_at": "2026-12-12T17:14:49Z",
       "artist": "BLACKPINK",
       "artwork": "https://i.ytimg.com/vi/UhxW9Njqqu0/hqdefault.jpg",

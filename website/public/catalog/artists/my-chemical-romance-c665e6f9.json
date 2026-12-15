@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-15T22:02:08Z",
+      "artist": "My Chemical Romance",
+      "artwork": "https://i.ytimg.com/vi/UCCyoocDxBA/hqdefault.jpg",
+      "duration_seconds": 210,
+      "id": "UCCyoocDxBA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Helena [Official Music Video - 4K Film Restored]"
+    },
+    {
+      "added_at": "2026-12-15T22:02:08Z",
+      "artist": "My Chemical Romance",
+      "artwork": "https://i.ytimg.com/vi/RRKJiM9Njr8/hqdefault.jpg",
+      "duration_seconds": 315,
+      "id": "RRKJiM9Njr8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Welcome To The Black Parade [Official Music Video] [HD]"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "My Chemical Romance",
       "artwork": "https://i.ytimg.com/vi/pyi0ZfuIIvo/hqdefault.jpg",

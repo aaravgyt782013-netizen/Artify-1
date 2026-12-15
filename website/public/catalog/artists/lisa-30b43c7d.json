@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-15T22:02:08Z",
+      "artist": "LISA",
+      "artwork": "https://i.ytimg.com/vi/UxXY_hR_wzo/hqdefault.jpg",
+      "duration_seconds": 192,
+      "id": "UxXY_hR_wzo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "NEW WOMAN feat. Rosalía (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "LISA",
       "artwork": "https://i.ytimg.com/vi/wgGV0lRjBJE/hqdefault.jpg",

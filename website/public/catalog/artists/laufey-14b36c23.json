@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-15T22:02:08Z",
+      "artist": "Laufey",
+      "artwork": "https://i.ytimg.com/vi/tyKu0uZS86Q/hqdefault.jpg",
+      "duration_seconds": 169,
+      "id": "tyKu0uZS86Q",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Valentine (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Laufey",
       "artwork": "https://i.ytimg.com/vi/obLSGG-oEyw/hqdefault.jpg",

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-15T22:02:08Z",
+      "artist": "Kachazi",
+      "artwork": "https://i.ytimg.com/vi/ikljLefRby8/hqdefault.jpg",
+      "duration_seconds": 161,
+      "id": "ikljLefRby8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Catalina (official audio) ft. Sean Blizzy"
+    },
+    {
+      "added_at": "2026-12-15T22:02:08Z",
+      "artist": "Kachazi",
+      "artwork": "https://i.ytimg.com/vi/PF6TPyysCBs/hqdefault.jpg",
+      "duration_seconds": 165,
+      "id": "PF6TPyysCBs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Pressure (official audio)"
+    }
+  ],
+  "name": "Kachazi",
+  "slug": "kachazi-70aca0a4"
+}

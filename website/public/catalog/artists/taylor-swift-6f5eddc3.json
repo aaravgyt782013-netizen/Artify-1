@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-15T22:02:08Z",
+      "artist": "Taylor Swift",
+      "artwork": "https://i.ytimg.com/vi/Kwf7P2GNAVw/hqdefault.jpg",
+      "duration_seconds": 236,
+      "id": "Kwf7P2GNAVw",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Miss Americana & The Heartbreak Prince (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Taylor Swift",
       "artwork": "https://i.ytimg.com/vi/nfWlot6h_JM/hqdefault.jpg",

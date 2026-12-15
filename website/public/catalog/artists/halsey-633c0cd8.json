@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-15T22:02:08Z",
+      "artist": "Halsey",
+      "artwork": "https://i.ytimg.com/vi/3QmMZ1_84oE/hqdefault.jpg",
+      "duration_seconds": 339,
+      "id": "3QmMZ1_84oE",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Who Stays (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-14T17:55:18Z",
       "artist": "Halsey",
       "artwork": "https://i.ytimg.com/vi/zQl0OSt9KOs/hqdefault.jpg",

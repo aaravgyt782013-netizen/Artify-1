@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-15T22:02:08Z",
+      "artist": "LANY",
+      "artwork": "https://i.ytimg.com/vi/HtWjEHbl0Q4/hqdefault.jpg",
+      "duration_seconds": 231,
+      "id": "HtWjEHbl0Q4",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Stuck (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "LANY",
       "artwork": "https://i.ytimg.com/vi/begjRCfK7Tw/hqdefault.jpg",
