@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-16T13:41:37Z",
+      "artist": "Madonna",
+      "artwork": "https://i.ytimg.com/vi/6p-lDYPR2P8/hqdefault.jpg",
+      "duration_seconds": 286,
+      "id": "6p-lDYPR2P8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Material Girl (Official Video) [HD]"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Madonna",
       "artwork": "https://i.ytimg.com/vi/qRNEsK7dyFo/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-16T13:41:37Z",
+      "artist": "Justin Bieber",
+      "artwork": "https://i.ytimg.com/vi/CHVhwcOg6y8/hqdefault.jpg",
+      "duration_seconds": 244,
+      "id": "CHVhwcOg6y8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "One Time (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-13T16:32:53Z",
       "artist": "Justin Bieber",
       "artwork": "https://i.ytimg.com/vi/Lhr4gMsq-MY/hqdefault.jpg",

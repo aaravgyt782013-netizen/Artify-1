@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-16T13:41:37Z",
+      "artist": "MAKIO",
+      "artwork": "https://i.ytimg.com/vi/W_qykaCPsis/hqdefault.jpg",
+      "duration_seconds": 130,
+      "id": "W_qykaCPsis",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Off The Record (Official Music Video | The Hunting Wives)"
+    },
+    {
+      "added_at": "2026-12-16T13:41:37Z",
+      "artist": "MAKIO",
+      "artwork": "https://i.ytimg.com/vi/hx2-p0_cCe4/hqdefault.jpg",
+      "duration_seconds": 133,
+      "id": "hx2-p0_cCe4",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Where We Fall Apart (Official Music Video | Lioness)"
+    }
+  ],
+  "name": "MAKIO",
+  "slug": "makio-ffb4c477"
+}

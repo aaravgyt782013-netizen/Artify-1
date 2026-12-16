@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-16T13:41:37Z",
+      "artist": "KSK Mix House",
+      "artwork": "https://i.ytimg.com/vi/Gqoxx-CRcP8/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "Gqoxx-CRcP8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "One Good Speaker (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-16T13:41:37Z",
+      "artist": "KSK Mix House",
+      "artwork": "https://i.ytimg.com/vi/oDar6OJYbXY/hqdefault.jpg",
+      "duration_seconds": 231,
+      "id": "oDar6OJYbXY",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Spare Key (Official Audio)"
+    }
+  ],
+  "name": "KSK Mix House",
+  "slug": "ksk-mix-house-0d1c72e5"
+}

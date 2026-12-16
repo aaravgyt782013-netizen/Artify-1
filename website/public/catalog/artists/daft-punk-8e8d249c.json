@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-16T13:41:37Z",
+      "artist": "Daft Punk",
+      "artwork": "https://i.ytimg.com/vi/zhl-Cs1-sG4/hqdefault.jpg",
+      "duration_seconds": 554,
+      "id": "zhl-Cs1-sG4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Giorgio by Moroder (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Daft Punk",
       "artwork": "https://i.ytimg.com/vi/5NV6Rdv1a3I/hqdefault.jpg",

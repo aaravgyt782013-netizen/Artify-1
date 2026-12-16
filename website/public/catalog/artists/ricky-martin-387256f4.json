@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-16T13:41:37Z",
+      "artist": "Ricky Martin",
+      "artwork": "https://i.ytimg.com/vi/p47fEXGabaY/hqdefault.jpg",
+      "duration_seconds": 223,
+      "id": "p47fEXGabaY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Livin' La Vida Loca (Official HD Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Ricky Martin",
       "artwork": "https://i.ytimg.com/vi/pCiqAbx_NLE/hqdefault.jpg",
