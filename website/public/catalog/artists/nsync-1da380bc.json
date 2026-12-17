@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-17T08:46:47Z",
+      "artist": "*NSYNC",
+      "artwork": "https://i.ytimg.com/vi/C27NShgTQE4/hqdefault.jpg",
+      "duration_seconds": 203,
+      "id": "C27NShgTQE4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Bye Bye Bye (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "*NSYNC",
       "artwork": "https://i.ytimg.com/vi/Eo-KmOd3i7s/hqdefault.jpg",

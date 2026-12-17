@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-17T08:46:47Z",
+      "artist": "GREYVOID",
+      "artwork": "https://i.ytimg.com/vi/m-l3ZzEKe_M/hqdefault.jpg",
+      "duration_seconds": 252,
+      "id": "m-l3ZzEKe_M",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "$UICIDEBOY$ – Born In The Dark (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-17T08:46:47Z",
+      "artist": "GREYVOID",
+      "artwork": "https://i.ytimg.com/vi/ftwbUTfhgLA/hqdefault.jpg",
+      "duration_seconds": 303,
+      "id": "ftwbUTfhgLA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "$UICIDEBOY$ – Toxic Love But I Love Her Anyway (Official Audio)"
+    }
+  ],
+  "name": "GREYVOID",
+  "slug": "greyvoid-724a1420"
+}

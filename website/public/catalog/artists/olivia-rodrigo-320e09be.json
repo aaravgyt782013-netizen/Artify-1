@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-17T08:46:47Z",
+      "artist": "Olivia Rodrigo",
+      "artwork": "https://i.ytimg.com/vi/E2NuSNZNKnM/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "E2NuSNZNKnM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "traitor (Lyrics)"
+    },
+    {
       "added_at": "2026-12-09T15:22:01Z",
       "artist": "Olivia Rodrigo",
       "artwork": "https://i.ytimg.com/vi/ZmDBbnmKpqQ/hqdefault.jpg",

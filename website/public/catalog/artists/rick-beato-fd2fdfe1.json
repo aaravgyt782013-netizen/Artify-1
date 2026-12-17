@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-17T08:46:47Z",
+      "artist": "Rick Beato",
+      "artwork": "https://i.ytimg.com/vi/B_5JUKtRQx8/hqdefault.jpg",
+      "duration_seconds": 1096,
+      "id": "B_5JUKtRQx8",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "My Personal Spotify Top 10 of 2025"
+    },
+    {
       "added_at": "2026-12-10T17:11:53Z",
       "artist": "Rick Beato",
       "artwork": "https://i.ytimg.com/vi/eKxNGFjyRv0/hqdefault.jpg",

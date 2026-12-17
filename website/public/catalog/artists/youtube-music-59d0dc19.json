@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-17T08:46:47Z",
+      "artist": "YouTube Music",
+      "artwork": "https://i.ytimg.com/vi/RDCLAK5uy_nNhhgRET3NcJ4SJBvqhAIJ6t7vjsQYowc/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "RDCLAK5uy_nNhhgRET3NcJ4SJBvqhAIJ6t7vjsQYowc",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "New Music Hindi"
+    },
+    {
       "added_at": "2026-12-16T13:41:37Z",
       "artist": "YouTube Music",
       "artwork": "https://i.ytimg.com/vi/RDCLAK5uy_mk3xwsayv9PxawuXS-U6ao9eMeNmSwYAM/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-17T08:46:47Z",
+      "artist": "Halsey",
+      "artwork": "https://i.ytimg.com/vi/fBlWD4vOT4g/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "fBlWD4vOT4g",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "What Did I Do? (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-15T22:02:08Z",
       "artist": "Halsey",
       "artwork": "https://i.ytimg.com/vi/3QmMZ1_84oE/hqdefault.jpg",

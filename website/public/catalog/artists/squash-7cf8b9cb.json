@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-17T08:46:47Z",
+      "artist": "Squash",
+      "artwork": "https://i.ytimg.com/vi/WaWOIr-fezA/hqdefault.jpg",
+      "duration_seconds": 219,
+      "id": "WaWOIr-fezA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Shame On You (FDO) (Official audio)"
+    },
+    {
+      "added_at": "2026-12-17T08:46:47Z",
+      "artist": "Squash",
+      "artwork": "https://i.ytimg.com/vi/ZpCegSZwM7s/hqdefault.jpg",
+      "duration_seconds": 224,
+      "id": "ZpCegSZwM7s",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Shame On You (FDO) | Official Music Video)"
+    }
+  ],
+  "name": "Squash",
+  "slug": "squash-7cf8b9cb"
+}
