@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Cage The Elephant",
+      "artwork": "https://i.ytimg.com/vi/KVYup3Qwh8Q/hqdefault.jpg",
+      "duration_seconds": 231,
+      "id": "KVYup3Qwh8Q",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Come A Little Closer (Official Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Cage The Elephant",
       "artwork": "https://i.ytimg.com/vi/td8_Hhi4UAg/hqdefault.jpg",

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Ca$ino & Em EL",
+      "artwork": "https://i.ytimg.com/vi/9zkh6zpoLd4/hqdefault.jpg",
+      "duration_seconds": 168,
+      "id": "9zkh6zpoLd4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "NYaPa (Official Audio) | MaZZa"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Ca$ino & Em EL",
+      "artwork": "https://i.ytimg.com/vi/rexqSnKzJcQ/hqdefault.jpg",
+      "duration_seconds": 189,
+      "id": "rexqSnKzJcQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "MIKONDO (Official Audio) | MaZZa"
+    }
+  ],
+  "name": "Ca$ino & Em EL",
+  "slug": "ca-ino-em-el-0d9ad0da"
+}

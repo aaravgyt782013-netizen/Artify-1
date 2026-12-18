@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Katie Pruitt",
+      "artwork": "https://i.ytimg.com/vi/Z_X0kOsVXko/hqdefault.jpg",
+      "duration_seconds": 249,
+      "id": "Z_X0kOsVXko",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Katie Pruitt \"Standstill (with Ruston Kelly)\" (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Katie Pruitt",
+      "artwork": "https://i.ytimg.com/vi/zUeLesO9Xp8/hqdefault.jpg",
+      "duration_seconds": 249,
+      "id": "zUeLesO9Xp8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Katie Pruitt \"Standstill (with Ruston Kelly)\" Official Visualizer"
+    }
+  ],
+  "name": "Katie Pruitt",
+  "slug": "katie-pruitt-014b4c18"
+}

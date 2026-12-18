@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Chris Young",
+      "artwork": "https://i.ytimg.com/vi/IvUFROexXD0/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "IvUFROexXD0",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Gettin' You Home (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Chris Young",
+      "artwork": "https://i.ytimg.com/vi/EtCw8yiovdo/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "EtCw8yiovdo",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Gettin' You Home (Lyrics)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Chris Young",
       "artwork": "https://i.ytimg.com/vi/_jFYcLhEGTo/hqdefault.jpg",

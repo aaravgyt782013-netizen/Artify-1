@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Sam Smith",
+      "artwork": "https://i.ytimg.com/vi/sUqA3fHYl2Y/hqdefault.jpg",
+      "duration_seconds": 202,
+      "id": "sUqA3fHYl2Y",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Too Good at Goodbyes (lyrics)"
+    },
+    {
       "added_at": "2026-12-15T22:02:08Z",
       "artist": "Sam Smith",
       "artwork": "https://i.ytimg.com/vi/y3n-nnmQXH8/hqdefault.jpg",

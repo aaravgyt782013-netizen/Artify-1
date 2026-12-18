@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Mariah the Scientist",
+      "artwork": "https://i.ytimg.com/vi/wsjqo_BNCio/hqdefault.jpg",
+      "duration_seconds": 248,
+      "id": "wsjqo_BNCio",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Sacrifice (Live - Official Audio)"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Mariah the Scientist",
+      "artwork": "https://i.ytimg.com/vi/JpKfmn0XJYE/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "JpKfmn0XJYE",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Eternal Flame (Live - Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Mariah the Scientist",
       "artwork": "https://i.ytimg.com/vi/i4f6ZGZY1aA/hqdefault.jpg",

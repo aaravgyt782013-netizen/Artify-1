@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Elle King",
+      "artwork": "https://i.ytimg.com/vi/L7Zh_6klfnw/hqdefault.jpg",
+      "duration_seconds": 224,
+      "id": "L7Zh_6klfnw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Worth A Shot (Official Video) ft. Dierks Bentley"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Elle King",
       "artwork": "https://i.ytimg.com/vi/jjVpXi0SL8o/hqdefault.jpg",

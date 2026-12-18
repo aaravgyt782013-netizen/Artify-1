@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "The Killers",
+      "artwork": "https://i.ytimg.com/vi/X4YK-DEkvcw/hqdefault.jpg",
+      "duration_seconds": 247,
+      "id": "X4YK-DEkvcw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Shot At The Night"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "The Killers",
       "artwork": "https://i.ytimg.com/vi/Pg02G0LlAiM/hqdefault.jpg",

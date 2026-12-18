@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "5 Seconds of Summer",
+      "artwork": "https://i.ytimg.com/vi/07RHI4MDQ-U/hqdefault.jpg",
+      "duration_seconds": 231,
+      "id": "07RHI4MDQ-U",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Wildflower (Lyric Video)"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "5 Seconds of Summer",
+      "artwork": "https://i.ytimg.com/vi/nK_OAW47Brw/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "nK_OAW47Brw",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Youngblood (Audio)"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "5 Seconds of Summer",
       "artwork": "https://i.ytimg.com/vi/-RJSbO8UZVY/hqdefault.jpg",

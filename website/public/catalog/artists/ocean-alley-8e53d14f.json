@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "OCEAN ALLEY",
+      "artwork": "https://i.ytimg.com/vi/DCyzTKoHLsE/hqdefault.jpg",
+      "duration_seconds": 325,
+      "id": "DCyzTKoHLsE",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "THE COMEDOWN (Official Video)"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "OCEAN ALLEY",
+      "artwork": "https://i.ytimg.com/vi/Xfa6GglekSY/hqdefault.jpg",
+      "duration_seconds": 373,
+      "id": "Xfa6GglekSY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "LAPWING (Official Video)"
+    }
+  ],
+  "name": "OCEAN ALLEY",
+  "slug": "ocean-alley-8e53d14f"
+}

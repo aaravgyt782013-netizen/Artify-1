@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "RAYE",
+      "artwork": "https://i.ytimg.com/vi/PLj7f9lKaNJ_0m29id4U0H9d3ILBi5MHEh/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "PLj7f9lKaNJ_0m29id4U0H9d3ILBi5MHEh",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "THIS MUSIC MAY CONTAIN HOPE. - New album available now!"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "RAYE",
+      "artwork": "https://i.ytimg.com/vi/OLAK5uy_mK2RBb0SdFClxsa6VUiuGgHmx0gNr3OXk/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "OLAK5uy_mK2RBb0SdFClxsa6VUiuGgHmx0gNr3OXk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "THIS MUSIC MAY CONTAIN HOPE."
+    },
+    {
       "added_at": "2026-12-13T16:32:53Z",
       "artist": "RAYE",
       "artwork": "https://i.ytimg.com/vi/PLetgZKHHaF-ZXSGd_EcF_2A31gY3QFCC-/hqdefault.jpg",

@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Foster The People",
+      "artwork": "https://i.ytimg.com/vi/zof9S91chi0/hqdefault.jpg",
+      "duration_seconds": 253,
+      "id": "zof9S91chi0",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "The Things We Do (Visualizer)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Foster The People",
       "artwork": "https://i.ytimg.com/vi/j8DW-03FXWM/hqdefault.jpg",

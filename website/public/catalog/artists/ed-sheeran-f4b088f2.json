@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Ed Sheeran",
+      "artwork": "https://i.ytimg.com/vi/O_0Wn73AnC8/hqdefault.jpg",
+      "duration_seconds": 277,
+      "id": "O_0Wn73AnC8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "A Little More (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-14T17:55:18Z",
       "artist": "Ed Sheeran",
       "artwork": "https://i.ytimg.com/vi/eiDiKwbGfIY/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Halsey",
+      "artwork": "https://i.ytimg.com/vi/eRXO77hJGKA/hqdefault.jpg",
+      "duration_seconds": 222,
+      "id": "eRXO77hJGKA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Coming Down (Audio)"
+    },
+    {
       "added_at": "2026-12-17T08:46:47Z",
       "artist": "Halsey",
       "artwork": "https://i.ytimg.com/vi/fBlWD4vOT4g/hqdefault.jpg",

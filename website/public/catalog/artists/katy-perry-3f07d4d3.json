@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/GczIA4KlHYU/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "GczIA4KlHYU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Wonder (a Video From Space)"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/QGJuMBdaqIw/hqdefault.jpg",
+      "duration_seconds": 234,
+      "id": "QGJuMBdaqIw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Firework (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-13T16:32:53Z",
       "artist": "Katy Perry",
       "artwork": "https://i.ytimg.com/vi/kTHNpusq654/hqdefault.jpg",

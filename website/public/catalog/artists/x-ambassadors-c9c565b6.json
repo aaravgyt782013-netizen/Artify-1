@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "X Ambassadors",
+      "artwork": "https://i.ytimg.com/vi/c64wvAn9I4c/hqdefault.jpg",
+      "duration_seconds": 188,
+      "id": "c64wvAn9I4c",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Women's Jeans (Official Visualizer)"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "X Ambassadors",
+      "artwork": "https://i.ytimg.com/vi/1u-niluB8HI/hqdefault.jpg",
+      "duration_seconds": 257,
+      "id": "1u-niluB8HI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Renegades (Official Video)"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "X Ambassadors",
+      "artwork": "https://i.ytimg.com/vi/OewU3y2SGJU/hqdefault.jpg",
+      "duration_seconds": 222,
+      "id": "OewU3y2SGJU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Unsteady (Rerecorded) (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-12T17:14:49Z",
       "artist": "X Ambassadors",
       "artwork": "https://i.ytimg.com/vi/V452to3U87s/hqdefault.jpg",

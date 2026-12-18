@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Eagles",
+      "artwork": "https://i.ytimg.com/vi/_fW2rw8SwoA/hqdefault.jpg",
+      "duration_seconds": 305,
+      "id": "_fW2rw8SwoA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "New Kid In Town (Official Audio)"
+    },
+    {
       "added_at": "2026-12-14T17:55:18Z",
       "artist": "Eagles",
       "artwork": "https://i.ytimg.com/vi/1t2upIbBJw4/hqdefault.jpg",

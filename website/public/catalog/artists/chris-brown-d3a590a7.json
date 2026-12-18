@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Chris Brown",
+      "artwork": "https://i.ytimg.com/vi/nmjdaBaZe8Y/hqdefault.jpg",
+      "duration_seconds": 256,
+      "id": "nmjdaBaZe8Y",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "With You (Official HD Video)"
+    },
+    {
       "added_at": "2026-12-17T08:46:47Z",
       "artist": "Chris Brown",
       "artwork": "https://i.ytimg.com/vi/Yju2Lz4qY00/hqdefault.jpg",

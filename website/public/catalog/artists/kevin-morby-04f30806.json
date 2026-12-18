@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Kevin Morby",
+      "artwork": "https://i.ytimg.com/vi/ByAN7DdKaGw/hqdefault.jpg",
+      "duration_seconds": 187,
+      "id": "ByAN7DdKaGw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "No Halo"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Kevin Morby",
+      "artwork": "https://i.ytimg.com/vi/hmxrnAouciM/hqdefault.jpg",
+      "duration_seconds": 233,
+      "id": "hmxrnAouciM",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "This is a Photograph (Official Video)"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Kevin Morby",
+      "artwork": "https://i.ytimg.com/vi/pWDvlekoPkg/hqdefault.jpg",
+      "duration_seconds": 321,
+      "id": "pWDvlekoPkg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Dorothy (Official Video)"
+    }
+  ],
+  "name": "Kevin Morby",
+  "slug": "kevin-morby-04f30806"
+}

@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "OneRepublic",
+      "artwork": "https://i.ytimg.com/vi/hT_nvWreIhg/hqdefault.jpg",
+      "duration_seconds": 284,
+      "id": "hT_nvWreIhg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Counting Stars"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "OneRepublic",
       "artwork": "https://i.ytimg.com/vi/n4jBF8_t5PU/hqdefault.jpg",

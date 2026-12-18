@@ -1,6 +1,51 @@
 {
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Vybz Kartel",
+      "artwork": "https://i.ytimg.com/vi/RU5JR2ujfz8/hqdefault.jpg",
+      "duration_seconds": 184,
+      "id": "RU5JR2ujfz8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "The Sun [official audio]"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Vybz Kartel",
+      "artwork": "https://i.ytimg.com/vi/sFHOELiRG-c/hqdefault.jpg",
+      "duration_seconds": 147,
+      "id": "sFHOELiRG-c",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Sign Up [official audio]"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Vybz Kartel",
+      "artwork": "https://i.ytimg.com/vi/x6sVPJhgxC0/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "x6sVPJhgxC0",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Wild Horse [official audio]"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Vybz Kartel",
+      "artwork": "https://i.ytimg.com/vi/hs3KSjwfn0Y/hqdefault.jpg",
+      "duration_seconds": 142,
+      "id": "hs3KSjwfn0Y",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Rich Lifestyle [official audio]"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Vybz Kartel",
+      "artwork": "https://i.ytimg.com/vi/4Se_NC33pzg/hqdefault.jpg",
+      "duration_seconds": 145,
+      "id": "4Se_NC33pzg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Winning [official audio]"
+    },
+    {
       "added_at": "2026-12-12T17:14:49Z",
       "artist": "Vybz Kartel",
       "artwork": "https://i.ytimg.com/vi/yoJEEpZAvuQ/hqdefault.jpg",

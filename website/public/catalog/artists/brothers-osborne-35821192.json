@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Brothers Osborne",
+      "artwork": "https://i.ytimg.com/vi/zY6cMMtLCcQ/hqdefault.jpg",
+      "duration_seconds": 240,
+      "id": "zY6cMMtLCcQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Stay A Little Longer (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Brothers Osborne",
       "artwork": "https://i.ytimg.com/vi/iAhhNMdN1wM/hqdefault.jpg",

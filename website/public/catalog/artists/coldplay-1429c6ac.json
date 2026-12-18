@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Coldplay",
+      "artwork": "https://i.ytimg.com/vi/qizx4vffZIA/hqdefault.jpg",
+      "duration_seconds": 261,
+      "id": "qizx4vffZIA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Hymn for the Weekend (feat. Beyoncé) (4K Remaster 60 FPS)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Coldplay",
       "artwork": "https://i.ytimg.com/vi/zp7NtW_hKJI/hqdefault.jpg",

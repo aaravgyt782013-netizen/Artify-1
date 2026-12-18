@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Nickelback",
+      "artwork": "https://i.ytimg.com/vi/-VMFdpdDYYA/hqdefault.jpg",
+      "duration_seconds": 208,
+      "id": "-VMFdpdDYYA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Someday (Official Video) [HD Remaster]"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Nickelback",
       "artwork": "https://i.ytimg.com/vi/5l5OKWE3rbA/hqdefault.jpg",

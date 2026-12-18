@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Lord Huron",
+      "artwork": "https://i.ytimg.com/vi/4eCoA6E7M9M/hqdefault.jpg",
+      "duration_seconds": 235,
+      "id": "4eCoA6E7M9M",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "I Lied (ft. Allison Ponthier) (Lyric Video)"
+    },
+    {
+      "added_at": "2026-12-18T08:41:14Z",
+      "artist": "Lord Huron",
+      "artwork": "https://i.ytimg.com/vi/PLAB909FFD9C590E06/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "PLAB909FFD9C590E06",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Music Videos"
+    },
+    {
       "added_at": "2026-12-13T16:32:53Z",
       "artist": "Lord Huron",
       "artwork": "https://i.ytimg.com/vi/DRectFQPgDA/hqdefault.jpg",
