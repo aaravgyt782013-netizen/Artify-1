@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Twenty One Pilots",
+      "artwork": "https://i.ytimg.com/vi/mix9YfaaNa0/hqdefault.jpg",
+      "duration_seconds": 324,
+      "id": "mix9YfaaNa0",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Paladin Strait (Official Video)"
+    },
+    {
       "added_at": "2026-12-14T17:55:18Z",
       "artist": "Twenty One Pilots",
       "artwork": "https://i.ytimg.com/vi/mbXvhmGwumw/hqdefault.jpg",

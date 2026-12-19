@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/HQitbbtPZz8/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "HQitbbtPZz8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Ocean Eyes (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/BY_XwvKogC8/hqdefault.jpg",
+      "duration_seconds": 324,
+      "id": "BY_XwvKogC8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "CHIHIRO (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-18T08:41:14Z",
       "artist": "Billie Eilish",
       "artwork": "https://i.ytimg.com/vi/gmDZ0XTidT4/hqdefault.jpg",

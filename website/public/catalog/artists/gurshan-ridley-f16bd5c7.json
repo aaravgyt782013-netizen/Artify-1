@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Gurshan Ridley",
+      "artwork": "https://i.ytimg.com/vi/91BtK7WYcHM/hqdefault.jpg",
+      "duration_seconds": 181,
+      "id": "91BtK7WYcHM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Warning Signs (official audio)"
+    },
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Gurshan Ridley",
+      "artwork": "https://i.ytimg.com/vi/a2rnAiuLtfE/hqdefault.jpg",
+      "duration_seconds": 158,
+      "id": "a2rnAiuLtfE",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Got The Facts (official audio)"
+    },
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Gurshan Ridley",
+      "artwork": "https://i.ytimg.com/vi/Akwwo6PDv_I/hqdefault.jpg",
+      "duration_seconds": 207,
+      "id": "Akwwo6PDv_I",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Split Thinker (official audio)"
+    }
+  ],
+  "name": "Gurshan Ridley",
+  "slug": "gurshan-ridley-f16bd5c7"
+}

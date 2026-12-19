@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Panic! At The Disco",
+      "artwork": "https://i.ytimg.com/vi/IPXIgEAGe4U/hqdefault.jpg",
+      "duration_seconds": 197,
+      "id": "IPXIgEAGe4U",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "High Hopes (Official Video)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Panic! At The Disco",
       "artwork": "https://i.ytimg.com/vi/6i7hIUegbQs/hqdefault.jpg",

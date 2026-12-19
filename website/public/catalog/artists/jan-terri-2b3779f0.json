@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Jan Terri",
+      "artwork": "https://i.ytimg.com/vi/huxaakAL2Mo/hqdefault.jpg",
+      "duration_seconds": 242,
+      "id": "huxaakAL2Mo",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Journey To Uranus (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Jan Terri",
+      "artwork": "https://i.ytimg.com/vi/qERW9XUMBuY/hqdefault.jpg",
+      "duration_seconds": 541,
+      "id": "qERW9XUMBuY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Journey To Uranus (Official Music Video)"
+    }
+  ],
+  "name": "Jan Terri",
+  "slug": "jan-terri-2b3779f0"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "ROMANCEPLANET w/ JOOST",
+      "artwork": "https://i.ytimg.com/vi/pRPm0HyR3mg/hqdefault.jpg",
+      "duration_seconds": 106,
+      "id": "pRPm0HyR3mg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "SEE THE LIGHT (OFFICIAL AUDIO)"
+    },
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "ROMANCEPLANET w/ JOOST",
+      "artwork": "https://i.ytimg.com/vi/ZfZhUqol1vI/hqdefault.jpg",
+      "duration_seconds": 106,
+      "id": "ZfZhUqol1vI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "SEE THE LIGHT (OFFICIAL MUSIC VIDEO)"
+    }
+  ],
+  "name": "ROMANCEPLANET w/ JOOST",
+  "slug": "romanceplanet-w-joost-8bc1a30f"
+}

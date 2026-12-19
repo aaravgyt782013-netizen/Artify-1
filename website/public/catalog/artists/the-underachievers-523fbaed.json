@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "The Underachievers",
+      "artwork": "https://i.ytimg.com/vi/hDDDUeBVcFY/hqdefault.jpg",
+      "duration_seconds": 135,
+      "id": "hDDDUeBVcFY",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Cold Stepper (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "The Underachievers",
+      "artwork": "https://i.ytimg.com/vi/tCvuxWkFZGg/hqdefault.jpg",
+      "duration_seconds": 178,
+      "id": "tCvuxWkFZGg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Takers (Official Audio)"
+    }
+  ],
+  "name": "The Underachievers",
+  "slug": "the-underachievers-523fbaed"
+}

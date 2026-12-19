@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "THF LIL LAW",
+      "artwork": "https://i.ytimg.com/vi/Gi4hJm48lQk/hqdefault.jpg",
+      "duration_seconds": 106,
+      "id": "Gi4hJm48lQk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "THF Lil Law – Dogginn (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "THF LIL LAW",
+      "artwork": "https://i.ytimg.com/vi/KN7zZd7rM1Y/hqdefault.jpg",
+      "duration_seconds": 135,
+      "id": "KN7zZd7rM1Y",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Zoo Crew (Official Audio)"
+    }
+  ],
+  "name": "THF LIL LAW",
+  "slug": "thf-lil-law-c6ca1f38"
+}

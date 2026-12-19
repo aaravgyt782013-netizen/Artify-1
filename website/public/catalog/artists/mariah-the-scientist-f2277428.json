@@ -2,6 +2,51 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Mariah the Scientist",
+      "artwork": "https://i.ytimg.com/vi/v_7oPQvsH04/hqdefault.jpg",
+      "duration_seconds": 209,
+      "id": "v_7oPQvsH04",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Like You Never (Live - Official Audio)"
+    },
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Mariah the Scientist",
+      "artwork": "https://i.ytimg.com/vi/DEjEGzyM5yA/hqdefault.jpg",
+      "duration_seconds": 130,
+      "id": "DEjEGzyM5yA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Is It a Crime (Live - Official Audio)"
+    },
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Mariah the Scientist",
+      "artwork": "https://i.ytimg.com/vi/eCxr-shvJHU/hqdefault.jpg",
+      "duration_seconds": 270,
+      "id": "eCxr-shvJHU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "United Nations + 1000 Ways to Die (Live - Official Audio)"
+    },
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Mariah the Scientist",
+      "artwork": "https://i.ytimg.com/vi/xKRfG9hXK9w/hqdefault.jpg",
+      "duration_seconds": 209,
+      "id": "xKRfG9hXK9w",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "No More Entertainers (Live - Official Audio)"
+    },
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Mariah the Scientist",
+      "artwork": "https://i.ytimg.com/vi/JJEzL5bAWAg/hqdefault.jpg",
+      "duration_seconds": 208,
+      "id": "JJEzL5bAWAg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Rainy Days (Live - Official Audio)"
+    },
+    {
       "added_at": "2026-12-18T08:41:14Z",
       "artist": "Mariah the Scientist",
       "artwork": "https://i.ytimg.com/vi/wsjqo_BNCio/hqdefault.jpg",

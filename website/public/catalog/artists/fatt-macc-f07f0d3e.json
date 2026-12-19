@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Fatt Macc",
+      "artwork": "https://i.ytimg.com/vi/tC3YimkSgkE/hqdefault.jpg",
+      "duration_seconds": 154,
+      "id": "tC3YimkSgkE",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "How U Flat (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Fatt Macc",
+      "artwork": "https://i.ytimg.com/vi/lTcjT-slqC8/hqdefault.jpg",
+      "duration_seconds": 168,
+      "id": "lTcjT-slqC8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Door Swang (Official Audio)"
+    }
+  ],
+  "name": "Fatt Macc",
+  "slug": "fatt-macc-f07f0d3e"
+}

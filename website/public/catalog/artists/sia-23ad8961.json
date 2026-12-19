@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Sia",
+      "artwork": "https://i.ytimg.com/vi/epvRvotlZg0/hqdefault.jpg",
+      "duration_seconds": 215,
+      "id": "epvRvotlZg0",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Original (from the Dolittle soundtrack) (Lyric Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Sia",
       "artwork": "https://i.ytimg.com/vi/9800aCtiWaI/hqdefault.jpg",

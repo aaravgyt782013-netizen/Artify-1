@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-19T08:25:48Z",
+      "artist": "Daughtry",
+      "artwork": "https://i.ytimg.com/vi/m02-RHN_hQE/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "m02-RHN_hQE",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Over You (Official Video)"
+    },
+    {
       "added_at": "2026-12-14T17:55:18Z",
       "artist": "Daughtry",
       "artwork": "https://i.ytimg.com/vi/7bnX-6sJZBw/hqdefault.jpg",
