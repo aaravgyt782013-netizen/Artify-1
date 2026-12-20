@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-20T08:40:06Z",
+      "artist": "JYT",
+      "artwork": "https://i.ytimg.com/vi/ys8n9FlWjIQ/hqdefault.jpg",
+      "duration_seconds": 189,
+      "id": "ys8n9FlWjIQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "This Christmas (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "JYT",
       "artwork": "https://i.ytimg.com/vi/dfd7eeivxLE/hqdefault.jpg",

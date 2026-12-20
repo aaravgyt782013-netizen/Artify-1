@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-20T08:40:06Z",
+      "artist": "Nelly Furtado",
+      "artwork": "https://i.ytimg.com/vi/0J3vgcE5i2o/hqdefault.jpg",
+      "duration_seconds": 243,
+      "id": "0J3vgcE5i2o",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Promiscuous (Official Music Video) ft. Timbaland"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Nelly Furtado",
       "artwork": "https://i.ytimg.com/vi/6JnGBs88sL0/hqdefault.jpg",

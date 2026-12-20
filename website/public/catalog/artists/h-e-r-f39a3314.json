@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-20T08:40:06Z",
+      "artist": "H.E.R.",
+      "artwork": "https://i.ytimg.com/vi/SUJloylmEZM/hqdefault.jpg",
+      "duration_seconds": 257,
+      "id": "SUJloylmEZM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Slide (Official Video) ft. YG"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "H.E.R.",
       "artwork": "https://i.ytimg.com/vi/50GjhhyfN_Q/hqdefault.jpg",

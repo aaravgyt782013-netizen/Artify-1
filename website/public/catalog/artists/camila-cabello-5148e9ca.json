@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-20T08:40:06Z",
+      "artist": "Camila Cabello",
+      "artwork": "https://i.ytimg.com/vi/BQ0mxQXmLsk/hqdefault.jpg",
+      "duration_seconds": 403,
+      "id": "BQ0mxQXmLsk",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Havana (Official Video) ft. Young Thug"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "Camila Cabello",
       "artwork": "https://i.ytimg.com/vi/HCjNJDNzw8Y/hqdefault.jpg",

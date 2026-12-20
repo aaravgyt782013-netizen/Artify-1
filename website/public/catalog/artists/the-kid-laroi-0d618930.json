@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-20T08:40:06Z",
+      "artist": "The Kid LAROI",
+      "artwork": "https://i.ytimg.com/vi/pTXVU9XMCjQ/hqdefault.jpg",
+      "duration_seconds": 164,
+      "id": "pTXVU9XMCjQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Thousand Miles (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-20T08:40:06Z",
+      "artist": "The Kid LAROI",
+      "artwork": "https://i.ytimg.com/vi/bHXn-SU7YYg/hqdefault.jpg",
+      "duration_seconds": 258,
+      "id": "bHXn-SU7YYg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "BLEED (Official Video)"
+    },
+    {
       "added_at": "2026-12-14T17:55:18Z",
       "artist": "The Kid LAROI",
       "artwork": "https://i.ytimg.com/vi/y_2E_Gl_X54/hqdefault.jpg",

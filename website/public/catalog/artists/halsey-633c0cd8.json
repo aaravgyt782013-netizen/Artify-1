@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-20T08:40:06Z",
+      "artist": "Halsey",
+      "artwork": "https://i.ytimg.com/vi/-o8OYE7IVns/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "-o8OYE7IVns",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Still Water (Official Video )"
+    },
+    {
       "added_at": "2026-12-18T08:41:14Z",
       "artist": "Halsey",
       "artwork": "https://i.ytimg.com/vi/eRXO77hJGKA/hqdefault.jpg",

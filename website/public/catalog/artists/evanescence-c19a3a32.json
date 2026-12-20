@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-20T08:40:06Z",
+      "artist": "Evanescence",
+      "artwork": "https://i.ytimg.com/vi/ak4Ti54Y6rY/hqdefault.jpg",
+      "duration_seconds": 240,
+      "id": "ak4Ti54Y6rY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Evanescence – Who Will You Follow (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Evanescence",
       "artwork": "https://i.ytimg.com/vi/PJGpsL_XYQI/hqdefault.jpg",

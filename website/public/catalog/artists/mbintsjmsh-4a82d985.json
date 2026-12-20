@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-20T08:40:06Z",
+      "artist": "MbintsJmsh",
+      "artwork": "https://i.ytimg.com/vi/94QSoRrVPJ8/hqdefault.jpg",
+      "duration_seconds": 143,
+      "id": "94QSoRrVPJ8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Olo Jiaby (with Oashna Tess)(Official Audio)"
+    },
+    {
+      "added_at": "2026-12-20T08:40:06Z",
+      "artist": "MbintsJmsh",
+      "artwork": "https://i.ytimg.com/vi/DqiOjdOLg70/hqdefault.jpg",
+      "duration_seconds": 154,
+      "id": "DqiOjdOLg70",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Whine a Gyal (with Mopcaan)(Official Audio)"
+    },
+    {
+      "added_at": "2026-12-20T08:40:06Z",
+      "artist": "MbintsJmsh",
+      "artwork": "https://i.ytimg.com/vi/FCX70ReLtTE/hqdefault.jpg",
+      "duration_seconds": 156,
+      "id": "FCX70ReLtTE",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Kopy Elah (with Basta Lion & Ga Ei)(Official Audio)"
+    }
+  ],
+  "name": "MbintsJmsh",
+  "slug": "mbintsjmsh-4a82d985"
+}
