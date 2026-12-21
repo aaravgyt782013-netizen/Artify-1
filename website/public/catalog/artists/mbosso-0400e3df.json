@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-21T09:30:03Z",
+      "artist": "Mbosso",
+      "artwork": "https://i.ytimg.com/vi/A23v7j4JE2I/hqdefault.jpg",
+      "duration_seconds": 270,
+      "id": "A23v7j4JE2I",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "IZO (Official Audio)"
+    },
+    {
       "added_at": "2026-12-14T17:55:18Z",
       "artist": "Mbosso",
       "artwork": "https://i.ytimg.com/vi/4otIYfDQsDs/hqdefault.jpg",

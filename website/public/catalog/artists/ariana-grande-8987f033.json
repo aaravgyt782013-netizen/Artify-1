@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-21T09:30:03Z",
+      "artist": "Ariana Grande",
+      "artwork": "https://i.ytimg.com/vi/QYh6mYIJG2Y/hqdefault.jpg",
+      "duration_seconds": 185,
+      "id": "QYh6mYIJG2Y",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "7 rings (Official Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Ariana Grande",
       "artwork": "https://i.ytimg.com/vi/OcEGRLP1TKM/hqdefault.jpg",

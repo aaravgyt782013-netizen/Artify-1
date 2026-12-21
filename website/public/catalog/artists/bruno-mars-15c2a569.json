@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-21T09:30:03Z",
+      "artist": "Bruno Mars",
+      "artwork": "https://i.ytimg.com/vi/LsoLEjrDogU/hqdefault.jpg",
+      "duration_seconds": 223,
+      "id": "LsoLEjrDogU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Finesse (Remix) (feat. Cardi B) (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Bruno Mars",
       "artwork": "https://i.ytimg.com/vi/-FyjEnoIgTM/hqdefault.jpg",

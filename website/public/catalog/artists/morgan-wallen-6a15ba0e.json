@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-21T09:30:03Z",
+      "artist": "Morgan Wallen",
+      "artwork": "https://i.ytimg.com/vi/hwXCdAkxsmE/hqdefault.jpg",
+      "duration_seconds": 198,
+      "id": "hwXCdAkxsmE",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Eyes Are Closed (Lyrics)"
+    },
+    {
       "added_at": "2026-12-14T17:55:18Z",
       "artist": "Morgan Wallen",
       "artwork": "https://i.ytimg.com/vi/IpEoDLVEqVw/hqdefault.jpg",
