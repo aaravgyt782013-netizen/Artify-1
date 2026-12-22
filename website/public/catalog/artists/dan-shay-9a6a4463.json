@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Dan + Shay",
+      "artwork": "https://i.ytimg.com/vi/0uPHfQSe5rI/hqdefault.jpg",
+      "duration_seconds": 230,
+      "id": "0uPHfQSe5rI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Nothin' Like You (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Dan + Shay",
       "artwork": "https://i.ytimg.com/vi/vIkoR3poMTM/hqdefault.jpg",

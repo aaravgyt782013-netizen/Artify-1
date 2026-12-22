@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Maroon 5",
+      "artwork": "https://i.ytimg.com/vi/aJOTlE1K90k/hqdefault.jpg",
+      "duration_seconds": 271,
+      "id": "aJOTlE1K90k",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Girls Like You ft. Cardi B (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-12T17:14:49Z",
       "artist": "Maroon 5",
       "artwork": "https://i.ytimg.com/vi/09R8_2nJtjg/hqdefault.jpg",

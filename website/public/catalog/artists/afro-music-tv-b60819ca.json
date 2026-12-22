@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Afro Music TV",
+      "artwork": "https://i.ytimg.com/vi/-C5GvrLB-E0/hqdefault.jpg",
+      "duration_seconds": 295,
+      "id": "-C5GvrLB-E0",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "P-Square – Sweetest Girl ❤️ (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Afro Music TV",
+      "artwork": "https://i.ytimg.com/vi/RX53LDDlnzM/hqdefault.jpg",
+      "duration_seconds": 282,
+      "id": "RX53LDDlnzM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "P-Square – Sweet Love ❤️ (Official Audio)"
+    }
+  ],
+  "name": "Afro Music TV",
+  "slug": "afro-music-tv-b60819ca"
+}

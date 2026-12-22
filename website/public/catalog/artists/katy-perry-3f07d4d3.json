@@ -2,6 +2,33 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/pUBC-E2FAzw/hqdefault.jpg",
+      "duration_seconds": 927,
+      "id": "pUBC-E2FAzw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "The One That Got Away (Lyrics) | Gym Class Heroes - Stereo Hearts"
+    },
+    {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/YQpYlCSQzIs/hqdefault.jpg",
+      "duration_seconds": 1683,
+      "id": "YQpYlCSQzIs",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "The One That Got Away (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/8qFBUUN9N34/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "8qFBUUN9N34",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Tucked (The Smile Video Series)"
+    },
+    {
       "added_at": "2026-12-18T08:41:14Z",
       "artist": "Katy Perry",
       "artwork": "https://i.ytimg.com/vi/GczIA4KlHYU/hqdefault.jpg",

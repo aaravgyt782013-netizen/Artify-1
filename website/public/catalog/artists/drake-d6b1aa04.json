@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Drake",
+      "artwork": "https://i.ytimg.com/vi/PLqEwRgo0ltuWcNFR-4WDbQ_8G1hvVnjoA/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "PLqEwRgo0ltuWcNFR-4WDbQ_8G1hvVnjoA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Official Music Videos"
+    },
+    {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Drake",
+      "artwork": "https://i.ytimg.com/vi/bpD-JVy2zV4/hqdefault.jpg",
+      "duration_seconds": 233,
+      "id": "bpD-JVy2zV4",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Burning Bridges"
+    }
+  ],
+  "name": "Drake",
+  "slug": "drake-d6b1aa04"
+}

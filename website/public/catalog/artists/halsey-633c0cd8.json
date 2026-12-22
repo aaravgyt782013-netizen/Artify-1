@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Halsey",
+      "artwork": "https://i.ytimg.com/vi/INZyMNb-Ltc/hqdefault.jpg",
+      "duration_seconds": 174,
+      "id": "INZyMNb-Ltc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "honey (Visualizer)"
+    },
+    {
       "added_at": "2026-12-20T08:40:06Z",
       "artist": "Halsey",
       "artwork": "https://i.ytimg.com/vi/-o8OYE7IVns/hqdefault.jpg",

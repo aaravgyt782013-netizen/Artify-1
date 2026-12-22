@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Shawn Mendes",
+      "artwork": "https://i.ytimg.com/vi/dT2owtxkU8k/hqdefault.jpg",
+      "duration_seconds": 238,
+      "id": "dT2owtxkU8k",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "There's Nothing Holdin' Me Back (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Shawn Mendes",
       "artwork": "https://i.ytimg.com/vi/VbfpW0pbvaU/hqdefault.jpg",

@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Vedo",
+      "artwork": "https://i.ytimg.com/vi/swoAom83ymY/hqdefault.jpg",
+      "duration_seconds": 222,
+      "id": "swoAom83ymY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Take It Slow (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "Vedo",
       "artwork": "https://i.ytimg.com/vi/Vsm23c_2kp8/hqdefault.jpg",

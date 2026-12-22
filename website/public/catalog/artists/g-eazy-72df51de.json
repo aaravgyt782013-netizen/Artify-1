@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "G-Eazy",
+      "artwork": "https://i.ytimg.com/vi/HCQ6uf0HTGw/hqdefault.jpg",
+      "duration_seconds": 277,
+      "id": "HCQ6uf0HTGw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Hate The Way (Official Video) ft. blackbear"
+    },
+    {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "G-Eazy",
+      "artwork": "https://i.ytimg.com/vi/B-FdrJTaKTs/hqdefault.jpg",
+      "duration_seconds": 231,
+      "id": "B-FdrJTaKTs",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Down (Official Video) ft. Latto"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "G-Eazy",
       "artwork": "https://i.ytimg.com/vi/WgXLvaippU8/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "d4vd",
+      "artwork": "https://i.ytimg.com/vi/Ip6cw8gfHHI/hqdefault.jpg",
+      "duration_seconds": 222,
+      "id": "Ip6cw8gfHHI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Here With Me [Official Music Video]"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "d4vd",
       "artwork": "https://i.ytimg.com/vi/B7Y4LHbpXv0/hqdefault.jpg",

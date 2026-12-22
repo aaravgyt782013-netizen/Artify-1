@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Say Now",
+      "artwork": "https://i.ytimg.com/vi/qDf7G83rcH8/hqdefault.jpg",
+      "duration_seconds": 168,
+      "id": "qDf7G83rcH8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Met my match (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Say Now",
       "artwork": "https://i.ytimg.com/vi/kRbv28osu_0/hqdefault.jpg",

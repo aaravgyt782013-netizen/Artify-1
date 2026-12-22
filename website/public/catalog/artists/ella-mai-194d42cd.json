@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Ella Mai",
+      "artwork": "https://i.ytimg.com/vi/YVdRJdSZJ8w/hqdefault.jpg",
+      "duration_seconds": 238,
+      "id": "YVdRJdSZJ8w",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "A Thousand Times"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "Ella Mai",
       "artwork": "https://i.ytimg.com/vi/qn7TpTIQSzY/hqdefault.jpg",

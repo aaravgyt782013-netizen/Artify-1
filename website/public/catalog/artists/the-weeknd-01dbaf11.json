@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "The Weeknd",
+      "artwork": "https://i.ytimg.com/vi/3o4ug07qJBI/hqdefault.jpg",
+      "duration_seconds": 217,
+      "id": "3o4ug07qJBI",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Save Your Tears (Lyrics)"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "The Weeknd",
       "artwork": "https://i.ytimg.com/vi/u6lihZAcy4s/hqdefault.jpg",

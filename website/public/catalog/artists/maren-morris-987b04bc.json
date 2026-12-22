@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-22T09:26:21Z",
+      "artist": "Maren Morris",
+      "artwork": "https://i.ytimg.com/vi/XkB6h1koK-o/hqdefault.jpg",
+      "duration_seconds": 201,
+      "id": "XkB6h1koK-o",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "To Hell & Back (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-18T08:41:14Z",
       "artist": "Maren Morris",
       "artwork": "https://i.ytimg.com/vi/GAtFE8YkxtE/hqdefault.jpg",
