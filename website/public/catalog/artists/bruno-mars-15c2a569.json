@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Bruno Mars",
+      "artwork": "https://i.ytimg.com/vi/MRSaiAREnwI/hqdefault.jpg",
+      "duration_seconds": 192,
+      "id": "MRSaiAREnwI",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Finesse (Official Audio)"
+    },
+    {
       "added_at": "2026-12-21T09:30:03Z",
       "artist": "Bruno Mars",
       "artwork": "https://i.ytimg.com/vi/LsoLEjrDogU/hqdefault.jpg",

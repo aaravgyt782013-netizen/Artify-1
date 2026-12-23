@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Alesso",
+      "artwork": "https://i.ytimg.com/vi/pG1LwWelGGE/hqdefault.jpg",
+      "duration_seconds": 221,
+      "id": "pG1LwWelGGE",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Midnight feat. Liam Payne (Lyric Video)"
+    },
+    {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Alesso",
+      "artwork": "https://i.ytimg.com/vi/apAsy8V5iFk/hqdefault.jpg",
+      "duration_seconds": 224,
+      "id": "apAsy8V5iFk",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Midnight feat. Liam Payne (Performance Video)"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "Alesso",
       "artwork": "https://i.ytimg.com/vi/vB67ddBhO1c/hqdefault.jpg",

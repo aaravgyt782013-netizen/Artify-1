@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Post Malone",
+      "artwork": "https://i.ytimg.com/vi/au2n7VVGv_c/hqdefault.jpg",
+      "duration_seconds": 237,
+      "id": "au2n7VVGv_c",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Psycho (Official Music Video) ft. Ty Dolla $ign"
+    },
+    {
       "added_at": "2026-12-21T09:30:03Z",
       "artist": "Post Malone",
       "artwork": "https://i.ytimg.com/vi/xK8CMtx0aAU/hqdefault.jpg",

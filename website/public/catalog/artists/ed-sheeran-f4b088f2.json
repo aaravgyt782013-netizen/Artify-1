@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Ed Sheeran",
+      "artwork": "https://i.ytimg.com/vi/orJSJGHjBLI/hqdefault.jpg",
+      "duration_seconds": 241,
+      "id": "orJSJGHjBLI",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Bad Habits [Official Video]"
+    },
+    {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Ed Sheeran",
+      "artwork": "https://i.ytimg.com/vi/i752DxeIi7Q/hqdefault.jpg",
+      "duration_seconds": 222,
+      "id": "i752DxeIi7Q",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "In Other Words [Lyric Video]"
+    },
+    {
       "added_at": "2026-12-18T08:41:14Z",
       "artist": "Ed Sheeran",
       "artwork": "https://i.ytimg.com/vi/O_0Wn73AnC8/hqdefault.jpg",

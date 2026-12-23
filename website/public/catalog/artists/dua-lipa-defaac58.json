@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Dua Lipa",
+      "artwork": "https://i.ytimg.com/vi/d28NLh9IT14/hqdefault.jpg",
+      "duration_seconds": 204,
+      "id": "d28NLh9IT14",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Levitating (Lyrics video)"
+    },
+    {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Dua Lipa",
+      "artwork": "https://i.ytimg.com/vi/ovG2QwiObhk/hqdefault.jpg",
+      "duration_seconds": 203,
+      "id": "ovG2QwiObhk",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Levitating (Lyrics)"
+    },
+    {
       "added_at": "2026-12-08T12:33:19Z",
       "artist": "Dua Lipa",
       "artwork": "https://i.ytimg.com/vi/BC19kwABFwc/hqdefault.jpg",

@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "John Carpenter",
+      "artwork": "https://i.ytimg.com/vi/AHk-_qcZVb4/hqdefault.jpg",
+      "duration_seconds": 240,
+      "id": "AHk-_qcZVb4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Evil Christmas (Official Audio) | Horror Christmas Music"
+    }
+  ],
+  "name": "John Carpenter",
+  "slug": "john-carpenter-dbe6bcca"
+}

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Likkle Addi",
+      "artwork": "https://i.ytimg.com/vi/5mz7cbbvPrU/hqdefault.jpg",
+      "duration_seconds": 165,
+      "id": "5mz7cbbvPrU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Mean (official audio)-GYALORE EP"
+    },
+    {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Likkle Addi",
+      "artwork": "https://i.ytimg.com/vi/H81ZYSzlRMo/hqdefault.jpg",
+      "duration_seconds": 157,
+      "id": "H81ZYSzlRMo",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Complete Touch (official audio)-GYALORE EP"
+    }
+  ],
+  "name": "Likkle Addi",
+  "slug": "likkle-addi-4cfe4052"
+}

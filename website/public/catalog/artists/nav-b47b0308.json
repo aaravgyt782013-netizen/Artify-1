@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "NAV",
+      "artwork": "https://i.ytimg.com/vi/DFLUkVyTKvI/hqdefault.jpg",
+      "duration_seconds": 125,
+      "id": "DFLUkVyTKvI",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "HEATIN UP (OFFICIAL MUSIC VIDEO)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "NAV & Metro Boomin",
       "artwork": "https://i.ytimg.com/vi/r0zSLa_g9B8/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Ariana Grande",
+      "artwork": "https://i.ytimg.com/vi/KNtJGQkC-WI/hqdefault.jpg",
+      "duration_seconds": 284,
+      "id": "KNtJGQkC-WI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "we can't be friends (wait for your love) (official music video)"
+    },
+    {
       "added_at": "2026-12-21T09:30:03Z",
       "artist": "Ariana Grande",
       "artwork": "https://i.ytimg.com/vi/QYh6mYIJG2Y/hqdefault.jpg",

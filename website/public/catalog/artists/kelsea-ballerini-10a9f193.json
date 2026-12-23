@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Kelsea Ballerini",
+      "artwork": "https://i.ytimg.com/vi/YZnf_U0C1is/hqdefault.jpg",
+      "duration_seconds": 239,
+      "id": "YZnf_U0C1is",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "First Rodeo (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-22T09:26:21Z",
       "artist": "Kelsea Ballerini",
       "artwork": "https://i.ytimg.com/vi/h_ep_lYEoKs/hqdefault.jpg",

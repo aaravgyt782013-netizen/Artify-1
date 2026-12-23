@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Dan + Shay",
+      "artwork": "https://i.ytimg.com/vi/A59KFLuPQTU/hqdefault.jpg",
+      "duration_seconds": 179,
+      "id": "A59KFLuPQTU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Lying (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-22T09:26:21Z",
       "artist": "Dan + Shay",
       "artwork": "https://i.ytimg.com/vi/0uPHfQSe5rI/hqdefault.jpg",

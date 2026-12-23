@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Demi Lovato",
+      "artwork": "https://i.ytimg.com/vi/dWcB0xleoQs/hqdefault.jpg",
+      "duration_seconds": 253,
+      "id": "dWcB0xleoQs",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Let It Go (from \"Frozen\") (4K Remaster 60 FPS)"
+    },
+    {
       "added_at": "2026-12-19T08:25:48Z",
       "artist": "Demi Lovato",
       "artwork": "https://i.ytimg.com/vi/AByfaYcOm4A/hqdefault.jpg",

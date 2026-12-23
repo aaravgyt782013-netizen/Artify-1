@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Myles Smith",
+      "artwork": "https://i.ytimg.com/vi/kM8usiAdihc/hqdefault.jpg",
+      "duration_seconds": 199,
+      "id": "kM8usiAdihc",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Solo (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Myles Smith",
+      "artwork": "https://i.ytimg.com/vi/8nvrII5B35Q/hqdefault.jpg",
+      "duration_seconds": 177,
+      "id": "8nvrII5B35Q",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Nice To Meet You (Lyrics)"
+    },
+    {
       "added_at": "2026-12-14T17:55:18Z",
       "artist": "Myles Smith",
       "artwork": "https://i.ytimg.com/vi/vDINoydldt0/hqdefault.jpg",

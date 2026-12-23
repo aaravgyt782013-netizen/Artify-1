@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Taylor Swift",
+      "artwork": "https://i.ytimg.com/vi/Bq8tYzmta-k/hqdefault.jpg",
+      "duration_seconds": 251,
+      "id": "Bq8tYzmta-k",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Getaway Car (Music Video)"
+    },
+    {
       "added_at": "2026-12-17T08:46:47Z",
       "artist": "Taylor Swift",
       "artwork": "https://i.ytimg.com/vi/acQXa5ArHIk/hqdefault.jpg",

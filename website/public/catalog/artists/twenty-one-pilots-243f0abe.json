@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Twenty One Pilots",
+      "artwork": "https://i.ytimg.com/vi/W-X2JqP9Swc/hqdefault.jpg",
+      "duration_seconds": 215,
+      "id": "W-X2JqP9Swc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Ride (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Twenty One Pilots",
+      "artwork": "https://i.ytimg.com/vi/L7012Br2CRg/hqdefault.jpg",
+      "duration_seconds": 484,
+      "id": "L7012Br2CRg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Shy Away (Beyond the Video)"
+    },
+    {
       "added_at": "2026-12-19T08:25:48Z",
       "artist": "Twenty One Pilots",
       "artwork": "https://i.ytimg.com/vi/mix9YfaaNa0/hqdefault.jpg",

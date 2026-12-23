@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/778OOUpdLu8/hqdefault.jpg",
+      "duration_seconds": 161,
+      "id": "778OOUpdLu8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Dark Horse ft. Juicy J (Official Music Video) | 4K 60FPS Upscale"
+    },
+    {
       "added_at": "2026-12-22T09:26:21Z",
       "artist": "Katy Perry",
       "artwork": "https://i.ytimg.com/vi/pUBC-E2FAzw/hqdefault.jpg",

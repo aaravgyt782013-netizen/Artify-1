@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Mugs",
+      "artwork": "https://i.ytimg.com/vi/p10OekL-cIQ/hqdefault.jpg",
+      "duration_seconds": 195,
+      "id": "p10OekL-cIQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Goldie (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "Mugs",
       "artwork": "https://i.ytimg.com/vi/_4FyRZZtKRw/hqdefault.jpg",

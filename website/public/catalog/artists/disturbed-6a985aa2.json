@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-23T09:00:30Z",
+      "artist": "Disturbed",
+      "artwork": "https://i.ytimg.com/vi/09LTT0xwdfw/hqdefault.jpg",
+      "duration_seconds": 218,
+      "id": "09LTT0xwdfw",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Down With The Sickness (Official Music Video) [HD UPGRADE]"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "Disturbed",
       "artwork": "https://i.ytimg.com/vi/-daTpfB-7K4/hqdefault.jpg",
