@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-24T09:12:48Z",
+      "artist": "Travis Scott",
+      "artwork": "https://i.ytimg.com/vi/7QRCthdML2g/hqdefault.jpg",
+      "duration_seconds": 71,
+      "id": "7QRCthdML2g",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Burn This Shit Down ft. Lucia Caminos (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-15T22:02:08Z",
       "artist": "Travis Scott",
       "artwork": "https://i.ytimg.com/vi/tfSS1e3kYeo/hqdefault.jpg",

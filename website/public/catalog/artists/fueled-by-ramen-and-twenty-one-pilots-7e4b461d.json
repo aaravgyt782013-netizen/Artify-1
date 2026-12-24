@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-24T09:12:48Z",
+      "artist": "Fueled By Ramen and twenty one pilots",
+      "artwork": "https://i.ytimg.com/vi/eCeBNwBUkcI/hqdefault.jpg",
+      "duration_seconds": 146,
+      "id": "eCeBNwBUkcI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "twenty one pilots: Truce [OFFICIAL VIDEO]"
+    },
+    {
+      "added_at": "2026-12-24T09:12:48Z",
+      "artist": "Fueled By Ramen and twenty one pilots",
+      "artwork": "https://i.ytimg.com/vi/ktBMxkLUIwY/hqdefault.jpg",
+      "duration_seconds": 268,
+      "id": "ktBMxkLUIwY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "twenty one pilots: Holding On To You [OFFICIAL VIDEO]"
+    },
+    {
       "added_at": "2026-12-19T08:25:48Z",
       "artist": "Fueled By Ramen and twenty one pilots",
       "artwork": "https://i.ytimg.com/vi/Pmv8aQKO6k0/hqdefault.jpg",

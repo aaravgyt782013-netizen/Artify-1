@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-24T09:12:48Z",
+      "artist": "Drake",
+      "artwork": "https://i.ytimg.com/vi/QmZvPnDi2Tc/hqdefault.jpg",
+      "duration_seconds": 176,
+      "id": "QmZvPnDi2Tc",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "December [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-24T09:12:48Z",
+      "artist": "Drake",
+      "artwork": "https://i.ytimg.com/vi/xpVfcZ0ZcFM/hqdefault.jpg",
+      "duration_seconds": 357,
+      "id": "xpVfcZ0ZcFM",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "God's Plan"
+    },
+    {
       "added_at": "2026-12-22T09:26:21Z",
       "artist": "Drake",
       "artwork": "https://i.ytimg.com/vi/PLqEwRgo0ltuWcNFR-4WDbQ_8G1hvVnjoA/hqdefault.jpg",

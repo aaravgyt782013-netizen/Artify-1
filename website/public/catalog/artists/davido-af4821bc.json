@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-24T09:12:48Z",
+      "artist": "Davido",
+      "artwork": "https://i.ytimg.com/vi/bhOqx2m-peQ/hqdefault.jpg",
+      "duration_seconds": 197,
+      "id": "bhOqx2m-peQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Lately (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Davido",
       "artwork": "https://i.ytimg.com/vi/w-gW9FUiNYI/hqdefault.jpg",

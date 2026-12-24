@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-24T09:12:48Z",
+      "artist": "Bruno Mars",
+      "artwork": "https://i.ytimg.com/vi/PMivT7MJ41M/hqdefault.jpg",
+      "duration_seconds": 211,
+      "id": "PMivT7MJ41M",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "That’s What I Like [Official Music Video]"
+    },
+    {
       "added_at": "2026-12-23T09:00:30Z",
       "artist": "Bruno Mars",
       "artwork": "https://i.ytimg.com/vi/MRSaiAREnwI/hqdefault.jpg",

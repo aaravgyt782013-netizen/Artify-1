@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-24T09:12:48Z",
+      "artist": "Shaboozey",
+      "artwork": "https://i.ytimg.com/vi/dZl-M7ylIZ4/hqdefault.jpg",
+      "duration_seconds": 252,
+      "id": "dZl-M7ylIZ4",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Burn it Down"
+    },
+    {
       "added_at": "2026-12-21T09:30:03Z",
       "artist": "Shaboozey",
       "artwork": "https://i.ytimg.com/vi/pddre4v3jDg/hqdefault.jpg",

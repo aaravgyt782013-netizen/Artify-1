@@ -2,45 +2,1389 @@
   "artists": [
     {
       "avatar": "https://yt3.googleusercontent.com/zGnrFUqmF6Xp2tM8ecG9sVXyHjJUrqa7GnNV_kATAdAvSwfgIg7693GURHASA7C6OPK3YmGZ=s0",
-      "last_added": "2026-12-23T09:00:30Z",
+      "last_added": "2026-12-24T09:12:48Z",
       "name": "Zee Music Company",
       "slug": "zee-music-company-a9ce6b3a",
-      "song_count": 6447
+      "song_count": 6452
     },
     {
       "avatar": "https://yt3.googleusercontent.com/42o3XIW1j5zmzsFeZs3ND4QwaXXrnpK9vqftcEuEdbgNhPbltXRktcSmyJ12-gSRqKch93Ir=s0",
-      "last_added": "2026-12-23T09:00:30Z",
+      "last_added": "2026-12-24T09:12:48Z",
       "name": "Sony Music India",
       "slug": "sony-music-india-10e9b411",
-      "song_count": 4725
+      "song_count": 4727
     },
     {
       "avatar": "https://yt3.googleusercontent.com/VunTf0NzCeboiPjbesBdnQuxaF3Lja7UGRbBGQAWRJgMSTj9TTLO3pS1X9qPOJGCNnmPrXeY=s0",
-      "last_added": "2026-12-23T09:00:30Z",
+      "last_added": "2026-12-24T09:12:48Z",
       "name": "T-Series",
       "slug": "t-series-40e04cd1",
-      "song_count": 1137
+      "song_count": 1143
     },
     {
       "avatar": null,
-      "last_added": "2026-12-23T09:00:30Z",
+      "last_added": "2026-12-24T09:12:48Z",
       "name": "Speed Records",
       "slug": "speed-records-4df8e7da",
-      "song_count": 88
+      "song_count": 90
     },
     {
       "avatar": null,
-      "last_added": "2026-12-23T09:00:30Z",
+      "last_added": "2026-12-24T09:12:48Z",
       "name": "Alex Warren",
       "slug": "alex-warren-dbbc73ac",
-      "song_count": 75
+      "song_count": 79
     },
     {
       "avatar": null,
-      "last_added": "2026-12-23T09:00:30Z",
+      "last_added": "2026-12-24T09:12:48Z",
       "name": "T-Series Apna Punjab",
       "slug": "t-series-apna-punjab-5882c396",
-      "song_count": 43
+      "song_count": 45
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Brown Town Music",
+      "slug": "brown-town-music-2eb7ae12",
+      "song_count": 38
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Prakash Jojawar",
+      "slug": "prakash-jojawar-f0faf93d",
+      "song_count": 32
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Aarzoo Khaan",
+      "slug": "aarzoo-khaan-27886edf",
+      "song_count": 31
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Bruno Mars",
+      "slug": "bruno-mars-15c2a569",
+      "song_count": 20
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Shaboozey",
+      "slug": "shaboozey-afd1d8ae",
+      "song_count": 19
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Jordan Sandhu",
+      "slug": "jordan-sandhu-33107b9c",
+      "song_count": 16
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "White Hill Music",
+      "slug": "white-hill-music-cc3d49da",
+      "song_count": 14
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Mad 4 Music",
+      "slug": "mad-4-music-96a667c4",
+      "song_count": 12
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "YRF",
+      "slug": "yrf-b698a3f7",
+      "song_count": 12
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Jazz Grik",
+      "slug": "jazz-grik-6c5c1d12",
+      "song_count": 11
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "PB 65",
+      "slug": "pb-65-ec30d41b",
+      "song_count": 11
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Saregama Music",
+      "slug": "saregama-music-9fe61ec1",
+      "song_count": 11
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Geet MP3",
+      "slug": "geet-mp3-15559fff",
+      "song_count": 10
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Bang Music Punjabi",
+      "slug": "bang-music-punjabi-7bd22bf2",
+      "song_count": 9
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Fueled By Ramen and twenty one pilots",
+      "slug": "fueled-by-ramen-and-twenty-one-pilots-7e4b461d",
+      "song_count": 9
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Justin Bieber",
+      "slug": "justin-bieber-dde95f3f",
+      "song_count": 9
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Saregama Hum Bhojpuri",
+      "slug": "saregama-hum-bhojpuri-5f617b1f",
+      "song_count": 9
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "SGPC, Sri Amritsar",
+      "slug": "sgpc-sri-amritsar-d492c38a",
+      "song_count": 9
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Bollywood Pointers",
+      "slug": "bollywood-pointers-3aacfe53",
+      "song_count": 8
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Miley Cyrus",
+      "slug": "miley-cyrus-2585afe3",
+      "song_count": 8
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Diljit Dosanjh",
+      "slug": "diljit-dosanjh-078336ec",
+      "song_count": 7
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "H.E.R.",
+      "slug": "h-e-r-f39a3314",
+      "song_count": 7
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Yashu Music",
+      "slug": "yashu-music-b4cb3a41",
+      "song_count": 7
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Brampton Studio",
+      "slug": "brampton-studio-b6b05dab",
+      "song_count": 6
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Kaka",
+      "slug": "kaka-17ad76ef",
+      "song_count": 6
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Mandair Brothers",
+      "slug": "mandair-brothers-0ef456d9",
+      "song_count": 6
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Saabi Bhinder",
+      "slug": "saabi-bhinder-edb61d28",
+      "song_count": 6
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Saregama Punjabi",
+      "slug": "saregama-punjabi-c7ad7cd8",
+      "song_count": 6
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Bollywood Fantasies",
+      "slug": "bollywood-fantasies-3101b575",
+      "song_count": 5
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Brett Young",
+      "slug": "brett-young-0e4535fb",
+      "song_count": 5
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "DJ SONG DROP",
+      "slug": "dj-song-drop-b529acca",
+      "song_count": 5
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Gulab Sidhu Music",
+      "slug": "gulab-sidhu-music-a0686598",
+      "song_count": 5
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "ADVITH MUSIC",
+      "slug": "advith-music-c78d85dc",
+      "song_count": 4
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Braveheart Music",
+      "slug": "braveheart-music-e8dfd0c7",
+      "song_count": 4
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Diler Kharkiya",
+      "slug": "diler-kharkiya-c896f556",
+      "song_count": 4
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Handlana Music",
+      "slug": "handlana-music-407fcfee",
+      "song_count": 4
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "James Blunt",
+      "slug": "james-blunt-b147e8f8",
+      "song_count": 4
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Oliver Tree",
+      "slug": "oliver-tree-f25d5338",
+      "song_count": 4
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Pavitar Lassoi",
+      "slug": "pavitar-lassoi-6e1e5e88",
+      "song_count": 4
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Travis Scott",
+      "slug": "travis-scott-e65bcde0",
+      "song_count": 4
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "BigXthaPlug",
+      "slug": "bigxthaplug-8c13863a",
+      "song_count": 3
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Chal Anjaane",
+      "slug": "chal-anjaane-98ab6b0d",
+      "song_count": 3
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Daughtry",
+      "slug": "daughtry-bf653dc0",
+      "song_count": 3
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Drake",
+      "slug": "drake-d6b1aa04",
+      "song_count": 3
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Florida Georgia Line",
+      "slug": "florida-georgia-line-22fb3fed",
+      "song_count": 3
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Latest Track Records",
+      "slug": "latest-track-records-db3e0589",
+      "song_count": 3
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "SoMillion",
+      "slug": "somillion-8a1ec899",
+      "song_count": 3
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Tanmay Bairagi",
+      "slug": "tanmay-bairagi-08ee7e00",
+      "song_count": 3
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "TONEXA",
+      "slug": "tonexa-59522774",
+      "song_count": 3
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Anurag_Music_5",
+      "slug": "anurag-music-5-6bea7891",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Crown The Empire",
+      "slug": "crown-the-empire-76641471",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Davido",
+      "slug": "davido-af4821bc",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Diplo & Bailey Zimmerman",
+      "slug": "diplo-bailey-zimmerman-d4a1040d",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "DJ Snake",
+      "slug": "dj-snake-b27de298",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Empire Records",
+      "slug": "empire-records-fb081c82",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "FERRE GOLA",
+      "slug": "ferre-gola-5984fbfe",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "JapasMusicChannel",
+      "slug": "japasmusicchannel-c0e91733",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "LAZER DIM 700",
+      "slug": "lazer-dim-700-98eb8803",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Marshmello, Kelsea Ballerini",
+      "slug": "marshmello-kelsea-ballerini-37aeef8f",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Noor Karimi Z",
+      "slug": "noor-karimi-z-86a912ab",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Ranjha (Official Video)",
+      "slug": "ranjha-official-video-2fc14954",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Rell0",
+      "slug": "rell0-5db78ce8",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Saahiba",
+      "slug": "saahiba-3cd7cc54",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Times Music Haryanvi",
+      "slug": "times-music-haryanvi-b8d34667",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Yeh Junoon",
+      "slug": "yeh-junoon-c10c051e",
+      "song_count": 2
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "13 Bande (Official Video)",
+      "slug": "13-bande-official-video-7b0b1f4f",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "2 SHONK",
+      "slug": "2-shonk-401e9c5d",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "ABDULMUHAIMINU",
+      "slug": "abdulmuhaiminu-ed2c3e16",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "AKB Music",
+      "slug": "akb-music-35eb0b20",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Alfaaz (Lyrics)",
+      "slug": "alfaaz-lyrics-5662eeeb",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Alok & Cat Dealers",
+      "slug": "alok-cat-dealers-ee53f2ab",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Amrinder Gill",
+      "slug": "amrinder-gill-79d20a3a",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Araddhya Music Zone and GMJ - Global Music Junction - Bhojpuri",
+      "slug": "araddhya-music-zone-and-gmj-global-music-junctio-8572420b",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Ariyon Dailey",
+      "slug": "ariyon-dailey-11a718ef",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Arjan Top Song",
+      "slug": "arjan-top-song-35753293",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Babushahi Times",
+      "slug": "babushahi-times-d66c1f6e",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Basta",
+      "slug": "basta-9baa4f97",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Bayanni, @JasonDerulo",
+      "slug": "bayanni-jasonderulo-f84a5769",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Black Nina Mw",
+      "slug": "black-nina-mw-ee0c8e65",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "BLM Music",
+      "slug": "blm-music-674d29ee",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Bollywood Rewind Songs",
+      "slug": "bollywood-rewind-songs-5d87096f",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Burna Bandz x Pressa",
+      "slug": "burna-bandz-x-pressa-a8d50234",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Chronic Law, Droptop",
+      "slug": "chronic-law-droptop-4c845184",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "CITIZEN The Artist",
+      "slug": "citizen-the-artist-4362c451",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "CMT",
+      "slug": "cmt-09f6d367",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Control (Official Video)",
+      "slug": "control-official-video-7fd44106",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "crazy boys",
+      "slug": "crazy-boys-e3e051f6",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Daily Post Punjabi",
+      "slug": "daily-post-punjabi-0d1b8d9e",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "DELI Reacts to Travis Scott",
+      "slug": "deli-reacts-to-travis-scott-09a4d94f",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Dil Ko Hazar Bar",
+      "slug": "dil-ko-hazar-bar-d5dca132",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Disciple 3",
+      "slug": "disciple-3-09cf4c62",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "DOUBLE SHOT",
+      "slug": "double-shot-835843b3",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Dragga",
+      "slug": "dragga-c4ad1ad8",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Elton Patrao",
+      "slug": "elton-patrao-61b0ca18",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Esme Rose",
+      "slug": "esme-rose-91525a43",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Etengo Nyagesaminyore",
+      "slug": "etengo-nyagesaminyore-17a7f75c",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Fer Kado",
+      "slug": "fer-kado-c6593807",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Gabby Barrett",
+      "slug": "gabby-barrett-2aa9080c",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "goldenhour143",
+      "slug": "goldenhour143-a83e5a00",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Guntaj Music and HM - Hello Music",
+      "slug": "guntaj-music-and-hm-hello-music-624b2ff5",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Gurgaon (8K Special Edition)",
+      "slug": "gurgaon-8k-special-edition-2525538e",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Hindi Romantic Beats Hub",
+      "slug": "hindi-romantic-beats-hub-5ab1a2f4",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "If You Ever Change Your Mind",
+      "slug": "if-you-ever-change-your-mind-2daf574f",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "IMRAN_BHAI_888",
+      "slug": "imran-bhai-888-e01ddf98",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Jakab productions",
+      "slug": "jakab-productions-13706bf1",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Jatt Di Janeman",
+      "slug": "jatt-di-janeman-61b9d626",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "JESUS MOTORCYCLE",
+      "slug": "jesus-motorcycle-b1177b27",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "joabackofficial",
+      "slug": "joabackofficial-a0461032",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Joe E Sparks",
+      "slug": "joe-e-sparks-d0cbd4f9",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "KAE DEE & JOKER MW and 3 more",
+      "slug": "kae-dee-joker-mw-and-3-more-f3372e81",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Kasey Reacts",
+      "slug": "kasey-reacts-3b2b8d32",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "KASIKEU SANA OFFICIAL",
+      "slug": "kasikeu-sana-official-23f303ea",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Kelsy Karter & The Heroines",
+      "slug": "kelsy-karter-the-heroines-ed50d154",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Khan Studio",
+      "slug": "khan-studio-5a2175b2",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Khushaal Entertainment",
+      "slug": "khushaal-entertainment-386bb09d",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "King of Outlaws",
+      "slug": "king-of-outlaws-7b9d615c",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Kissey (Official Audio)",
+      "slug": "kissey-official-audio-b114ad06",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "LABBACI",
+      "slug": "labbaci-4b1bbe73",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Latest Punjabi Songs",
+      "slug": "latest-punjabi-songs-69c0c396",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "LAZARO",
+      "slug": "lazaro-92e727e2",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Lecture",
+      "slug": "lecture-3bdb363e",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "LET ME KNOW",
+      "slug": "let-me-know-edaecf2d",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Lil Huss TRP X Tjulo DM",
+      "slug": "lil-huss-trp-x-tjulo-dm-08c21c36",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Lovely Nirman",
+      "slug": "lovely-nirman-4f12b00f",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Luvora_Music_Official",
+      "slug": "luvora-music-official-46f4204e",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Maktoob",
+      "slug": "maktoob-ef70f3be",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "manifest",
+      "slug": "manifest-c5beef2d",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Mardana Khada",
+      "slug": "mardana-khada-15979d6d",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Mark Lowry",
+      "slug": "mark-lowry-291ed082",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Metro Boomin, Don Toliver, Lil Uzi Vert",
+      "slug": "metro-boomin-don-toliver-lil-uzi-vert-f50c9efb",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Milky Girl",
+      "slug": "milky-girl-cba8f2d1",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Mithe Ber",
+      "slug": "mithe-ber-be3448d2",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "MNKU45",
+      "slug": "mnku45-3d683bd8",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Moscool",
+      "slug": "moscool-5f17b627",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Mucky Talent",
+      "slug": "mucky-talent-b5bb3322",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Music Studi0",
+      "slug": "music-studi0-e9478d81",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Nawaj Ansari",
+      "slug": "nawaj-ansari-0871e511",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Noor",
+      "slug": "noor-d067e9e3",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Not So Humble",
+      "slug": "not-so-humble-c20b66bc",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Novice Records",
+      "slug": "novice-records-f1fd6229",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "ohi boy chouhan",
+      "slug": "ohi-boy-chouhan-8ff33b81",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Onyx Reid",
+      "slug": "onyx-reid-2df7ecb9",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Panj Paani Music",
+      "slug": "panj-paani-music-fe4aa841",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Parwan Khan",
+      "slug": "parwan-khan-3c4177ff",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Peezy",
+      "slug": "peezy-5f42e177",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "PlaqueBoyMax & Baby Osamaa",
+      "slug": "plaqueboymax-baby-osamaa-77c75171",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Plushy guy",
+      "slug": "plushy-guy-c9a70c4d",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "POWER DJ OFFICIAL and 6 more",
+      "slug": "power-dj-official-and-6-more-d24c704a",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Power House Music and 2 more",
+      "slug": "power-house-music-and-2-more-3b74be3c",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "PTC NEWS",
+      "slug": "ptc-news-72fa6374",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "PureSnow",
+      "slug": "puresnow-31f28a61",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Qaisar Armaan",
+      "slug": "qaisar-armaan-da5a381a",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Raghav Maurya",
+      "slug": "raghav-maurya-146964ba",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Random Music",
+      "slug": "random-music-7845f7a4",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "RB FILM PRODUCTIONS",
+      "slug": "rb-film-productions-8550d5dc",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "RDC Bhojpuri",
+      "slug": "rdc-bhojpuri-2f0cba3b",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Ril B",
+      "slug": "ril-b-e24bac17",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Sangeeth",
+      "slug": "sangeeth-ba8170b2",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Sapna Dance",
+      "slug": "sapna-dance-185c42c0",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Saurav संग Geet",
+      "slug": "saurav-geet-37f7f4c0",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "ShemdreadVEVO",
+      "slug": "shemdreadvevo-dee766cc",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Silk Boss, Young G’s, Abroad Boss",
+      "slug": "silk-boss-young-g-s-abroad-boss-8d0d200e",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "SinghWithBenz",
+      "slug": "singhwithbenz-e7a9d345",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Sohneya",
+      "slug": "sohneya-f551fe5f",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Soulful Vibes 🎧",
+      "slug": "soulful-vibes-fb3867c1",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Soundware Studio",
+      "slug": "soundware-studio-7b47fe97",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Spice Dice",
+      "slug": "spice-dice-0f4b6636",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Stephen Wilson Jr.",
+      "slug": "stephen-wilson-jr-a3c78a3f",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Sukh Brar Music",
+      "slug": "sukh-brar-music-1f440322",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Sundara Ravanan",
+      "slug": "sundara-ravanan-494d33fc",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Swae Lee, Post Malone",
+      "slug": "swae-lee-post-malone-fe390b3c",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Swing Into Christmas",
+      "slug": "swing-into-christmas-34c47333",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "SYML",
+      "slug": "syml-c057db22",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "T-Series Gujarati",
+      "slug": "t-series-gujarati-b6c1a3ac",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Tarbo Vibes India",
+      "slug": "tarbo-vibes-india-a5accfb4",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Te Kiritimati",
+      "slug": "te-kiritimati-4229bf65",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Thaf Traav Yalay",
+      "slug": "thaf-traav-yalay-eeb1c2f0",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "The Middle",
+      "slug": "the-middle-d9333b9f",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Trapdee",
+      "slug": "trapdee-5f1ff029",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Tu Mil Jaaye (Lyrics)",
+      "slug": "tu-mil-jaaye-lyrics-fd52dd39",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "U Kpa Buaid",
+      "slug": "u-kpa-buaid-46d924aa",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Ultra Bollywood Songs",
+      "slug": "ultra-bollywood-songs-b9246dee",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "UR DEBUT and bhoomi",
+      "slug": "ur-debut-and-bhoomi-e359f1e0",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Urukundo Ntirugurwa",
+      "slug": "urukundo-ntirugurwa-41f6bd6b",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Vintage Records",
+      "slug": "vintage-records-385bb98b",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Viumbe Vyote",
+      "slug": "viumbe-vyote-bbb2d532",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Wakuu Music",
+      "slug": "wakuu-music-5b23a2f5",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Wanderbite_india",
+      "slug": "wanderbite-india-70a66630",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "WONDERLAND",
+      "slug": "wonderland-81c95edb",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Yarana Media",
+      "slug": "yarana-media-8ca68cf8",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Yaru Khel Production and Khanzada Azhar Ali Official",
+      "slug": "yaru-khel-production-and-khanzada-azhar-ali-offi-b2f8c02f",
+      "song_count": 1
+    },
+    {
+      "avatar": null,
+      "last_added": "2026-12-24T09:12:48Z",
+      "name": "Zvakatidzidzisa Kushanda",
+      "slug": "zvakatidzidzisa-kushanda-a4004690",
+      "song_count": 1
     },
     {
       "avatar": null,
@@ -62,13 +1406,6 @@
       "name": "Navaan Sandhu",
       "slug": "navaan-sandhu-fcd5671c",
       "song_count": 20
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-23T09:00:30Z",
-      "name": "Bruno Mars",
-      "slug": "bruno-mars-15c2a569",
-      "song_count": 19
     },
     {
       "avatar": null,
@@ -122,37 +1459,9 @@
     {
       "avatar": null,
       "last_added": "2026-12-23T09:00:30Z",
-      "name": "White Hill Music",
-      "slug": "white-hill-music-cc3d49da",
-      "song_count": 13
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-23T09:00:30Z",
-      "name": "Mad 4 Music",
-      "slug": "mad-4-music-96a667c4",
-      "song_count": 11
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-23T09:00:30Z",
       "name": "Post Malone",
       "slug": "post-malone-a40efb75",
       "song_count": 11
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-23T09:00:30Z",
-      "name": "YRF",
-      "slug": "yrf-b698a3f7",
-      "song_count": 11
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-23T09:00:30Z",
-      "name": "Saregama Music",
-      "slug": "saregama-music-9fe61ec1",
-      "song_count": 10
     },
     {
       "avatar": null,
@@ -181,13 +1490,6 @@
       "name": "DarkLoveX and JESXY",
       "slug": "darklovex-and-jesxy-59b876df",
       "song_count": 8
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-23T09:00:30Z",
-      "name": "Bollywood Pointers",
-      "slug": "bollywood-pointers-3aacfe53",
-      "song_count": 7
     },
     {
       "avatar": null,
@@ -906,13 +2208,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-23T09:00:30Z",
-      "name": "Diplo & Bailey Zimmerman",
-      "slug": "diplo-bailey-zimmerman-d4a1040d",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-23T09:00:30Z",
       "name": "Diplo, Noah Cyrus",
       "slug": "diplo-noah-cyrus-0f0b4edf",
       "song_count": 1
@@ -943,13 +2238,6 @@
       "last_added": "2026-12-23T09:00:30Z",
       "name": "Dying Faith",
       "slug": "dying-faith-19329274",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-23T09:00:30Z",
-      "name": "FERRE GOLA",
-      "slug": "ferre-gola-5984fbfe",
       "song_count": 1
     },
     {
@@ -1578,27 +2866,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-22T09:26:21Z",
-      "name": "Brown Town Music",
-      "slug": "brown-town-music-2eb7ae12",
-      "song_count": 36
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-22T09:26:21Z",
-      "name": "Prakash Jojawar",
-      "slug": "prakash-jojawar-f0faf93d",
-      "song_count": 31
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-22T09:26:21Z",
-      "name": "Aarzoo Khaan",
-      "slug": "aarzoo-khaan-27886edf",
-      "song_count": 30
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-22T09:26:21Z",
       "name": "Kehlani",
       "slug": "kehlani-ed9357c7",
       "song_count": 30
@@ -1662,13 +2929,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-22T09:26:21Z",
-      "name": "PB 65",
-      "slug": "pb-65-ec30d41b",
-      "song_count": 10
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-22T09:26:21Z",
       "name": "POWER DJ OFFICIAL and 4 more",
       "slug": "power-dj-official-and-4-more-1f2cddff",
       "song_count": 10
@@ -1697,13 +2957,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-22T09:26:21Z",
-      "name": "Bang Music Punjabi",
-      "slug": "bang-music-punjabi-7bd22bf2",
-      "song_count": 8
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-22T09:26:21Z",
       "name": "Bollywood Memtsi",
       "slug": "bollywood-memtsi-30d04ed1",
       "song_count": 8
@@ -1720,13 +2973,6 @@
       "last_added": "2026-12-22T09:26:21Z",
       "name": "G-Eazy",
       "slug": "g-eazy-72df51de",
-      "song_count": 8
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-22T09:26:21Z",
-      "name": "Justin Bieber",
-      "slug": "justin-bieber-dde95f3f",
       "song_count": 8
     },
     {
@@ -1846,13 +3092,6 @@
       "last_added": "2026-12-22T09:26:21Z",
       "name": "Ella Mai",
       "slug": "ella-mai-194d42cd",
-      "song_count": 5
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-22T09:26:21Z",
-      "name": "Kaka",
-      "slug": "kaka-17ad76ef",
       "song_count": 5
     },
     {
@@ -1991,13 +3230,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-22T09:26:21Z",
-      "name": "Diler Kharkiya",
-      "slug": "diler-kharkiya-c896f556",
-      "song_count": 3
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-22T09:26:21Z",
       "name": "Hustinder",
       "slug": "hustinder-f8e0951f",
       "song_count": 3
@@ -2028,13 +3260,6 @@
       "last_added": "2026-12-22T09:26:21Z",
       "name": "One Direction",
       "slug": "one-direction-149bc21e",
-      "song_count": 3
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-22T09:26:21Z",
-      "name": "Pavitar Lassoi",
-      "slug": "pavitar-lassoi-6e1e5e88",
       "song_count": 3
     },
     {
@@ -2203,13 +3428,6 @@
       "last_added": "2026-12-22T09:26:21Z",
       "name": "Say Now",
       "slug": "say-now-6afdde6a",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-22T09:26:21Z",
-      "name": "Tanmay Bairagi",
-      "slug": "tanmay-bairagi-08ee7e00",
       "song_count": 2
     },
     {
@@ -2390,13 +3608,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-22T09:26:21Z",
-      "name": "Crown The Empire",
-      "slug": "crown-the-empire-76641471",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-22T09:26:21Z",
       "name": "Delhi 2021",
       "slug": "delhi-2021-513471bb",
       "song_count": 1
@@ -2441,13 +3652,6 @@
       "last_added": "2026-12-22T09:26:21Z",
       "name": "Dj Shiv Chauhan",
       "slug": "dj-shiv-chauhan-29cfba25",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-22T09:26:21Z",
-      "name": "Drake",
-      "slug": "drake-d6b1aa04",
       "song_count": 1
     },
     {
@@ -3195,20 +4399,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-21T09:30:03Z",
-      "name": "Shaboozey",
-      "slug": "shaboozey-afd1d8ae",
-      "song_count": 18
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-21T09:30:03Z",
-      "name": "Jordan Sandhu",
-      "slug": "jordan-sandhu-33107b9c",
-      "song_count": 15
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-21T09:30:03Z",
       "name": "Being Punjabi",
       "slug": "being-punjabi-7b1bd601",
       "song_count": 13
@@ -3246,13 +4436,6 @@
       "last_added": "2026-12-21T09:30:03Z",
       "name": "Mankirt Aulakh",
       "slug": "mankirt-aulakh-f88e8b93",
-      "song_count": 8
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-21T09:30:03Z",
-      "name": "SGPC, Sri Amritsar",
-      "slug": "sgpc-sri-amritsar-d492c38a",
       "song_count": 8
     },
     {
@@ -3300,13 +4483,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-21T09:30:03Z",
-      "name": "Bollywood Fantasies",
-      "slug": "bollywood-fantasies-3101b575",
-      "song_count": 4
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-21T09:30:03Z",
       "name": "DjShesh Music",
       "slug": "djshesh-music-1445c5c5",
       "song_count": 4
@@ -3331,13 +4507,6 @@
       "name": "Vele",
       "slug": "vele-ad58fd39",
       "song_count": 4
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-21T09:30:03Z",
-      "name": "ADVITH MUSIC",
-      "slug": "advith-music-c78d85dc",
-      "song_count": 3
     },
     {
       "avatar": null,
@@ -3582,13 +4751,6 @@
       "last_added": "2026-12-21T09:30:03Z",
       "name": "Sukhan Studio",
       "slug": "sukhan-studio-8e618c81",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-21T09:30:03Z",
-      "name": "TONEXA",
-      "slug": "tonexa-59522774",
       "song_count": 2
     },
     {
@@ -4665,22 +5827,8 @@
     {
       "avatar": null,
       "last_added": "2026-12-20T08:40:06Z",
-      "name": "H.E.R.",
-      "slug": "h-e-r-f39a3314",
-      "song_count": 6
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-20T08:40:06Z",
       "name": "Bajate Raho Punjabi",
       "slug": "bajate-raho-punjabi-fb15fb8c",
-      "song_count": 5
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-20T08:40:06Z",
-      "name": "Saregama Punjabi",
-      "slug": "saregama-punjabi-c7ad7cd8",
       "song_count": 5
     },
     {
@@ -4709,13 +5857,6 @@
       "last_added": "2026-12-20T08:40:06Z",
       "name": "Camila Cabello",
       "slug": "camila-cabello-5148e9ca",
-      "song_count": 4
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-20T08:40:06Z",
-      "name": "DJ SONG DROP",
-      "slug": "dj-song-drop-b529acca",
       "song_count": 4
     },
     {
@@ -4919,13 +6060,6 @@
       "last_added": "2026-12-20T08:40:06Z",
       "name": "SCHEDULE: ARJUN SAHOTA (Full Video)",
       "slug": "schedule-arjun-sahota-full-video-6fd59df4",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-20T08:40:06Z",
-      "name": "SoMillion",
-      "slug": "somillion-8a1ec899",
       "song_count": 2
     },
     {
@@ -5834,13 +6968,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-19T08:25:48Z",
-      "name": "Jazz Grik",
-      "slug": "jazz-grik-6c5c1d12",
-      "song_count": 10
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-19T08:25:48Z",
       "name": "Mariah the Scientist",
       "slug": "mariah-the-scientist-f2277428",
       "song_count": 9
@@ -5855,13 +6982,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-19T08:25:48Z",
-      "name": "Saregama Hum Bhojpuri",
-      "slug": "saregama-hum-bhojpuri-5f617b1f",
-      "song_count": 8
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-19T08:25:48Z",
       "name": "BANG Music",
       "slug": "bang-music-e8872e3e",
       "song_count": 7
@@ -5869,22 +6989,8 @@
     {
       "avatar": null,
       "last_added": "2026-12-19T08:25:48Z",
-      "name": "Fueled By Ramen and twenty one pilots",
-      "slug": "fueled-by-ramen-and-twenty-one-pilots-7e4b461d",
-      "song_count": 7
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-19T08:25:48Z",
       "name": "G Khan Music",
       "slug": "g-khan-music-12f0fa03",
-      "song_count": 7
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-19T08:25:48Z",
-      "name": "Miley Cyrus",
-      "slug": "miley-cyrus-2585afe3",
       "song_count": 7
     },
     {
@@ -6074,13 +7180,6 @@
       "last_added": "2026-12-19T08:25:48Z",
       "name": "Brown String Records",
       "slug": "brown-string-records-f52ce338",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-19T08:25:48Z",
-      "name": "Daughtry",
-      "slug": "daughtry-bf653dc0",
       "song_count": 2
     },
     {
@@ -7157,13 +8256,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-18T08:41:14Z",
-      "name": "Geet MP3",
-      "slug": "geet-mp3-15559fff",
-      "song_count": 9
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-18T08:41:14Z",
       "name": "Eagles",
       "slug": "eagles-445f625f",
       "song_count": 8
@@ -7339,13 +8431,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-18T08:41:14Z",
-      "name": "Braveheart Music",
-      "slug": "braveheart-music-e8dfd0c7",
-      "song_count": 3
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-18T08:41:14Z",
       "name": "Brothers Osborne",
       "slug": "brothers-osborne-35821192",
       "song_count": 3
@@ -7369,13 +8454,6 @@
       "last_added": "2026-12-18T08:41:14Z",
       "name": "Geeta Bagdwal",
       "slug": "geeta-bagdwal-1ae6947a",
-      "song_count": 3
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-18T08:41:14Z",
-      "name": "Handlana Music",
-      "slug": "handlana-music-407fcfee",
       "song_count": 3
     },
     {
@@ -8592,13 +9670,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-17T08:46:47Z",
-      "name": "Yashu Music",
-      "slug": "yashu-music-b4cb3a41",
-      "song_count": 6
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-17T08:46:47Z",
       "name": "Don Toliver",
       "slug": "don-toliver-285ec442",
       "song_count": 5
@@ -9383,13 +10454,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-17T08:46:47Z",
-      "name": "Noor Karimi Z",
-      "slug": "noor-karimi-z-86a912ab",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-17T08:46:47Z",
       "name": "Ogryzek",
       "slug": "ogryzek-05700fb5",
       "song_count": 1
@@ -9680,13 +10744,6 @@
       "name": "Kevin Gates",
       "slug": "kevin-gates-3d718540",
       "song_count": 7
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-16T13:41:37Z",
-      "name": "Diljit Dosanjh",
-      "slug": "diljit-dosanjh-078336ec",
-      "song_count": 6
     },
     {
       "avatar": null,
@@ -10699,13 +11756,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-15T22:02:08Z",
-      "name": "Mandair Brothers",
-      "slug": "mandair-brothers-0ef456d9",
-      "song_count": 5
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-15T22:02:08Z",
       "name": "Munawwar Ali",
       "slug": "munawwar-ali-4ad4503d",
       "song_count": 5
@@ -10722,13 +11772,6 @@
       "last_added": "2026-12-15T22:02:08Z",
       "name": "Rajvir Jawanda",
       "slug": "rajvir-jawanda-22a1d041",
-      "song_count": 5
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-15T22:02:08Z",
-      "name": "Saabi Bhinder",
-      "slug": "saabi-bhinder-edb61d28",
       "song_count": 5
     },
     {
@@ -10841,13 +11884,6 @@
       "last_added": "2026-12-15T22:02:08Z",
       "name": "Top Trending Songs 2026 🏝️ Top Songs 2026",
       "slug": "top-trending-songs-2026-top-songs-2026-2201e352",
-      "song_count": 3
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-15T22:02:08Z",
-      "name": "Travis Scott",
-      "slug": "travis-scott-e65bcde0",
       "song_count": 3
     },
     {
@@ -11910,13 +12946,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-14T17:55:18Z",
-      "name": "Brampton Studio",
-      "slug": "brampton-studio-b6b05dab",
-      "song_count": 5
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
       "name": "Channa Ve",
       "slug": "channa-ve-0959d66e",
       "song_count": 5
@@ -11947,13 +12976,6 @@
       "last_added": "2026-12-14T17:55:18Z",
       "name": "GIVĒON",
       "slug": "giv-on-ff6f119b",
-      "song_count": 4
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Gulab Sidhu Music",
-      "slug": "gulab-sidhu-music-a0686598",
       "song_count": 4
     },
     {
@@ -12045,13 +13067,6 @@
       "last_added": "2026-12-14T17:55:18Z",
       "name": "AMEET Mashup",
       "slug": "ameet-mashup-407d85f7",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "BigXthaPlug",
-      "slug": "bigxthaplug-8c13863a",
       "song_count": 2
     },
     {
@@ -12596,13 +13611,6 @@
     {
       "avatar": null,
       "last_added": "2026-12-14T17:55:18Z",
-      "name": "JapasMusicChannel",
-      "slug": "japasmusicchannel-c0e91733",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
       "name": "Jaskaran Grewal",
       "slug": "jaskaran-grewal-1f3afcb6",
       "song_count": 1
@@ -12780,13 +13788,6 @@
       "last_added": "2026-12-14T17:55:18Z",
       "name": "Manjaadi",
       "slug": "manjaadi-efe62571",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Marshmello, Kelsea Ballerini",
-      "slug": "marshmello-kelsea-ballerini-37aeef8f",
       "song_count": 1
     },
     {
@@ -12998,1008 +13999,7 @@
       "name": "Picka",
       "slug": "picka-5b83248f",
       "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Pind Nanke (Official Video)",
-      "slug": "pind-nanke-official-video-0960674f",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Piya Piya O Piya",
-      "slug": "piya-piya-o-piya-96bb5933",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Play Beatz Records",
-      "slug": "play-beatz-records-692c1d61",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "POPOV",
-      "slug": "popov-664e0631",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "PORUS",
-      "slug": "porus-4d36d252",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Prince Marlon X Don Nation",
-      "slug": "prince-marlon-x-don-nation-aa5a0b47",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Punjabi Radio USA",
-      "slug": "punjabi-radio-usa-24c45f12",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Punjabi Songs & Media",
-      "slug": "punjabi-songs-media-57a6f58b",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "RaGa IndianHeartThrob",
-      "slug": "raga-indianheartthrob-59d1e33f",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Raj Mawar Official",
-      "slug": "raj-mawar-official-8bbf7ca7",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Rella Gz",
-      "slug": "rella-gz-426a1021",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "RGS DJ REMIX",
-      "slug": "rgs-dj-remix-5a9071f9",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Roosevelt Road Productions",
-      "slug": "roosevelt-road-productions-f4863abc",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Saa Music Productions",
-      "slug": "saa-music-productions-e16cc312",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Sachin Jigar",
-      "slug": "sachin-jigar-0c6a710a",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Sam Smith, Normani",
-      "slug": "sam-smith-normani-b37ef9cb",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "sanni00",
-      "slug": "sanni00-8503c277",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Satarang Music",
-      "slug": "satarang-music-4a9370b6",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "SCARS AND SMOKE",
-      "slug": "scars-and-smoke-f96dc871",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Set for Life (Official Video)",
-      "slug": "set-for-life-official-video-6364d1ad",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Shaboozey ft Jessie Murph",
-      "slug": "shaboozey-ft-jessie-murph-0475d6b5",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Shaboozey & Myles Smith",
-      "slug": "shaboozey-myles-smith-52494e38",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Sherni Full Song Video",
-      "slug": "sherni-full-song-video-c63e2a60",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Shipra Anand",
-      "slug": "shipra-anand-925abe23",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Siilawy",
-      "slug": "siilawy-808db75c",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Singer Sangeeta Bijapur",
-      "slug": "singer-sangeeta-bijapur-3791ec04",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Skippa x Solitary",
-      "slug": "skippa-x-solitary-5fc1e0d1",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Sun-EL Musician, Zeh McGeba, Skye Wanda & Kenza",
-      "slug": "sun-el-musician-zeh-mcgeba-skye-wanda-kenza-3a79fc2b",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Tareef",
-      "slug": "tareef-8f2136b8",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Tate McRae x Ali Gatie",
-      "slug": "tate-mcrae-x-ali-gatie-64a5a69c",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Tatum",
-      "slug": "tatum-8cb0c187",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "TEE GRIZZLEY",
-      "slug": "tee-grizzley-46968439",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Tera Naam Doon",
-      "slug": "tera-naam-doon-720f1b9e",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "The LSD Music  and Yasser Desai",
-      "slug": "the-lsd-music-and-yasser-desai-7356d198",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "The Prince",
-      "slug": "the-prince-2bc06dba",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "The Score",
-      "slug": "the-score-2a574178",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "The Sloo",
-      "slug": "the-sloo-8493429a",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "TICKETAAN ( Official MV )",
-      "slug": "ticketaan-official-mv-a9a84486",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Trendy music",
-      "slug": "trendy-music-afc7ad09",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Trevor Daniel, Julia Michaels",
-      "slug": "trevor-daniel-julia-michaels-a6791cbc",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Tribal West",
-      "slug": "tribal-west-b6cc68c0",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "TROLLS RD FT YOUNGBOSS",
-      "slug": "trolls-rd-ft-youngboss-c42e0f32",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "TSIS YUAV CE TU KUV MOO",
-      "slug": "tsis-yuav-ce-tu-kuv-moo-7a79ba63",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Ulukmanapo",
-      "slug": "ulukmanapo-942e5007",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Unique Salonga",
-      "slug": "unique-salonga-2242be05",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Urias",
-      "slug": "urias-80324bfe",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Vibe Music Studios",
-      "slug": "vibe-music-studios-96f28a71",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Wegh",
-      "slug": "wegh-cd060b1e",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Wegz",
-      "slug": "wegz-a3ab5afc",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "West Coast Studioz",
-      "slug": "west-coast-studioz-dfbac7e5",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "whotfisarya",
-      "slug": "whotfisarya-9f63a2ee",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Woke Up Late ft. Hailee Steinfeld",
-      "slug": "woke-up-late-ft-hailee-steinfeld-57c1a878",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "world QRex",
-      "slug": "world-qrex-9119242d",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Yakap",
-      "slug": "yakap-eef8cda7",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Zaviyaan",
-      "slug": "zaviyaan-a898162f",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-14T17:55:18Z",
-      "name": "Zaym Arshad",
-      "slug": "zaym-arshad-82d01faf",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Cashmare",
-      "slug": "cashmare-9d8d8687",
-      "song_count": 6
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Rehaan Records",
-      "slug": "rehaan-records-7c06d13a",
-      "song_count": 6
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Top Spotify Hits 2026 🍂 Best Songs 2026",
-      "slug": "top-spotify-hits-2026-best-songs-2026-432b6295",
-      "song_count": 6
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Lithe",
-      "slug": "lithe-b605658c",
-      "song_count": 5
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Rangle Sardar",
-      "slug": "rangle-sardar-2c3a4c64",
-      "song_count": 5
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Roddy Ricch",
-      "slug": "roddy-ricch-1d226095",
-      "song_count": 5
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Shakira",
-      "slug": "shakira-461d189b",
-      "song_count": 5
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "CrushTunes Music",
-      "slug": "crushtunes-music-da038735",
-      "song_count": 4
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "SKJ-REMIX • 4.9M views • 1 hours ago",
-      "slug": "skj-remix-4-9m-views-1-hours-ago-fc0cad57",
-      "song_count": 4
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "The Breakup Song",
-      "slug": "the-breakup-song-18b3d696",
-      "song_count": 4
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Carly Pearce",
-      "slug": "carly-pearce-8590e892",
-      "song_count": 3
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Lil Nas X",
-      "slug": "lil-nas-x-dad56833",
-      "song_count": 3
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "mgk",
-      "slug": "mgk-3a5964dd",
-      "song_count": 3
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Wyclef Jean",
-      "slug": "wyclef-jean-0606b2af",
-      "song_count": 3
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Anuv Jain",
-      "slug": "anuv-jain-72f99c7a",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "C Town",
-      "slug": "c-town-a0d01d65",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Chalre Chalre Waal Female Version",
-      "slug": "chalre-chalre-waal-female-version-252fbe83",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Desiryn",
-      "slug": "desiryn-364fb9b4",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Dishoom Punjabi",
-      "slug": "dishoom-punjabi-a74f12ec",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Dominic Fike",
-      "slug": "dominic-fike-86a88aaf",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Dopamine Media",
-      "slug": "dopamine-media-8b0ec663",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Fungisai Zvakavapano Mashavave",
-      "slug": "fungisai-zvakavapano-mashavave-53e3dfbb",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Junmuni music official",
-      "slug": "junmuni-music-official-ed8db18a",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "KIDZ BOP Kids",
-      "slug": "kidz-bop-kids-3d03a079",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Lil Durk",
-      "slug": "lil-durk-8884fdd1",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Maan Panu",
-      "slug": "maan-panu-ebd77c25",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Mahi Lofi Beats and Punjab Beats Studio",
-      "slug": "mahi-lofi-beats-and-punjab-beats-studio-23ad5927",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Marhami Sound",
-      "slug": "marhami-sound-53ec7960",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Maryworld",
-      "slug": "maryworld-4cc1463b",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Muzical Jatt",
-      "slug": "muzical-jatt-c60bcf4f",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "N.V.I. NANAKSAR",
-      "slug": "n-v-i-nanaksar-f3052b5a",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Navi Bawa Music",
-      "slug": "navi-bawa-music-11ba5ae8",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "ਨਵਾਂ ਪੰਜਾਬ । NEW PUNJAB",
-      "slug": "new-punjab-0dab10c2",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "No Labels Necessary",
-      "slug": "no-labels-necessary-ac579997",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "NOMI JUTT MUSIC",
-      "slug": "nomi-jutt-music-31b42acb",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Pashto New Song 2026",
-      "slug": "pashto-new-song-2026-95305b33",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "POSITIVE LOVE  EOC",
-      "slug": "positive-love-eoc-3a9d0f03",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Punjabi gaane",
-      "slug": "punjabi-gaane-6e26cf56",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "RONIXED",
-      "slug": "ronixed-80a6c200",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Ruku Ruku Rukmini",
-      "slug": "ruku-ruku-rukmini-b567705f",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Sagar Bairagi  and 2 more",
-      "slug": "sagar-bairagi-and-2-more-f1705744",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Sean Rii",
-      "slug": "sean-rii-03fd0294",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Shubh",
-      "slug": "shubh-9e2e5256",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Styles P",
-      "slug": "styles-p-a633b2fc",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "THE SOUND WAVE",
-      "slug": "the-sound-wave-f8341826",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "TOP DAWG RECORDS",
-      "slug": "top-dawg-records-790950b7",
-      "song_count": 2
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "4 MINT",
-      "slug": "4-mint-b9475f2f",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "7sur music and AudiON",
-      "slug": "7sur-music-and-audion-177c7dac",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "99 Gamerz",
-      "slug": "99-gamerz-49bd92a1",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "A-Wax",
-      "slug": "a-wax-69ee3439",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Aditya Rikhari",
-      "slug": "aditya-rikhari-6a32e37f",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Afternight Vibes",
-      "slug": "afternight-vibes-57b726f3",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Agaz Music",
-      "slug": "agaz-music-5ee4aae4",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Alfie Castley",
-      "slug": "alfie-castley-9fec4d3d",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Anette Aghabekyan",
-      "slug": "anette-aghabekyan-fd0e023c",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Arshian Music",
-      "slug": "arshian-music-916fa434",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "जीने लगा हूँ बॉलीवुड सिंग एलांग",
-      "slug": "artist-d0a80a7b",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "August",
-      "slug": "august-69d97c57",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Bad Omens",
-      "slug": "bad-omens-f514bb63",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Bajewala Records Haryanvi",
-      "slug": "bajewala-records-haryanvi-7732b9bf",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Bankrol Hayden",
-      "slug": "bankrol-hayden-07254d09",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Bee Studio",
-      "slug": "bee-studio-8f089afc",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Ben Petana",
-      "slug": "ben-petana-89c50814",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Best of Banjaare",
-      "slug": "best-of-banjaare-e4261b5f",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "BEZAF",
-      "slug": "bezaf-0ffa1da3",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Bhabhi (Official Video)",
-      "slug": "bhabhi-official-video-1ac3a2d2",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Billie Eillish.  698k views • 45 minutes ago",
-      "slug": "billie-eillish-698k-views-45-minutes-ago-79764843",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "BNYX®, Don Toliver",
-      "slug": "bnyx-don-toliver-399348c5",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Bollywood Music Adda",
-      "slug": "bollywood-music-adda-be0e9f72",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Bonny Doon",
-      "slug": "bonny-doon-1f6ced69",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "BSP SAMMY K & MARKIE",
-      "slug": "bsp-sammy-k-markie-eaa3f653",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Bulle Bachde",
-      "slug": "bulle-bachde-034b600b",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Bunji Garlin & Jus Now",
-      "slug": "bunji-garlin-jus-now-3e8e59df",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Chai & Classics",
-      "slug": "chai-classics-f362d1cd",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Chambal Ki Mahak",
-      "slug": "chambal-ki-mahak-79bd3bcd",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Chege & Yammi",
-      "slug": "chege-yammi-044ea12e",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Chunni Kaale Rang Di",
-      "slug": "chunni-kaale-rang-di-0db901c4",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "cloudmusic 🎸",
-      "slug": "cloudmusic-0a06c463",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Creed",
-      "slug": "creed-0ea3594a",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "DaBabys Legacy",
-      "slug": "dababys-legacy-f30b78a7",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Dangal TV Promos",
-      "slug": "dangal-tv-promos-4cc39925",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Dard E Dil Music",
-      "slug": "dard-e-dil-music-afb18105",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Deepak Pandey",
-      "slug": "deepak-pandey-0e326bc3",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Desi Music Studio",
-      "slug": "desi-music-studio-269220cd",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "DESI SANGEET MUSIC  and Mohit Chauhan",
-      "slug": "desi-sangeet-music-and-mohit-chauhan-1a64fb76",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Dimitris Miller",
-      "slug": "dimitris-miller-e65c5a2d",
-      "song_count": 1
-    },
-    {
-      "avatar": null,
-      "last_added": "2026-12-13T16:32:53Z",
-      "name": "Dj Aniket & Nagesh Official",
-      "slug": "dj-aniket-nagesh-official-560766c7",
-      "song_count": 1
     }
   ],
-  "generated_at": "2026-12-23T09:00:30Z"
+  "generated_at": "2026-12-24T09:12:48Z"
 }

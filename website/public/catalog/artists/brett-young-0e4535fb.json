@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-24T09:12:48Z",
+      "artist": "Brett Young",
+      "artwork": "https://i.ytimg.com/vi/Thvm6dADOms/hqdefault.jpg",
+      "duration_seconds": 243,
+      "id": "Thvm6dADOms",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Mercy (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Brett Young",
       "artwork": "https://i.ytimg.com/vi/xPzcJkT1i6s/hqdefault.jpg",

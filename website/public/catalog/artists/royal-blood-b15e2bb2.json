@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-24T09:12:48Z",
+      "artist": "Royal Blood",
+      "artwork": "https://i.ytimg.com/vi/PLhAkyTFeUxdMcyWuJcFYOPwMBE6UPjTkg/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "PLhAkyTFeUxdMcyWuJcFYOPwMBE6UPjTkg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Official Videos"
+    },
+    {
       "added_at": "2026-12-23T09:00:30Z",
       "artist": "Royal Blood",
       "artwork": "https://i.ytimg.com/vi/sbx95gBb5HM/hqdefault.jpg",
