@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-25T09:24:24Z",
+      "artist": "The Chainsmokers",
+      "artwork": "https://i.ytimg.com/vi/ixVn6CmteeY/hqdefault.jpg",
+      "duration_seconds": 1031,
+      "id": "ixVn6CmteeY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Closer (Lyrics) ft. Halsey"
+    },
+    {
       "added_at": "2026-12-23T09:00:30Z",
       "artist": "The Chainsmokers",
       "artwork": "https://i.ytimg.com/vi/DX1WENopAlc/hqdefault.jpg",

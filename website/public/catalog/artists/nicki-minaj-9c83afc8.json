@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-25T09:24:24Z",
+      "artist": "Nicki Minaj",
+      "artwork": "https://i.ytimg.com/vi/he3DJLXbebI/hqdefault.jpg",
+      "duration_seconds": 284,
+      "id": "he3DJLXbebI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Right By My Side (Official Music Video) ft. Chris Brown"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Nicki Minaj",
       "artwork": "https://i.ytimg.com/vi/bfC0IkLkL8o/hqdefault.jpg",

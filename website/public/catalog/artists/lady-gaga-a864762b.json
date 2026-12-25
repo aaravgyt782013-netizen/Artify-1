@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-25T09:24:24Z",
+      "artist": "Lady Gaga",
+      "artwork": "https://i.ytimg.com/vi/wagn8Wrmzuc/hqdefault.jpg",
+      "duration_seconds": 335,
+      "id": "wagn8Wrmzuc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Judas (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-23T09:00:30Z",
       "artist": "Lady Gaga",
       "artwork": "https://i.ytimg.com/vi/vBynw9Isr28/hqdefault.jpg",

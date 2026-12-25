@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-25T09:24:24Z",
+      "artist": "Katy Perry",
+      "artwork": "https://i.ytimg.com/vi/zjXtZ90axcs/hqdefault.jpg",
+      "duration_seconds": 228,
+      "id": "zjXtZ90axcs",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "The One That Got Away (Lyrics)"
+    },
+    {
       "added_at": "2026-12-23T09:00:30Z",
       "artist": "Katy Perry",
       "artwork": "https://i.ytimg.com/vi/778OOUpdLu8/hqdefault.jpg",

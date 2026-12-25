@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-25T09:24:24Z",
+      "artist": "Rick Astley",
+      "artwork": "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
+      "duration_seconds": 214,
+      "id": "dQw4w9WgXcQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Never Gonna Give You Up (Official Video) (4K Remaster)"
+    }
+  ],
+  "name": "Rick Astley",
+  "slug": "rick-astley-cda413d7"
+}

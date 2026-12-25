@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-25T09:24:24Z",
+      "artist": "Noah Kahan",
+      "artwork": "https://i.ytimg.com/vi/HznC6wGN494/hqdefault.jpg",
+      "duration_seconds": 313,
+      "id": "HznC6wGN494",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Dan (Live From Arlington) (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "Noah Kahan",
       "artwork": "https://i.ytimg.com/vi/hd6xSd6hpEI/hqdefault.jpg",

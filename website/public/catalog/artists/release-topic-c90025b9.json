@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-25T09:24:24Z",
+      "artist": "Release - Topic",
+      "artwork": "https://i.ytimg.com/vi/a-Goa4Zhvs8/hqdefault.jpg",
+      "duration_seconds": 250,
+      "id": "a-Goa4Zhvs8",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "With the Sound Off"
+    },
+    {
       "added_at": "2026-12-10T17:11:53Z",
       "artist": "Release - Topic",
       "artwork": "https://i.ytimg.com/vi/ELG_bf4KyHM/hqdefault.jpg",

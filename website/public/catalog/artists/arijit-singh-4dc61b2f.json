@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-25T09:24:24Z",
+      "artist": "Arijit Singh",
+      "artwork": "https://i.ytimg.com/vi/NJAv_7lHUIU/hqdefault.jpg",
+      "duration_seconds": 269,
+      "id": "NJAv_7lHUIU",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Kesariya (From \"Brahmastra\")"
+    },
+    {
+      "added_at": "2026-12-25T09:24:24Z",
+      "artist": "Arijit Singh",
+      "artwork": "https://i.ytimg.com/vi/uT_HXrrmHX8/hqdefault.jpg",
+      "duration_seconds": 243,
+      "id": "uT_HXrrmHX8",
+      "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D",
+      "title": "Sitaare (From \"Ikkis\")"
+    },
+    {
       "added_at": "2026-12-12T17:14:49Z",
       "artist": "Arijit Singh",
       "artwork": "https://i.ytimg.com/vi/WWIfHemqSEA/hqdefault.jpg",

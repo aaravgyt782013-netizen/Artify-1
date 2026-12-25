@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-25T09:24:24Z",
+      "artist": "Maxyy",
+      "artwork": "https://i.ytimg.com/vi/ktUQ9_VFMmg/hqdefault.jpg",
+      "duration_seconds": 120,
+      "id": "ktUQ9_VFMmg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Rockstar (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-22T09:26:21Z",
       "artist": "Maxyy",
       "artwork": "https://i.ytimg.com/vi/uMTsMXNdxHw/hqdefault.jpg",

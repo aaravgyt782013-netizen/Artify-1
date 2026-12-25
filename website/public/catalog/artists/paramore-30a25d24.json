@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-25T09:24:24Z",
+      "artist": "Paramore",
+      "artwork": "https://i.ytimg.com/vi/xrhfuHQTbdI/hqdefault.jpg",
+      "duration_seconds": 259,
+      "id": "xrhfuHQTbdI",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Turn It Off (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Paramore",
       "artwork": "https://i.ytimg.com/vi/W7nmB20qJv4/hqdefault.jpg",

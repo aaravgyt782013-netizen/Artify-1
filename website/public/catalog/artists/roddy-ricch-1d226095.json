@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-25T09:24:24Z",
+      "artist": "Roddy Ricch",
+      "artwork": "https://i.ytimg.com/vi/sJDRfZJFAk0/hqdefault.jpg",
+      "duration_seconds": 270,
+      "id": "sJDRfZJFAk0",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Late At Night [Official Music Video]"
+    },
+    {
       "added_at": "2026-12-13T16:32:53Z",
       "artist": "Roddy Ricch",
       "artwork": "https://i.ytimg.com/vi/UNZqm3dxd2w/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-25T09:24:24Z",
+      "artist": "Taylor Swift",
+      "artwork": "https://i.ytimg.com/vi/8xg3vE8Ie_E/hqdefault.jpg",
+      "duration_seconds": 237,
+      "id": "8xg3vE8Ie_E",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Love Story"
+    },
+    {
       "added_at": "2026-12-23T09:00:30Z",
       "artist": "Taylor Swift",
       "artwork": "https://i.ytimg.com/vi/Bq8tYzmta-k/hqdefault.jpg",
