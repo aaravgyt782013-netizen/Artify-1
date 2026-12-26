@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-26T08:57:16Z",
+      "artist": "Coldplay",
+      "artwork": "https://i.ytimg.com/vi/eKUZJ29Rtlk/hqdefault.jpg",
+      "duration_seconds": 267,
+      "id": "eKUZJ29Rtlk",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Yellow"
+    },
+    {
       "added_at": "2026-12-23T09:00:30Z",
       "artist": "Coldplay",
       "artwork": "https://i.ytimg.com/vi/oTuTjTMW2Ks/hqdefault.jpg",

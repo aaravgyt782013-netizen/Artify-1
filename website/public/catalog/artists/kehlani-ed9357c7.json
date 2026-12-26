@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-26T08:57:16Z",
+      "artist": "Kehlani",
+      "artwork": "https://i.ytimg.com/vi/LUambZ0vWPA/hqdefault.jpg",
+      "duration_seconds": 1313,
+      "id": "LUambZ0vWPA",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Folded (Lyrics)"
+    },
+    {
       "added_at": "2026-12-22T09:26:21Z",
       "artist": "Kehlani",
       "artwork": "https://i.ytimg.com/vi/W3v2q6CVvzs/hqdefault.jpg",

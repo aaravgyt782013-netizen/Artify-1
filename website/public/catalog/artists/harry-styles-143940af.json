@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-26T08:57:16Z",
+      "artist": "Harry Styles",
+      "artwork": "https://i.ytimg.com/vi/_4aQEVht38c/hqdefault.jpg",
+      "duration_seconds": 435,
+      "id": "_4aQEVht38c",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Sign of the Times (Lyrics)"
+    },
+    {
       "added_at": "2026-12-25T09:24:24Z",
       "artist": "Harry Styles",
       "artwork": "https://i.ytimg.com/vi/9Mb2GkC1jCg/hqdefault.jpg",

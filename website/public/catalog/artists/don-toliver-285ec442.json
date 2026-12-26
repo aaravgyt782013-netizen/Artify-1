@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2026-12-26T08:57:16Z",
+      "artist": "Don Toliver",
+      "artwork": "https://i.ytimg.com/vi/D7mmkOZEKVs/hqdefault.jpg",
+      "duration_seconds": 388,
+      "id": "D7mmkOZEKVs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Snagged My Chain [Official Audio]"
+    },
+    {
+      "added_at": "2026-12-26T08:57:16Z",
+      "artist": "Don Toliver",
+      "artwork": "https://i.ytimg.com/vi/eoDwRRhtWrk/hqdefault.jpg",
+      "duration_seconds": 398,
+      "id": "eoDwRRhtWrk",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Same Face New Weight [Official Audio]"
+    },
+    {
       "added_at": "2026-12-17T08:46:47Z",
       "artist": "Don Toliver",
       "artwork": "https://i.ytimg.com/vi/A5mURRozXtg/hqdefault.jpg",

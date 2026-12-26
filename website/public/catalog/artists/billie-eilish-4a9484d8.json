@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-26T08:57:16Z",
+      "artist": "Billie Eilish",
+      "artwork": "https://i.ytimg.com/vi/cW8VLC9nnTo/hqdefault.jpg",
+      "duration_seconds": 249,
+      "id": "cW8VLC9nnTo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "What Was I Made For? (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-22T09:26:21Z",
       "artist": "Billie Eilish",
       "artwork": "https://i.ytimg.com/vi/Plof0N0163o/hqdefault.jpg",

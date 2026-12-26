@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-26T08:57:16Z",
+      "artist": "KAYTRANADA",
+      "artwork": "https://i.ytimg.com/vi/cSWhnUoBTZI/hqdefault.jpg",
+      "duration_seconds": 193,
+      "id": "cSWhnUoBTZI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Video"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "KAYTRANADA",
       "artwork": "https://i.ytimg.com/vi/-9goaJ1pLjg/hqdefault.jpg",

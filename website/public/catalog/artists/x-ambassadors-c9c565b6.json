@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-26T08:57:16Z",
+      "artist": "X Ambassadors",
+      "artwork": "https://i.ytimg.com/vi/E0KZX5ZMrIE/hqdefault.jpg",
+      "duration_seconds": 238,
+      "id": "E0KZX5ZMrIE",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Ahead Of Myself"
+    },
+    {
       "added_at": "2026-12-21T09:30:03Z",
       "artist": "X Ambassadors",
       "artwork": "https://i.ytimg.com/vi/_fcZcOJEWMI/hqdefault.jpg",

@@ -2,6 +2,33 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-26T08:57:16Z",
+      "artist": "Michael Bublé",
+      "artwork": "https://i.ytimg.com/vi/l3l83C-we-k/hqdefault.jpg",
+      "duration_seconds": 233,
+      "id": "l3l83C-we-k",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Have Yourself A Merry Little Christmas (Official Audio) [HD]"
+    },
+    {
+      "added_at": "2026-12-26T08:57:16Z",
+      "artist": "Michael Bublé",
+      "artwork": "https://i.ytimg.com/vi/30TkClWvT5k/hqdefault.jpg",
+      "duration_seconds": 219,
+      "id": "30TkClWvT5k",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "White Christmas (ft. Shania Twain) (Official Audio) [HD]"
+    },
+    {
+      "added_at": "2026-12-26T08:57:16Z",
+      "artist": "Michael Bublé",
+      "artwork": "https://i.ytimg.com/vi/oIKt5p3UmXg/hqdefault.jpg",
+      "duration_seconds": 151,
+      "id": "oIKt5p3UmXg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Winter Wonderland (Official Audio) [HD]"
+    },
+    {
       "added_at": "2026-12-10T17:11:53Z",
       "artist": "Michael Bublé",
       "artwork": "https://i.ytimg.com/vi/mBycW6iu8GM/hqdefault.jpg",

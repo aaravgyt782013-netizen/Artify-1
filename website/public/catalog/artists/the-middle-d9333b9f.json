@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-26T08:57:16Z",
+      "artist": "The Middle",
+      "artwork": "https://i.ytimg.com/vi/R2lyPr_sLNc/hqdefault.jpg",
+      "duration_seconds": 185,
+      "id": "R2lyPr_sLNc",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Zedd, Maren Morris, Grey (Lyric)"
+    },
+    {
       "added_at": "2026-12-24T09:12:48Z",
       "artist": "The Middle",
       "artwork": "https://i.ytimg.com/vi/9ptUlMoA4OU/hqdefault.jpg",

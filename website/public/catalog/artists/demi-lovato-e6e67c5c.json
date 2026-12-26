@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-26T08:57:16Z",
+      "artist": "Demi Lovato",
+      "artwork": "https://i.ytimg.com/vi/1zfzka5VwRc/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "1zfzka5VwRc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Give Your Heart a Break (Official Video)"
+    },
+    {
       "added_at": "2026-12-23T09:00:30Z",
       "artist": "Demi Lovato",
       "artwork": "https://i.ytimg.com/vi/dWcB0xleoQs/hqdefault.jpg",
