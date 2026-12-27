@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "Shaboozey",
+      "artwork": "https://i.ytimg.com/vi/R1-GRBNAtsM/hqdefault.jpg",
+      "duration_seconds": 200,
+      "id": "R1-GRBNAtsM",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Good News (Lyrics)"
+    },
+    {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "Shaboozey",
+      "artwork": "https://i.ytimg.com/vi/N_eOvQRVTSo/hqdefault.jpg",
+      "duration_seconds": 200,
+      "id": "N_eOvQRVTSo",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Good News (Lyrics)"
+    },
+    {
       "added_at": "2026-12-24T09:12:48Z",
       "artist": "Shaboozey",
       "artwork": "https://i.ytimg.com/vi/dZl-M7ylIZ4/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "Hurricane Wisdom",
+      "artwork": "https://i.ytimg.com/vi/bGoTQ0HSUjs/hqdefault.jpg",
+      "duration_seconds": 120,
+      "id": "bGoTQ0HSUjs",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "NIL (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Hurricane Wisdom",
       "artwork": "https://i.ytimg.com/vi/PC0BLapAtFI/hqdefault.jpg",

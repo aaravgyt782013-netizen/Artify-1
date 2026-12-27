@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "The Band Perry",
+      "artwork": "https://i.ytimg.com/vi/AMXQ8Cn_NaM/hqdefault.jpg",
+      "duration_seconds": 200,
+      "id": "AMXQ8Cn_NaM",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "NITE SWIM (Visualizer)"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "The Band Perry",
       "artwork": "https://i.ytimg.com/vi/7NJqUN9TClM/hqdefault.jpg",

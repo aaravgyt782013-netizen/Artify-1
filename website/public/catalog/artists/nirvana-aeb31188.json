@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "Nirvana",
+      "artwork": "https://i.ytimg.com/vi/hTWKbfoikeg/hqdefault.jpg",
+      "duration_seconds": 279,
+      "id": "hTWKbfoikeg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Smells Like Teen Spirit (Official Music Video)"
+    }
+  ],
+  "name": "Nirvana",
+  "slug": "nirvana-aeb31188"
+}

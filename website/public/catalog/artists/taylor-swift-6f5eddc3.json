@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "Taylor Swift",
+      "artwork": "https://i.ytimg.com/vi/8HxbqAsppwU/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "8HxbqAsppwU",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Afterglow (Official Audio)"
+    },
+    {
       "added_at": "2026-12-25T09:24:24Z",
       "artist": "Taylor Swift",
       "artwork": "https://i.ytimg.com/vi/8xg3vE8Ie_E/hqdefault.jpg",

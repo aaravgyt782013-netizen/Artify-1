@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "Madonna",
+      "artwork": "https://i.ytimg.com/vi/G333Is7VPOg/hqdefault.jpg",
+      "duration_seconds": 318,
+      "id": "G333Is7VPOg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Papa Don't Preach (Official Video) [HD]"
+    },
+    {
       "added_at": "2026-12-16T13:41:37Z",
       "artist": "Madonna",
       "artwork": "https://i.ytimg.com/vi/6p-lDYPR2P8/hqdefault.jpg",

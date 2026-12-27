@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "The Middle",
+      "artwork": "https://i.ytimg.com/vi/CWSfD07xGRc/hqdefault.jpg",
+      "duration_seconds": 185,
+      "id": "CWSfD07xGRc",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Zedd, Maren Morris, Grey (Lyric)"
+    },
+    {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "The Middle",
+      "artwork": "https://i.ytimg.com/vi/9hBZR_Cpq10/hqdefault.jpg",
+      "duration_seconds": 185,
+      "id": "9hBZR_Cpq10",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Zedd, Maren Morris, Grey (Lyric)"
+    },
+    {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "The Middle",
+      "artwork": "https://i.ytimg.com/vi/fd7sQlIAEBQ/hqdefault.jpg",
+      "duration_seconds": 185,
+      "id": "fd7sQlIAEBQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Zedd, Maren Morris, Grey (Lyric)"
+    },
+    {
       "added_at": "2026-12-26T08:57:16Z",
       "artist": "The Middle",
       "artwork": "https://i.ytimg.com/vi/R2lyPr_sLNc/hqdefault.jpg",

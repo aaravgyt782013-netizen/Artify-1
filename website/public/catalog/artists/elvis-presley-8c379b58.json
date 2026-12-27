@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "Elvis Presley",
+      "artwork": "https://i.ytimg.com/vi/B6WnnZRSKYs/hqdefault.jpg",
+      "duration_seconds": 131,
+      "id": "B6WnnZRSKYs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Blue Christmas (Official Audio)"
+    },
+    {
       "added_at": "2026-12-15T22:02:08Z",
       "artist": "Elvis Presley",
       "artwork": "https://i.ytimg.com/vi/e9BLw4W5KU8/hqdefault.jpg",

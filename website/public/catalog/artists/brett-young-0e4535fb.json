@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "Brett Young",
+      "artwork": "https://i.ytimg.com/vi/7qaHdHpSjX8/hqdefault.jpg",
+      "duration_seconds": 237,
+      "id": "7qaHdHpSjX8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "In Case You Didn't Know (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-24T09:12:48Z",
       "artist": "Brett Young",
       "artwork": "https://i.ytimg.com/vi/Thvm6dADOms/hqdefault.jpg",

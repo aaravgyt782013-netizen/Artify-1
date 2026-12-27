@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "Brent Faiyaz",
+      "artwork": "https://i.ytimg.com/vi/sqgerBkCCWM/hqdefault.jpg",
+      "duration_seconds": 217,
+      "id": "sqgerBkCCWM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "ALL MINE [Official Audio]"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Brent Faiyaz",
       "artwork": "https://i.ytimg.com/vi/rrYzxenY-qo/hqdefault.jpg",

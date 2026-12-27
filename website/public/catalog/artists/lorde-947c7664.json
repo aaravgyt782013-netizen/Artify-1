@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "Lorde",
+      "artwork": "https://i.ytimg.com/vi/yCPlHNPuSjI/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "yCPlHNPuSjI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Royals (Lyrics)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Lorde",
       "artwork": "https://i.ytimg.com/vi/I6XwvmWG3qc/hqdefault.jpg",

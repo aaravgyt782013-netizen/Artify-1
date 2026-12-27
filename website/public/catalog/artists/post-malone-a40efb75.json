@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "Post Malone",
+      "artwork": "https://i.ytimg.com/vi/DDv5p1GKYQE/hqdefault.jpg",
+      "duration_seconds": 187,
+      "id": "DDv5p1GKYQE",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Cooped Up (Lyrics) ft. Roddy Ricch"
+    },
+    {
       "added_at": "2026-12-23T09:00:30Z",
       "artist": "Post Malone",
       "artwork": "https://i.ytimg.com/vi/au2n7VVGv_c/hqdefault.jpg",

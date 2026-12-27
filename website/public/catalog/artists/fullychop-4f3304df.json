@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-27T09:18:36Z",
+      "artist": "FullyChop",
+      "artwork": "https://i.ytimg.com/vi/6gTDcS3vpWI/hqdefault.jpg",
+      "duration_seconds": 103,
+      "id": "6gTDcS3vpWI",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Nonsense (Official Audio)"
+    },
+    {
       "added_at": "2026-12-09T15:22:01Z",
       "artist": "FullyChop",
       "artwork": "https://i.ytimg.com/vi/M77MbbdVcsI/hqdefault.jpg",
