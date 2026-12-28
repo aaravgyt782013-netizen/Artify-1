@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-28T10:13:43Z",
+      "artist": "Travis Scott",
+      "artwork": "https://i.ytimg.com/vi/vpx3xSFXfSo/hqdefault.jpg",
+      "duration_seconds": 323,
+      "id": "vpx3xSFXfSo",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Burn This Shit Down (from GTAVI: The Album)"
+    },
+    {
       "added_at": "2026-12-24T09:12:48Z",
       "artist": "Travis Scott",
       "artwork": "https://i.ytimg.com/vi/7QRCthdML2g/hqdefault.jpg",

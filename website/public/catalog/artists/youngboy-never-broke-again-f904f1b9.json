@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-28T10:13:43Z",
+      "artist": "YoungBoy Never Broke Again",
+      "artwork": "https://i.ytimg.com/vi/QsSD3tqbP_0/hqdefault.jpg",
+      "duration_seconds": 231,
+      "id": "QsSD3tqbP_0",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "I Been Trippin [Official Audio]"
+    },
+    {
       "added_at": "2026-12-18T08:41:14Z",
       "artist": "YoungBoy Never Broke Again",
       "artwork": "https://i.ytimg.com/vi/mSeXTKI8Dzs/hqdefault.jpg",

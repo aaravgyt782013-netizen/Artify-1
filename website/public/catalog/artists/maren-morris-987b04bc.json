@@ -1,6 +1,33 @@
 {
   "items": [
     {
+      "added_at": "2026-12-28T10:13:43Z",
+      "artist": "Maren Morris",
+      "artwork": "https://i.ytimg.com/vi/7v1zOxOXziM/hqdefault.jpg",
+      "duration_seconds": 249,
+      "id": "7v1zOxOXziM",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Detour (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-28T10:13:43Z",
+      "artist": "Maren Morris",
+      "artwork": "https://i.ytimg.com/vi/ouWQ25O-Mcg/hqdefault.jpg",
+      "duration_seconds": 215,
+      "id": "ouWQ25O-Mcg",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "My Church (Official Music Video)"
+    },
+    {
+      "added_at": "2026-12-28T10:13:43Z",
+      "artist": "Maren Morris",
+      "artwork": "https://i.ytimg.com/vi/lcPh9UOhRPI/hqdefault.jpg",
+      "duration_seconds": 206,
+      "id": "lcPh9UOhRPI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Rich (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-22T09:26:21Z",
       "artist": "Maren Morris",
       "artwork": "https://i.ytimg.com/vi/XkB6h1koK-o/hqdefault.jpg",

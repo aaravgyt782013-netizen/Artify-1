@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-28T10:13:43Z",
+      "artist": "Luke Combs",
+      "artwork": "https://i.ytimg.com/vi/cmruUrRPrBY/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "cmruUrRPrBY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "The Kind of Love We Make (Lyrics)"
+    },
+    {
       "added_at": "2026-12-09T15:22:01Z",
       "artist": "Luke Combs",
       "artwork": "https://i.ytimg.com/vi/rItv9i6c7AY/hqdefault.jpg",

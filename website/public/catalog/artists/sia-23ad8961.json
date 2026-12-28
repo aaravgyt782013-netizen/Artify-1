@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-28T10:13:43Z",
+      "artist": "Sia",
+      "artwork": "https://i.ytimg.com/vi/azBLqg8bHAQ/hqdefault.jpg",
+      "duration_seconds": 404,
+      "id": "azBLqg8bHAQ",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Dressed In Black (Official Audio)"
+    },
+    {
       "added_at": "2026-12-19T08:25:48Z",
       "artist": "Sia",
       "artwork": "https://i.ytimg.com/vi/epvRvotlZg0/hqdefault.jpg",

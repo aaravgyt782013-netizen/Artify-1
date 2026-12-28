@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-28T10:13:43Z",
+      "artist": "Ed Sheeran",
+      "artwork": "https://i.ytimg.com/vi/nSDgHBxUbVQ/hqdefault.jpg",
+      "duration_seconds": 275,
+      "id": "nSDgHBxUbVQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Photograph (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-23T09:00:30Z",
       "artist": "Ed Sheeran",
       "artwork": "https://i.ytimg.com/vi/orJSJGHjBLI/hqdefault.jpg",

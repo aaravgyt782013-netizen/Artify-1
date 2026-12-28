@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-28T10:13:43Z",
+      "artist": "Kelsea Ballerini",
+      "artwork": "https://i.ytimg.com/vi/PLWOIavvdAWstbnZQ4b_zZC6uh6FuU7VLD/hqdefault.jpg",
+      "duration_seconds": null,
+      "id": "PLWOIavvdAWstbnZQ4b_zZC6uh6FuU7VLD",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Official Videos"
+    },
+    {
       "added_at": "2026-12-23T09:00:30Z",
       "artist": "Kelsea Ballerini",
       "artwork": "https://i.ytimg.com/vi/YZnf_U0C1is/hqdefault.jpg",

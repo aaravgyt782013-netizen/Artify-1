@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-28T10:13:43Z",
+      "artist": "TalkinToys",
+      "artwork": "https://i.ytimg.com/vi/GzMzTOxKntA/hqdefault.jpg",
+      "duration_seconds": 226,
+      "id": "GzMzTOxKntA",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Dream Of You (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "TalkinToys",
       "artwork": "https://i.ytimg.com/vi/rTaiyijhqko/hqdefault.jpg",

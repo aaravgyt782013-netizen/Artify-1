@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-28T10:13:43Z",
+      "artist": "Jessie J",
+      "artwork": "https://i.ytimg.com/vi/0HDdjwpPM3Y/hqdefault.jpg",
+      "duration_seconds": 263,
+      "id": "0HDdjwpPM3Y",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Bang Bang ft. Ariana Grande, Nicki Minaj"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Jessie J",
       "artwork": "https://i.ytimg.com/vi/fMXzKBFVWCs/hqdefault.jpg",

@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-28T10:13:43Z",
+      "artist": "Red Hot Chili Peppers",
+      "artwork": "https://i.ytimg.com/vi/p0vM9iINl28/hqdefault.jpg",
+      "duration_seconds": 285,
+      "id": "p0vM9iINl28",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Snow (Hey Oh) (Official Music Video) [4K Upgrade]"
+    },
+    {
       "added_at": "2026-12-09T15:22:01Z",
       "artist": "Red Hot Chili Peppers",
       "artwork": "https://i.ytimg.com/vi/YlUKcNNmywk/hqdefault.jpg",

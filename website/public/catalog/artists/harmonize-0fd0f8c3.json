@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-28T10:13:43Z",
+      "artist": "Harmonize",
+      "artwork": "https://i.ytimg.com/vi/65rlSNZjE8M/hqdefault.jpg",
+      "duration_seconds": 261,
+      "id": "65rlSNZjE8M",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Ugomvi (Official Audio)"
+    },
+    {
       "added_at": "2026-12-27T09:18:36Z",
       "artist": "Harmonize",
       "artwork": "https://i.ytimg.com/vi/-qdFDr_4OG4/hqdefault.jpg",
