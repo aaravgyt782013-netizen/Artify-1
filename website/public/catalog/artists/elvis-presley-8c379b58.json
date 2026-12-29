@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-29T09:55:12Z",
+      "artist": "Elvis Presley",
+      "artwork": "https://i.ytimg.com/vi/_Z8LjuMe5w0/hqdefault.jpg",
+      "duration_seconds": 203,
+      "id": "_Z8LjuMe5w0",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Burning Love (EPiC Version - Official Audio)"
+    },
+    {
       "added_at": "2026-12-27T09:18:36Z",
       "artist": "Elvis Presley",
       "artwork": "https://i.ytimg.com/vi/B6WnnZRSKYs/hqdefault.jpg",

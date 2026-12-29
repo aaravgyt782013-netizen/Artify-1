@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-29T09:55:12Z",
+      "artist": "Madison Beer",
+      "artwork": "https://i.ytimg.com/vi/iFmNWm60bjA/hqdefault.jpg",
+      "duration_seconds": 195,
+      "id": "iFmNWm60bjA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "yes baby (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Madison Beer",
       "artwork": "https://i.ytimg.com/vi/8DUQyCGiThM/hqdefault.jpg",

@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-29T09:55:12Z",
+      "artist": "Kevin Gates",
+      "artwork": "https://i.ytimg.com/vi/R8xLb8p0Dts/hqdefault.jpg",
+      "duration_seconds": 207,
+      "id": "R8xLb8p0Dts",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "I WANT YOU (Official Audio) 2026"
+    },
+    {
       "added_at": "2026-12-16T13:41:37Z",
       "artist": "Kevin Gates",
       "artwork": "https://i.ytimg.com/vi/jmTFwJt6RYg/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-29T09:55:12Z",
+      "artist": "Maroon 5",
+      "artwork": "https://i.ytimg.com/vi/VlMEGBsw6j8/hqdefault.jpg",
+      "duration_seconds": 255,
+      "id": "VlMEGBsw6j8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Won't Go Home Without You (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-22T09:26:21Z",
       "artist": "Maroon 5",
       "artwork": "https://i.ytimg.com/vi/aJOTlE1K90k/hqdefault.jpg",

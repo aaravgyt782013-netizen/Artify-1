@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-29T09:55:12Z",
+      "artist": "Vedo",
+      "artwork": "https://i.ytimg.com/vi/BKJDpuUfXxA/hqdefault.jpg",
+      "duration_seconds": 221,
+      "id": "BKJDpuUfXxA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "You Got It (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-27T09:18:36Z",
       "artist": "Vedo",
       "artwork": "https://i.ytimg.com/vi/qgdWSrhE5uY/hqdefault.jpg",

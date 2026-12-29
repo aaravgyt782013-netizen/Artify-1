@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-29T09:55:12Z",
+      "artist": "Way2Savage",
+      "artwork": "https://i.ytimg.com/vi/3ZfEa5KJmH0/hqdefault.jpg",
+      "duration_seconds": 343,
+      "id": "3ZfEa5KJmH0",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Niphalireni Ft Dapa (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-29T09:55:12Z",
+      "artist": "Way2Savage",
+      "artwork": "https://i.ytimg.com/vi/VGiUyrU6UOs/hqdefault.jpg",
+      "duration_seconds": 300,
+      "id": "VGiUyrU6UOs",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Savage's Prayer (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-29T09:55:12Z",
+      "artist": "Way2Savage",
+      "artwork": "https://i.ytimg.com/vi/NMZWiHm0e9c/hqdefault.jpg",
+      "duration_seconds": 320,
+      "id": "NMZWiHm0e9c",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Bakhona Ft Temwah (Official Audio)"
+    }
+  ],
+  "name": "Way2Savage",
+  "slug": "way2savage-008978a7"
+}

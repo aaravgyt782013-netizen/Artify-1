@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-29T09:55:12Z",
+      "artist": "MAKIO",
+      "artwork": "https://i.ytimg.com/vi/SVGV7a-Z5q8/hqdefault.jpg",
+      "duration_seconds": 125,
+      "id": "SVGV7a-Z5q8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "No Perfect Ending (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-16T13:41:37Z",
       "artist": "MAKIO",
       "artwork": "https://i.ytimg.com/vi/W_qykaCPsis/hqdefault.jpg",

@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-29T09:55:12Z",
+      "artist": "Dua Lipa",
+      "artwork": "https://i.ytimg.com/vi/k2qgadSvNyU/hqdefault.jpg",
+      "duration_seconds": 225,
+      "id": "k2qgadSvNyU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "New Rules (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-23T09:00:30Z",
       "artist": "Dua Lipa",
       "artwork": "https://i.ytimg.com/vi/d28NLh9IT14/hqdefault.jpg",

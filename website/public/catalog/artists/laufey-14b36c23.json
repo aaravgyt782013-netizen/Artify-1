@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-29T09:55:12Z",
+      "artist": "Laufey",
+      "artwork": "https://i.ytimg.com/vi/Ej8RhiSv2-4/hqdefault.jpg",
+      "duration_seconds": 174,
+      "id": "Ej8RhiSv2-4",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Falling Behind (Official Audio)"
+    },
+    {
+      "added_at": "2026-12-29T09:55:12Z",
+      "artist": "Laufey",
+      "artwork": "https://i.ytimg.com/vi/Yq6qkq_TWAM/hqdefault.jpg",
+      "duration_seconds": 235,
+      "id": "Yq6qkq_TWAM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Promise (Official Audio)"
+    },
+    {
       "added_at": "2026-12-15T22:02:08Z",
       "artist": "Laufey",
       "artwork": "https://i.ytimg.com/vi/tyKu0uZS86Q/hqdefault.jpg",

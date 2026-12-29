@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-29T09:55:12Z",
+      "artist": "Sabrina Carpenter",
+      "artwork": "https://i.ytimg.com/vi/YcSP1ZUf1eQ/hqdefault.jpg",
+      "duration_seconds": 172,
+      "id": "YcSP1ZUf1eQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Nonsense (Official Video)"
+    },
+    {
       "added_at": "2026-12-12T17:14:49Z",
       "artist": "Sabrina Carpenter",
       "artwork": "https://i.ytimg.com/vi/eVli-tstM5E/hqdefault.jpg",
