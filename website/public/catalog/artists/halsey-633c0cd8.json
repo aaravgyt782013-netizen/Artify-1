@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-30T09:45:30Z",
+      "artist": "Halsey",
+      "artwork": "https://i.ytimg.com/vi/aXEGZR75Isc/hqdefault.jpg",
+      "duration_seconds": 121,
+      "id": "aXEGZR75Isc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Budweiser x Halsey | Be a King"
+    },
+    {
       "added_at": "2026-12-29T09:55:12Z",
       "artist": "Halsey",
       "artwork": "https://i.ytimg.com/vi/2oI-BsWbIg4/hqdefault.jpg",

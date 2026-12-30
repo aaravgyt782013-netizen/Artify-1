@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-30T09:45:30Z",
+      "artist": "Ed Sheeran",
+      "artwork": "https://i.ytimg.com/vi/K0ibBPhiaG0/hqdefault.jpg",
+      "duration_seconds": 288,
+      "id": "K0ibBPhiaG0",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Castle On The Hill [Official Music Video]"
+    },
+    {
       "added_at": "2026-12-29T09:55:12Z",
       "artist": "Ed Sheeran",
       "artwork": "https://i.ytimg.com/vi/bIB8EWqCPrQ/hqdefault.jpg",

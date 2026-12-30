@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-30T09:45:30Z",
+      "artist": "Three Days Grace",
+      "artwork": "https://i.ytimg.com/vi/itYq6p-QV9I/hqdefault.jpg",
+      "duration_seconds": 210,
+      "id": "itYq6p-QV9I",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Somebody That I Used To Know"
+    }
+  ],
+  "name": "Three Days Grace",
+  "slug": "three-days-grace-8e8eb6c6"
+}

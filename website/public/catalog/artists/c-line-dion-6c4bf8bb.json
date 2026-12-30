@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-30T09:45:30Z",
+      "artist": "Céline Dion",
+      "artwork": "https://i.ytimg.com/vi/mNsm2P0l_7Y/hqdefault.jpg",
+      "duration_seconds": 281,
+      "id": "mNsm2P0l_7Y",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "My Heart Will Go On (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Céline Dion",
       "artwork": "https://i.ytimg.com/vi/voFLffwXgFU/hqdefault.jpg",

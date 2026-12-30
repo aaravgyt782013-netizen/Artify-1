@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-30T09:45:30Z",
+      "artist": "Lorde",
+      "artwork": "https://i.ytimg.com/vi/hGqxToSpgys/hqdefault.jpg",
+      "duration_seconds": 244,
+      "id": "hGqxToSpgys",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Royals (4K Remaster 60 FPS)"
+    },
+    {
       "added_at": "2026-12-27T09:18:36Z",
       "artist": "Lorde",
       "artwork": "https://i.ytimg.com/vi/yCPlHNPuSjI/hqdefault.jpg",
