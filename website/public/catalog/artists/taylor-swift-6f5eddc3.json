@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-31T09:46:28Z",
+      "artist": "Taylor Swift",
+      "artwork": "https://i.ytimg.com/vi/QUwxKWT6m7U/hqdefault.jpg",
+      "duration_seconds": 304,
+      "id": "QUwxKWT6m7U",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Back To December"
+    },
+    {
       "added_at": "2026-12-29T09:55:12Z",
       "artist": "Taylor Swift",
       "artwork": "https://i.ytimg.com/vi/VikHHWrgb4Y/hqdefault.jpg",

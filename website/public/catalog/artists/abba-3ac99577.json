@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-31T09:46:28Z",
+      "artist": "ABBA",
+      "artwork": "https://i.ytimg.com/vi/xFrGuyw1V8s/hqdefault.jpg",
+      "duration_seconds": 233,
+      "id": "xFrGuyw1V8s",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Dancing Queen (Official Music Video)"
+    }
+  ],
+  "name": "ABBA",
+  "slug": "abba-3ac99577"
+}

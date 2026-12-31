@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-31T09:46:28Z",
+      "artist": "Jamie Miller",
+      "artwork": "https://i.ytimg.com/vi/QHqsMs0MGaw/hqdefault.jpg",
+      "duration_seconds": 1106,
+      "id": "QHqsMs0MGaw",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Babydoll (Lyrics)"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Jamie Miller",
       "artwork": "https://i.ytimg.com/vi/HQoB61gvVOw/hqdefault.jpg",

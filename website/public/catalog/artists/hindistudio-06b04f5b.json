@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-31T09:46:28Z",
+      "artist": "HindiStudio",
+      "artwork": "https://i.ytimg.com/vi/PMU8NoCDBJk/hqdefault.jpg",
+      "duration_seconds": 1200,
+      "id": "PMU8NoCDBJk",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Top Trending Song 2026 🎤 The Weekend , Ed Sheeran , Bruno Mars , Adele, Selena Gomez , Maroon 5"
+    },
+    {
+      "added_at": "2026-12-31T09:46:28Z",
+      "artist": "HindiStudio",
+      "artwork": "https://i.ytimg.com/vi/LwjZ4kLerd0/hqdefault.jpg",
+      "duration_seconds": 1200,
+      "id": "LwjZ4kLerd0",
+      "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D",
+      "title": "Top Trending Song 2026 🎤 The Weekend , Ed Sheeran , Bruno Mars , Adele, Selena Gomez , Maroon 5"
+    }
+  ],
+  "name": "HindiStudio",
+  "slug": "hindistudio-06b04f5b"
+}

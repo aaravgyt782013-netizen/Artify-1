@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-31T09:46:28Z",
+      "artist": "Van Halen",
+      "artwork": "https://i.ytimg.com/vi/SwYN7mTi6HM/hqdefault.jpg",
+      "duration_seconds": 243,
+      "id": "SwYN7mTi6HM",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Jump (Official Music Video) [HD]"
+    }
+  ],
+  "name": "Van Halen",
+  "slug": "van-halen-6e56a657"
+}

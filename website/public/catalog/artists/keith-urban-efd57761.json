@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2026-12-31T09:46:28Z",
+      "artist": "Keith Urban",
+      "artwork": "https://i.ytimg.com/vi/GzT4p-OaJ5c/hqdefault.jpg",
+      "duration_seconds": 188,
+      "id": "GzT4p-OaJ5c",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "The Fighter ft. Carrie Underwood (Official Music Video) ft. Carrie Underwood"
+    },
+    {
       "added_at": "2026-12-07T17:06:10Z",
       "artist": "Keith Urban",
       "artwork": "https://i.ytimg.com/vi/YML2DM0K8DQ/hqdefault.jpg",

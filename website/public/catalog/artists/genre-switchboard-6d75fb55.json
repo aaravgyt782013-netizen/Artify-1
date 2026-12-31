@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-31T09:46:28Z",
+      "artist": "Genre Switchboard",
+      "artwork": "https://i.ytimg.com/vi/8VMg2mhDv6w/hqdefault.jpg",
+      "duration_seconds": 197,
+      "id": "8VMg2mhDv6w",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "My Own Next Step | Cinematic Music Video"
+    },
+    {
+      "added_at": "2026-12-31T09:46:28Z",
+      "artist": "Genre Switchboard",
+      "artwork": "https://i.ytimg.com/vi/qID2AU7lHKQ/hqdefault.jpg",
+      "duration_seconds": 193,
+      "id": "qID2AU7lHKQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Move at Your Own Speed | Cinematic Music Video"
+    }
+  ],
+  "name": "Genre Switchboard",
+  "slug": "genre-switchboard-6d75fb55"
+}

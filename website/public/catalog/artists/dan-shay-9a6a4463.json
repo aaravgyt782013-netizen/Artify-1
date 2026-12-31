@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2026-12-31T09:46:28Z",
+      "artist": "Dan + Shay",
+      "artwork": "https://i.ytimg.com/vi/yac2pqrM6Ak/hqdefault.jpg",
+      "duration_seconds": 202,
+      "id": "yac2pqrM6Ak",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Say So (Lyric Video)"
+    },
+    {
       "added_at": "2026-12-23T09:00:30Z",
       "artist": "Dan + Shay",
       "artwork": "https://i.ytimg.com/vi/A59KFLuPQTU/hqdefault.jpg",
