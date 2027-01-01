@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2027-01-01T10:06:21Z",
+      "artist": "Cage The Elephant",
+      "artwork": "https://i.ytimg.com/vi/TmHZDpvtppU/hqdefault.jpg",
+      "duration_seconds": 213,
+      "id": "TmHZDpvtppU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Around My Head (Official Video)"
+    },
+    {
       "added_at": "2026-12-18T08:41:14Z",
       "artist": "Cage The Elephant",
       "artwork": "https://i.ytimg.com/vi/KVYup3Qwh8Q/hqdefault.jpg",

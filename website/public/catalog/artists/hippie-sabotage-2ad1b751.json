@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2027-01-01T10:06:21Z",
+      "artist": "Hippie Sabotage",
+      "artwork": "https://i.ytimg.com/vi/lAg30tQ1JFA/hqdefault.jpg",
+      "duration_seconds": 232,
+      "id": "lAg30tQ1JFA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "What Is It All Worth (Lyric Video)"
+    },
+    {
+      "added_at": "2027-01-01T10:06:21Z",
+      "artist": "Hippie Sabotage",
+      "artwork": "https://i.ytimg.com/vi/QH5O1642eQU/hqdefault.jpg",
+      "duration_seconds": 233,
+      "id": "QH5O1642eQU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Clear Eyes Full Hearts (Lyric Video)"
+    }
+  ],
+  "name": "Hippie Sabotage",
+  "slug": "hippie-sabotage-2ad1b751"
+}

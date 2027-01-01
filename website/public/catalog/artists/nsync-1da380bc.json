@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2027-01-01T10:06:21Z",
+      "artist": "*NSYNC",
+      "artwork": "https://i.ytimg.com/vi/GQMlWwIXg3M/hqdefault.jpg",
+      "duration_seconds": 205,
+      "id": "GQMlWwIXg3M",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "It's Gonna Be Me (Official Video)"
+    },
+    {
       "added_at": "2026-12-17T08:46:47Z",
       "artist": "*NSYNC",
       "artwork": "https://i.ytimg.com/vi/C27NShgTQE4/hqdefault.jpg",

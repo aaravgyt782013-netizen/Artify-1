@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2027-01-01T10:06:21Z",
+      "artist": "Avenged Sevenfold",
+      "artwork": "https://i.ytimg.com/vi/Fi_GN1pHCVc/hqdefault.jpg",
+      "duration_seconds": 245,
+      "id": "Fi_GN1pHCVc",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Almost Easy [Official Music Video]"
+    },
+    {
       "added_at": "2026-12-08T12:33:19Z",
       "artist": "Avenged Sevenfold",
       "artwork": "https://i.ytimg.com/vi/A7ry4cx6HfY/hqdefault.jpg",

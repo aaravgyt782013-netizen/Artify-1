@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "added_at": "2027-01-01T10:06:21Z",
+      "artist": "twenty one pilots",
+      "artwork": "https://i.ytimg.com/vi/J73YQTwr9MA/hqdefault.jpg",
+      "duration_seconds": 215,
+      "id": "J73YQTwr9MA",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Ride (Lyrics)"
+    },
+    {
+      "added_at": "2027-01-01T10:06:21Z",
+      "artist": "Twenty One Pilots",
+      "artwork": "https://i.ytimg.com/vi/lbcpWOiwk5E/hqdefault.jpg",
+      "duration_seconds": 164,
+      "id": "lbcpWOiwk5E",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "One Way (Official Audio)"
+    },
+    {
       "added_at": "2026-12-29T09:55:12Z",
       "artist": "Twenty One Pilots",
       "artwork": "https://i.ytimg.com/vi/U4gmnQS1als/hqdefault.jpg",

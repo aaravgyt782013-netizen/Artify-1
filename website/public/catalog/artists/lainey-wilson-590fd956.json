@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2027-01-01T10:06:21Z",
+      "artist": "Lainey Wilson",
+      "artwork": "https://i.ytimg.com/vi/5TJ66tBa8nU/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "5TJ66tBa8nU",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Ride All Night (Official Video)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Lainey Wilson",
       "artwork": "https://i.ytimg.com/vi/kvfHSKojdiI/hqdefault.jpg",

@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2027-01-01T10:06:21Z",
+      "artist": "Colin",
+      "artwork": "https://i.ytimg.com/vi/3D4_EFvurmo/hqdefault.jpg",
+      "duration_seconds": 173,
+      "id": "3D4_EFvurmo",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Champagne Bottle (Official Audio)"
+    }
+  ],
+  "name": "Colin",
+  "slug": "colin-2f29989b"
+}

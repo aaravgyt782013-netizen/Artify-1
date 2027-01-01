@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2027-01-01T10:06:21Z",
+      "artist": "Earth, Wind & Fire",
+      "artwork": "https://i.ytimg.com/vi/AWXub7E5moM/hqdefault.jpg",
+      "duration_seconds": 216,
+      "id": "AWXub7E5moM",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "September (Official Audio)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Earth, Wind & Fire",
       "artwork": "https://i.ytimg.com/vi/8D4hcrkI2xU/hqdefault.jpg",

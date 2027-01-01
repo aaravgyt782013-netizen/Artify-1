@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2027-01-01T10:06:21Z",
+      "artist": "Corey Kent",
+      "artwork": "https://i.ytimg.com/vi/4vcIDfXtV8M/hqdefault.jpg",
+      "duration_seconds": 200,
+      "id": "4vcIDfXtV8M",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Wild as Her (Lyrics)"
+    },
+    {
       "added_at": "2026-12-11T18:35:38Z",
       "artist": "Corey Kent",
       "artwork": "https://i.ytimg.com/vi/M89ksBwt8cA/hqdefault.jpg",

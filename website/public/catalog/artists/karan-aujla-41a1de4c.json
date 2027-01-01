@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2027-01-01T10:06:21Z",
+      "artist": "Karan Aujla",
+      "artwork": "https://i.ytimg.com/vi/A0isT_iJKbo/hqdefault.jpg",
+      "duration_seconds": 211,
+      "id": "A0isT_iJKbo",
+      "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D",
+      "title": "Bhang 2.0"
+    },
+    {
       "added_at": "2026-12-30T09:45:30Z",
       "artist": "Karan Aujla",
       "artwork": "https://i.ytimg.com/vi/Fbv6-50S1lc/hqdefault.jpg",

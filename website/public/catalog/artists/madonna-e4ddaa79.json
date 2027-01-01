@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2027-01-01T10:06:21Z",
+      "artist": "Madonna",
+      "artwork": "https://i.ytimg.com/vi/XS088Opj9o0/hqdefault.jpg",
+      "duration_seconds": 329,
+      "id": "XS088Opj9o0",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Frozen (Official Video) [HD]"
+    },
+    {
       "added_at": "2026-12-27T09:18:36Z",
       "artist": "Madonna",
       "artwork": "https://i.ytimg.com/vi/G333Is7VPOg/hqdefault.jpg",

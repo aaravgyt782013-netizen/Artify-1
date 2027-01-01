@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2027-01-01T10:06:21Z",
+      "artist": "Gorillaz",
+      "artwork": "https://i.ytimg.com/vi/uAOR6ib95kQ/hqdefault.jpg",
+      "duration_seconds": 290,
+      "id": "uAOR6ib95kQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "DARE (Official Video)"
+    }
+  ],
+  "name": "Gorillaz",
+  "slug": "gorillaz-f73ee2da"
+}
