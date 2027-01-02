@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2027-01-02T09:30:25Z",
+      "artist": "SZA",
+      "artwork": "https://i.ytimg.com/vi/4kdaKZnRtLQ/hqdefault.jpg",
+      "duration_seconds": 235,
+      "id": "4kdaKZnRtLQ",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Low (Official Video) ft. Travis Scott"
+    },
+    {
       "added_at": "2026-12-08T13:37:29Z",
       "artist": "SZA",
       "artwork": "https://i.ytimg.com/vi/oh64haEP9g8/hqdefault.jpg",

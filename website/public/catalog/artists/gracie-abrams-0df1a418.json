@@ -2,6 +2,15 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2027-01-02T09:30:25Z",
+      "artist": "Gracie Abrams",
+      "artwork": "https://i.ytimg.com/vi/QWrafQg2zNY/hqdefault.jpg",
+      "duration_seconds": 167,
+      "id": "QWrafQg2zNY",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "That's So True (Music Video)"
+    },
+    {
       "added_at": "2026-12-07T17:35:29Z",
       "artist": "Gracie Abrams",
       "artwork": "https://i.ytimg.com/vi/jFCTQ68gxoY/hqdefault.jpg",

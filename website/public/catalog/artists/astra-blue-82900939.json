@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2027-01-02T09:30:25Z",
+      "artist": "Astra Blue",
+      "artwork": "https://i.ytimg.com/vi/oWC83BTRiN8/hqdefault.jpg",
+      "duration_seconds": 196,
+      "id": "oWC83BTRiN8",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Astra Blue – Welcome to Infinity (Official Music Video)"
+    },
+    {
       "added_at": "2026-12-14T17:55:18Z",
       "artist": "Astra Blue",
       "artwork": "https://i.ytimg.com/vi/5GgNIOJFb_g/hqdefault.jpg",

@@ -2,6 +2,24 @@
   "avatar": null,
   "items": [
     {
+      "added_at": "2027-01-02T09:30:25Z",
+      "artist": "Coldplay",
+      "artwork": "https://i.ytimg.com/vi/76qJE6W0sD0/hqdefault.jpg",
+      "duration_seconds": 300,
+      "id": "76qJE6W0sD0",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Trouble ❨2000) 🎦 4K Remaster"
+    },
+    {
+      "added_at": "2027-01-02T09:30:25Z",
+      "artist": "Coldplay",
+      "artwork": "https://i.ytimg.com/vi/QtXby3twMmI/hqdefault.jpg",
+      "duration_seconds": 316,
+      "id": "QtXby3twMmI",
+      "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D",
+      "title": "Adventure Of A Lifetime (Official Video)"
+    },
+    {
       "added_at": "2026-12-26T08:57:16Z",
       "artist": "Coldplay",
       "artwork": "https://i.ytimg.com/vi/eKUZJ29Rtlk/hqdefault.jpg",

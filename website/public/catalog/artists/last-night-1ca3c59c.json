@@ -1,6 +1,15 @@
 {
   "items": [
     {
+      "added_at": "2027-01-02T09:30:25Z",
+      "artist": "Last Night",
+      "artwork": "https://i.ytimg.com/vi/ptUL63Wzt0E/hqdefault.jpg",
+      "duration_seconds": 164,
+      "id": "ptUL63Wzt0E",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Morgan Wallen (Lyrics)"
+    },
+    {
       "added_at": "2026-12-12T17:14:49Z",
       "artist": "Last Night",
       "artwork": "https://i.ytimg.com/vi/COgP9w-cB9Q/hqdefault.jpg",

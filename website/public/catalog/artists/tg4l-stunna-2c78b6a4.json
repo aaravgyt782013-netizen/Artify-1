@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "added_at": "2027-01-02T09:30:25Z",
+      "artist": "Tg4l Stunna",
+      "artwork": "https://i.ytimg.com/vi/fA8SxUsVsxg/hqdefault.jpg",
+      "duration_seconds": 131,
+      "id": "fA8SxUsVsxg",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Poetry (Official Audio)"
+    },
+    {
+      "added_at": "2027-01-02T09:30:25Z",
+      "artist": "Tg4l Stunna",
+      "artwork": "https://i.ytimg.com/vi/6UOZwzd_74Y/hqdefault.jpg",
+      "duration_seconds": 184,
+      "id": "6UOZwzd_74Y",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Danger Reach (Official Audio Equalizer)"
+    }
+  ],
+  "name": "Tg4l Stunna",
+  "slug": "tg4l-stunna-2c78b6a4"
+}

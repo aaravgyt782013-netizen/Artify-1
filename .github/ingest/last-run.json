@@ -4,61 +4,61 @@
     "new_songs": true
   },
   "cookies_used": false,
-  "generated_at": "2027-01-01T10:06:20Z",
+  "generated_at": "2027-01-02T09:30:25Z",
   "sources": [
     {
       "added": 50,
-      "added_all": 180,
+      "added_all": 179,
       "bound": null,
       "error": "",
       "kind": "search",
-      "rows": 568,
-      "skipped_duration": 0,
+      "rows": 569,
+      "skipped_duration": 2,
       "source": "https://www.youtube.com/results?search_query=official+music+video&sp=CAI%3D"
     },
     {
       "added": 50,
-      "added_all": 69,
+      "added_all": 73,
       "bound": null,
       "error": "",
       "kind": "search",
-      "rows": 508,
-      "skipped_duration": 3,
+      "rows": 481,
+      "skipped_duration": 2,
       "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D"
     },
     {
       "added": 50,
-      "added_all": 105,
+      "added_all": 90,
       "bound": null,
       "error": "",
       "kind": "search",
-      "rows": 514,
-      "skipped_duration": 22,
+      "rows": 519,
+      "skipped_duration": 21,
       "source": "https://www.youtube.com/results?search_query=new+song&sp=CAI%3D"
     },
     {
-      "added": 43,
-      "added_all": 43,
+      "added": 18,
+      "added_all": 18,
       "bound": null,
       "error": "",
       "kind": "search",
-      "rows": 401,
-      "skipped_duration": 13,
+      "rows": 260,
+      "skipped_duration": 9,
       "source": "https://www.youtube.com/results?search_query=new+hindi+song&sp=CAI%3D"
     },
     {
       "added": 50,
-      "added_all": 70,
+      "added_all": 68,
       "bound": null,
       "error": "",
       "kind": "search",
-      "rows": 402,
+      "rows": 413,
       "skipped_duration": 5,
       "source": "https://www.youtube.com/results?search_query=new+punjabi+song&sp=CAI%3D"
     },
     {
-      "added": 5,
-      "added_all": 5,
+      "added": 0,
+      "added_all": 0,
       "bound": "1-5000",
       "error": "",
       "kind": "channel",
@@ -77,18 +77,18 @@
       "source": "https://www.youtube.com/@VEVO"
     },
     {
-      "added": 5,
-      "added_all": 5,
+      "added": 2,
+      "added_all": 2,
       "bound": "1-5000",
       "error": "",
       "kind": "channel",
-      "rows": 8166,
+      "rows": 8167,
       "skipped_duration": 0,
       "source": "https://www.youtube.com/@SonyMusicIndia"
     },
     {
-      "added": 15,
-      "added_all": 15,
+      "added": 6,
+      "added_all": 6,
       "bound": "1-5000",
       "error": "",
       "kind": "channel",
@@ -98,14 +98,14 @@
     }
   ],
   "totals": {
-    "added": 268,
+    "added": 226,
     "catalog_sizes": {
       "all_songs": 5000,
       "artists": 2000,
       "new_songs": 150,
-      "seen": 39228
+      "seen": 39525
     },
-    "rows": 30471
+    "rows": 30321
   },
   "yt_dlp_version": "2026.12.12"
 }

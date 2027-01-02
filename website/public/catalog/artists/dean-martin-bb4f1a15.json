@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "added_at": "2027-01-02T09:30:25Z",
+      "artist": "Dean Martin",
+      "artwork": "https://i.ytimg.com/vi/z-2_OstpR5c/hqdefault.jpg",
+      "duration_seconds": 167,
+      "id": "z-2_OstpR5c",
+      "source": "https://www.youtube.com/results?search_query=official+audio&sp=CAI%3D",
+      "title": "Everybody Loves Somebody (Official Audio)"
+    }
+  ],
+  "name": "Dean Martin",
+  "slug": "dean-martin-bb4f1a15"
+}
